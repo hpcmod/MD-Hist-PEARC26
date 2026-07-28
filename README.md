@@ -1,3 +1,6 @@
-A.N. Simakov, N.A. Simakov. Moore’s Law for Molecular Dynamics Simulations: An Initial Study. Poster Paper Accepted to PEARC ’26, Minneapolis, MN, USA. https://doi.org/10.1145/3785462.3815824 .
+A.N. Simakov, N.A. Simakov. Moore’s Law for Molecular Dynamics Simulations: An Initial Study. Poster Paper. PEARC ’26, Minneapolis, MN, USA.
 
-Poster and other material camming soon... 
+* Poster paper: <https://doi.org/10.1145/3785462.3815824>.
+* Poster itself: <MD_PEARC26_Poster.pdf>
+
+Scripts and other material coming soon... 

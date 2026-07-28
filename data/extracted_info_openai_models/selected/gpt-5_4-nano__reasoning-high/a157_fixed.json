@@ -1,0 +1,517 @@
+{
+  "paper": {
+    "title": "Choline salicylate ionic liquid by X-ray scattering, vibrational spectroscopy and molecular dynamics",
+    "year": 2016,
+    "doi": "10.1016/j.molliq.2016.02.020"
+  },
+  "screening": {
+    "article_type": [
+      "Original Research"
+    ],
+    "md_simulation_types": [
+      "All-Atomic"
+    ],
+    "is_original_research": true,
+    "has_relevant_atomistic_md": true,
+    "eligible_for_full_extraction": true,
+    "extraction_status": "eligible_for_full_extraction",
+    "screening_reason": null
+  },
+  "summary_metrics": {
+    "md_focus": "Phenomena study",
+    "simulation_or_experiment": "Both",
+    "area": "Chemistry",
+    "us_federal_funding_agencies": [
+      "No"
+    ],
+    "funding_award_ids": [
+      "DYNGEOM"
+    ],
+    "hpc_center": [
+      "CINECA",
+      "NARTEN Cluster HPC Facility"
+    ],
+    "access_teragrid_xsede_award_ids": [],
+    "access_teragrid_xsede_resources": [],
+    "md_software": [
+      "CP2K",
+      "Gromacs"
+    ],
+    "md_software_version": [
+      "4.6.2"
+    ],
+    "force_field": [
+      "GAFF (Generalized Amber Force Field)"
+    ],
+    "time_step_fs": [
+      0.4,
+      2
+    ],
+    "trajectory_recording_frequency_ps": [
+      2
+    ],
+    "production_ensemble": [
+      "NVT"
+    ],
+    "barostat": "Parrinello–Rahman barostat (used during NPT equilibration)",
+    "thermostat": "Nosé–Hoover thermostat (used during NVT and NPT equilibration)",
+    "long_range_electrostatics": "PME",
+    "number_of_simulated_systems": 2,
+    "total_independent_runs": null,
+    "typical_number_of_repetitions": null,
+    "max_number_of_repetitions": null,
+    "typical_run_simulation_length_ns": 3.5,
+    "max_simulation_length_ns": 3.5,
+    "total_simulation_length_ns": 5.0263,
+    "typical_atoms_count": 9204,
+    "max_atoms_count": 9204,
+    "atoms_identification_method": "From Volume",
+    "protocol_method": [],
+    "can_atoms_be_inferred": true,
+    "can_simulation_length_be_inferred": true,
+    "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+    "simulation_length_identification_method": "Summed over segments",
+    "simulation_length_reasoning_summary": "Total eligible atomistic MD duration was computed by summing clearly described MD segments: classical MD (about 1 ns equilibration + 500 ps relaxation + 3.5 ns NVT production) and AIMD (6.3 ps NVT equilibration + 20 ps NVT production).",
+    "summary_derivation_note": "Typical run length and typical/max atom counts were taken from the primary (classical MD) eligible system; total simulation length summed total lengths (including equilibration/relaxation where explicitly given) across both eligible atomistic systems."
+  },
+  "systems": [
+    {
+      "system_id": "CHSAL_classical_GMX_GAFF",
+      "system_name": "CHSAL liquid (CHSAL ion pairs) - classical MD (Gromacs, GAFF)",
+      "system_role": "primary",
+      "system_description": "Classical MD simulation of choline salicylate (CHSAL) in a cubic cell containing 300 ion pairs; used to compute RDFs and theoretical structure factors to compare with X-ray diffraction.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "Gromacs"
+      ],
+      "md_software_version": [
+        "4.6.2"
+      ],
+      "force_field": [
+        "GAFF (two-body Generalized Amber Force Field) with RESP-derived atomic charges; PME electrostatics; LINCS constraints; 10 Å cutoffs"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": 2,
+      "production_ensemble": "NVT",
+      "barostat": "Parrinello–Rahman barostat (used during NPT equilibration)",
+      "thermostat": "Nosé–Hoover thermostat",
+      "long_range_electrostatics": "PME",
+      "independent_runs": null,
+      "protocol_method": [
+        "Derive partial atomic charges using RESP from HF/6-31G* electrostatic potential (isolated cations and anions).",
+        "Initialize a cubic periodic cell with ~45 Å edges containing 300 ion pairs (CHSAL).",
+        "Equilibration: gradually heat to 550 K and cool to 300 K in the NPT ensemble using Nosé–Hoover thermostat and Parrinello–Rahman barostat at 1 atm (equilibration time about 1 ns).",
+        "Relaxation: 500 ps without barostat.",
+        "Production: run in NVT for 3.5 ns with 2 fs integration step; collect trajectories every 1000 steps."
+      ],
+      "run_simulation_length_ns": 3.5,
+      "max_run_simulation_length_ns": 3.5,
+      "total_simulation_length_ns": 5,
+      "simulation_length_identification_method": "Summed over segments",
+      "simulation_length_reasoning_summary": "Reported MD segments were combined: about 1 ns NPT equilibration + 500 ps (0.5 ns) relaxation without barostat + 3.5 ns NVT production; production-only run length is therefore 3.5 ns.",
+      "atom_count": 9204,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          4.5
+        ],
+        "box_volume_nm3": 91.125,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "The paper does not explicitly report the total atom count for the simulation cell."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No explicit molecular formulas (and atom counts per ion) are provided in the text."
+          },
+          {
+            "method": "From Volume",
+            "status": "usable",
+            "reason": "The cubic cell edge length (~45 Å) is reported, allowing computation of the box volume in nm^3 and applying the provided volume->atoms heuristic."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius (Rg) values are reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No residue count or globular-model inputs are provided."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB codes are provided."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "While 300 ion pairs are mentioned, the paper does not provide atom count per ion pair needed to convert that directly to total atom count."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 91.125,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 9204
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "CHSAL_AIMD_CP2K_9ionpairs",
+      "system_name": "CHSAL portion (9 ion pairs) - ab initio MD (CP2K, BLYP+D3)",
+      "system_role": "secondary",
+      "system_description": "Born–Oppenheimer AIMD on a model system of 9 choline/salicylate ion pairs; used to validate structural features and compute IR spectra via Wannier centers.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "CP2K"
+      ],
+      "md_software_version": [],
+      "force_field": [
+        "BLYP exchange-correlation functional + Grimme's dispersion correction D3; GPW basis; Goedecker–Teter–Hutter pseudopotentials (DFT-based AIMD)"
+      ],
+      "time_step_fs": 0.4,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NVT",
+      "barostat": null,
+      "thermostat": "Nosé–Hoover chain thermostat (after individual thermostats for first 3 ps)",
+      "long_range_electrostatics": null,
+      "independent_runs": null,
+      "protocol_method": [
+        "Use Born–Oppenheimer Molecular Dynamics (BOMD) in CP2K starting from a snapshot of a pre-equilibrated classical MD system.",
+        "Equilibrate in NVT at 300 K for 6.3 ps (individual thermostat for first 3 ps, then Nosé–Hoover chain).",
+        "Use timestep 0.4 fs.",
+        "Collect trajectory in NVT for 20 ps.",
+        "Evaluate Wannier centers of the whole system every sixth step during production to obtain IR spectra."
+      ],
+      "run_simulation_length_ns": 0.02,
+      "max_run_simulation_length_ns": 0.02,
+      "total_simulation_length_ns": 0.0263,
+      "simulation_length_identification_method": "Summed over segments",
+      "simulation_length_reasoning_summary": "The paper provides both equilibration and production durations: 6.3 ps NVT equilibration + 20 ps NVT production = 26.3 ps = 0.0263 ns total; production-only run length is 20 ps = 0.02 ns.",
+      "atom_count": 310,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          1.453
+        ],
+        "box_volume_nm3": 3.066,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "The paper does not explicitly report the total atom count for the AIMD simulation cell."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No explicit molecular formulas (and atom counts per ion) are provided in the text."
+          },
+          {
+            "method": "From Volume",
+            "status": "usable",
+            "reason": "The paper reports a periodic cubic unit-cell edge value (stated as 14.53 Å3 in the parsed text), allowing an estimate of the box volume (interpreting it as an edge length) and applying the provided volume->atoms heuristic."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius (Rg) values are reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No residue count or globular-model inputs are provided."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB codes are provided."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "While 9 ion pairs are mentioned, the paper does not provide atom count per ion pair needed to convert that directly to total atom count."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 3.066,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 310
+          }
+        ],
+        "failure_reason": null
+      }
+    }
+  ],
+  "evidence": {
+    "field_evidence": [
+      {
+        "field_path": "paper.title",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "Choline salicylate ionic liquid by X-ray scattering, vibrational spectroscopy and molecular dynamics"
+      },
+      {
+        "field_path": "paper.year",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "Journal of Molecular Liquids 218 (2016) 39–49"
+      },
+      {
+        "field_path": "paper.doi",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "http://dx.doi.org/10.1016/j.molliq.2016.02.020"
+      },
+      {
+        "field_path": "screening.article_type",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "We report here a combined experimental and theoretical study ... with the aim of interpreting geometrical features and dynamic aspects of its structure."
+      },
+      {
+        "field_path": "screening.md_simulation_types",
+        "system_id": null,
+        "page": 3,
+        "section": "3.1. Liquids by molecular dynamics",
+        "snippet": "Dynamic effects were introduced at ab initio level by AIMD simulations ... implemented in the CP2K code. ... performed a series of simulations ... using Gromacs v.4.6.2 package."
+      },
+      {
+        "field_path": "systems[0].md_simulation_type",
+        "system_id": "CHSAL_classical_GMX_GAFF",
+        "page": 3,
+        "section": "3.1. Liquids by molecular dynamics",
+        "snippet": "Simulations ... using Gromacs v.4.6.2 package"
+      },
+      {
+        "field_path": "systems[0].md_software",
+        "system_id": "CHSAL_classical_GMX_GAFF",
+        "page": 3,
+        "section": "3.1. Liquids by molecular dynamics",
+        "snippet": "using Gromacs v.4.6.2 package as molecular dynamics engine"
+      },
+      {
+        "field_path": "systems[0].md_software_version",
+        "system_id": "CHSAL_classical_GMX_GAFF",
+        "page": 3,
+        "section": "3.1. Liquids by molecular dynamics",
+        "snippet": "Gromacs v.4.6.2"
+      },
+      {
+        "field_path": "systems[0].force_field",
+        "system_id": "CHSAL_classical_GMX_GAFF",
+        "page": 3,
+        "section": "3.1. Liquids by molecular dynamics",
+        "snippet": "Potential energy calculations ... using the two-body Generalized Amber Force Field (GAFF). Electrostatic interactions were calculated using Particle Mesh Ewald (PME) ... LINCS algorithm ..."
+      },
+      {
+        "field_path": "systems[0].time_step_fs",
+        "system_id": "CHSAL_classical_GMX_GAFF",
+        "page": 3,
+        "section": "3.1. Liquids by molecular dynamics",
+        "snippet": "Equilibration time was about 1 ns ... Subsequently, the systems were simulated in NVT ensemble for 3.5 ns with integration time step of 2 fs"
+      },
+      {
+        "field_path": "systems[0].trajectory_recording_frequency_ps",
+        "system_id": "CHSAL_classical_GMX_GAFF",
+        "page": 3,
+        "section": "3.1. Liquids by molecular dynamics",
+        "snippet": "trajectories were collected every 1000 steps."
+      },
+      {
+        "field_path": "systems[0].production_ensemble",
+        "system_id": "CHSAL_classical_GMX_GAFF",
+        "page": 3,
+        "section": "3.1. Liquids by molecular dynamics",
+        "snippet": "Subsequently, the systems were simulated in NVT ensemble for 3.5 ns"
+      },
+      {
+        "field_path": "systems[0].barostat",
+        "system_id": "CHSAL_classical_GMX_GAFF",
+        "page": 3,
+        "section": "3.1. Liquids by molecular dynamics",
+        "snippet": "Equilibration consisted ... in the NPT ensemble ... using ... Parrinello–Rahman barostat ... set to 1 atm."
+      },
+      {
+        "field_path": "systems[0].thermostat",
+        "system_id": "CHSAL_classical_GMX_GAFF",
+        "page": 3,
+        "section": "3.1. Liquids by molecular dynamics",
+        "snippet": "Equilibration consisted ... using Nosé–Hoover thermostat and Parrinello–Rahman barostat"
+      },
+      {
+        "field_path": "systems[0].long_range_electrostatics",
+        "system_id": "CHSAL_classical_GMX_GAFF",
+        "page": 3,
+        "section": "3.1. Liquids by molecular dynamics",
+        "snippet": "Electrostatic interactions were calculated using Particle Mesh Ewald (PME) under periodic boundary conditions"
+      },
+      {
+        "field_path": "systems[0].atom_inference_debug.box_side_lengths_nm",
+        "system_id": "CHSAL_classical_GMX_GAFF",
+        "page": 3,
+        "section": "3.1. Liquids by molecular dynamics",
+        "snippet": "Simulations have been performed on a cubic cell with edges of about 45 Å containing 300 ion pairs"
+      },
+      {
+        "field_path": "systems[0].atom_inference_debug.box_volume_nm3",
+        "system_id": "CHSAL_classical_GMX_GAFF",
+        "page": 3,
+        "section": "3.1. Liquids by molecular dynamics",
+        "snippet": "cubic cell with edges of about 45 Å"
+      },
+      {
+        "field_path": "systems[0].run_simulation_length_ns",
+        "system_id": "CHSAL_classical_GMX_GAFF",
+        "page": 3,
+        "section": "3.1. Liquids by molecular dynamics",
+        "snippet": "Subsequently, the systems were simulated in NVT ensemble for 3.5 ns"
+      },
+      {
+        "field_path": "systems[0].total_simulation_length_ns",
+        "system_id": "CHSAL_classical_GMX_GAFF",
+        "page": 3,
+        "section": "3.1. Liquids by molecular dynamics",
+        "snippet": "Equilibration time was about 1 ns ... relaxation period of 500 ps ... Subsequently ... NVT ensemble for 3.5 ns"
+      },
+      {
+        "field_path": "systems[0].atom_count",
+        "system_id": "CHSAL_classical_GMX_GAFF",
+        "page": 3,
+        "section": "3.1. Liquids by molecular dynamics",
+        "snippet": "cubic cell with edges of about 45 Å"
+      },
+      {
+        "field_path": "systems[1].md_simulation_type",
+        "system_id": "CHSAL_AIMD_CP2K_9ionpairs",
+        "page": 3,
+        "section": "3.1. Liquids by molecular dynamics",
+        "snippet": "Dynamic effects were introduced at ab initio level by AIMD simulations ... implemented in the CP2K code"
+      },
+      {
+        "field_path": "systems[1].md_software",
+        "system_id": "CHSAL_AIMD_CP2K_9ionpairs",
+        "page": 3,
+        "section": "3.1. Liquids by molecular dynamics",
+        "snippet": "AIMD simulations ... implemented in the CP2K code"
+      },
+      {
+        "field_path": "systems[1].force_field",
+        "system_id": "CHSAL_AIMD_CP2K_9ionpairs",
+        "page": 3,
+        "section": "3.1. Liquids by molecular dynamics",
+        "snippet": "Potential energy calculations were carried out using BLYP exchange-correlation functional ... with the Grimme's dispersion correction D3"
+      },
+      {
+        "field_path": "systems[1].time_step_fs",
+        "system_id": "CHSAL_AIMD_CP2K_9ionpairs",
+        "page": 3,
+        "section": "3.1. Liquids by molecular dynamics",
+        "snippet": "Timestep was set to 0.4 fs."
+      },
+      {
+        "field_path": "systems[1].production_ensemble",
+        "system_id": "CHSAL_AIMD_CP2K_9ionpairs",
+        "page": 3,
+        "section": "3.1. Liquids by molecular dynamics",
+        "snippet": "AIMD simulations started ... equilibrated for 6.3 ps in the NVT ensemble at 300 K ... Trajectory was then collected for 20 ps in the NVT ensemble"
+      },
+      {
+        "field_path": "systems[1].total_simulation_length_ns",
+        "system_id": "CHSAL_AIMD_CP2K_9ionpairs",
+        "page": 3,
+        "section": "3.1. Liquids by molecular dynamics",
+        "snippet": "equilibrated for 6.3 ps in the NVT ensemble ... Trajectory was then collected for 20 ps"
+      },
+      {
+        "field_path": "systems[1].atom_inference_debug.box_side_lengths_nm",
+        "system_id": "CHSAL_AIMD_CP2K_9ionpairs",
+        "page": 3,
+        "section": "3.1. Liquids by molecular dynamics",
+        "snippet": "periodic cubic system with unit cell edge of 14.53 Å3"
+      },
+      {
+        "field_path": "systems[1].atom_inference_debug.box_volume_nm3",
+        "system_id": "CHSAL_AIMD_CP2K_9ionpairs",
+        "page": 3,
+        "section": "3.1. Liquids by molecular dynamics",
+        "snippet": "periodic cubic system with unit cell edge of 14.53 Å3"
+      },
+      {
+        "field_path": "summary_metrics.total_simulation_length_ns",
+        "system_id": null,
+        "page": 3,
+        "section": "3.1. Liquids by molecular dynamics",
+        "snippet": "Classical MD: equilibration about 1 ns + relaxation period of 500 ps + NVT 3.5 ns. AIMD: equilibrated for 6.3 ps + trajectory collected for 20 ps."
+      },
+      {
+        "field_path": "summary_metrics.typical_atoms_count",
+        "system_id": null,
+        "page": 3,
+        "section": "3.1. Liquids by molecular dynamics",
+        "snippet": "cubic cell with edges of about 45 Å containing 300 ion pairs"
+      },
+      {
+        "field_path": "summary_metrics.hpc_center",
+        "system_id": null,
+        "page": 10,
+        "section": "Acknowledgments",
+        "snippet": "We acknowledge the CINECA award under the ISCRA initiative, for the availability of high performance computing resources ... grant DYNGEOM ... NARTEN Cluster HPC Facility."
+      },
+      {
+        "field_path": "summary_metrics.funding_award_ids",
+        "system_id": null,
+        "page": 10,
+        "section": "Acknowledgments",
+        "snippet": "CINECA award under the ISCRA initiative ... grant DYNGEOM"
+      }
+    ]
+  }
+}

@@ -1,0 +1,954 @@
+{
+  "paper": {
+    "title": "Molecular and Thermodynamic Insights into the Conformational Transitions of Hsp90",
+    "year": 2012,
+    "doi": "10.1016/j.bpj.2012.06.018"
+  },
+  "screening": {
+    "article_type": [
+      "Original Research"
+    ],
+    "md_simulation_types": [
+      "All-Atomic"
+    ],
+    "is_original_research": true,
+    "has_relevant_atomistic_md": true,
+    "eligible_for_full_extraction": true,
+    "extraction_status": "eligible_for_full_extraction",
+    "screening_reason": null
+  },
+  "summary_metrics": {
+    "md_focus": "Phenomena study",
+    "simulation_or_experiment": "Simulation",
+    "area": "Biomolecules",
+    "us_federal_funding_agencies": [
+      "NSF"
+    ],
+    "funding_award_ids": [
+      "CHE-1047323"
+    ],
+    "hpc_center": [],
+    "access_teragrid_xsede_award_ids": [],
+    "access_teragrid_xsede_resources": [],
+    "md_software": [
+      "GROMACS"
+    ],
+    "md_software_version": [
+      "4.5"
+    ],
+    "force_field": [
+      "Gromos 45a3"
+    ],
+    "time_step_fs": [
+      2
+    ],
+    "trajectory_recording_frequency_ps": [],
+    "production_ensemble": [
+      "NPT"
+    ],
+    "barostat": "Berendsen barostat at 1 atm (coupling time 0.5 ps)",
+    "thermostat": "Velocity rescaling thermostat (coupling time 0.1 ps)",
+    "long_range_electrostatics": "Particle-mesh Ewald (PME) with 0.9 nm cutoff (pair list updated every five steps)",
+    "number_of_simulated_systems": 6,
+    "total_independent_runs": 51,
+    "typical_number_of_repetitions": 5,
+    "max_number_of_repetitions": 35,
+    "typical_run_simulation_length_ns": null,
+    "max_simulation_length_ns": 150,
+    "total_simulation_length_ns": 1750150.5,
+    "typical_atoms_count": 289192,
+    "max_atoms_count": 289192,
+    "atoms_identification_method": "Gyration Radius - From Volume",
+    "protocol_method": [
+      "Structure modeling using Modeler with loop refinement to patch crystal gaps",
+      "Solvation with SPC water and Mg2+ neutralization in a rectangular box with edges 1.2 nm from the farthest atom in each direction",
+      "Extensive minimization (first restrained minimization with harmonic backbone/ligand restraints; then unrestrained minimization), followed by 120-ps simulated annealing (450 K -> 200 K in 50-K intervals, 15 ps each), then final minimization",
+      "Preequilibration: 100 ps heating in NVT (100 K -> 300 K in 50-K intervals, 20 ps each) with backbone restraints relaxed; then unrestrained NPT for 20 ps at 300 K",
+      "Production MD under constant temperature and pressure (velocity-rescaling thermostat; Berendsen barostat at 1 atm), with LINCS bond constraints"
+    ],
+    "can_atoms_be_inferred": true,
+    "can_simulation_length_be_inferred": true,
+    "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted gyration radius using the Rg-to-volume model.",
+    "simulation_length_identification_method": "Inferenced from text",
+    "simulation_length_reasoning_summary": "Unbiased simulations: five all-atom systems run in multiple copies for 100–150 ns each, totaling 1.75 ms (1,750,000 ns) as stated in the paper. Umbrella sampling: 35 windows run for 4 ns each, with final NPT step extended to 300 ps (0.3 ns) per window, giving 35*(4+0.3)=150.5 ns. Total = 1,750,000 + 150.5 = 1,750,150.5 ns.",
+    "summary_derivation_note": "Typical/maximum repetition counts were taken from the number of independent velocity-initialized copies per unbiased system (5 for the two principal systems, 2 for three nucleotide variations) and 35 umbrella windows. Total duration used the paper-stated unbiased total (Table S1) plus umbrella sampling time computed from the stated 35 windows and per-window durations."
+  },
+  "systems": [
+    {
+      "system_id": "apo_open_2IOQ",
+      "system_name": "Apo Hsp90 (open conformation), based on PDB 2IOQ",
+      "system_role": "primary",
+      "system_description": "Full-length E. coli Hsp90 (HtpG) apo/open initial configuration from crystallography; conformational transitions analyzed and used to seed umbrella sampling.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "4.5"
+      ],
+      "force_field": [
+        "Gromos 45a3"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Berendsen barostat at 1 atm (coupling time 0.5 ps)",
+      "thermostat": "Velocity rescaling thermostat (coupling time 0.1 ps)",
+      "long_range_electrostatics": "Particle-mesh Ewald (PME) with 0.9 nm cutoff (pair list updated every five steps)",
+      "independent_runs": 5,
+      "protocol_method": [
+        "Solvate with SPC water; neutralize with Mg2+; rectangular box with edges 1.2 nm from farthest atom",
+        "Minimize (incl. restrained minimization of backbone/ligand), then simulated annealing (120 ps; 450 K -> 200 K), then final minimization",
+        "Preequilibration: 100 ps NVT heating 100 K -> 300 K with backbone restraints relaxed; then 20 ps unrestrained NPT at 300 K",
+        "Production MD (unrestrained) for 100–150 ns per independent copy"
+      ],
+      "run_simulation_length_ns": null,
+      "max_run_simulation_length_ns": 150,
+      "total_simulation_length_ns": null,
+      "simulation_length_identification_method": "Inferenced from text",
+      "simulation_length_reasoning_summary": "Each copy of each unbiased system was run for 100–150 ns; the exact per-copy lengths are not provided in the extracted text.",
+      "atom_count": 289192,
+      "atoms_identification_method": "Gyration Radius - From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted gyration radius using the Rg-to-volume model.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [
+          5.2,
+          4.4,
+          5.5,
+          5.8
+        ],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "2IOQ"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "Total atom count for the solvated/ionized system is not explicitly reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "Chemical formula for the entire solvated system (protein + water + ions) is not provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Numeric simulation box side lengths/volume are not provided; only an offset (1.2 nm from farthest atom) is stated."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "Rg candidates reported are qualitative/comparative (e.g., solution vs crystal), and no system-specific Rg for the solvated trajectories is provided for the atom-count formula."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "A numeric residue count is not explicitly stated."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "A residue count from PDB is not explicitly stated in the article text."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "missing_inputs",
+            "reason": "Insufficient explicit inputs (box dimensions/volume, total atoms, residue count) to reliably infer atom count for the solvated system."
+          }
+        ],
+        "chosen_method": "Gyration Radius - From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": 5.2,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "Gyration Radius - From Volume",
+            "estimate": 289192
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "adp_bound_extended_2IOP",
+      "system_name": "ADP-bound closed extended conformation, based on PDB 2IOP",
+      "system_role": "secondary",
+      "system_description": "Full-length E. coli Hsp90 initialized from the ADP-bound closed extended crystal structure; used to compare effects of nucleotide binding on conformational transitions.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "4.5"
+      ],
+      "force_field": [
+        "Gromos 45a3"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Berendsen barostat at 1 atm (coupling time 0.5 ps)",
+      "thermostat": "Velocity rescaling thermostat (coupling time 0.1 ps)",
+      "long_range_electrostatics": "Particle-mesh Ewald (PME) with 0.9 nm cutoff (pair list updated every five steps)",
+      "independent_runs": 5,
+      "protocol_method": [
+        "Solvate with SPC water; neutralize with Mg2+; rectangular box with edges 1.2 nm from farthest atom",
+        "Minimize (incl. restrained minimization of backbone/ligand), then simulated annealing (120 ps; 450 K -> 200 K), then final minimization",
+        "Preequilibration: 100 ps NVT heating 100 K -> 300 K with backbone restraints relaxed; then 20 ps unrestrained NPT at 300 K",
+        "Production MD for 100–150 ns per independent copy"
+      ],
+      "run_simulation_length_ns": null,
+      "max_run_simulation_length_ns": 150,
+      "total_simulation_length_ns": null,
+      "simulation_length_identification_method": "Inferenced from text",
+      "simulation_length_reasoning_summary": "Each independent copy was run for 100–150 ns; exact per-copy production times are not specified in the extracted text.",
+      "atom_count": 289192,
+      "atoms_identification_method": "Gyration Radius - From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted gyration radius using the Rg-to-volume model.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [
+          5.2,
+          4.4,
+          5.5,
+          5.8
+        ],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "2IOP",
+          "1y4s"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "Total atom count for the solvated/ionized system is not explicitly reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "Chemical formula for the entire solvated system is not provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Numeric box dimensions/volume are not provided (only the 1.2 nm padding is stated)."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "Only comparative Rgyr values are stated; no system-specific Rg for the solvated trajectory is available for the atom-count formula."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Residue count is not explicitly provided in the extracted text."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Residue count from PDB is not explicitly stated in the article text."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "missing_inputs",
+            "reason": "Insufficient explicit inputs to infer solvated-system atom count reliably."
+          }
+        ],
+        "chosen_method": "Gyration Radius - From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": 5.2,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "Gyration Radius - From Volume",
+            "estimate": 289192
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "adp_removed_extended_2IOP",
+      "system_name": "ADP removed from binding site in extended conformation (apo in extended), derived from PDB 2IOP",
+      "system_role": "comparison",
+      "system_description": "Extended conformation from the ADP-bound crystal state with ADP removed; isolates electrostatic contributions of binding-site chemistry from the nucleotide state.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "4.5"
+      ],
+      "force_field": [
+        "Gromos 45a3"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Berendsen barostat at 1 atm (coupling time 0.5 ps)",
+      "thermostat": "Velocity rescaling thermostat (coupling time 0.1 ps)",
+      "long_range_electrostatics": "Particle-mesh Ewald (PME) with 0.9 nm cutoff (pair list updated every five steps)",
+      "independent_runs": 2,
+      "protocol_method": [
+        "Solvate with SPC water; neutralize with Mg2+; rectangular box with edges 1.2 nm from farthest atom",
+        "Minimize, anneal, and preequilibrate as described for other systems",
+        "Production MD for 100–150 ns per independent copy"
+      ],
+      "run_simulation_length_ns": null,
+      "max_run_simulation_length_ns": 150,
+      "total_simulation_length_ns": null,
+      "simulation_length_identification_method": "Inferenced from text",
+      "simulation_length_reasoning_summary": "The article states that each of the five systems was simulated for 100–150 ns per independent copy; exact values per copy are not present in the extracted text.",
+      "atom_count": 289192,
+      "atoms_identification_method": "Gyration Radius - From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted gyration radius using the Rg-to-volume model.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [
+          5.2,
+          4.4,
+          5.5,
+          5.8
+        ],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "2IOP"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "Explicit total atom count is not reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "Overall chemical formula for the solvated system is not provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No numeric box dimensions/volume are stated."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "Reported Rgyr values are comparative and not system-specific for this atom-count estimate."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Residue count is not provided in extracted text."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit residue count from PDB is stated."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "missing_inputs",
+            "reason": "Insufficient explicit inputs to infer solvated-system atom count."
+          }
+        ],
+        "chosen_method": "Gyration Radius - From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": 5.2,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "Gyration Radius - From Volume",
+            "estimate": 289192
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "adp_inserted_open_2IOQ_1y4s",
+      "system_name": "ADP inserted into open conformation (open+ADP), derived from PDB 2IOQ",
+      "system_role": "secondary",
+      "system_description": "Open conformation (apo backbone arrangement) with ADP placed in the binding site; used to test coupling between nucleotide binding and global conformational transitions.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "4.5"
+      ],
+      "force_field": [
+        "Gromos 45a3"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Berendsen barostat at 1 atm (coupling time 0.5 ps)",
+      "thermostat": "Velocity rescaling thermostat (coupling time 0.1 ps)",
+      "long_range_electrostatics": "Particle-mesh Ewald (PME) with 0.9 nm cutoff (pair list updated every five steps)",
+      "independent_runs": 2,
+      "protocol_method": [
+        "Solvate with SPC water; neutralize with Mg2+; rectangular box with edges 1.2 nm from farthest atom",
+        "Place magnesium in nucleotide coordination sphere based on isolated NTD coordination",
+        "Minimize, anneal, and preequilibrate as described",
+        "Production MD for 100–150 ns per independent copy"
+      ],
+      "run_simulation_length_ns": null,
+      "max_run_simulation_length_ns": 150,
+      "total_simulation_length_ns": null,
+      "simulation_length_identification_method": "Inferenced from text",
+      "simulation_length_reasoning_summary": "The extracted text provides only the overall 100–150 ns per-copy range, not exact per-copy durations.",
+      "atom_count": 289192,
+      "atoms_identification_method": "Gyration Radius - From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted gyration radius using the Rg-to-volume model.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [
+          5.2,
+          4.4,
+          5.5,
+          5.8
+        ],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "2IOQ",
+          "1y4s"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "Total number of atoms in the solvated system is not explicitly reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No full chemical formula for protein+solvent+ions is provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No numeric box side lengths/volume are reported."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "Rgyr values are comparative and not provided as a system-specific input for the atom-count formula."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Residue count is not explicitly provided."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Residue count from PDB is not explicitly stated."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "missing_inputs",
+            "reason": "Missing key numeric inputs to infer atom count for the solvated system."
+          }
+        ],
+        "chosen_method": "Gyration Radius - From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": 5.2,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "Gyration Radius - From Volume",
+            "estimate": 289192
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "atp_inserted_open_2IOQ_1y4s",
+      "system_name": "ATP inserted into open conformation (open+ATP), derived from PDB 2IOQ",
+      "system_role": "comparison",
+      "system_description": "Open conformation with ATP placed in the binding site; used to evaluate how ATP stabilizes extended closed states relative to compact states.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "4.5"
+      ],
+      "force_field": [
+        "Gromos 45a3"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Berendsen barostat at 1 atm (coupling time 0.5 ps)",
+      "thermostat": "Velocity rescaling thermostat (coupling time 0.1 ps)",
+      "long_range_electrostatics": "Particle-mesh Ewald (PME) with 0.9 nm cutoff (pair list updated every five steps)",
+      "independent_runs": 2,
+      "protocol_method": [
+        "Solvate with SPC water; neutralize with Mg2+; rectangular box with edges 1.2 nm from farthest atom",
+        "Insert ATP and place magnesium in nucleotide coordination sphere based on isolated NTD coordination",
+        "Minimize, anneal, and preequilibrate as described",
+        "Production MD for 100–150 ns per independent copy"
+      ],
+      "run_simulation_length_ns": null,
+      "max_run_simulation_length_ns": 150,
+      "total_simulation_length_ns": null,
+      "simulation_length_identification_method": "Inferenced from text",
+      "simulation_length_reasoning_summary": "Per-copy unbiased MD durations are specified only as a 100–150 ns range; exact per-copy production durations are not shown in the extracted text.",
+      "atom_count": 289192,
+      "atoms_identification_method": "Gyration Radius - From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted gyration radius using the Rg-to-volume model.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [
+          5.2,
+          4.4,
+          5.5,
+          5.8
+        ],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "2IOQ",
+          "1y4s"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "The total atom count for the solvated system is not explicitly reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "Chemical formula components for protein and solvent/ions are not provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Numeric box volume is not provided; only the padding distance (1.2 nm) is stated."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "Only comparative Rgyr values are given; no system-specific Rg input suitable for the atom-count formula."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Residue count is not explicitly stated."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Residue count from PDB is not explicitly stated in the article text."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "missing_inputs",
+            "reason": "Insufficient explicit inputs to infer solvated-system atom count."
+          }
+        ],
+        "chosen_method": "Gyration Radius - From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": 5.2,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "Gyration Radius - From Volume",
+            "estimate": 289192
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "umbrella_apo_conformational_angle",
+      "system_name": "Umbrella sampling of apo Hsp90 along conformational angle (35 windows)",
+      "system_role": "comparison",
+      "system_description": "Biased all-atom umbrella sampling using conformational angle collective variable to compute potential of mean force/free-energy profile; seeded from snapshots of unbiased apo Hsp90.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "4.5"
+      ],
+      "force_field": [
+        "Gromos 45a3"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Berendsen barostat at 1 atm (coupling time 0.5 ps)",
+      "thermostat": "Velocity rescaling thermostat (coupling time 0.1 ps)",
+      "long_range_electrostatics": "Particle-mesh Ewald (PME) with 0.9 nm cutoff (pair list updated every five steps)",
+      "independent_runs": 35,
+      "protocol_method": [
+        "Generate 35 umbrella windows with conformational angle from 0.01 rad to 2.46 rad separated by 0.07 rad",
+        "For each window: minimize; preequilibrate as described above with final NPT step extended to 300 ps",
+        "Umbrella sampling run for 4 ns per window with force constant 2000 kJ mol−1 nm−2 and potential minimum set to the window angle",
+        "Compute PMF using WHAM (500 bins) and estimate errors using Monte Carlo bootstrap with correlation time of 100 steps"
+      ],
+      "run_simulation_length_ns": 4.3,
+      "max_run_simulation_length_ns": 4.3,
+      "total_simulation_length_ns": 150.5,
+      "simulation_length_identification_method": "From repetitions and per-run length",
+      "simulation_length_reasoning_summary": "Per umbrella window: 300 ps final NPT preequilibration (0.3 ns) + 4 ns umbrella sampling = 4.3 ns; 35 windows total 35*4.3=150.5 ns.",
+      "atom_count": 289192,
+      "atoms_identification_method": "Gyration Radius - From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted gyration radius using the Rg-to-volume model.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [
+          5.2,
+          4.4,
+          5.5,
+          5.8
+        ],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "2IOQ"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "Total atom count for the umbrella-sampling solvated system is not explicitly reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No chemical formula/components for protein+solvent+ions are provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Numeric box dimensions/volume are not provided."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "Reported Rgyr values are not given as exact inputs for the atom-count formula for each umbrella window."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Residue count is not explicitly stated."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Residue count from PDB is not explicitly stated in the article text."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "missing_inputs",
+            "reason": "Insufficient explicit numeric inputs to infer total atom count for the solvated system."
+          }
+        ],
+        "chosen_method": "Gyration Radius - From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": 5.2,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "Gyration Radius - From Volume",
+            "estimate": 289192
+          }
+        ],
+        "failure_reason": null
+      }
+    }
+  ],
+  "evidence": {
+    "field_evidence": [
+      {
+        "field_path": "paper.title",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "Molecular and Thermodynamic Insights into the Conformational Transitions of Hsp90"
+      },
+      {
+        "field_path": "paper.year",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "Biophysical Journal Volume 103 July 2012"
+      },
+      {
+        "field_path": "paper.doi",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "http://dx.doi.org/10.1016/j.bpj.2012.06.018"
+      },
+      {
+        "field_path": "screening.article_type",
+        "system_id": null,
+        "page": 1,
+        "section": "Abstract",
+        "snippet": "In our molecular dynamics simulations, Hsp90 underwent dramatic structural rearrangements..."
+      },
+      {
+        "field_path": "screening.md_simulation_types",
+        "system_id": null,
+        "page": 2,
+        "section": "Molecular dynamics",
+        "snippet": "We performed molecular dynamics simulations using Gromacs 4.5 with the Gromos 45a3 force field."
+      },
+      {
+        "field_path": "summary_metrics.md_software",
+        "system_id": null,
+        "page": 2,
+        "section": "Molecular dynamics",
+        "snippet": "We performed molecular dynamics simulations using Gromacs 4.5..."
+      },
+      {
+        "field_path": "summary_metrics.md_software_version",
+        "system_id": null,
+        "page": 2,
+        "section": "Molecular dynamics",
+        "snippet": "Gromacs 4.5"
+      },
+      {
+        "field_path": "summary_metrics.force_field",
+        "system_id": null,
+        "page": 2,
+        "section": "Molecular dynamics",
+        "snippet": "with the Gromos 45a3 force field"
+      },
+      {
+        "field_path": "summary_metrics.time_step_fs",
+        "system_id": null,
+        "page": 2,
+        "section": "Molecular dynamics",
+        "snippet": "integrated ... with a step size of 2 fs."
+      },
+      {
+        "field_path": "summary_metrics.thermostat",
+        "system_id": null,
+        "page": 2,
+        "section": "Molecular dynamics",
+        "snippet": "Constant temperature was maintained by velocity rescaling with a coupling time of 0.1 ps"
+      },
+      {
+        "field_path": "summary_metrics.barostat",
+        "system_id": null,
+        "page": 2,
+        "section": "Molecular dynamics",
+        "snippet": "constant pressure was maintained by a barostat at 1 atm, with a coupling time of 0.5 ps"
+      },
+      {
+        "field_path": "summary_metrics.long_range_electrostatics",
+        "system_id": null,
+        "page": 2,
+        "section": "Molecular dynamics",
+        "snippet": "particle-mesh Ewald summation (37) with a cutoff of 0.9 nm"
+      },
+      {
+        "field_path": "systems[0].independent_runs",
+        "system_id": "apo_open_2IOQ",
+        "page": 3,
+        "section": "Simulation systems",
+        "snippet": "Five systems ... were simulated in five copies of the two principal systems..."
+      },
+      {
+        "field_path": "systems[1].independent_runs",
+        "system_id": "adp_bound_extended_2IOP",
+        "page": 3,
+        "section": "Simulation systems",
+        "snippet": "Five systems ... were simulated in five copies of the two principal systems..."
+      },
+      {
+        "field_path": "systems[2].independent_runs",
+        "system_id": "adp_removed_extended_2IOP",
+        "page": 3,
+        "section": "Simulation systems",
+        "snippet": "...and two copies of the three variations in nucleotide binding."
+      },
+      {
+        "field_path": "systems[3].independent_runs",
+        "system_id": "adp_inserted_open_2IOQ_1y4s",
+        "page": 3,
+        "section": "Simulation systems",
+        "snippet": "...and two copies of the three variations in nucleotide binding."
+      },
+      {
+        "field_path": "systems[4].independent_runs",
+        "system_id": "atp_inserted_open_2IOQ_1y4s",
+        "page": 3,
+        "section": "Simulation systems",
+        "snippet": "...and two copies of the three variations in nucleotide binding."
+      },
+      {
+        "field_path": "systems[5].independent_runs",
+        "system_id": "umbrella_apo_conformational_angle",
+        "page": 3,
+        "section": "Free-energy simulations",
+        "snippet": "we generated 35 umbrella sampling windows"
+      },
+      {
+        "field_path": "systems[5].run_simulation_length_ns",
+        "system_id": "umbrella_apo_conformational_angle",
+        "page": 3,
+        "section": "Free-energy simulations",
+        "snippet": "Umbrella sampling simulations of each window were run for 4 ns... with the time of the final NPT step extended to 300 ps."
+      },
+      {
+        "field_path": "summary_metrics.total_simulation_length_ns",
+        "system_id": null,
+        "page": 3,
+        "section": "Results and Discussion / Simulation systems",
+        "snippet": "Each copy was run for 100–150 ns ... yielding 1.75 ms of total simulated time (Table S1)."
+      },
+      {
+        "field_path": "summary_metrics.total_simulation_length_ns",
+        "system_id": null,
+        "page": 3,
+        "section": "Free-energy simulations",
+        "snippet": "35 umbrella sampling windows ... run for 4 ns"
+      },
+      {
+        "field_path": "systems[0].atom_inference_debug.pdb_code_candidates",
+        "system_id": "apo_open_2IOQ",
+        "page": 2,
+        "section": "Structure modeling",
+        "snippet": "PDB IDs: 2IOQ (apo structure) and 2IOP (ADP-bound structure)"
+      },
+      {
+        "field_path": "systems[1].atom_inference_debug.pdb_code_candidates",
+        "system_id": "adp_bound_extended_2IOP",
+        "page": 2,
+        "section": "Structure modeling / Simulation systems",
+        "snippet": "PDB IDs: 2IOQ (apo structure) and 2IOP (ADP-bound structure) ... (PBD ID: 1y4s)."
+      },
+      {
+        "field_path": "systems[2].atom_inference_debug.pdb_code_candidates",
+        "system_id": "adp_removed_extended_2IOP",
+        "page": 3,
+        "section": "Simulation systems",
+        "snippet": "ADP was removed from the binding site in the extended conformation"
+      },
+      {
+        "field_path": "systems[3].atom_inference_debug.pdb_code_candidates",
+        "system_id": "adp_inserted_open_2IOQ_1y4s",
+        "page": 3,
+        "section": "Simulation systems",
+        "snippet": "ADP and ATP were inserted into the binding site of the open conformation ... A magnesium ion was placed in the coordination sphere of each nucleotide ... (PBD ID: 1y4s)."
+      },
+      {
+        "field_path": "systems[4].atom_inference_debug.pdb_code_candidates",
+        "system_id": "atp_inserted_open_2IOQ_1y4s",
+        "page": 3,
+        "section": "Simulation systems",
+        "snippet": "ADP and ATP were inserted into the binding site of the open conformation ... A magnesium ion was placed in the coordination sphere of each nucleotide ... (PBD ID: 1y4s)."
+      },
+      {
+        "field_path": "systems[0].atom_inference_debug.rg_candidates_nm",
+        "system_id": "apo_open_2IOQ",
+        "page": 4,
+        "section": "Results and Discussion",
+        "snippet": "solution (Rgyr) ... 5.2 nm ... full-length crystal structure (4.4 nm). ... eukaryotic homolog ... 5.5 nm or 5.8 nm"
+      },
+      {
+        "field_path": "systems[1].atom_inference_debug.rg_candidates_nm",
+        "system_id": "adp_bound_extended_2IOP",
+        "page": 4,
+        "section": "Results and Discussion",
+        "snippet": "solution (Rgyr) ... 5.2 nm ... full-length crystal structure (4.4 nm). ... eukaryotic homolog ... 5.5 nm or 5.8 nm"
+      },
+      {
+        "field_path": "summary_metrics.us_federal_funding_agencies",
+        "system_id": null,
+        "page": 8,
+        "section": "Acknowledgments",
+        "snippet": "supported by a Collaborative Research in Chemistry grant from the National Science Foundation (grant CHE-1047323)."
+      },
+      {
+        "field_path": "summary_metrics.funding_award_ids",
+        "system_id": null,
+        "page": 8,
+        "section": "Acknowledgments",
+        "snippet": "National Science Foundation (grant CHE-1047323)."
+      }
+    ]
+  }
+}

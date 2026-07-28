@@ -1,0 +1,1277 @@
+{
+  "paper": {
+    "title": "Lipid-associated aggregate formation of superoxide dismutase-1 is initiated by membrane-targeting loops",
+    "year": 2014,
+    "doi": "10.1002/prot.24688"
+  },
+  "screening": {
+    "article_type": [
+      "Original Research"
+    ],
+    "md_simulation_types": [
+      "All-Atomic"
+    ],
+    "is_original_research": true,
+    "has_relevant_atomistic_md": true,
+    "eligible_for_full_extraction": true,
+    "extraction_status": "eligible_for_full_extraction",
+    "screening_reason": null
+  },
+  "summary_metrics": {
+    "md_focus": "Phenomena study",
+    "simulation_or_experiment": "Simulation",
+    "area": "Biomolecules",
+    "us_federal_funding_agencies": [
+      "No"
+    ],
+    "funding_award_ids": [],
+    "hpc_center": [
+      "A*STAR Computational Resource Centre"
+    ],
+    "access_teragrid_xsede_award_ids": [],
+    "access_teragrid_xsede_resources": [],
+    "md_software": [
+      "GROMACS",
+      "DL_POLY",
+      "VMD"
+    ],
+    "md_software_version": [
+      "4.6.x"
+    ],
+    "force_field": [
+      "CHARMM22",
+      "AMBER99SB-ILDN",
+      "OPLS-AA",
+      "Stockholm Lipids force-field (AMBER-compatible DMPC/cholesterol)",
+      "TIP3P water"
+    ],
+    "time_step_fs": [
+      2
+    ],
+    "trajectory_recording_frequency_ps": [],
+    "production_ensemble": [
+      "NPT"
+    ],
+    "barostat": "Berendsen barostat and Parrinello-Rahman barostat (for 1-octanol production stage)",
+    "thermostat": "Velocity-Rescale thermostat (time constant 0.1 ps)",
+    "long_range_electrostatics": "PME (Particle-Mesh-Ewald)",
+    "number_of_simulated_systems": 10,
+    "total_independent_runs": null,
+    "typical_number_of_repetitions": null,
+    "max_number_of_repetitions": null,
+    "typical_run_simulation_length_ns": 30.4,
+    "max_simulation_length_ns": 101,
+    "total_simulation_length_ns": 297.4,
+    "typical_atoms_count": null,
+    "max_atoms_count": 77467,
+    "atoms_identification_method": "Unknown",
+    "protocol_method": [],
+    "can_atoms_be_inferred": true,
+    "can_simulation_length_be_inferred": null,
+    "atoms_reasoning_summary": "No explicit atom count or box volume was provided for this water-solvated bound-octanol system in the supplied text.",
+    "simulation_length_identification_method": null,
+    "simulation_length_reasoning_summary": "Total atomistic MD time was computed by summing explicit production lengths and explicitly described short equilibration segments where given (e.g., 1 ns restrained NPT prior to the 100 ns production). Only systems with explicit lengths were included in the total.",
+    "summary_derivation_note": "Typical atoms count and max atoms count are taken from the primary system with an explicit box volume estimate. Typical run length is taken from the primary system (30.4 ns including explicitly stated equilibration segments), and total simulation length sums only systems with explicit run lengths in the provided text."
+  },
+  "systems": [
+    {
+      "system_id": "sys_1_octanol_pure_solvent_dimer",
+      "system_name": "Reduced apo-SOD1 dimer in pure 1-octanol solvent (Stage 5 production)",
+      "system_role": "secondary",
+      "system_description": "Disulfide-reduced apo-SOD1 dimer placed in a periodic octahedron box and surrounded by octanol molecules; production run performed after staged octanol condensation.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "4.6.x"
+      ],
+      "force_field": [
+        "AMBER99SB-ILDN (SOD1)",
+        "1-octanol parameters generated for AMBER99SB force-field in GROMACS (via ACPYPE/AmberTools)",
+        "TIP3P water"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello-Rahman (time constant 1 ps) for 300 K production stage",
+      "thermostat": "Velocity-Rescale thermostat (time constant 0.1 ps) for staged simulations",
+      "long_range_electrostatics": "PME with stage-dependent cutoff",
+      "independent_runs": null,
+      "protocol_method": [
+        "Place apo-SOD1 dimer in periodic octahedron box (protein-to-box edge minimum distance 1.5 nm)",
+        "Add 300 octanol molecules initially; add additional octanol in stages (Stage 2-4)",
+        "Energy minimization with positional restraints on protein heavy atoms",
+        "Staged MD: NVT-MD (100 K, 100 ps) then NPT-MD (100 K, 100 ps)",
+        "Temperature ramps: 200 K (100 ps) and 300 K (500 ps) for stage 1; stage 2-4 involve further box enlargement and octanol addition",
+        "Production Stage 5: NPT-MD at 300 K with Parrinello-Rahman barostat for 10 ns (protein restraints turned off during stages 4-5)"
+      ],
+      "run_simulation_length_ns": 10,
+      "max_run_simulation_length_ns": 10,
+      "total_simulation_length_ns": 10,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "The text explicitly states the 300 K production run for Stage 5 was performed for 10 ns; only this explicitly given production duration was used.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "No explicit total atom count, chemical formula, box volume, residue count, or usable gyration-radius value was provided for this system in the supplied text; atom count was left unknown.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "2VOA"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit atom count reported for this system in the provided text."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No full chemical composition/molecular counts for all components were provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit simulation box volume (nm^3) was provided for the 1-octanol pure-solvent setup."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit gyration radius value was provided for this system."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Residue count was not explicitly provided, so the globular-model estimate cannot be applied."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "PDB code is mentioned, but residue count from PDB is not explicitly provided in the text."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "missing_inputs",
+            "reason": "Insufficient quantitative information to infer atom count reliably."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    },
+    {
+      "system_id": "sys_dimer_bound_octanol_water_49",
+      "system_name": "SOD1 dimer with extracted bound 1-octanol molecules in water (49 octanol)",
+      "system_role": "primary",
+      "system_description": "SOD1 dimer snapshot with octanol molecules within 0.9 nm of interface residues extracted from the pure 1-octanol run, solvated in water and simulated to test octanol cluster stability.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "4.6.x"
+      ],
+      "force_field": [
+        "AMBER99SB-ILDN (SOD1)",
+        "TIP3P water",
+        "1-octanol (AMBER99SB-compatible parameters)"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Berendsen barostat (tc 1 ps; maintained pressure in the described MD protocol)",
+      "thermostat": "Velocity-Rescale thermostat (time constant 0.1 ps)",
+      "long_range_electrostatics": "PME (cutoff 1 nm)",
+      "independent_runs": null,
+      "protocol_method": [
+        "Solvate SOD1 dimer and bound octanol molecules (49 octanol) with TIP3P water",
+        "Charge-neutralize with sodium ions",
+        "Restrain SOD1 heavy atoms (harmonic potential) during steepest descent energy minimization",
+        "1 ns NPT-MD with restraints",
+        "Remove restraints for production run",
+        "PME electrostatics with 1.0 nm cutoff; vdW with Verlet cutoff scheme at 1.0 nm"
+      ],
+      "run_simulation_length_ns": 101,
+      "max_run_simulation_length_ns": 101,
+      "total_simulation_length_ns": 101,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "The text gives 1 ns of NPT-MD with restraints followed by a 100 ns production run, so total explicitly described duration is 1 + 100 = 101 ns.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "No explicit atom count or box volume was provided for this water-solvated bound-octanol system in the supplied text.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "2VOA"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit atom count reported for this system in the provided text."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No full chemical composition/molecular counts for all components were provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit simulation box volume (nm^3) was provided for the bound-octanol-in-water system."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit gyration radius value was provided for this system."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Residue count was not explicitly provided, so the globular-model estimate cannot be applied."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "PDB code is mentioned, but residue count from PDB is not explicitly provided in the text."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "missing_inputs",
+            "reason": "Insufficient quantitative information to infer atom count reliably."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    },
+    {
+      "system_id": "sys_dimer_disp_octanol_water_60",
+      "system_name": "SOD1 dimer with dispersed 1-octanol in water (60 octanol; volume 767 nm^3)",
+      "system_role": "primary",
+      "system_description": "Self-assembly simulation with 60 octanol molecules dispersed around the apo-SOD1 dimer in water to test clustering onto electrostatic and Zn-binding loops.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "4.6.x"
+      ],
+      "force_field": [
+        "AMBER99SB-ILDN (SOD1)",
+        "TIP3P water",
+        "1-octanol (AMBER99SB-compatible parameters)"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Berendsen barostat (tc 1 ps; maintained pressure in the described MD protocol)",
+      "thermostat": "Velocity-Rescale thermostat (time constant 0.1 ps)",
+      "long_range_electrostatics": "PME (cutoff 1 nm)",
+      "independent_runs": null,
+      "protocol_method": [
+        "Place 60 octanol molecules randomly in an octahedron box region between SOD1 reference structure and box edges",
+        "Explicitly reported simulation box volume: 767 nm^3",
+        "Fill with 23,386 TIP3P water molecules; charge-neutralize with sodium ions",
+        "Apply positional restraints on SOD1 heavy atoms",
+        "Energy minimization",
+        "NVT-MD at 100 K for 100 ps",
+        "PME cutoff 1.4 nm; switch vdW interactions between 0.8 and 0.9 nm during early stages",
+        "NPT-MD at 100 K and 1 atm for 100 ps",
+        "Increase temperature to 300 K in steps (100 K increments) over 100 ps intervals",
+        "For the 300 K simulation, set electrostatic and vdW cutoffs to 1 nm",
+        "Production run without positional restraints for 30 ns"
+      ],
+      "run_simulation_length_ns": 30.4,
+      "max_run_simulation_length_ns": 30.4,
+      "total_simulation_length_ns": 30.4,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "Explicit equilibration steps are given (100 ps NVT at 100 K + 100 ps NPT at 100 K + temperature steps totaling 200 ps) followed by a 30 ns production run; total = 0.1 + 0.1 + 0.2 + 30 = 30.4 ns.",
+      "atom_count": 77467,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": 767,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "2VOA"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit atom count reported for this system in the provided text."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No complete chemical formulas or molecular counts for all components were provided in the supplied text."
+          },
+          {
+            "method": "From Volume",
+            "status": "usable",
+            "reason": "Explicit simulation box volume is provided (767 nm^3)."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit gyration radius value for this system was provided."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Residue count was not explicitly provided for the simulated protein."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "PDB code is mentioned, but residue count from PDB is not explicitly provided in the text."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "missing_inputs",
+            "reason": "Insufficient quantitative information for a reliable inference-based estimate."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 767.0,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 77467
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "sys_dimer_disp_octanol_water_oplsaa",
+      "system_name": "Force-field dependence test: SOD1 + dispersed octanol (OPLS-AA)",
+      "system_role": "secondary",
+      "system_description": "Unrestrained SOD1 dimer with freely dispersed octanol molecules simulated using OPLS-AA to test force-field dependence of octanol/loop binding.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "4.6.x"
+      ],
+      "force_field": [
+        "OPLS-AA (1-octanol and interaction parameters)",
+        "AMBER99SB-ILDN/compatible protein parameters (implied by using GROMACS-compatible molecule parameters for 1-octanol)"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": null,
+      "thermostat": null,
+      "long_range_electrostatics": null,
+      "independent_runs": null,
+      "protocol_method": [
+        "Use OPLS-AA force field for the interaction between freely dispersed octanol molecules and the unrestrained SOD1 dimer",
+        "Use GROMACS-compatible 1-octanol parameters from Lipidbook repository (validated against experimental values)",
+        "Apply the same equilibration protocol as used for the AMBER force-field simulations"
+      ],
+      "run_simulation_length_ns": null,
+      "max_run_simulation_length_ns": null,
+      "total_simulation_length_ns": null,
+      "simulation_length_identification_method": "Unknown",
+      "simulation_length_reasoning_summary": "The text indicates that the OPLS-AA simulations required longer times, but no explicit simulation length (ns) is provided in the supplied excerpt.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "No explicit atom count or simulation box volume (nm^3) was provided for this OPLS-AA test system in the supplied text.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": false,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "2VOA"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit atom count reported for this system in the provided text."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No full chemical composition/molecular counts for all components were provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit simulation box volume (nm^3) was provided."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit gyration radius value was provided."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Residue count was not explicitly provided."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Residue count from PDB is not explicitly provided in the text."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "missing_inputs",
+            "reason": "Insufficient quantitative information to infer atom count reliably."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    },
+    {
+      "system_id": "sys_dimer_disp_octanol_water_one_monomer_restrained",
+      "system_name": "Two-face simulation: one monomer Ca-restrained with dispersed octanol (52 ns)",
+      "system_role": "secondary",
+      "system_description": "SOD1 dimer with 60 octanol molecules dispersed in water; one monomer backbone flexibility restricted by Ca restraints to test how loop flexibility affects octanol clustering.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "4.6.x"
+      ],
+      "force_field": [
+        "AMBER99SB-ILDN (SOD1)",
+        "TIP3P water",
+        "1-octanol (AMBER99SB-compatible parameters)"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Berendsen barostat (tc 1 ps; maintained pressure in the described MD protocol)",
+      "thermostat": "Velocity-Rescale thermostat (time constant 0.1 ps)",
+      "long_range_electrostatics": "PME (cutoff 1 nm, per described protocol for 300 K simulations)",
+      "independent_runs": null,
+      "protocol_method": [
+        "Take positional-restrained dimer structure before the unrestrained production run as the new reference",
+        "Impose positional restraints on Ca atoms of one of the monomers",
+        "Run NPT production at 300 K for 52 ns"
+      ],
+      "run_simulation_length_ns": 52,
+      "max_run_simulation_length_ns": 52,
+      "total_simulation_length_ns": 52,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "The text explicitly states the positional-restrained Ca monomer production NPT run at 300 K lasted 52 ns.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "No explicit simulation box volume or atom count is provided for this restrained-trajectory system in the supplied text.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "2VOA"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit atom count reported for this system in the provided text."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No full chemical composition/molecular counts for all components were provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit simulation box volume (nm^3) was provided for this system."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit gyration radius value for this system was provided."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Residue count was not explicitly provided."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Residue count from PDB is not explicitly provided in the text."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "missing_inputs",
+            "reason": "Insufficient quantitative information to infer atom count reliably."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    },
+    {
+      "system_id": "sys_single_monomer_disp_octanol_60",
+      "system_name": "Single apo-SOD1 monomer with dispersed octanol molecules (60 octanol)",
+      "system_role": "secondary",
+      "system_description": "Apo-SOD1 monomer in an octahedron simulation box with 60 randomly placed octanol molecules to assess amphiphile attraction when dimer interface is exposed.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "4.6.x"
+      ],
+      "force_field": [
+        "AMBER99SB-ILDN (SOD1)",
+        "TIP3P water",
+        "1-octanol (AMBER99SB-compatible parameters)"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": null,
+      "barostat": null,
+      "thermostat": null,
+      "long_range_electrostatics": null,
+      "independent_runs": null,
+      "protocol_method": [
+        "Place a single apo-SOD1 monomer in an octahedron simulation box with 60 octanol molecules randomly placed around it",
+        "Use the same equilibration protocol as for unrestrained dimers with dispersed octanol"
+      ],
+      "run_simulation_length_ns": null,
+      "max_run_simulation_length_ns": null,
+      "total_simulation_length_ns": null,
+      "simulation_length_identification_method": "Unknown",
+      "simulation_length_reasoning_summary": "The text states the same protocol as for unrestrained dimers, but does not provide explicit total production duration (ns) for this single-monomer octanol system in the supplied excerpt.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "No explicit simulation box volume or other quantitative inputs were provided for this system in the supplied text.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": false,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "2VOA"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit atom count reported for this system in the provided text."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No full chemical composition/molecular counts for all components were provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit simulation box volume (nm^3) was provided for this system."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit gyration radius value was provided."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Residue count was not explicitly provided."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Residue count from PDB is not explicitly provided in the text."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "missing_inputs",
+            "reason": "Insufficient quantitative information to infer atom count reliably."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    },
+    {
+      "system_id": "sys_monomer_adsorb_DMPC_chol_330K_60ns",
+      "system_name": "SOD1 monomer adsorption on DMPC-cholesterol bilayer at 330 K (total 60 ns)",
+      "system_role": "primary",
+      "system_description": "Reduced apo-SOD1 monomer placed above a DMPC-cholesterol (30% cholesterol) bilayer patch; adsorption driven mainly by Zn-loop (Arg69) and electrostatic loop (Lys136) at elevated temperature 330 K.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS",
+        "VMD"
+      ],
+      "md_software_version": [
+        "4.6.x"
+      ],
+      "force_field": [
+        "AMBER-compatible DMPC/cholesterol parameters (Stockholm Lipids force-field)",
+        "AMBER amino acid force-fields (compatible with Stockholm Lipids bilayer parameters)",
+        "TIP3P water"
+      ],
+      "time_step_fs": null,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Berendsen barostat with semi-isotropic coupling (Z separate from X–Y)",
+      "thermostat": null,
+      "long_range_electrostatics": null,
+      "independent_runs": null,
+      "protocol_method": [
+        "Use equilibrated DMPC-cholesterol bilayer patch from Stockholm Lipids database (19 cholesterol molecules per monolayer, 30% fraction)",
+        "Place SOD1 monomer in water box and heat from 100 K to 300 K with positional restraints",
+        "Extract structure at 500 ps of 300 K and place above bilayer with minimum protein-to-lipid phosphate separation of 1.3 nm",
+        "Apply heavy-atom positional restraints during NVT-MD at 100 K and NPT-MD at 100 K/200 K/300 K",
+        "Relax restraints progressively: first Ca-only restraints for 100 ps, then reduce Ca restraint force constant to 100 kJ/mol for 100 ps",
+        "Turn off restraints for production run; use 1.2 nm cutoffs for both electrostatics and vdW"
+      ],
+      "run_simulation_length_ns": 60,
+      "max_run_simulation_length_ns": null,
+      "total_simulation_length_ns": 60,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "Results explicitly state that adsorption is stable for about 15 ns out of the total simulation time of 60 ns at 330 K.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "No explicit simulation box volume or atom count is provided for the DMPC-cholesterol bilayer system in the supplied text.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "2VOA"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit atom count reported for this bilayer system in the provided text."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No complete chemical formula/composition for the full system (protein+bilayer+solvent) was provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit simulation box volume (nm^3) was provided for this system."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "Although radius of gyration is discussed qualitatively/numerically elsewhere, no explicit Rg value tied clearly to this specific bilayer system was provided in the supplied excerpt."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Residue count was not explicitly provided."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "PDB code is mentioned in methods for the dimer source, but residue count from PDB is not explicitly provided."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "missing_inputs",
+            "reason": "Insufficient quantitative information to infer atom count reliably."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    },
+    {
+      "system_id": "sys_monomer_adsorb_DMPC_chol_Tquench_300K_44ns",
+      "system_name": "Temperature-quench adsorption on DMPC-cholesterol bilayer (from 14.7 ns; at least 44 ns at 300 K)",
+      "system_role": "secondary",
+      "system_description": "Temperature-quench simulation: monomer adsorption tested at 300 K starting from the 14.7 ns snapshot of the 330 K simulation.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS",
+        "VMD"
+      ],
+      "md_software_version": [
+        "4.6.x"
+      ],
+      "force_field": [
+        "AMBER-compatible DMPC/cholesterol parameters (Stockholm Lipids force-field)",
+        "AMBER amino acid force-fields (compatible)",
+        "TIP3P water"
+      ],
+      "time_step_fs": null,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Berendsen barostat with semi-isotropic coupling",
+      "thermostat": null,
+      "long_range_electrostatics": null,
+      "independent_runs": null,
+      "protocol_method": [
+        "Start from 14.7 ns snapshot of the 330 K DMPC adsorption simulation",
+        "Quench temperature to 300 K",
+        "Monitor minimum separation between Zn-loop residues and DMPC head-group phosphate atoms and associated hydrogen bonding"
+      ],
+      "run_simulation_length_ns": 44,
+      "max_run_simulation_length_ns": null,
+      "total_simulation_length_ns": 44,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "The results state that temperature-quench simulations suggest stable adsorption for at least 44 ns; 44 ns was used as the explicit stated duration lower bound.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "No explicit simulation box volume or atom count is provided for the quench system in the supplied text.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "2VOA"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit atom count reported for this quench system in the provided text."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No full chemical composition/molecular counts were provided for atom-count estimation."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit simulation box volume (nm^3) was provided."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit gyration radius value tied to this system is provided in the supplied excerpt."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Residue count was not explicitly provided."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Residue count from PDB is not explicitly provided in the text."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "missing_inputs",
+            "reason": "Insufficient quantitative information to infer atom count reliably."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    },
+    {
+      "system_id": "sys_nmr_monomer_compact_1RK7_adsorption",
+      "system_name": "NMR compact apo-SOD1 monomer adsorption on DMPC-cholesterol bilayer (from 1RK7; adsorbs after 25 ns)",
+      "system_role": "comparison",
+      "system_description": "Simulations using NMR-derived apo-SOD1 monomer conformers from PDB ID 1RK7 with F50E/G51E/E133Q mutations; selected 'compact' conformer after reverting to WT sequence.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS",
+        "VMD"
+      ],
+      "md_software_version": [
+        "4.6.x"
+      ],
+      "force_field": [
+        "AMBER-compatible DMPC/cholesterol parameters (Stockholm Lipids force-field)",
+        "AMBER amino acid force-fields (compatible)",
+        "TIP3P water"
+      ],
+      "time_step_fs": null,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": null,
+      "barostat": null,
+      "thermostat": null,
+      "long_range_electrostatics": null,
+      "independent_runs": null,
+      "protocol_method": [
+        "Select compact conformer from 1RK7 conformer set based on low SASA",
+        "Revert engineered mutations (F50E/G51E/E133Q) back to WT sequence",
+        "Place above DMPC-cholesterol bilayer and follow the same simulation procedure as described for the WT monomer adsorption simulations"
+      ],
+      "run_simulation_length_ns": null,
+      "max_run_simulation_length_ns": null,
+      "total_simulation_length_ns": null,
+      "simulation_length_identification_method": "Unknown",
+      "simulation_length_reasoning_summary": "The text states adsorption occurs after 25 ns for the compact conformer at 330 K, but does not provide total simulation duration in ns for this system in the supplied excerpt.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "No explicit atom count or simulation box volume was provided for this NMR monomer bilayer system.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": false,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "1RK7"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit atom count reported for this system in the provided text."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No full chemical composition/molecular counts were provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit simulation box volume (nm^3) was provided."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit gyration radius numeric value was provided for atom-count estimation."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Residue count was not explicitly provided."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Residue count from PDB is not explicitly provided in the text."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "missing_inputs",
+            "reason": "Insufficient quantitative information to infer atom count reliably."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    },
+    {
+      "system_id": "sys_nmr_monomer_expanded_1RK7_adsorption",
+      "system_name": "NMR expanded apo-SOD1 monomer adsorption on DMPC-cholesterol bilayer (from 1RK7; adsorbs after 30 ns)",
+      "system_role": "comparison",
+      "system_description": "Simulations using NMR-derived apo-SOD1 monomer conformers from PDB ID 1RK7; selected 'expanded' conformer after reverting to WT sequence.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS",
+        "VMD"
+      ],
+      "md_software_version": [
+        "4.6.x"
+      ],
+      "force_field": [
+        "AMBER-compatible DMPC/cholesterol parameters (Stockholm Lipids force-field)",
+        "AMBER amino acid force-fields (compatible)",
+        "TIP3P water"
+      ],
+      "time_step_fs": null,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": null,
+      "barostat": null,
+      "thermostat": null,
+      "long_range_electrostatics": null,
+      "independent_runs": null,
+      "protocol_method": [
+        "Select expanded conformer from 1RK7 conformer set based on high SASA",
+        "Revert engineered mutations (F50E/G51E/E133Q) back to WT sequence",
+        "Place above DMPC-cholesterol bilayer and follow the same simulation procedure as described for the WT monomer adsorption simulations"
+      ],
+      "run_simulation_length_ns": null,
+      "max_run_simulation_length_ns": null,
+      "total_simulation_length_ns": null,
+      "simulation_length_identification_method": "Unknown",
+      "simulation_length_reasoning_summary": "The text states adsorption occurs after 30 ns for the expanded conformer at 330 K, but does not provide total simulation duration in ns for this system in the supplied excerpt.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "No explicit atom count or simulation box volume was provided for this NMR monomer bilayer system.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": false,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "1RK7"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit atom count reported for this system in the provided text."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No full chemical composition/molecular counts were provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit simulation box volume (nm^3) was provided."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit gyration radius numeric value was provided for atom-count estimation."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Residue count was not explicitly provided."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Residue count from PDB is not explicitly provided in the text."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "missing_inputs",
+            "reason": "Insufficient quantitative information to infer atom count reliably."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    }
+  ],
+  "evidence": {
+    "field_evidence": [
+      {
+        "field_path": "paper.title",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "“Lipid-associated aggregate formation of superoxide dismutase-1 is initiated by membrane-targeting loops”"
+      },
+      {
+        "field_path": "paper.year",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "“Proteins 2014; 82:3194–3209.”"
+      },
+      {
+        "field_path": "paper.doi",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "“DOI: 10.1002/prot.24688”"
+      },
+      {
+        "field_path": "screening.article_type",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "Abstract and Methods describe performing atomistic molecular dynamics simulations to reveal binding mechanisms (not a review/book)."
+      },
+      {
+        "field_path": "screening.md_simulation_types",
+        "system_id": null,
+        "page": 3,
+        "section": "MATERIALS AND METHODS",
+        "snippet": "“CHARMM22 force-field… TIP3P water… MD simulations… AMBER99SB-ILDN force-field… Gromacs 4.6.x package”"
+      },
+      {
+        "field_path": "systems[sys_dimer_disp_octanol_water_60].atom_count",
+        "system_id": "sys_dimer_disp_octanol_water_60",
+        "page": 4,
+        "section": "MD simulations of SOD1 dimer in water with 1-octanol clusters",
+        "snippet": "“The simulation box volume is 767 nm3”"
+      },
+      {
+        "field_path": "systems[sys_dimer_disp_octanol_water_60].run_simulation_length_ns",
+        "system_id": "sys_dimer_disp_octanol_water_60",
+        "page": 4,
+        "section": "MD simulations of SOD1 dimer in water with 1-octanol clusters",
+        "snippet": "“A production run without positional restraints on the SOD1 dimer was then performed for 30 ns”"
+      },
+      {
+        "field_path": "systems[sys_1_octanol_pure_solvent_dimer].run_simulation_length_ns",
+        "system_id": "sys_1_octanol_pure_solvent_dimer",
+        "page": 3,
+        "section": "MD simulations of SOD1 dimer in 1-octanol solvent",
+        "snippet": "“for 10 ns. Positional restraints on the SOD1 dimer were turned off during 300 K simulations of stages 4 and 5.”"
+      },
+      {
+        "field_path": "systems[sys_dimer_bound_octanol_water_49].run_simulation_length_ns",
+        "system_id": "sys_dimer_bound_octanol_water_49",
+        "page": 3,
+        "section": "MD simulations of SOD1 dimer in water with 1-octanol clusters",
+        "snippet": "“followed by 1 ns of NPT-MD… Restraints were then removed for production run of 100 ns.”"
+      },
+      {
+        "field_path": "systems[sys_dimer_disp_octanol_water_one_monomer_restrained].run_simulation_length_ns",
+        "system_id": "sys_dimer_disp_octanol_water_one_monomer_restrained",
+        "page": 4,
+        "section": "MD simulations of SOD1 dimer in water with 1-octanol clusters",
+        "snippet": "“Positional restraints were then imposed on the Ca atoms… during production NPT run at 300 K and 1 atm for 52 ns.”"
+      },
+      {
+        "field_path": "systems[sys_monomer_adsorb_DMPC_chol_330K_60ns].run_simulation_length_ns",
+        "system_id": "sys_monomer_adsorb_DMPC_chol_330K_60ns",
+        "page": 9,
+        "section": "Reduced apo-SOD1 monomer adsorbs onto lipid bilayer surface via electrostatic and Zn loops",
+        "snippet": "“adsorption is stable for only around 15 ns out of total simulation time of 60 ns”"
+      },
+      {
+        "field_path": "systems[sys_monomer_adsorb_DMPC_chol_330K_60ns].barostat",
+        "system_id": "sys_monomer_adsorb_DMPC_chol_330K_60ns",
+        "page": 4,
+        "section": "MD simulations of SOD1 monomer with DMPC-Cholesterol lipid bilayer",
+        "snippet": "“Pressure of 1 atm was maintained using a Berendsen barostat with semi-isotropic coupling (Z separate from X–Y directions).”"
+      },
+      {
+        "field_path": "systems[sys_monomer_adsorb_DMPC_chol_Tquench_300K_44ns].run_simulation_length_ns",
+        "system_id": "sys_monomer_adsorb_DMPC_chol_Tquench_300K_44ns",
+        "page": 9,
+        "section": "Reduced apo-SOD1 monomer adsorbs onto lipid bilayer surface via electrostatic and Zn loops",
+        "snippet": "“Temperature-quench simulations at 300 K… suggests that the monomer could be stably adsorbed… for at least 44 ns.”"
+      },
+      {
+        "field_path": "systems[sys_nmr_monomer_compact_1RK7_adsorption].simulation_length_reasoning_summary",
+        "system_id": "sys_nmr_monomer_compact_1RK7_adsorption",
+        "page": 10,
+        "section": "NMR derived apo-SOD1 monomers also adsorb onto the lipid bilayer surface via electrostatic and Zn loops",
+        "snippet": "“both conformers could adsorb… after 25 ns (“compact”) or 30 ns (“expanded”).”"
+      },
+      {
+        "field_path": "systems[sys_nmr_monomer_compact_1RK7_adsorption].atom_inference_debug.pdb_code_candidates",
+        "system_id": "sys_nmr_monomer_compact_1RK7_adsorption",
+        "page": 4,
+        "section": "MD simulations of SOD1 monomer with DMPC-Cholesterol lipid bilayer",
+        "snippet": "“Solution structures of apo-SOD monomers… (PDB ID 1RK7)”"
+      },
+      {
+        "field_path": "systems[sys_nmr_monomer_expanded_1RK7_adsorption].atom_inference_debug.pdb_code_candidates",
+        "system_id": "sys_nmr_monomer_expanded_1RK7_adsorption",
+        "page": 4,
+        "section": "MD simulations of SOD1 monomer with DMPC-Cholesterol lipid bilayer",
+        "snippet": "“(PDB ID 1RK7)”"
+      },
+      {
+        "field_path": "systems[sys_dimer_disp_octanol_water_60].md_software",
+        "system_id": "sys_dimer_disp_octanol_water_60",
+        "page": 3,
+        "section": "MD simulations of SOD1 dimer in 1-octanol solvent",
+        "snippet": "“The Gromacs 4.6.x package was used for all simulations and analysis”"
+      },
+      {
+        "field_path": "systems[sys_dimer_disp_octanol_water_60].force_field",
+        "system_id": "sys_dimer_disp_octanol_water_60",
+        "page": 3,
+        "section": "MD simulations of SOD1 dimer in 1-octanol solvent",
+        "snippet": "“The AMBER99SB-ILDN force-field was used to describe interactions involving SOD1.”"
+      },
+      {
+        "field_path": "summary_metrics.total_simulation_length_ns",
+        "system_id": null,
+        "page": null,
+        "section": null,
+        "snippet": "Computed as sum of explicit system durations in provided text: sys_1 (10) + sys_dimer_bound_octanol_water_49 (101) + sys_dimer_disp_octanol_water_60 (30.4) + sys_dimer_disp_octanol_water_one_monomer_restrained (52) + sys_monomer_adsorb_DMPC_chol_330K_60ns (60) + sys_monomer_adsorb_DMPC_chol_Tquench_300K_44ns (44) = 297.4 ns."
+      },
+      {
+        "field_path": "summary_metrics.typical_atoms_count",
+        "system_id": null,
+        "page": 4,
+        "section": "MD simulations of SOD1 dimer in water with 1-octanol clusters",
+        "snippet": "Primary system uses box volume 767 nm^3 for atom-count estimation."
+      },
+      {
+        "field_path": "summary_metrics.max_atoms_count",
+        "system_id": null,
+        "page": 4,
+        "section": "MD simulations of SOD1 dimer in water with 1-octanol clusters",
+        "snippet": "Maximum atom-count estimate derived from the only explicit-volume eligible system (767 nm^3)."
+      },
+      {
+        "field_path": "summary_metrics.hpc_center",
+        "system_id": null,
+        "page": 15,
+        "section": "ACKNOWLEDGMENTS",
+        "snippet": "“A*STAR Computational Resource Centre through the use of its high performance computing facilities”"
+      },
+      {
+        "field_path": "systems[sys_dimer_disp_octanol_water_60].atom_inference_debug.box_volume_nm3",
+        "system_id": "sys_dimer_disp_octanol_water_60",
+        "page": 4,
+        "section": "MD simulations of SOD1 dimer in water with 1-octanol clusters",
+        "snippet": "“The simulation box volume is 767 nm3”"
+      }
+    ]
+  }
+}

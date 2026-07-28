@@ -1,0 +1,1486 @@
+{
+  "result": {
+    "paper": {
+      "title": "Interactions of Benzo[a]pyrene and Diesel Exhaust Particulate Matter with the Lung Surfactant System",
+      "year": 2011,
+      "doi": "10.1093/annhyg/mer007"
+    },
+    "screening": {
+      "article_type": [
+        "Original Research"
+      ],
+      "md_simulation_types": [
+        "All-Atomic"
+      ],
+      "is_original_research": true,
+      "has_relevant_atomistic_md": true,
+      "eligible_for_full_extraction": true,
+      "extraction_status": "eligible_for_full_extraction",
+      "screening_reason": null
+    },
+    "summary_metrics": {
+      "md_focus": "Phenomena study",
+      "simulation_or_experiment": "Both",
+      "area": "Biomolecules",
+      "us_federal_funding_agencies": [
+        "No"
+      ],
+      "funding_award_ids": [],
+      "hpc_center": [],
+      "access_teragrid_xsede_award_ids": [],
+      "access_teragrid_xsede_resources": [],
+      "md_software": [
+        "GROMACS",
+        "VMD"
+      ],
+      "md_software_version": [
+        "3.3",
+        "1.8.6"
+      ],
+      "force_field": [
+        "GROMOS force field (lipid parameters from Berger et al., 1997)",
+        "SPC water model"
+      ],
+      "time_step_fs": [
+        1
+      ],
+      "trajectory_recording_frequency_ps": [],
+      "production_ensemble": [
+        "NPT"
+      ],
+      "barostat": "Parrinello–Rahman",
+      "thermostat": null,
+      "long_range_electrostatics": "PME Ewald summation",
+      "number_of_simulated_systems": 2,
+      "total_independent_runs": null,
+      "typical_number_of_repetitions": null,
+      "max_number_of_repetitions": null,
+      "typical_run_simulation_length_ns": null,
+      "max_simulation_length_ns": 39.2,
+      "total_simulation_length_ns": 20,
+      "typical_atoms_count": null,
+      "max_atoms_count": 37233,
+      "atoms_identification_method": null,
+      "protocol_method": [],
+      "can_atoms_be_inferred": null,
+      "can_simulation_length_be_inferred": null,
+      "atoms_reasoning_summary": "Total atom count was not directly reported. For the equilibrated DPPC bilayer system, an atom-count estimate was obtained from the explicitly given periodic box dimensions (6.4×6.4×9.0 nm) using the provided From Volume formula N_atoms = 101*Volume_nm3; for the BaP-insertion systems, box dimensions after BaP insertion were not fully specified, so atom count was left null.",
+      "simulation_length_identification_method": null,
+      "simulation_length_reasoning_summary": "The DPPC bilayer was stated to be equilibrated during 20 ns of MD. For BaP-insertion runs, total simulation duration was given only as 1–2 weeks of wall time with an approximate conversion to 2.8 ns of model time per day; this yields an inferred maximum of about 39.2 ns, but exact per-system lengths and totals across all BaP concentrations were not specified precisely.",
+      "summary_derivation_note": "Typical values were not filled when the primary BaP-insertion system lacked explicit atom counts and exact durations. Max simulation length uses the inferred upper bound from the BaP-insertion wall-time description; total simulation length sums only the explicitly stated 20 ns DPPC equilibration."
+    },
+    "systems": [
+      {
+        "system_id": "S1",
+        "system_name": "Equilibrated DPPC bilayer (0 BaP) in periodic box",
+        "system_role": "secondary",
+        "system_description": "DPPC bilayer (two monolayers, 64 lipids per layer; 128 total) surrounded by water; used for equilibration prior to BaP insertion.",
+        "md_simulation_type": "All-Atomic",
+        "is_relevant_atomistic_md": true,
+        "md_software": [
+          "GROMACS",
+          "VMD"
+        ],
+        "md_software_version": [
+          "3.3",
+          "1.8.6"
+        ],
+        "force_field": [
+          "GROMOS force field (as implemented in GROMACS)",
+          "Berger et al. lipid parameters",
+          "SPC water model"
+        ],
+        "time_step_fs": 1,
+        "trajectory_recording_frequency_ps": null,
+        "production_ensemble": "NPT",
+        "barostat": "Parrinello–Rahman",
+        "thermostat": null,
+        "long_range_electrostatics": "PME Ewald summation",
+        "independent_runs": null,
+        "protocol_method": [
+          "Build DPPC bilayer (128 phospholipids total; two monolayers of 64 each).",
+          "Initial system surrounded by water in a periodic box (6.4×6.4×9.0 nm).",
+          "Energy minimization: 1000 steps Steepest Descent followed by 1000 steps L-BFGS.",
+          "First stage (MD minimization) with restraints: 500 ps with restraints imposed on all phosphorus atoms; box dimensions frozen.",
+          "Second stage (equilibration): 20 ns with no restraints; temperature 310 K; pressure 1013 hPa.",
+          "Time step: 1 fs; LINCS used to preserve hydrogen bond lengths.",
+          "Long-range electrostatics via PME Ewald."
+        ],
+        "run_simulation_length_ns": 20,
+        "max_run_simulation_length_ns": 20,
+        "total_simulation_length_ns": 20,
+        "simulation_length_identification_method": "Direct",
+        "simulation_length_reasoning_summary": "The paper states the membrane was properly equilibrated during 20 ns of MD simulation.",
+        "atom_count": 37233,
+        "atoms_identification_method": "From Volume",
+        "atoms_reasoning_summary": "No direct total atom count is provided. Atom count was estimated using the explicitly given periodic box volume (6.4×6.4×9.0 nm) and the provided From Volume formula N_atoms = 101*Volume_nm3.",
+        "can_atoms_be_inferred": true,
+        "can_simulation_length_be_inferred": true,
+        "atom_inference_debug": {
+          "direct_atom_count": null,
+          "box_side_lengths_nm": [
+            6.4,
+            6.4,
+            9
+          ],
+          "box_volume_nm3": 368.64,
+          "rg_candidates_nm": [],
+          "residue_count_from_text": null,
+          "residue_count_from_figures": null,
+          "pdb_code_candidates": [],
+          "residue_count_from_pdb": null,
+          "chemical_formula_components": [],
+          "method_attempts": [
+            {
+              "method": "Direct",
+              "status": "missing_inputs",
+              "reason": "Paper reports counts of phospholipids and water molecules but does not provide total atom count."
+            },
+            {
+              "method": "From Chemical Formula",
+              "status": "missing_inputs",
+              "reason": "DPPC and water molecular formulas (atom counts per molecule) are not explicitly provided in the paper text."
+            },
+            {
+              "method": "From Volume",
+              "status": "usable",
+              "reason": "Periodic box side lengths are explicitly given, allowing computation of box volume for the provided volume-based atom-count estimate."
+            },
+            {
+              "method": "Gyration Radius - From Volume",
+              "status": "missing_inputs",
+              "reason": "No gyration radius values are reported."
+            },
+            {
+              "method": "Globular Model - From Volume",
+              "status": "rejected",
+              "reason": "Globular-model atom-count method requires amino-acid residue count, which is not applicable/available here."
+            },
+            {
+              "method": "From PDB-Bank - Globular Model - From Volume",
+              "status": "rejected",
+              "reason": "No PDB codes or residue counts from PDB are provided."
+            },
+            {
+              "method": "Inferenced from text",
+              "status": "rejected",
+              "reason": "No explicit total atom count or complete atom-composition information is provided."
+            }
+          ],
+          "chosen_method": "From Volume",
+          "chosen_inputs": {
+            "direct_atom_count": null,
+            "box_volume_nm3": 368.64,
+            "rg_nm": null,
+            "residues": null,
+            "chemical_formula_components_used": []
+          },
+          "candidate_atom_estimates": [
+            {
+              "method": "From Volume",
+              "estimate": 37233
+            }
+          ],
+          "failure_reason": null
+        }
+      },
+      {
+        "system_id": "S2",
+        "system_name": "DPPC bilayer with BaP insertion (BaP molecules inserted: 1–20; example shown for 10)",
+        "system_role": "primary",
+        "system_description": "Equilibrated DPPC membrane-water system with randomly inserted BaP molecules (varied 1–20). BaP insertion into the membrane was analyzed; a snapshot illustration is provided for 10 BaP molecules.",
+        "md_simulation_type": "All-Atomic",
+        "is_relevant_atomistic_md": true,
+        "md_software": [
+          "GROMACS",
+          "VMD"
+        ],
+        "md_software_version": [
+          "3.3",
+          "1.8.6"
+        ],
+        "force_field": [
+          "GROMOS force field (as implemented in GROMACS)",
+          "Berger et al. lipid parameters",
+          "SPC water model"
+        ],
+        "time_step_fs": 1,
+        "trajectory_recording_frequency_ps": null,
+        "production_ensemble": "NPT",
+        "barostat": "Parrinello–Rahman",
+        "thermostat": null,
+        "long_range_electrostatics": "PME Ewald summation",
+        "independent_runs": null,
+        "protocol_method": [
+          "Create BaP molecule structure (BaP: C20H10) and derive charges using PRODRG and RED/RESP workflow (including quantum-chemistry for MEP).",
+          "Randomly insert BaP into an equilibrated DPPC membrane-water system (with constraint that BaP is not <5 Å from the membrane surface).",
+          "Increase the periodic box Z-dimension appropriately to maintain system density after BaP insertion.",
+          "Energy minimization of resulting systems: 2000 steps Steepest Descent followed by 1000 steps L-BFGS.",
+          "Run MD simulations with GROMACS using simulation parameters identical to those applied during DPPC equilibration.",
+          "Visualize and analyze trajectories using VMD."
+        ],
+        "run_simulation_length_ns": null,
+        "max_run_simulation_length_ns": 39.2,
+        "total_simulation_length_ns": null,
+        "simulation_length_identification_method": "Inferenced from text",
+        "simulation_length_reasoning_summary": "The paper states that each BaP insertion simulation lasted 1–2 weeks on an eight-processor Linux unit and that this corresponds to 2.8 ns of model time per day. This implies an inferred maximum model-time duration of 14 days × 2.8 ns/day = 39.2 ns; an exact run time is not specified.",
+        "atom_count": null,
+        "atoms_identification_method": "Unknown",
+        "atoms_reasoning_summary": "Total atom count is not directly reported. Box dimensions after BaP insertion are not fully specified (only that the Z-dimension was increased), and DPPC/water molecular formulas are not explicitly provided, so atom count could not be computed confidently for this system.",
+        "can_atoms_be_inferred": false,
+        "can_simulation_length_be_inferred": true,
+        "atom_inference_debug": {
+          "direct_atom_count": null,
+          "box_side_lengths_nm": [],
+          "box_volume_nm3": null,
+          "rg_candidates_nm": [],
+          "residue_count_from_text": null,
+          "residue_count_from_figures": null,
+          "pdb_code_candidates": [],
+          "residue_count_from_pdb": null,
+          "chemical_formula_components": [
+            {
+              "name": "Benzo[a]pyrene (BaP)",
+              "count": 10,
+              "atoms_per_molecule": 30
+            }
+          ],
+          "method_attempts": [
+            {
+              "method": "Direct",
+              "status": "missing_inputs",
+              "reason": "The paper does not provide total atom count for the BaP-insertion systems."
+            },
+            {
+              "method": "From Chemical Formula",
+              "status": "missing_inputs",
+              "reason": "Only BaP molecular composition (C20H10) is explicitly given; DPPC and water molecular formulas/atom counts per molecule are not explicitly provided."
+            },
+            {
+              "method": "From Volume",
+              "status": "missing_inputs",
+              "reason": "Although the initial DPPC box dimensions are given, the BaP insertion protocol states that the Z-dimension is increased; the final box dimensions/volume for this system are not explicitly provided."
+            },
+            {
+              "method": "Gyration Radius - From Volume",
+              "status": "missing_inputs",
+              "reason": "No gyration radius values are reported."
+            },
+            {
+              "method": "Globular Model - From Volume",
+              "status": "rejected",
+              "reason": "Globular-model atom-count method requires amino-acid residue count, which is not applicable/available here."
+            },
+            {
+              "method": "From PDB-Bank - Globular Model - From Volume",
+              "status": "rejected",
+              "reason": "No PDB codes or residue counts from PDB are provided."
+            },
+            {
+              "method": "Inferenced from text",
+              "status": "rejected",
+              "reason": "No explicit total atom-composition or atom count is stated; only qualitative statements about inserting 1–20 BaP molecules are given."
+            }
+          ],
+          "chosen_method": "Unknown",
+          "chosen_inputs": null,
+          "candidate_atom_estimates": [],
+          "failure_reason": null
+        }
+      }
+    ],
+    "evidence": {
+      "field_evidence": [
+        {
+          "field_path": "paper.title",
+          "system_id": null,
+          "page": 1,
+          "section": null,
+          "snippet": "Interactions of Benzo[a]pyrene and Diesel Exhaust Particulate Matter with the Lung Surfactant System"
+        },
+        {
+          "field_path": "paper.year",
+          "system_id": null,
+          "page": 1,
+          "section": null,
+          "snippet": "Ann. Occup. Hyg., Vol. 55, No. 3 ... 2011"
+        },
+        {
+          "field_path": "paper.doi",
+          "system_id": null,
+          "page": 1,
+          "section": null,
+          "snippet": "doi:10.1093/annhyg/mer007"
+        },
+        {
+          "field_path": "systems[0].md_software",
+          "system_id": "S1",
+          "page": 5,
+          "section": "Molecular modeling of BaP insertion into a lipid bilayer",
+          "snippet": "Optimization of the system ... standard Gromos force field, implemented in Gromacs (v. 3.3)"
+        },
+        {
+          "field_path": "systems[0].force_field",
+          "system_id": "S1",
+          "page": 5,
+          "section": "Molecular modeling of BaP insertion into a lipid bilayer",
+          "snippet": "standard Gromos force field ... additional parameters for lipids (Berger et al., 1997) and SPC model of water molecules"
+        },
+        {
+          "field_path": "systems[0].time_step_fs",
+          "system_id": "S1",
+          "page": 5,
+          "section": "Molecular modeling of BaP insertion into a lipid bilayer",
+          "snippet": "The equilibration ... simulation time step was 1 fs."
+        },
+        {
+          "field_path": "systems[0].long_range_electrostatics",
+          "system_id": "S1",
+          "page": 5,
+          "section": "Molecular modeling of BaP insertion into a lipid bilayer",
+          "snippet": "The PME Ewald summation ... used to estimate long-range electrostatic interactions."
+        },
+        {
+          "field_path": "systems[0].barostat",
+          "system_id": "S1",
+          "page": 5,
+          "section": "Molecular modeling of BaP insertion into a lipid bilayer",
+          "snippet": "The system pressure was semi-isotropically coupled using the Parrinello–Rahman barostat."
+        },
+        {
+          "field_path": "systems[0].box_side_lengths_nm",
+          "system_id": "S1",
+          "page": 5,
+          "section": "Modeling of a membrane",
+          "snippet": "water molecules in a periodic box (6.4 × 6.4 × 9.0 nm, Fig. 4)."
+        },
+        {
+          "field_path": "systems[0].atom_inference_debug.box_volume_nm3",
+          "system_id": "S1",
+          "page": 5,
+          "section": "Modeling of a membrane",
+          "snippet": "periodic box (6.4 × 6.4 × 9.0 nm)"
+        },
+        {
+          "field_path": "systems[0].run_simulation_length_ns",
+          "system_id": "S1",
+          "page": 6,
+          "section": "MD simulations",
+          "snippet": "The DPPC membrane was properly equilibrated during 20 ns of MD simulation in a periodic box."
+        },
+        {
+          "field_path": "systems[1].force_field",
+          "system_id": "S2",
+          "page": 5,
+          "section": "MD protocol",
+          "snippet": "Simulation parameters were identical to these applied during the equilibration of a DPPC membrane model."
+        },
+        {
+          "field_path": "systems[1].protocol_method",
+          "system_id": "S2",
+          "page": 5,
+          "section": "MD protocol",
+          "snippet": "BaP molecules were randomly inserted into an equilibrated DPPC membrane–water system ... In order to maintain system density, the insertion of BaP molecules increased appropriately the Z-dimension of the periodic MD box."
+        },
+        {
+          "field_path": "systems[1].protocol_method",
+          "system_id": "S2",
+          "page": 5,
+          "section": "Modeling BaP structure",
+          "snippet": "The structure of a single BaP molecule (BAP: C20H10) was created"
+        },
+        {
+          "field_path": "systems[1].max_run_simulation_length_ns",
+          "system_id": "S2",
+          "page": 7,
+          "section": "Molecular mechanisms of BaP insertion into a membrane",
+          "snippet": "each simulation lasted 1–2 weeks ... corresponds to 2.8 ns of the model time per day"
+        },
+        {
+          "field_path": "summary_metrics.max_atoms_count",
+          "system_id": null,
+          "page": 5,
+          "section": "Modeling of a membrane",
+          "snippet": "periodic box (6.4 × 6.4 × 9.0 nm, Fig. 4)"
+        },
+        {
+          "field_path": "summary_metrics.total_simulation_length_ns",
+          "system_id": null,
+          "page": 6,
+          "section": "MD simulations",
+          "snippet": "equilibrated during 20 ns of MD simulation"
+        },
+        {
+          "field_path": "systems[1].atom_inference_debug.chemical_formula_components",
+          "system_id": "S2",
+          "page": 7,
+          "section": "Molecular mechanisms of BaP insertion into a membrane",
+          "snippet": "a typical snapshot from ... the 10-molecule simulations, Fig. 5"
+        },
+        {
+          "field_path": "screening.md_simulation_types",
+          "system_id": null,
+          "page": 5,
+          "section": "Modeling of a membrane",
+          "snippet": "standard Gromos force field, implemented in Gromacs (v. 3.3) ... SPC model of water molecules"
+        }
+      ]
+    }
+  },
+  "metrics": {
+    "input_tokens": 17739,
+    "cached_input_tokens": 3840,
+    "output_tokens": 12856,
+    "reasoning_tokens": 8333,
+    "total_tokens": 30595,
+    "response_id": "resp_000fcf80e5c8d2e90169c045f8809c81948e272cb7455564c0",
+    "status": "completed",
+    "model": "gpt-5.4-nano-2026-03-17",
+    "wall_seconds": 65.16173564922065
+  },
+  "uploaded_file_id": "file-A8msEt79FEJ9bP7amktfd6",
+  "raw_response": {
+    "id": "resp_000fcf80e5c8d2e90169c045f8809c81948e272cb7455564c0",
+    "created_at": 1774208505.0,
+    "error": null,
+    "incomplete_details": null,
+    "instructions": null,
+    "metadata": {},
+    "model": "gpt-5.4-nano-2026-03-17",
+    "object": "response",
+    "output": [
+      {
+        "id": "rs_000fcf80e5c8d2e90169c045f9b0c88194b6a35a9908496d07",
+        "summary": [],
+        "type": "reasoning",
+        "content": null,
+        "encrypted_content": null,
+        "status": null
+      },
+      {
+        "id": "msg_000fcf80e5c8d2e90169c046225ba88194835b3fd5ae621456",
+        "content": [
+          {
+            "annotations": [],
+            "text": "{\n  \"paper\": {\n    \"title\": \"Interactions of Benzo[a]pyrene and Diesel Exhaust Particulate Matter with the Lung Surfactant System\",\n    \"year\": 2011,\n    \"doi\": \"10.1093/annhyg/mer007\"\n  },\n  \"screening\": {\n    \"article_type\": [\n      \"Original Research\"\n    ],\n    \"md_simulation_types\": [\n      \"All-Atomic\"\n    ],\n    \"is_original_research\": true,\n    \"has_relevant_atomistic_md\": true,\n    \"eligible_for_full_extraction\": true,\n    \"extraction_status\": \"eligible_for_full_extraction\",\n    \"screening_reason\": null\n  },\n  \"summary_metrics\": {\n    \"md_focus\": \"Phenomena study\",\n    \"simulation_or_experiment\": \"Both\",\n    \"area\": \"Biomolecules\",\n    \"us_federal_funding_agencies\": [\n      \"No\"\n    ],\n    \"funding_award_ids\": [],\n    \"hpc_center\": [],\n    \"access_teragrid_xsede_award_ids\": [],\n    \"access_teragrid_xsede_resources\": [],\n    \"md_software\": [\n      \"GROMACS\",\n      \"VMD\"\n    ],\n    \"md_software_version\": [\n      \"3.3\",\n      \"1.8.6\"\n    ],\n    \"force_field\": [\n      \"GROMOS force field (lipid parameters from Berger et al., 1997)\",\n      \"SPC water model\"\n    ],\n    \"time_step_fs\": [\n      1\n    ],\n    \"trajectory_recording_frequency_ps\": [],\n    \"production_ensemble\": [\n      \"NPT\"\n    ],\n    \"barostat\": \"Parrinello–Rahman\",\n    \"thermostat\": null,\n    \"long_range_electrostatics\": \"PME Ewald summation\",\n    \"number_of_simulated_systems\": 2,\n    \"total_independent_runs\": null,\n    \"typical_number_of_repetitions\": null,\n    \"max_number_of_repetitions\": null,\n    \"typical_run_simulation_length_ns\": null,\n    \"max_simulation_length_ns\": 39.2,\n    \"total_simulation_length_ns\": 20,\n    \"typical_atoms_count\": null,\n    \"max_atoms_count\": 37233,\n    \"atoms_identification_method\": null,\n    \"protocol_method\": [],\n    \"can_atoms_be_inferred\": null,\n    \"can_simulation_length_be_inferred\": null,\n    \"atoms_reasoning_summary\": \"Total atom count was not directly reported. For the equilibrated DPPC bilayer system, an atom-count estimate was obtained from the explicitly given periodic box dimensions (6.4×6.4×9.0 nm) using the provided From Volume formula N_atoms = 101*Volume_nm3; for the BaP-insertion systems, box dimensions after BaP insertion were not fully specified, so atom count was left null.\",\n    \"simulation_length_identification_method\": null,\n    \"simulation_length_reasoning_summary\": \"The DPPC bilayer was stated to be equilibrated during 20 ns of MD. For BaP-insertion runs, total simulation duration was given only as 1–2 weeks of wall time with an approximate conversion to 2.8 ns of model time per day; this yields an inferred maximum of about 39.2 ns, but exact per-system lengths and totals across all BaP concentrations were not specified precisely.\",\n    \"summary_derivation_note\": \"Typical values were not filled when the primary BaP-insertion system lacked explicit atom counts and exact durations. Max simulation length uses the inferred upper bound from the BaP-insertion wall-time description; total simulation length sums only the explicitly stated 20 ns DPPC equilibration.\"\n  },\n  \"systems\": [\n    {\n      \"system_id\": \"S1\",\n      \"system_name\": \"Equilibrated DPPC bilayer (0 BaP) in periodic box\",\n      \"system_role\": \"secondary\",\n      \"system_description\": \"DPPC bilayer (two monolayers, 64 lipids per layer; 128 total) surrounded by water; used for equilibration prior to BaP insertion.\",\n      \"md_simulation_type\": \"All-Atomic\",\n      \"is_relevant_atomistic_md\": true,\n      \"md_software\": [\n        \"GROMACS\",\n        \"VMD\"\n      ],\n      \"md_software_version\": [\n        \"3.3\",\n        \"1.8.6\"\n      ],\n      \"force_field\": [\n        \"GROMOS force field (as implemented in GROMACS)\",\n        \"Berger et al. lipid parameters\",\n        \"SPC water model\"\n      ],\n      \"time_step_fs\": 1,\n      \"trajectory_recording_frequency_ps\": null,\n      \"production_ensemble\": \"NPT\",\n      \"barostat\": \"Parrinello–Rahman\",\n      \"thermostat\": null,\n      \"long_range_electrostatics\": \"PME Ewald summation\",\n      \"independent_runs\": null,\n      \"protocol_method\": [\n        \"Build DPPC bilayer (128 phospholipids total; two monolayers of 64 each).\",\n        \"Initial system surrounded by water in a periodic box (6.4×6.4×9.0 nm).\",\n        \"Energy minimization: 1000 steps Steepest Descent followed by 1000 steps L-BFGS.\",\n        \"First stage (MD minimization) with restraints: 500 ps with restraints imposed on all phosphorus atoms; box dimensions frozen.\",\n        \"Second stage (equilibration): 20 ns with no restraints; temperature 310 K; pressure 1013 hPa.\",\n        \"Time step: 1 fs; LINCS used to preserve hydrogen bond lengths.\",\n        \"Long-range electrostatics via PME Ewald.\"\n      ],\n      \"run_simulation_length_ns\": 20,\n      \"max_run_simulation_length_ns\": 20,\n      \"total_simulation_length_ns\": 20,\n      \"simulation_length_identification_method\": \"Direct\",\n      \"simulation_length_reasoning_summary\": \"The paper states the membrane was properly equilibrated during 20 ns of MD simulation.\",\n      \"atom_count\": 37233,\n      \"atoms_identification_method\": \"From Volume\",\n      \"atoms_reasoning_summary\": \"No direct total atom count is provided. Atom count was estimated using the explicitly given periodic box volume (6.4×6.4×9.0 nm) and the provided From Volume formula N_atoms = 101*Volume_nm3.\",\n      \"can_atoms_be_inferred\": true,\n      \"can_simulation_length_be_inferred\": true,\n      \"atom_inference_debug\": {\n        \"direct_atom_count\": null,\n        \"box_side_lengths_nm\": [\n          6.4,\n          6.4,\n          9\n        ],\n        \"box_volume_nm3\": 368.64,\n        \"rg_candidates_nm\": [],\n        \"residue_count_from_text\": null,\n        \"residue_count_from_figures\": null,\n        \"pdb_code_candidates\": [],\n        \"residue_count_from_pdb\": null,\n        \"chemical_formula_components\": [],\n        \"method_attempts\": [\n          {\n            \"method\": \"Direct\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"Paper reports counts of phospholipids and water molecules but does not provide total atom count.\"\n          },\n          {\n            \"method\": \"From Chemical Formula\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"DPPC and water molecular formulas (atom counts per molecule) are not explicitly provided in the paper text.\"\n          },\n          {\n            \"method\": \"From Volume\",\n            \"status\": \"usable\",\n            \"reason\": \"Periodic box side lengths are explicitly given, allowing computation of box volume for the provided volume-based atom-count estimate.\"\n          },\n          {\n            \"method\": \"Gyration Radius - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No gyration radius values are reported.\"\n          },\n          {\n            \"method\": \"Globular Model - From Volume\",\n            \"status\": \"rejected\",\n            \"reason\": \"Globular-model atom-count method requires amino-acid residue count, which is not applicable/available here.\"\n          },\n          {\n            \"method\": \"From PDB-Bank - Globular Model - From Volume\",\n            \"status\": \"rejected\",\n            \"reason\": \"No PDB codes or residue counts from PDB are provided.\"\n          },\n          {\n            \"method\": \"Inferenced from text\",\n            \"status\": \"rejected\",\n            \"reason\": \"No explicit total atom count or complete atom-composition information is provided.\"\n          }\n        ],\n        \"chosen_method\": \"From Volume\",\n        \"chosen_inputs\": {\n          \"direct_atom_count\": null,\n          \"box_volume_nm3\": 368.64,\n          \"rg_nm\": null,\n          \"residues\": null,\n          \"chemical_formula_components_used\": []\n        },\n        \"candidate_atom_estimates\": [\n          {\n            \"method\": \"From Volume\",\n            \"estimate\": 37233\n          }\n        ],\n        \"failure_reason\": null\n      }\n    },\n    {\n      \"system_id\": \"S2\",\n      \"system_name\": \"DPPC bilayer with BaP insertion (BaP molecules inserted: 1–20; example shown for 10)\",\n      \"system_role\": \"primary\",\n      \"system_description\": \"Equilibrated DPPC membrane-water system with randomly inserted BaP molecules (varied 1–20). BaP insertion into the membrane was analyzed; a snapshot illustration is provided for 10 BaP molecules.\",\n      \"md_simulation_type\": \"All-Atomic\",\n      \"is_relevant_atomistic_md\": true,\n      \"md_software\": [\n        \"GROMACS\",\n        \"VMD\"\n      ],\n      \"md_software_version\": [\n        \"3.3\",\n        \"1.8.6\"\n      ],\n      \"force_field\": [\n        \"GROMOS force field (as implemented in GROMACS)\",\n        \"Berger et al. lipid parameters\",\n        \"SPC water model\"\n      ],\n      \"time_step_fs\": 1,\n      \"trajectory_recording_frequency_ps\": null,\n      \"production_ensemble\": \"NPT\",\n      \"barostat\": \"Parrinello–Rahman\",\n      \"thermostat\": null,\n      \"long_range_electrostatics\": \"PME Ewald summation\",\n      \"independent_runs\": null,\n      \"protocol_method\": [\n        \"Create BaP molecule structure (BaP: C20H10) and derive charges using PRODRG and RED/RESP workflow (including quantum-chemistry for MEP).\",\n        \"Randomly insert BaP into an equilibrated DPPC membrane-water system (with constraint that BaP is not <5 Å from the membrane surface).\",\n        \"Increase the periodic box Z-dimension appropriately to maintain system density after BaP insertion.\",\n        \"Energy minimization of resulting systems: 2000 steps Steepest Descent followed by 1000 steps L-BFGS.\",\n        \"Run MD simulations with GROMACS using simulation parameters identical to those applied during DPPC equilibration.\",\n        \"Visualize and analyze trajectories using VMD.\"\n      ],\n      \"run_simulation_length_ns\": null,\n      \"max_run_simulation_length_ns\": 39.2,\n      \"total_simulation_length_ns\": null,\n      \"simulation_length_identification_method\": \"Inferenced from text\",\n      \"simulation_length_reasoning_summary\": \"The paper states that each BaP insertion simulation lasted 1–2 weeks on an eight-processor Linux unit and that this corresponds to 2.8 ns of model time per day. This implies an inferred maximum model-time duration of 14 days × 2.8 ns/day = 39.2 ns; an exact run time is not specified.\",\n      \"atom_count\": null,\n      \"atoms_identification_method\": \"Unknown\",\n      \"atoms_reasoning_summary\": \"Total atom count is not directly reported. Box dimensions after BaP insertion are not fully specified (only that the Z-dimension was increased), and DPPC/water molecular formulas are not explicitly provided, so atom count could not be computed confidently for this system.\",\n      \"can_atoms_be_inferred\": false,\n      \"can_simulation_length_be_inferred\": true,\n      \"atom_inference_debug\": {\n        \"direct_atom_count\": null,\n        \"box_side_lengths_nm\": [],\n        \"box_volume_nm3\": null,\n        \"rg_candidates_nm\": [],\n        \"residue_count_from_text\": null,\n        \"residue_count_from_figures\": null,\n        \"pdb_code_candidates\": [],\n        \"residue_count_from_pdb\": null,\n        \"chemical_formula_components\": [\n          {\n            \"name\": \"Benzo[a]pyrene (BaP)\",\n            \"count\": 10,\n            \"atoms_per_molecule\": 30\n          }\n        ],\n        \"method_attempts\": [\n          {\n            \"method\": \"Direct\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"The paper does not provide total atom count for the BaP-insertion systems.\"\n          },\n          {\n            \"method\": \"From Chemical Formula\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"Only BaP molecular composition (C20H10) is explicitly given; DPPC and water molecular formulas/atom counts per molecule are not explicitly provided.\"\n          },\n          {\n            \"method\": \"From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"Although the initial DPPC box dimensions are given, the BaP insertion protocol states that the Z-dimension is increased; the final box dimensions/volume for this system are not explicitly provided.\"\n          },\n          {\n            \"method\": \"Gyration Radius - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No gyration radius values are reported.\"\n          },\n          {\n            \"method\": \"Globular Model - From Volume\",\n            \"status\": \"rejected\",\n            \"reason\": \"Globular-model atom-count method requires amino-acid residue count, which is not applicable/available here.\"\n          },\n          {\n            \"method\": \"From PDB-Bank - Globular Model - From Volume\",\n            \"status\": \"rejected\",\n            \"reason\": \"No PDB codes or residue counts from PDB are provided.\"\n          },\n          {\n            \"method\": \"Inferenced from text\",\n            \"status\": \"rejected\",\n            \"reason\": \"No explicit total atom-composition or atom count is stated; only qualitative statements about inserting 1–20 BaP molecules are given.\"\n          }\n        ],\n        \"chosen_method\": \"Unknown\",\n        \"chosen_inputs\": null,\n        \"candidate_atom_estimates\": [],\n        \"failure_reason\": null\n      }\n    }\n  ],\n  \"evidence\": {\n    \"field_evidence\": [\n      {\n        \"field_path\": \"paper.title\",\n        \"system_id\": null,\n        \"page\": 1,\n        \"section\": null,\n        \"snippet\": \"Interactions of Benzo[a]pyrene and Diesel Exhaust Particulate Matter with the Lung Surfactant System\"\n      },\n      {\n        \"field_path\": \"paper.year\",\n        \"system_id\": null,\n        \"page\": 1,\n        \"section\": null,\n        \"snippet\": \"Ann. Occup. Hyg., Vol. 55, No. 3 ... 2011\"\n      },\n      {\n        \"field_path\": \"paper.doi\",\n        \"system_id\": null,\n        \"page\": 1,\n        \"section\": null,\n        \"snippet\": \"doi:10.1093/annhyg/mer007\"\n      },\n      {\n        \"field_path\": \"systems[0].md_software\",\n        \"system_id\": \"S1\",\n        \"page\": 5,\n        \"section\": \"Molecular modeling of BaP insertion into a lipid bilayer\",\n        \"snippet\": \"Optimization of the system ... standard Gromos force field, implemented in Gromacs (v. 3.3)\"\n      },\n      {\n        \"field_path\": \"systems[0].force_field\",\n        \"system_id\": \"S1\",\n        \"page\": 5,\n        \"section\": \"Molecular modeling of BaP insertion into a lipid bilayer\",\n        \"snippet\": \"standard Gromos force field ... additional parameters for lipids (Berger et al., 1997) and SPC model of water molecules\"\n      },\n      {\n        \"field_path\": \"systems[0].time_step_fs\",\n        \"system_id\": \"S1\",\n        \"page\": 5,\n        \"section\": \"Molecular modeling of BaP insertion into a lipid bilayer\",\n        \"snippet\": \"The equilibration ... simulation time step was 1 fs.\"\n      },\n      {\n        \"field_path\": \"systems[0].long_range_electrostatics\",\n        \"system_id\": \"S1\",\n        \"page\": 5,\n        \"section\": \"Molecular modeling of BaP insertion into a lipid bilayer\",\n        \"snippet\": \"The PME Ewald summation ... used to estimate long-range electrostatic interactions.\"\n      },\n      {\n        \"field_path\": \"systems[0].barostat\",\n        \"system_id\": \"S1\",\n        \"page\": 5,\n        \"section\": \"Molecular modeling of BaP insertion into a lipid bilayer\",\n        \"snippet\": \"The system pressure was semi-isotropically coupled using the Parrinello–Rahman barostat.\"\n      },\n      {\n        \"field_path\": \"systems[0].box_side_lengths_nm\",\n        \"system_id\": \"S1\",\n        \"page\": 5,\n        \"section\": \"Modeling of a membrane\",\n        \"snippet\": \"water molecules in a periodic box (6.4 × 6.4 × 9.0 nm, Fig. 4).\"\n      },\n      {\n        \"field_path\": \"systems[0].atom_inference_debug.box_volume_nm3\",\n        \"system_id\": \"S1\",\n        \"page\": 5,\n        \"section\": \"Modeling of a membrane\",\n        \"snippet\": \"periodic box (6.4 × 6.4 × 9.0 nm)\"\n      },\n      {\n        \"field_path\": \"systems[0].run_simulation_length_ns\",\n        \"system_id\": \"S1\",\n        \"page\": 6,\n        \"section\": \"MD simulations\",\n        \"snippet\": \"The DPPC membrane was properly equilibrated during 20 ns of MD simulation in a periodic box.\"\n      },\n      {\n        \"field_path\": \"systems[1].force_field\",\n        \"system_id\": \"S2\",\n        \"page\": 5,\n        \"section\": \"MD protocol\",\n        \"snippet\": \"Simulation parameters were identical to these applied during the equilibration of a DPPC membrane model.\"\n      },\n      {\n        \"field_path\": \"systems[1].protocol_method\",\n        \"system_id\": \"S2\",\n        \"page\": 5,\n        \"section\": \"MD protocol\",\n        \"snippet\": \"BaP molecules were randomly inserted into an equilibrated DPPC membrane–water system ... In order to maintain system density, the insertion of BaP molecules increased appropriately the Z-dimension of the periodic MD box.\"\n      },\n      {\n        \"field_path\": \"systems[1].protocol_method\",\n        \"system_id\": \"S2\",\n        \"page\": 5,\n        \"section\": \"Modeling BaP structure\",\n        \"snippet\": \"The structure of a single BaP molecule (BAP: C20H10) was created\"\n      },\n      {\n        \"field_path\": \"systems[1].max_run_simulation_length_ns\",\n        \"system_id\": \"S2\",\n        \"page\": 7,\n        \"section\": \"Molecular mechanisms of BaP insertion into a membrane\",\n        \"snippet\": \"each simulation lasted 1–2 weeks ... corresponds to 2.8 ns of the model time per day\"\n      },\n      {\n        \"field_path\": \"summary_metrics.max_atoms_count\",\n        \"system_id\": null,\n        \"page\": 5,\n        \"section\": \"Modeling of a membrane\",\n        \"snippet\": \"periodic box (6.4 × 6.4 × 9.0 nm, Fig. 4)\"\n      },\n      {\n        \"field_path\": \"summary_metrics.total_simulation_length_ns\",\n        \"system_id\": null,\n        \"page\": 6,\n        \"section\": \"MD simulations\",\n        \"snippet\": \"equilibrated during 20 ns of MD simulation\"\n      },\n      {\n        \"field_path\": \"systems[1].atom_inference_debug.chemical_formula_components\",\n        \"system_id\": \"S2\",\n        \"page\": 7,\n        \"section\": \"Molecular mechanisms of BaP insertion into a membrane\",\n        \"snippet\": \"a typical snapshot from ... the 10-molecule simulations, Fig. 5\"\n      },\n      {\n        \"field_path\": \"screening.md_simulation_types\",\n        \"system_id\": null,\n        \"page\": 5,\n        \"section\": \"Modeling of a membrane\",\n        \"snippet\": \"standard Gromos force field, implemented in Gromacs (v. 3.3) ... SPC model of water molecules\"\n      }\n    ]\n  }\n}",
+            "type": "output_text",
+            "logprobs": []
+          }
+        ],
+        "role": "assistant",
+        "status": "completed",
+        "type": "message",
+        "phase": "final_answer"
+      }
+    ],
+    "parallel_tool_calls": true,
+    "temperature": 1.0,
+    "tool_choice": "auto",
+    "tools": [],
+    "top_p": 0.98,
+    "background": false,
+    "completed_at": 1774208568.0,
+    "conversation": null,
+    "max_output_tokens": null,
+    "max_tool_calls": null,
+    "previous_response_id": null,
+    "prompt": null,
+    "prompt_cache_key": null,
+    "prompt_cache_retention": null,
+    "reasoning": {
+      "effort": "high",
+      "generate_summary": null,
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "status": "completed",
+    "text": {
+      "format": {
+        "name": "md_simulation_characteristics",
+        "schema_": {
+          "title": "md_simulation_characteristics",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "paper",
+            "screening",
+            "summary_metrics",
+            "systems",
+            "evidence"
+          ],
+          "properties": {
+            "paper": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "title",
+                "year",
+                "doi"
+              ],
+              "properties": {
+                "title": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "year": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "doi": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            },
+            "screening": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "article_type",
+                "md_simulation_types",
+                "is_original_research",
+                "has_relevant_atomistic_md",
+                "eligible_for_full_extraction",
+                "extraction_status",
+                "screening_reason"
+              ],
+              "properties": {
+                "article_type": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "Original Research",
+                      "Review",
+                      "Book"
+                    ]
+                  }
+                },
+                "md_simulation_types": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "No",
+                      "All-Atomic",
+                      "United-Atom",
+                      "CG",
+                      "QCMM"
+                    ]
+                  }
+                },
+                "is_original_research": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "has_relevant_atomistic_md": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "eligible_for_full_extraction": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "extraction_status": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "enum": [
+                    "eligible_for_full_extraction",
+                    "stop_review_article",
+                    "stop_not_original_research",
+                    "stop_no_relevant_md",
+                    "stop_only_non_atomistic_md",
+                    "stop_insufficient_evidence",
+                    null
+                  ]
+                },
+                "screening_reason": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            },
+            "summary_metrics": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "additionalProperties": false,
+              "required": [
+                "md_focus",
+                "simulation_or_experiment",
+                "area",
+                "us_federal_funding_agencies",
+                "funding_award_ids",
+                "hpc_center",
+                "access_teragrid_xsede_award_ids",
+                "access_teragrid_xsede_resources",
+                "md_software",
+                "md_software_version",
+                "force_field",
+                "time_step_fs",
+                "trajectory_recording_frequency_ps",
+                "production_ensemble",
+                "barostat",
+                "thermostat",
+                "long_range_electrostatics",
+                "number_of_simulated_systems",
+                "total_independent_runs",
+                "typical_number_of_repetitions",
+                "max_number_of_repetitions",
+                "typical_run_simulation_length_ns",
+                "max_simulation_length_ns",
+                "total_simulation_length_ns",
+                "typical_atoms_count",
+                "max_atoms_count",
+                "atoms_identification_method",
+                "protocol_method",
+                "can_atoms_be_inferred",
+                "can_simulation_length_be_inferred",
+                "atoms_reasoning_summary",
+                "simulation_length_identification_method",
+                "simulation_length_reasoning_summary",
+                "summary_derivation_note"
+              ],
+              "properties": {
+                "md_focus": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "enum": [
+                    "Phenomena study",
+                    "Methods",
+                    "Software",
+                    null
+                  ]
+                },
+                "simulation_or_experiment": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "enum": [
+                    "Simulation",
+                    "Experiment",
+                    "Both",
+                    "Unknown",
+                    null
+                  ]
+                },
+                "area": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "enum": [
+                    "Biomolecules",
+                    "Chemistry",
+                    "Materials Science",
+                    null
+                  ]
+                },
+                "us_federal_funding_agencies": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "NSF",
+                      "NIH",
+                      "DoE",
+                      "No"
+                    ]
+                  }
+                },
+                "funding_award_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "hpc_center": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "access_teragrid_xsede_award_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "access_teragrid_xsede_resources": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "md_software": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "md_software_version": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "force_field": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "time_step_fs": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  }
+                },
+                "trajectory_recording_frequency_ps": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  }
+                },
+                "production_ensemble": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "NPT",
+                      "NVT",
+                      "NVE"
+                    ]
+                  }
+                },
+                "barostat": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "thermostat": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "long_range_electrostatics": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "number_of_simulated_systems": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "total_independent_runs": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "typical_number_of_repetitions": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "max_number_of_repetitions": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "typical_run_simulation_length_ns": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "max_simulation_length_ns": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "total_simulation_length_ns": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "typical_atoms_count": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "max_atoms_count": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "atoms_identification_method": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "enum": [
+                    "Direct",
+                    "From Volume",
+                    "Gyration Radius - From Volume",
+                    "Globular Model - From Volume",
+                    "From Chemical Formula",
+                    "From PDB-Bank - Globular Model - From Volume",
+                    "Inferenced from text",
+                    "Unknown",
+                    null
+                  ]
+                },
+                "protocol_method": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "can_atoms_be_inferred": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "can_simulation_length_be_inferred": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "atoms_reasoning_summary": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "simulation_length_identification_method": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "enum": [
+                    "Direct",
+                    "From steps and timestep",
+                    "From repetitions and per-run length",
+                    "Summed over segments",
+                    "Inferenced from text",
+                    "Unknown",
+                    null
+                  ]
+                },
+                "simulation_length_reasoning_summary": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "summary_derivation_note": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            },
+            "systems": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "system_id",
+                  "system_name",
+                  "system_role",
+                  "system_description",
+                  "md_simulation_type",
+                  "is_relevant_atomistic_md",
+                  "md_software",
+                  "md_software_version",
+                  "force_field",
+                  "time_step_fs",
+                  "trajectory_recording_frequency_ps",
+                  "production_ensemble",
+                  "barostat",
+                  "thermostat",
+                  "long_range_electrostatics",
+                  "independent_runs",
+                  "protocol_method",
+                  "run_simulation_length_ns",
+                  "max_run_simulation_length_ns",
+                  "total_simulation_length_ns",
+                  "simulation_length_identification_method",
+                  "simulation_length_reasoning_summary",
+                  "atom_count",
+                  "atoms_identification_method",
+                  "atoms_reasoning_summary",
+                  "can_atoms_be_inferred",
+                  "can_simulation_length_be_inferred",
+                  "atom_inference_debug"
+                ],
+                "properties": {
+                  "system_id": {
+                    "type": "string"
+                  },
+                  "system_name": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "system_role": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "enum": [
+                      "primary",
+                      "secondary",
+                      "control",
+                      "comparison",
+                      null
+                    ]
+                  },
+                  "system_description": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "md_simulation_type": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "enum": [
+                      "All-Atomic",
+                      "United-Atom",
+                      null
+                    ]
+                  },
+                  "is_relevant_atomistic_md": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  },
+                  "md_software": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "md_software_version": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "force_field": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "time_step_fs": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "trajectory_recording_frequency_ps": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "production_ensemble": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "enum": [
+                      "NPT",
+                      "NVT",
+                      "NVE",
+                      null
+                    ]
+                  },
+                  "barostat": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "thermostat": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "long_range_electrostatics": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "independent_runs": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "protocol_method": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "run_simulation_length_ns": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "max_run_simulation_length_ns": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "total_simulation_length_ns": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "simulation_length_identification_method": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "enum": [
+                      "Direct",
+                      "From steps and timestep",
+                      "From repetitions and per-run length",
+                      "Summed over segments",
+                      "Inferenced from text",
+                      "Unknown",
+                      null
+                    ]
+                  },
+                  "simulation_length_reasoning_summary": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "atom_count": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "atoms_identification_method": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "enum": [
+                      "Direct",
+                      "From Volume",
+                      "Gyration Radius - From Volume",
+                      "Globular Model - From Volume",
+                      "From PDB-Bank - Globular Model - From Volume",
+                      "From Chemical Formula",
+                      "Inferenced from text",
+                      "Unknown",
+                      null
+                    ]
+                  },
+                  "atoms_reasoning_summary": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "can_atoms_be_inferred": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  },
+                  "can_simulation_length_be_inferred": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  },
+                  "atom_inference_debug": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "direct_atom_count",
+                      "box_side_lengths_nm",
+                      "box_volume_nm3",
+                      "rg_candidates_nm",
+                      "residue_count_from_text",
+                      "residue_count_from_figures",
+                      "pdb_code_candidates",
+                      "residue_count_from_pdb",
+                      "chemical_formula_components",
+                      "method_attempts",
+                      "chosen_method",
+                      "chosen_inputs",
+                      "candidate_atom_estimates",
+                      "failure_reason"
+                    ],
+                    "properties": {
+                      "direct_atom_count": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "box_side_lengths_nm": {
+                        "type": "array",
+                        "items": {
+                          "type": "number"
+                        }
+                      },
+                      "box_volume_nm3": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "rg_candidates_nm": {
+                        "type": "array",
+                        "items": {
+                          "type": "number"
+                        }
+                      },
+                      "residue_count_from_text": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "residue_count_from_figures": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "pdb_code_candidates": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "residue_count_from_pdb": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "chemical_formula_components": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "name",
+                            "count",
+                            "atoms_per_molecule"
+                          ],
+                          "properties": {
+                            "name": {
+                              "type": "string"
+                            },
+                            "count": {
+                              "type": [
+                                "integer",
+                                "null"
+                              ]
+                            },
+                            "atoms_per_molecule": {
+                              "type": [
+                                "integer",
+                                "null"
+                              ]
+                            }
+                          }
+                        }
+                      },
+                      "method_attempts": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "method",
+                            "status",
+                            "reason"
+                          ],
+                          "properties": {
+                            "method": {
+                              "type": "string",
+                              "enum": [
+                                "Direct",
+                                "From Chemical Formula",
+                                "From Volume",
+                                "Gyration Radius - From Volume",
+                                "Globular Model - From Volume",
+                                "From PDB-Bank - Globular Model - From Volume",
+                                "Inferenced from text"
+                              ]
+                            },
+                            "status": {
+                              "type": "string",
+                              "enum": [
+                                "usable",
+                                "missing_inputs",
+                                "rejected"
+                              ]
+                            },
+                            "reason": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            }
+                          }
+                        }
+                      },
+                      "chosen_method": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "enum": [
+                          "Direct",
+                          "From Chemical Formula",
+                          "From Volume",
+                          "Gyration Radius - From Volume",
+                          "Globular Model - From Volume",
+                          "From PDB-Bank - Globular Model - From Volume",
+                          "Inferenced from text",
+                          "Unknown",
+                          null
+                        ]
+                      },
+                      "chosen_inputs": {
+                        "type": [
+                          "object",
+                          "null"
+                        ],
+                        "additionalProperties": false,
+                        "required": [
+                          "direct_atom_count",
+                          "box_volume_nm3",
+                          "rg_nm",
+                          "residues",
+                          "chemical_formula_components_used"
+                        ],
+                        "properties": {
+                          "direct_atom_count": {
+                            "type": [
+                              "integer",
+                              "null"
+                            ]
+                          },
+                          "box_volume_nm3": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "rg_nm": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "residues": {
+                            "type": [
+                              "integer",
+                              "null"
+                            ]
+                          },
+                          "chemical_formula_components_used": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "required": [
+                                "name",
+                                "count",
+                                "atoms_per_molecule"
+                              ],
+                              "properties": {
+                                "name": {
+                                  "type": "string"
+                                },
+                                "count": {
+                                  "type": [
+                                    "integer",
+                                    "null"
+                                  ]
+                                },
+                                "atoms_per_molecule": {
+                                  "type": [
+                                    "integer",
+                                    "null"
+                                  ]
+                                }
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "candidate_atom_estimates": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "method",
+                            "estimate"
+                          ],
+                          "properties": {
+                            "method": {
+                              "type": "string"
+                            },
+                            "estimate": {
+                              "type": [
+                                "integer",
+                                "null"
+                              ]
+                            }
+                          }
+                        }
+                      },
+                      "failure_reason": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "evidence": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "field_evidence"
+              ],
+              "properties": {
+                "field_evidence": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "field_path",
+                      "system_id",
+                      "page",
+                      "section",
+                      "snippet"
+                    ],
+                    "properties": {
+                      "field_path": {
+                        "type": "string"
+                      },
+                      "system_id": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "page": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "section": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "snippet": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "type": "json_schema",
+        "description": null,
+        "strict": true
+      },
+      "verbosity": "medium"
+    },
+    "top_logprobs": 0,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 17739,
+      "input_tokens_details": {
+        "cached_tokens": 3840
+      },
+      "output_tokens": 12856,
+      "output_tokens_details": {
+        "reasoning_tokens": 8333
+      },
+      "total_tokens": 30595
+    },
+    "user": null,
+    "billing": {
+      "payer": "developer"
+    },
+    "frequency_penalty": 0.0,
+    "presence_penalty": 0.0,
+    "store": false
+  }
+}

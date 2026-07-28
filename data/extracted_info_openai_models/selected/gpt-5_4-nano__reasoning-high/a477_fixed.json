@@ -1,0 +1,751 @@
+{
+  "paper": {
+    "title": "Mechanism of Dihydroneopterin Aldolase: A Molecular Dynamics Study of the Apo Enzyme and Its Product Complex",
+    "year": 2006,
+    "doi": "10.1021/jp054854n"
+  },
+  "screening": {
+    "article_type": [
+      "Original Research"
+    ],
+    "md_simulation_types": [
+      "All-Atomic"
+    ],
+    "is_original_research": true,
+    "has_relevant_atomistic_md": true,
+    "eligible_for_full_extraction": true,
+    "extraction_status": "eligible_for_full_extraction",
+    "screening_reason": null
+  },
+  "summary_metrics": {
+    "md_focus": "Phenomena study",
+    "simulation_or_experiment": "Both",
+    "area": "Biomolecules",
+    "us_federal_funding_agencies": [
+      "NIH"
+    ],
+    "funding_award_ids": [
+      "GM58221",
+      "GM47274"
+    ],
+    "hpc_center": [],
+    "access_teragrid_xsede_award_ids": [],
+    "access_teragrid_xsede_resources": [],
+    "md_software": [
+      "AMBER 7.0 (SANDER; antechamber; PTRAJ; quasih)",
+      "GROMACS 3.0 (gcovar; ganaeig)"
+    ],
+    "md_software_version": [
+      "7.0",
+      "3.0"
+    ],
+    "force_field": [
+      "amber94"
+    ],
+    "time_step_fs": [
+      2
+    ],
+    "trajectory_recording_frequency_ps": [
+      2
+    ],
+    "production_ensemble": [
+      "NVT"
+    ],
+    "barostat": null,
+    "thermostat": "Temperature bath coupling with time constant 0.5 ps (Berendsen-style as referenced)",
+    "long_range_electrostatics": "Particle-Mesh-Ewald (PME)",
+    "number_of_simulated_systems": 4,
+    "total_independent_runs": 4,
+    "typical_number_of_repetitions": null,
+    "max_number_of_repetitions": null,
+    "typical_run_simulation_length_ns": 2,
+    "max_simulation_length_ns": 2,
+    "total_simulation_length_ns": 8,
+    "typical_atoms_count": 58532,
+    "max_atoms_count": 58532,
+    "atoms_identification_method": "From Chemical Formula",
+    "protocol_method": [
+      "Start from crystal structures; assign RESP partial charges (HF/6-31G* for HP).",
+      "Solvate (TIP3P) with ~19,500 water molecules and add 32 Na+ ions; remove crystallographic waters.",
+      "Heat at constant volume from 100 to 300 K for 5 ps; equilibrate at constant T,P for ~25 ps.",
+      "Run atomistic MD at constant temperature and volume (NVT) for 2 ns; timestep 0.002 ps; SHAKE constraints on bonds to H; PME electrostatics; nonbonded cutoff 8.0 Å.",
+      "Record coordinates every 2 ps.",
+      "For exit-path simulations: apply harmonic restraint between backbone N (Arg118) and HP C10 with force constant 20 kcal/(mol·Å^2); increment equilibrium distance by 0.2 Å every 50 ps; push HP out by 8 Å over 2 ns."
+    ],
+    "can_atoms_be_inferred": true,
+    "can_simulation_length_be_inferred": true,
+    "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted chemical composition.",
+    "simulation_length_identification_method": "Direct",
+    "simulation_length_reasoning_summary": "Regular apo and HP-complex trajectories are described as running at constant temperature and volume for 2 ns. The HP exit-path (pushing) simulations are described as pushing HP out by 8 Å in 2 ns; the 'push-one-site' run is stated to use the same protocol/parameter values.",
+    "summary_derivation_note": "Eligible systems counted from systems[] (4 total). Typical/max run length taken from the primary HP-bound regular MD (2 ns). Total simulation length is the sum of eligible system run lengths (2+2+2+2=8 ns). Atom counts are estimated consistently from the shared cubic box volume using the From-Volume heuristic."
+  },
+  "systems": [
+    {
+      "system_id": "apo_regular",
+      "system_name": "Apo DHNA (HP-free octamer) regular MD",
+      "system_role": "secondary",
+      "system_description": "DHNA octamer in apo/free form (crystal structure coordinates); active sites available for comparison with HP-bound form.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "AMBER 7.0 (SANDER; RESP charges via antechamber; trajectory analysis via PTRAJ; entropy via quasih module)"
+      ],
+      "md_software_version": [
+        "7.0"
+      ],
+      "force_field": [
+        "amber94"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": 2,
+      "production_ensemble": "NVT",
+      "barostat": null,
+      "thermostat": "Temperature bath coupling with time constant 0.5 ps",
+      "long_range_electrostatics": "Particle-Mesh-Ewald (PME)",
+      "independent_runs": 1,
+      "protocol_method": [
+        "Crystal structure coordinates used as starting structure for apo DHNA.",
+        "RESP partial charges derived with AMBER antechamber (HF/6-31G* for HP; apo uses standard ionization at pH 7).",
+        "Remove crystallographic waters; solvate with ~19,500 TIP3P waters and add 32 Na+ for neutrality.",
+        "Heat from 100 to 300 K at constant volume for 5 ps, then equilibrate at constant temperature and pressure for ~25 ps.",
+        "Run at constant temperature and volume for 2 ns (NVT production).",
+        "SHAKE constraints on bonds to hydrogen; timestep 0.002 ps; PME electrostatics; nonbonded cutoff 8.0 Å; update nonbonded pair list every 25 steps.",
+        "Save coordinates every 2 ps."
+      ],
+      "run_simulation_length_ns": 2,
+      "max_run_simulation_length_ns": 2,
+      "total_simulation_length_ns": 2,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "Methods state the MD is run at constant temperature and volume for 2 ns for the apo simulation.",
+      "atom_count": 58532,
+      "atoms_identification_method": "From Chemical Formula",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted chemical composition.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          9
+        ],
+        "box_volume_nm3": 729,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [
+          {
+            "name": "TIP3P water",
+            "count": 19500,
+            "atoms_per_molecule": 3
+          },
+          {
+            "name": "Na+",
+            "count": 32,
+            "atoms_per_molecule": 1
+          }
+        ],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "Total atom count is not explicitly reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "Protein/HP molecular formula is not provided; only solvent and Na+ counts are given."
+          },
+          {
+            "method": "From Volume",
+            "status": "usable",
+            "reason": "Cubic box side length (90 Å) is provided, enabling computation of box volume and application of the provided volume heuristic."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius (Rg) candidates are provided."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit residue count is provided for globular-model estimation."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB codes (or explicit PDB-derived residue counts) are provided in the extracted text."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count can be inferred directly from the provided text."
+          }
+        ],
+        "chosen_method": "From Chemical Formula",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": [
+            {
+              "name": "TIP3P water",
+              "count": 19500,
+              "atoms_per_molecule": 3
+            },
+            {
+              "name": "Na+",
+              "count": 32,
+              "atoms_per_molecule": 1
+            }
+          ]
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Chemical Formula",
+            "estimate": 58532
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "hp_complex_regular",
+      "system_name": "HP-bound DHNA complex (HP in active sites) regular MD",
+      "system_role": "primary",
+      "system_description": "DHNA octamer complexed with product 6-hydroxymethyl-7,8-dihydropterin (HP) in the active sites (crystal structure-derived starting coordinates).",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "AMBER 7.0 (SANDER; RESP charges via antechamber; trajectory analysis via PTRAJ; entropy via quasih module)"
+      ],
+      "md_software_version": [
+        "7.0"
+      ],
+      "force_field": [
+        "amber94"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": 2,
+      "production_ensemble": "NVT",
+      "barostat": null,
+      "thermostat": "Temperature bath coupling with time constant 0.5 ps",
+      "long_range_electrostatics": "Particle-Mesh-Ewald (PME)",
+      "independent_runs": 1,
+      "protocol_method": [
+        "Crystal structure-derived starting coordinates for HP-bound DHNA (apo protein coordinates essentially same, HP placed as in product complex).",
+        "Deprotonate N5 of HP; assume standard ionization states at pH 7.",
+        "Derive atom-centered partial charges using AMBER antechamber with RESP methodology; HP charges at HF/6-31G* level.",
+        "Remove crystallographic waters; solvate with ~19,500 TIP3P waters and add 32 Na+ ions for neutrality.",
+        "Heat 100→300 K at constant volume for 5 ps, then equilibrate at constant T,P for ~25 ps.",
+        "Run at constant temperature and volume for 2 ns (NVT production).",
+        "SHAKE constraints on bonds to hydrogen; timestep 0.002 ps; PME electrostatics; nonbonded cutoff 8.0 Å; update nonbonded pair list every 25 steps.",
+        "Save coordinates every 2 ps."
+      ],
+      "run_simulation_length_ns": 2,
+      "max_run_simulation_length_ns": 2,
+      "total_simulation_length_ns": 2,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "Methods state the HP complex simulation is run at constant temperature and volume for 2 ns.",
+      "atom_count": 58532,
+      "atoms_identification_method": "From Chemical Formula",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted chemical composition.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          9
+        ],
+        "box_volume_nm3": 729,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [
+          {
+            "name": "TIP3P water",
+            "count": 19500,
+            "atoms_per_molecule": 3
+          },
+          {
+            "name": "Na+",
+            "count": 32,
+            "atoms_per_molecule": 1
+          }
+        ],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "Total atom count is not explicitly reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "Protein/HP molecular formula is not provided; only solvent and Na+ counts are given."
+          },
+          {
+            "method": "From Volume",
+            "status": "usable",
+            "reason": "Cubic box side length (90 Å) is provided, enabling computation of box volume and application of the provided volume heuristic."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius (Rg) candidates are provided."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit residue count is provided for globular-model estimation."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB codes (or explicit PDB-derived residue counts) are provided in the extracted text."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count can be inferred directly from the provided text."
+          }
+        ],
+        "chosen_method": "From Chemical Formula",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": [
+            {
+              "name": "TIP3P water",
+              "count": 19500,
+              "atoms_per_molecule": 3
+            },
+            {
+              "name": "Na+",
+              "count": 32,
+              "atoms_per_molecule": 1
+            }
+          ]
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Chemical Formula",
+            "estimate": 58532
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "hp_push_all8",
+      "system_name": "HP exit path: push all 8 active-site HP molecules",
+      "system_role": "secondary",
+      "system_description": "Exit-path simulation from an HP-DHNA regular complex snapshot: harmonic restraint pushes HP out by 8 Å in all active sites simultaneously.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "AMBER 7.0 (SANDER)"
+      ],
+      "md_software_version": [
+        "7.0"
+      ],
+      "force_field": [
+        "amber94"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": 2,
+      "production_ensemble": "NVT",
+      "barostat": null,
+      "thermostat": "Temperature bath coupling with time constant 0.5 ps",
+      "long_range_electrostatics": "Particle-Mesh-Ewald (PME)",
+      "independent_runs": 1,
+      "protocol_method": [
+        "Starting coordinates for pushing taken from a snapshot of the HP-DHNA complex simulation.",
+        "Add harmonic restraint between backbone N of Arg118 and C10 of HP.",
+        "Use force constant 20 kcal/(mol·Å^2); increment equilibrium distance by 0.2 Å every 50 ps.",
+        "Push HP out by 8 Å in 2 ns; HP moves out of the active site and remains on the protein surface.",
+        "Otherwise use the same protocol/parameter values as the regular MD simulations (including SHAKE timestep 0.002 ps, PME, nonbonded cutoff, and coordinate saving every 2 ps)."
+      ],
+      "run_simulation_length_ns": 2,
+      "max_run_simulation_length_ns": 2,
+      "total_simulation_length_ns": 2,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "Methods explicitly state that HP was pushed out by 8 Å in 2 ns.",
+      "atom_count": 58532,
+      "atoms_identification_method": "From Chemical Formula",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted chemical composition.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          9
+        ],
+        "box_volume_nm3": 729,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [
+          {
+            "name": "TIP3P water",
+            "count": 19500,
+            "atoms_per_molecule": 3
+          },
+          {
+            "name": "Na+",
+            "count": 32,
+            "atoms_per_molecule": 1
+          }
+        ],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "Total atom count is not explicitly reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "Protein/HP molecular formula is not provided; only solvent and Na+ counts are given."
+          },
+          {
+            "method": "From Volume",
+            "status": "usable",
+            "reason": "Cubic box side length (90 Å) is provided, enabling computation of box volume and application of the provided volume heuristic."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius (Rg) candidates are provided."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit residue count is provided for globular-model estimation."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB codes (or explicit PDB-derived residue counts) are provided in the extracted text."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count can be inferred directly from the provided text."
+          }
+        ],
+        "chosen_method": "From Chemical Formula",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": [
+            {
+              "name": "TIP3P water",
+              "count": 19500,
+              "atoms_per_molecule": 3
+            },
+            {
+              "name": "Na+",
+              "count": 32,
+              "atoms_per_molecule": 1
+            }
+          ]
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Chemical Formula",
+            "estimate": 58532
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "hp_push_one",
+      "system_name": "HP exit path control: push one active-site HP",
+      "system_role": "control",
+      "system_description": "Exit-path simulation using the same protocol/parameters, but with only one of the active sites having its HP pushed out (all other sites remain occupied).",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "AMBER 7.0 (SANDER)"
+      ],
+      "md_software_version": [
+        "7.0"
+      ],
+      "force_field": [
+        "amber94"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": 2,
+      "production_ensemble": "NVT",
+      "barostat": null,
+      "thermostat": "Temperature bath coupling with time constant 0.5 ps",
+      "long_range_electrostatics": "Particle-Mesh-Ewald (PME)",
+      "independent_runs": 1,
+      "protocol_method": [
+        "Starting from an HP-DHNA configuration with all sites occupied by HP.",
+        "Apply the same harmonic restraint concept (Arg118 backbone N to HP C10) and force constant used in the 'push all sites' simulation.",
+        "Restrict the pulling/pushing to only one protomer active site (one HP molecule) rather than all eight active sites.",
+        "Use the same protocol/parameter values as in the main exit-path pushing simulation."
+      ],
+      "run_simulation_length_ns": 2,
+      "max_run_simulation_length_ns": 2,
+      "total_simulation_length_ns": 2,
+      "simulation_length_identification_method": "Inferenced from text",
+      "simulation_length_reasoning_summary": "The additional simulation is described as using the same protocol and parameter values; the main pushing simulation length is stated as 2 ns, so the 'push-one' run is treated as 2 ns for the exit-path portion.",
+      "atom_count": 58532,
+      "atoms_identification_method": "From Chemical Formula",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted chemical composition.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          9
+        ],
+        "box_volume_nm3": 729,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [
+          {
+            "name": "TIP3P water",
+            "count": 19500,
+            "atoms_per_molecule": 3
+          },
+          {
+            "name": "Na+",
+            "count": 32,
+            "atoms_per_molecule": 1
+          }
+        ],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "Total atom count is not explicitly reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "Protein/HP molecular formula is not provided; only solvent and Na+ counts are given."
+          },
+          {
+            "method": "From Volume",
+            "status": "usable",
+            "reason": "Cubic box side length (90 Å) is provided, enabling computation of box volume and application of the provided volume heuristic."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius (Rg) candidates are provided."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit residue count is provided for globular-model estimation."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB codes (or explicit PDB-derived residue counts) are provided in the extracted text."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count can be inferred directly from the provided text."
+          }
+        ],
+        "chosen_method": "From Chemical Formula",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": [
+            {
+              "name": "TIP3P water",
+              "count": 19500,
+              "atoms_per_molecule": 3
+            },
+            {
+              "name": "Na+",
+              "count": 32,
+              "atoms_per_molecule": 1
+            }
+          ]
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Chemical Formula",
+            "estimate": 58532
+          }
+        ],
+        "failure_reason": null
+      }
+    }
+  ],
+  "evidence": {
+    "field_evidence": [
+      {
+        "field_path": "paper.title",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "Mechanism of Dihydroneopterin Aldolase: A Molecular Dynamics Study of the Apo Enzyme and Its Product Complex"
+      },
+      {
+        "field_path": "paper.year",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "J. Phys. Chem. B 2006, 110, 1443-1456"
+      },
+      {
+        "field_path": "paper.doi",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "10.1021/jp054854n"
+      },
+      {
+        "field_path": "screening.article_type",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "Dihydroneopterin aldolase (DHNA) ... is investigated by a series of molecular dynamics simulations"
+      },
+      {
+        "field_path": "systems[0].md_simulation_type",
+        "system_id": "apo_regular",
+        "page": 2,
+        "section": "Methods",
+        "snippet": "MD simulations ... using the SANDER module in the AMBER 7.0 program, with the amber94 force field."
+      },
+      {
+        "field_path": "systems[0].force_field",
+        "system_id": "apo_regular",
+        "page": 2,
+        "section": "Methods",
+        "snippet": "with the amber94 force field."
+      },
+      {
+        "field_path": "systems[0].md_software",
+        "system_id": "apo_regular",
+        "page": 2,
+        "section": "Methods",
+        "snippet": "performed by using the SANDER module in the AMBER 7.0 program"
+      },
+      {
+        "field_path": "systems[0].time_step_fs",
+        "system_id": "apo_regular",
+        "page": 2,
+        "section": "Methods",
+        "snippet": "allowing a time step of 0.002 ps."
+      },
+      {
+        "field_path": "systems[0].trajectory_recording_frequency_ps",
+        "system_id": "apo_regular",
+        "page": 2,
+        "section": "Methods",
+        "snippet": "The coordinates were saved every 2 ps"
+      },
+      {
+        "field_path": "systems[0].long_range_electrostatics",
+        "system_id": "apo_regular",
+        "page": 2,
+        "section": "Methods",
+        "snippet": "The Particle-Mesh-Ewald method was used to evaluate the contributions of the long-range electrostatic interactions."
+      },
+      {
+        "field_path": "systems[0].thermostat",
+        "system_id": "apo_regular",
+        "page": 2,
+        "section": "Methods",
+        "snippet": "the system was coupled to a temperature bath with a time constant of 0.5 ps."
+      },
+      {
+        "field_path": "systems[0].run_simulation_length_ns",
+        "system_id": "apo_regular",
+        "page": 2,
+        "section": "Methods",
+        "snippet": "then at constant temperature and volume for 2 ns."
+      },
+      {
+        "field_path": "systems[0].atom_inference_debug.box_side_lengths_nm",
+        "system_id": "apo_regular",
+        "page": 2,
+        "section": "Methods",
+        "snippet": "The simulation box is approximately a cube of side 90 Å"
+      },
+      {
+        "field_path": "systems[1].md_simulation_type",
+        "system_id": "hp_complex_regular",
+        "page": 2,
+        "section": "Methods",
+        "snippet": "MD simulations for apo and HP complex forms were performed by using the SANDER module in the AMBER 7.0 program, with the amber94 force field."
+      },
+      {
+        "field_path": "systems[1].run_simulation_length_ns",
+        "system_id": "hp_complex_regular",
+        "page": 2,
+        "section": "Methods",
+        "snippet": "then at constant temperature and volume for 2 ns."
+      },
+      {
+        "field_path": "systems[1].atom_inference_debug.box_side_lengths_nm",
+        "system_id": "hp_complex_regular",
+        "page": 2,
+        "section": "Methods",
+        "snippet": "The simulation box is approximately a cube of side 90 Å"
+      },
+      {
+        "field_path": "systems[2].run_simulation_length_ns",
+        "system_id": "hp_push_all8",
+        "page": 2,
+        "section": "Methods",
+        "snippet": "HP was pushed out by 8 Å in 2 ns."
+      },
+      {
+        "field_path": "systems[2].protocol_method",
+        "system_id": "hp_push_all8",
+        "page": 2,
+        "section": "Methods",
+        "snippet": "A harmonic restraint was added between the backbone N of Arg118 and C10 of HP... The force constant finally used was 20 kcal/(mol‚Å2). The equilibrium distances were changed by 0.2 Å every 50 ps."
+      },
+      {
+        "field_path": "systems[3].simulation_length_identification_method",
+        "system_id": "hp_push_one",
+        "page": 2,
+        "section": "Methods",
+        "snippet": "A simulation was also run that starts with all sites occupied by HP but only pushes out one of them, otherwise using the same protocol and parameter values."
+      },
+      {
+        "field_path": "summary_metrics.total_simulation_length_ns",
+        "system_id": null,
+        "page": 2,
+        "section": "Methods",
+        "snippet": "then at constant temperature and volume for 2 ns... HP was pushed out by 8 Å in 2 ns."
+      },
+      {
+        "field_path": "summary_metrics.us_federal_funding_agencies",
+        "system_id": null,
+        "page": 13,
+        "section": "Acknowledgment",
+        "snippet": "and NIH grants (GM58221 to H.Y. and GM47274 to R.I.C.)."
+      }
+    ]
+  }
+}

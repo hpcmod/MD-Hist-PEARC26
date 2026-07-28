@@ -1,0 +1,1117 @@
+{
+  "paper": {
+    "title": "Effect of Cholesterol Versus Ergosterol on DPPC Bilayer Properties: Insights from Atomistic Simulations",
+    "year": 2021,
+    "doi": "10.1021/acs.jpcb.1c03528"
+  },
+  "screening": {
+    "article_type": [
+      "Original Research"
+    ],
+    "md_simulation_types": [
+      "All-Atomic"
+    ],
+    "is_original_research": true,
+    "has_relevant_atomistic_md": true,
+    "eligible_for_full_extraction": true,
+    "extraction_status": "eligible_for_full_extraction",
+    "screening_reason": null
+  },
+  "summary_metrics": {
+    "md_focus": "Phenomena study",
+    "simulation_or_experiment": "Simulation",
+    "area": "Biomolecules",
+    "us_federal_funding_agencies": [],
+    "funding_award_ids": [],
+    "hpc_center": [],
+    "access_teragrid_xsede_award_ids": [],
+    "access_teragrid_xsede_resources": [],
+    "md_software": [
+      "GROMACS"
+    ],
+    "md_software_version": [
+      "2018.6"
+    ],
+    "force_field": [
+      "CHARMM36",
+      "TIP3"
+    ],
+    "time_step_fs": [
+      2,
+      1
+    ],
+    "trajectory_recording_frequency_ps": [],
+    "production_ensemble": [
+      "NPT",
+      "NVT"
+    ],
+    "barostat": "Parrinello−Rahman (semi-isotropic, 1 bar)",
+    "thermostat": "Nose-Hoover",
+    "long_range_electrostatics": "Particle Mesh Ewald (PME), 1.2 nm cutoff",
+    "number_of_simulated_systems": 9,
+    "total_independent_runs": 12,
+    "typical_number_of_repetitions": null,
+    "max_number_of_repetitions": null,
+    "typical_run_simulation_length_ns": 600,
+    "max_simulation_length_ns": 8400,
+    "total_simulation_length_ns": 42100,
+    "typical_atoms_count": null,
+    "max_atoms_count": null,
+    "atoms_identification_method": "Unknown",
+    "protocol_method": [],
+    "can_atoms_be_inferred": false,
+    "can_simulation_length_be_inferred": true,
+    "atoms_reasoning_summary": "Exact number of lipids (and thus DPPC vs cholesterol counts) per replica and exact box dimensions are not provided; extracted text only gives total lipids range (350–400) and water near 13,000.",
+    "simulation_length_identification_method": "Inferenced from text",
+    "simulation_length_reasoning_summary": "Production length was explicitly stated as 600 ns per system; the paper states simulations across temperatures 290–350 K in 10 K steps (7 temperatures), and ergosterol-containing systems used two independent simulation sets. Total system durations were computed as production length × number of temperatures × independent runs (plus 50 ns vacuum trajectories for individual sterols at 300 K).",
+    "summary_derivation_note": "Typical values were taken from the primary bilayer system (DPPC+cholesterol at 20 mol%). Total simulation length used explicit production/vacuum trajectory lengths and computed temperature/independent-run aggregation based on the reported temperature range and the 'two sets' statement for DPPC/ergosterol."
+  },
+  "systems": [
+    {
+      "system_id": "DPPC_pure",
+      "system_name": "Pure DPPC bilayer (control)",
+      "system_role": "control",
+      "system_description": "Binary-mixture baseline consisting of a DPPC bilayer without sterols.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "2018.6"
+      ],
+      "force_field": [
+        "CHARMM36",
+        "TIP3"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello−Rahman (semi-isotropic, 1 bar)",
+      "thermostat": "Nose-Hoover",
+      "long_range_electrostatics": "PME (1.2 nm cutoff)",
+      "independent_runs": 1,
+      "protocol_method": [
+        "Energy minimization (10,000 steps).",
+        "Equilibration: NVT 500 ps followed by NPT 16 ns (with gradually decreased CHARMM-GUI restraints).",
+        "Production: NPT 600 ns, 2 fs time step, PME electrostatics and 1.2 nm vdW cutoff/smooth truncation between 1.0–1.2 nm.",
+        "Temperature sampling: 290–350 K in 10 K increments."
+      ],
+      "run_simulation_length_ns": 600,
+      "max_run_simulation_length_ns": 600,
+      "total_simulation_length_ns": 4200,
+      "simulation_length_identification_method": "Inferenced from text",
+      "simulation_length_reasoning_summary": "The production length was explicitly 600 ns and the paper states all systems were simulated from 290 to 350 K in 10 K steps (7 temperatures); total duration computed as 600 ns × 7 temperatures × 1 independent set.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "Only ranges for the number of lipids (350–400 total) and approximate water count (~13,000) are given; exact composition counts and box dimensions are not provided, so a unique atom count cannot be computed.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count for the DPPC bilayer system is reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "Molecular formulas and exact molecule counts per system (DPPC vs sterol vs water) are not provided in the extracted text."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Box dimensions/volume for the production simulations are not provided."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius value (Rg) candidates for the simulated system are provided."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No residue count is provided (system is not a protein/peptide globular model)."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB codes are provided for this bilayer configuration."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "missing_inputs",
+            "reason": "Text provides only ranges (350–400 lipids; ~13,000 waters) without exact counts or box volume needed to deterministically compute atoms."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    },
+    {
+      "system_id": "DPPC_Chol_10",
+      "system_name": "DPPC + Cholesterol (10 mol% sterol)",
+      "system_role": "secondary",
+      "system_description": "DPPC bilayer containing 10% cholesterol molecules (mole fraction defined as sterol mole fraction).",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "2018.6"
+      ],
+      "force_field": [
+        "CHARMM36",
+        "TIP3"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello−Rahman (semi-isotropic, 1 bar)",
+      "thermostat": "Nose-Hoover",
+      "long_range_electrostatics": "PME (1.2 nm cutoff)",
+      "independent_runs": 1,
+      "protocol_method": [
+        "Energy minimization (10,000 steps).",
+        "Equilibration: NVT 500 ps then NPT 16 ns (CHARMM-GUI restraints gradually decreased).",
+        "Note: for the gel phase of systems containing 10% cholesterol, larger restraints (1000 kJ mol−1 nm−2) were used during equilibration to prevent ripple formation.",
+        "Production: NPT 600 ns, 2 fs time step, PME electrostatics, and 1.2 nm vdW cutoff/smooth truncation between 1.0–1.2 nm.",
+        "Temperature sampling: 290–350 K in 10 K increments."
+      ],
+      "run_simulation_length_ns": 600,
+      "max_run_simulation_length_ns": 600,
+      "total_simulation_length_ns": 4200,
+      "simulation_length_identification_method": "Inferenced from text",
+      "simulation_length_reasoning_summary": "Production length explicitly 600 ns; temperature range 290–350 K in 10 K increments (7 temperatures) stated for all systems; independent runs not specified as multiple for cholesterol, so total computed as 600 ns × 7 temperatures × 1.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "The extracted text provides only that total lipid molecules vary between 350 and 400 (overall for constructed systems) and water is ~13,000; exact composition counts and box dimensions for this specific concentration are not given, preventing exact atom counting.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count for the DPPC+cholesterol 10% system is reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "Exact molecule counts per system (DPPC vs sterol vs water) are not provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No box volume/dimensions for the system are provided."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No Rg values for the system are provided."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No residue count is provided."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB codes for the bilayer configuration are provided."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "missing_inputs",
+            "reason": "Text gives only ranges for system composition and does not provide exact counts required to deterministically compute atom totals."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    },
+    {
+      "system_id": "DPPC_Chol_20",
+      "system_name": "DPPC + Cholesterol (20 mol% sterol)",
+      "system_role": "primary",
+      "system_description": "DPPC bilayer containing 20% cholesterol molecules.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "2018.6"
+      ],
+      "force_field": [
+        "CHARMM36",
+        "TIP3"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello−Rahman (semi-isotropic, 1 bar)",
+      "thermostat": "Nose-Hoover",
+      "long_range_electrostatics": "PME (1.2 nm cutoff)",
+      "independent_runs": 1,
+      "protocol_method": [
+        "Energy minimization (10,000 steps).",
+        "Equilibration: NVT 500 ps then NPT 16 ns (CHARMM-GUI restraints gradually decreased).",
+        "Production: NPT 600 ns, 2 fs time step, PME electrostatics, and 1.2 nm vdW cutoff/smooth truncation between 1.0–1.2 nm.",
+        "Temperature sampling: 290–350 K in 10 K increments."
+      ],
+      "run_simulation_length_ns": 600,
+      "max_run_simulation_length_ns": 600,
+      "total_simulation_length_ns": 4200,
+      "simulation_length_identification_method": "Inferenced from text",
+      "simulation_length_reasoning_summary": "Computed from explicit 600 ns production combined with 7 temperatures (290–350 K step 10 K) stated for all systems; independent runs not reported as multiple for cholesterol, so total = 600 ns × 7 × 1.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "Exact number of lipids (and thus DPPC vs cholesterol counts) per replica and exact box dimensions are not provided; extracted text only gives total lipids range (350–400) and water near 13,000.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit atom count is reported for this bilayer composition."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "Exact molecular counts for DPPC, cholesterol, and water in this specific system are not given."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Box dimensions/volume are not reported."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No Rg values are reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No residue count for a globular model is provided."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB codes are provided."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "missing_inputs",
+            "reason": "Only ranges are provided (lipid molecules 350–400; waters ~13,000), insufficient for deterministic atom-count computation."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    },
+    {
+      "system_id": "DPPC_Chol_30",
+      "system_name": "DPPC + Cholesterol (30 mol% sterol)",
+      "system_role": "secondary",
+      "system_description": "DPPC bilayer containing 30% cholesterol molecules.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "2018.6"
+      ],
+      "force_field": [
+        "CHARMM36",
+        "TIP3"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello−Rahman (semi-isotropic, 1 bar)",
+      "thermostat": "Nose-Hoover",
+      "long_range_electrostatics": "PME (1.2 nm cutoff)",
+      "independent_runs": 1,
+      "protocol_method": [
+        "Energy minimization (10,000 steps).",
+        "Equilibration: NVT 500 ps then NPT 16 ns (CHARMM-GUI restraints gradually decreased).",
+        "Production: NPT 600 ns, 2 fs time step, PME electrostatics, and 1.2 nm vdW cutoff/smooth truncation between 1.0–1.2 nm.",
+        "Temperature sampling: 290–350 K in 10 K increments."
+      ],
+      "run_simulation_length_ns": 600,
+      "max_run_simulation_length_ns": 600,
+      "total_simulation_length_ns": 4200,
+      "simulation_length_identification_method": "Inferenced from text",
+      "simulation_length_reasoning_summary": "Production length 600 ns explicitly; temperature range indicates 7 temperatures; independent sets for cholesterol not stated as multiple; total computed as 600 ns × 7 × 1.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "Exact atom count cannot be computed because exact molecule counts and box dimensions are not provided; only ranges for total lipids (350–400) and approximate water count (~13,000) are given.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count is stated for the DPPC+cholesterol 30% system."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "Exact numbers of DPPC, cholesterol, and water molecules are not provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No box dimensions/volume are provided."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No Rg or gyration radius inputs are given."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No residue count is relevant/provided."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code and residue-count data are provided."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "missing_inputs",
+            "reason": "Text provides only lipid range (350–400 lipids) and approximate water count without exact counts and without box volume."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    },
+    {
+      "system_id": "DPPC_Erg_10",
+      "system_name": "DPPC + Ergosterol (10 mol% sterol)",
+      "system_role": "secondary",
+      "system_description": "DPPC bilayer containing 10% ergosterol molecules.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "2018.6"
+      ],
+      "force_field": [
+        "CHARMM36",
+        "TIP3"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello−Rahman (semi-isotropic, 1 bar)",
+      "thermostat": "Nose-Hoover",
+      "long_range_electrostatics": "PME (1.2 nm cutoff)",
+      "independent_runs": 2,
+      "protocol_method": [
+        "Energy minimization (10,000 steps).",
+        "Equilibration: NVT 500 ps then NPT 16 ns (CHARMM-GUI restraints gradually decreased).",
+        "Production: NPT 600 ns, 2 fs time step, PME electrostatics, and 1.2 nm vdW cutoff/smooth truncation between 1.0–1.2 nm.",
+        "Temperature sampling: 290–350 K in 10 K increments.",
+        "Independent replicas: two sets of independent simulations were performed for the DPPC/ergosterol systems."
+      ],
+      "run_simulation_length_ns": 600,
+      "max_run_simulation_length_ns": 600,
+      "total_simulation_length_ns": 8400,
+      "simulation_length_identification_method": "Inferenced from text",
+      "simulation_length_reasoning_summary": "Production explicitly 600 ns; temperature range corresponds to 7 temperatures; two independent simulation sets were performed for DPPC/ergosterol. Total computed as 600 ns × 7 × 2.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "Exact atom counts are not determinable because the extracted text provides only that total lipid molecules vary between 350 and 400 and water is close to 13,000, without exact per-system counts or box dimensions.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No direct atom count is reported for DPPC+ergosterol 10%."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "Exact molecule counts for DPPC, ergosterol, and water are not provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No box dimensions/volume are provided."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No Rg values are given."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Residue-count-based globular model is not applicable."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code is provided."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "missing_inputs",
+            "reason": "Only ranges for lipid counts and approximate water count are given; atom totals require exact counts and/or box volume."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    },
+    {
+      "system_id": "DPPC_Erg_20",
+      "system_name": "DPPC + Ergosterol (20 mol% sterol)",
+      "system_role": "comparison",
+      "system_description": "DPPC bilayer containing 20% ergosterol molecules.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "2018.6"
+      ],
+      "force_field": [
+        "CHARMM36",
+        "TIP3"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello−Rahman (semi-isotropic, 1 bar)",
+      "thermostat": "Nose-Hoover",
+      "long_range_electrostatics": "PME (1.2 nm cutoff)",
+      "independent_runs": 2,
+      "protocol_method": [
+        "Energy minimization (10,000 steps).",
+        "Equilibration: NVT 500 ps then NPT 16 ns (CHARMM-GUI restraints gradually decreased).",
+        "Production: NPT 600 ns, 2 fs time step, PME electrostatics, and 1.2 nm vdW cutoff/smooth truncation between 1.0–1.2 nm.",
+        "Temperature sampling: 290–350 K in 10 K increments.",
+        "Independent replicas: two sets of independent simulations were performed for the DPPC/ergosterol systems."
+      ],
+      "run_simulation_length_ns": 600,
+      "max_run_simulation_length_ns": 600,
+      "total_simulation_length_ns": 8400,
+      "simulation_length_identification_method": "Inferenced from text",
+      "simulation_length_reasoning_summary": "600 ns production combined with 7 temperatures (290–350 K step 10 K) and two independent simulation sets for DPPC/ergosterol gives total duration 600 ns × 7 × 2.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "No explicit total atom count and no exact per-system molecule counts/box dimensions are present in the extracted text (only ranges and approximate water count), so atom count cannot be computed.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "Total atom count is not provided."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "Exact molecule counts are not provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Box volume/dimensions are not provided."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No Rg values are provided."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No residue count is provided."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB codes are provided."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "missing_inputs",
+            "reason": "Only ranges for lipid count and approximate water count exist; exact values required for atom counting are missing."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    },
+    {
+      "system_id": "DPPC_Erg_30",
+      "system_name": "DPPC + Ergosterol (30 mol% sterol)",
+      "system_role": "secondary",
+      "system_description": "DPPC bilayer containing 30% ergosterol molecules.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "2018.6"
+      ],
+      "force_field": [
+        "CHARMM36",
+        "TIP3"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello−Rahman (semi-isotropic, 1 bar)",
+      "thermostat": "Nose-Hoover",
+      "long_range_electrostatics": "PME (1.2 nm cutoff)",
+      "independent_runs": 2,
+      "protocol_method": [
+        "Energy minimization (10,000 steps).",
+        "Equilibration: NVT 500 ps then NPT 16 ns (CHARMM-GUI restraints gradually decreased).",
+        "Production: NPT 600 ns, 2 fs time step, PME electrostatics, and 1.2 nm vdW cutoff/smooth truncation between 1.0–1.2 nm.",
+        "Temperature sampling: 290–350 K in 10 K increments.",
+        "Independent replicas: two sets of independent simulations were performed for the DPPC/ergosterol systems."
+      ],
+      "run_simulation_length_ns": 600,
+      "max_run_simulation_length_ns": 600,
+      "total_simulation_length_ns": 8400,
+      "simulation_length_identification_method": "Inferenced from text",
+      "simulation_length_reasoning_summary": "Total computed as 600 ns × 7 temperatures × 2 independent simulation sets for DPPC/ergosterol.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "Exact molecule counts and box dimensions are not extracted; only composition ranges and approximate water count are reported, preventing deterministic atom-count computation.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit atom count is given for DPPC+ergosterol 30%."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "Exact counts of DPPC, ergosterol, and water for this system are missing."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No simulation box dimensions/volume are provided."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No Rg values are provided."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No residue count is provided."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB codes are provided."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "missing_inputs",
+            "reason": "Text gives only lipid count range and approximate water count; exact inputs to compute atom totals are absent."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    },
+    {
+      "system_id": "Chol_single_vacuum",
+      "system_name": "Cholesterol molecule (single-sterol vacuum simulation)",
+      "system_role": "secondary",
+      "system_description": "All-atom simulation of an individual cholesterol molecule in vacuum at 300 K (no periodic boundary conditions).",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "2018.6"
+      ],
+      "force_field": [
+        "CHARMM36",
+        "TIP3"
+      ],
+      "time_step_fs": 1,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NVT",
+      "barostat": null,
+      "thermostat": "Nose-Hoover",
+      "long_range_electrostatics": null,
+      "independent_runs": 1,
+      "protocol_method": [
+        "Energy minimization (1000 steps).",
+        "NVT simulation in vacuum at 300 K without periodic boundary conditions.",
+        "Time integration with 1 fs time step.",
+        "Trajectory length: total 50 ns per molecule."
+      ],
+      "run_simulation_length_ns": 50,
+      "max_run_simulation_length_ns": 50,
+      "total_simulation_length_ns": 50,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "Total trajectory length for each molecule in vacuum is explicitly stated as 50 ns.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "No explicit atom count and no molecular formula/box dimensions are provided in the extracted text, so atom count cannot be deterministically computed.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "Explicit atom count for cholesterol single-molecule vacuum simulation is not reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "Chemical formula components and molecule atom counts are not provided in the extracted text."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No simulation box dimensions/volume are provided."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No Rg value candidates for the single molecule are provided."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Residue count is not provided (not a protein globular model)."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code is provided."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "missing_inputs",
+            "reason": "Only trajectory length and general MD settings are reported; atom-count inputs are missing."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    },
+    {
+      "system_id": "Erg_single_vacuum",
+      "system_name": "Ergosterol molecule (single-sterol vacuum simulation)",
+      "system_role": "secondary",
+      "system_description": "All-atom simulation of an individual ergosterol molecule in vacuum at 300 K (no periodic boundary conditions).",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "2018.6"
+      ],
+      "force_field": [
+        "CHARMM36",
+        "TIP3"
+      ],
+      "time_step_fs": 1,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NVT",
+      "barostat": null,
+      "thermostat": "Nose-Hoover",
+      "long_range_electrostatics": null,
+      "independent_runs": 1,
+      "protocol_method": [
+        "Energy minimization (1000 steps).",
+        "NVT simulation in vacuum at 300 K without periodic boundary conditions.",
+        "Time integration with 1 fs time step.",
+        "Trajectory length: total 50 ns per molecule."
+      ],
+      "run_simulation_length_ns": 50,
+      "max_run_simulation_length_ns": 50,
+      "total_simulation_length_ns": 50,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "Total trajectory length for each molecule in vacuum is explicitly stated as 50 ns.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "No explicit atom count and no chemical formula components or box dimensions are provided in the extracted text, so atom count cannot be deterministically computed.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "Explicit atom count for ergosterol single-molecule vacuum simulation is not reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "Chemical formula components and atom counts are not provided in the extracted text."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No simulation box dimensions/volume are provided."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No Rg value candidates are provided."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Residue count is not provided."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code is provided."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "missing_inputs",
+            "reason": "Only MD settings and trajectory length are provided; atom-count inputs are missing."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    }
+  ],
+  "evidence": {
+    "field_evidence": [
+      {
+        "field_path": "paper.title",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "Effect of Cholesterol Versus Ergosterol on DPPC Bilayer Properties: Insights from Atomistic Simulations"
+      },
+      {
+        "field_path": "paper.year",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "J. Phys. Chem. B 2021, 125, 7679−7690"
+      },
+      {
+        "field_path": "paper.doi",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "https://doi.org/10.1021/acs.jpcb.1c03528"
+      },
+      {
+        "field_path": "screening.md_simulation_types",
+        "system_id": null,
+        "page": 2,
+        "section": "METHODS",
+        "snippet": "To this end, we established all-atom MD simulations to study the impact of cholesterol and ergosterol on binary mixtures with DPPC"
+      },
+      {
+        "field_path": "systems[0].md_software",
+        "system_id": "DPPC_pure",
+        "page": 2,
+        "section": "Simulation Protocol",
+        "snippet": "MD simulations were performed using the version 2018.6 of GROMACS"
+      },
+      {
+        "field_path": "systems[0].md_software_version",
+        "system_id": "DPPC_pure",
+        "page": 2,
+        "section": "Simulation Protocol",
+        "snippet": "version 2018.6 of GROMACS"
+      },
+      {
+        "field_path": "systems[0].force_field",
+        "system_id": "DPPC_pure",
+        "page": 2,
+        "section": "Simulation Protocol",
+        "snippet": "the CHARMM36 force field, and the TIP3 model for water molecules."
+      },
+      {
+        "field_path": "systems[0].time_step_fs",
+        "system_id": "DPPC_pure",
+        "page": 2,
+        "section": "Simulation Protocol",
+        "snippet": "production simulations were produced in the NPT ensemble with a time step of 2 fs."
+      },
+      {
+        "field_path": "systems[0].production_ensemble",
+        "system_id": "DPPC_pure",
+        "page": 2,
+        "section": "Simulation Protocol",
+        "snippet": "600 ns production simulations were produced in the NPT ensemble"
+      },
+      {
+        "field_path": "systems[0].barostat",
+        "system_id": "DPPC_pure",
+        "page": 2,
+        "section": "Simulation Protocol",
+        "snippet": "Constant pressure was controlled using the Parinello−Rahman barostat with a semi-isotropic pressure of 1 bar."
+      },
+      {
+        "field_path": "systems[0].thermostat",
+        "system_id": "DPPC_pure",
+        "page": 2,
+        "section": "Simulation Protocol",
+        "snippet": "temperature was controlled by coupling the system to the Nose-Hoover thermostat."
+      },
+      {
+        "field_path": "systems[0].long_range_electrostatics",
+        "system_id": "DPPC_pure",
+        "page": 2,
+        "section": "Simulation Protocol",
+        "snippet": "long-range electrostatic interactions were treated using the particle mesh Ewald method, with 1.2 nm cut-off distance"
+      },
+      {
+        "field_path": "systems[0].total_simulation_length_ns",
+        "system_id": "DPPC_pure",
+        "page": 2,
+        "section": "Simulation Protocol",
+        "snippet": "For each system, 600 ns production simulations were produced in the NPT ensemble ... All the systems were simulated in the temperature range of 290−350 K with temperature steps of 10 K."
+      },
+      {
+        "field_path": "systems[0].atom_inference_debug.method_attempts",
+        "system_id": "DPPC_pure",
+        "page": 2,
+        "section": "Model",
+        "snippet": "The total number of lipid molecules for the constructed systems varies between 350 and 400, and the number of water molecules is close to 13,000."
+      },
+      {
+        "field_path": "systems[4].independent_runs",
+        "system_id": "DPPC_Erg_10",
+        "page": 2,
+        "section": "Simulation Protocol",
+        "snippet": "Two sets of independent simulations were performed for the DPPC/ergosterol system."
+      },
+      {
+        "field_path": "systems[7].run_simulation_length_ns",
+        "system_id": "Chol_single_vacuum",
+        "page": 3,
+        "section": "Simulation Protocol",
+        "snippet": "The total length of the trajectory for each molecule is 50 ns."
+      },
+      {
+        "field_path": "systems[7].time_step_fs",
+        "system_id": "Chol_single_vacuum",
+        "page": 3,
+        "section": "Simulation Protocol",
+        "snippet": "The equations of motions were integrated using 1 fs time step."
+      },
+      {
+        "field_path": "systems[7].production_ensemble",
+        "system_id": "Chol_single_vacuum",
+        "page": 3,
+        "section": "Simulation Protocol",
+        "snippet": "performed in an NVT ensemble at the temperature of 300 K in vacuum"
+      },
+      {
+        "field_path": "summary_metrics.total_simulation_length_ns",
+        "system_id": null,
+        "page": 2,
+        "section": "Simulation Protocol",
+        "snippet": "For each system, 600 ns production simulations were produced ... All the systems were simulated in the temperature range of 290−350 K with temperature steps of 10 K."
+      },
+      {
+        "field_path": "summary_metrics.total_simulation_length_ns",
+        "system_id": null,
+        "page": 2,
+        "section": "Simulation Protocol",
+        "snippet": "Two sets of independent simulations were performed for the DPPC/ergosterol system."
+      },
+      {
+        "field_path": "summary_metrics.total_simulation_length_ns",
+        "system_id": null,
+        "page": 3,
+        "section": "Simulation Protocol",
+        "snippet": "For the simulations of the single sterols ... total length of the trajectory for each molecule is 50 ns."
+      }
+    ]
+  }
+}

@@ -1,0 +1,929 @@
+{
+  "paper": {
+    "title": "On the evaluation and optimization of protein X-ray structures for pKa calculations",
+    "year": 2003,
+    "doi": "10.1110/ps.0229903"
+  },
+  "screening": {
+    "article_type": [
+      "Original Research"
+    ],
+    "md_simulation_types": [
+      "All-Atomic"
+    ],
+    "is_original_research": true,
+    "has_relevant_atomistic_md": true,
+    "eligible_for_full_extraction": true,
+    "extraction_status": "eligible_for_full_extraction",
+    "screening_reason": null
+  },
+  "summary_metrics": {
+    "md_focus": "Methods",
+    "simulation_or_experiment": "Both",
+    "area": "Biomolecules",
+    "us_federal_funding_agencies": [
+      "NIH",
+      "NSF"
+    ],
+    "funding_award_ids": [],
+    "hpc_center": [],
+    "access_teragrid_xsede_award_ids": [],
+    "access_teragrid_xsede_resources": [],
+    "md_software": [
+      "GROMACS"
+    ],
+    "md_software_version": [
+      "3.0"
+    ],
+    "force_field": [
+      "GROMACS standard force field (unspecified)"
+    ],
+    "time_step_fs": [
+      2
+    ],
+    "trajectory_recording_frequency_ps": [
+      10
+    ],
+    "production_ensemble": [],
+    "barostat": null,
+    "thermostat": "Berendsen temperature coupling to 300 K",
+    "long_range_electrostatics": "Coulombic interactions with 10 Å cutoff; dielectric constant = 1 (long-range method not specified)",
+    "number_of_simulated_systems": 6,
+    "total_independent_runs": 86,
+    "typical_number_of_repetitions": null,
+    "max_number_of_repetitions": null,
+    "typical_run_simulation_length_ns": 0.2005,
+    "max_simulation_length_ns": 1.0005,
+    "total_simulation_length_ns": 53.24399999999999,
+    "typical_atoms_count": 31904,
+    "max_atoms_count": 31904,
+    "atoms_identification_method": "Globular Model - From Volume",
+    "protocol_method": [
+      "Steepest descents EM until max force < 2000 kJ mol−1 nm−1",
+      "0.5 ps MD with all protein atoms fixed",
+      "MD in explicit water box with minimum 5 Å protein–box edge distance",
+      "Berendsen thermostat at 300 K",
+      "2 fs timestep; Coulombic interactions with 10 Å cutoff and dielectric constant 1",
+      "Short MD: 200 ps; average protein heavy-atom positions over last 100 ps (g_covar)",
+      "Long MD: 1 ns; discard first 100 ps; record snapshots every 10 ps for pKa calculations"
+    ],
+    "can_atoms_be_inferred": true,
+    "can_simulation_length_be_inferred": true,
+    "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted residue count using the globular-model volume estimate.",
+    "simulation_length_identification_method": "Direct",
+    "simulation_length_reasoning_summary": "MD durations are explicitly given for short (200 ps) and long (1 ns) simulations; each simulation is preceded by an additional 0.5 ps fixed-atom MD. Total lengths are computed by multiplying per-run MD duration by the number of independent MD runs (41 X-ray structures for the pH 7.0 standard-ionization protocol; 4 protonation-state runs for Table 6).",
+    "summary_derivation_note": "Typical values are taken from the primary protocol system (short MD across all 41 X-ray structures). Total simulation length sums the eligible MD time across the six eligible atomistic systems; protonation-state runs are assumed to use the same long/snapshot-based MD protocol since Table 6 reports both average-pKa-from-snapshots and average-titration-curve pKa values."
+  },
+  "systems": [
+    {
+      "system_id": "S1_short_MD_pH7_standard",
+      "system_name": "HEWL (41 wild-type X-ray structures), standard ionization at pH 7.0; short MD for averaging",
+      "system_role": "primary",
+      "system_description": "For each of 41 wild-type HEWL X-ray structures, steepest-descents EM was performed, followed by a 0.5 ps MD with all protein atoms fixed, then a 200 ps short MD. Average protein heavy-atom positions over the last 100 ps were used to build an average structure for pKa evaluation.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "3.0"
+      ],
+      "force_field": [
+        "GROMACS standard force field (unspecified)"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": null,
+      "barostat": null,
+      "thermostat": "Berendsen temperature coupling to 300 K",
+      "long_range_electrostatics": "Coulombic interactions with 10 Å cutoff; dielectric constant = 1 (long-range method not specified)",
+      "independent_runs": 41,
+      "protocol_method": [
+        "Steepest descents energy minimization until max force < 2000 kJ mol−1 nm−1",
+        "0.5 ps MD with all protein atoms fixed",
+        "MD in a box of water with minimum protein–box-edge distance 5 Å",
+        "Berendsen temperature coupling to 300 K",
+        "2 fs timestep; Coulombic interactions with dielectric constant 1 and 10 Å cutoff",
+        "Short MD length: 200 ps; average protein heavy-atom positions over last 100 ps via g_covar"
+      ],
+      "run_simulation_length_ns": 0.2005,
+      "max_run_simulation_length_ns": 0.2005,
+      "total_simulation_length_ns": 8.2205,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "Short MD is explicitly stated as 200 ps, preceded by an additional 0.5 ps fixed-atom MD, giving 200.5 ps = 0.2005 ns per run; 41 independent runs correspond to the 41 selected wild-type HEWL X-ray structures.",
+      "atom_count": 31904,
+      "atoms_identification_method": "Globular Model - From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted residue count using the globular-model volume estimate.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 129,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "193L",
+          "1AKI",
+          "1BGI",
+          "1F0W",
+          "1F10",
+          "1HEL",
+          "1HSX",
+          "1HSW",
+          "1LKR-A",
+          "1LKR-B",
+          "1LMA",
+          "1LSA",
+          "1LSB",
+          "1LSC",
+          "1LSD",
+          "1LSE",
+          "1LSF",
+          "1LYS-A",
+          "1LYS-B",
+          "1LYZ",
+          "1LZA",
+          "1LZT",
+          "1QTK",
+          "1UCO-A",
+          "1UCO-B",
+          "2LYM",
+          "2LYZ",
+          "2LZT",
+          "3LYM",
+          "3LYT",
+          "3LYZ",
+          "3LZT",
+          "4LYM",
+          "4LYT",
+          "4LZT",
+          "5LYM",
+          "5LYT",
+          "5LYZ",
+          "6LYT",
+          "6LYZ",
+          "7LYZ"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "The paper does not report the total number of atoms for the solvated MD systems."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular formulas for the solvated system (protein composition + water/ions counts) are provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit simulation box volume (or complete box side lengths) is reported."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No radius of gyration (Rg) values are provided."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "usable",
+            "reason": "HEWL residue count (129 residues) is explicitly given; globular-model atom-count estimation can be applied."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "The extraction pass does not use PDB browsing; residue count from PDB is not explicitly stated for the MD setup."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "No explicit atom count is stated or implied with sufficient detail to infer an exact solvated atom count."
+          }
+        ],
+        "chosen_method": "Globular Model - From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": 129,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "Globular Model - From Volume",
+            "estimate": 31904
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "S2_long_MD_pH7_standard",
+      "system_name": "HEWL (41 wild-type X-ray structures), standard ionization at pH 7.0; long MD for snapshots",
+      "system_role": "secondary",
+      "system_description": "For each of 41 wild-type HEWL X-ray structures, steepest-descents EM was performed, then 0.5 ps fixed-atom MD, followed by 1 ns long MD. Snapshots were recorded every 10 ps from the long MD (after discarding the first 100 ps) and used directly for pKa calculations.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "3.0"
+      ],
+      "force_field": [
+        "GROMACS standard force field (unspecified)"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": 10,
+      "production_ensemble": null,
+      "barostat": null,
+      "thermostat": "Berendsen temperature coupling to 300 K",
+      "long_range_electrostatics": "Coulombic interactions with 10 Å cutoff; dielectric constant = 1 (long-range method not specified)",
+      "independent_runs": 41,
+      "protocol_method": [
+        "Steepest descents energy minimization until max force < 2000 kJ mol−1 nm−1",
+        "0.5 ps MD with all protein atoms fixed",
+        "MD in a box of water with minimum protein–box-edge distance 5 Å",
+        "Berendsen temperature coupling to 300 K",
+        "2 fs timestep; Coulombic interactions with dielectric constant 1 and 10 Å cutoff",
+        "Long MD length: 1 ns; discard first 100 ps",
+        "Record snapshot structures every 10 ps from long MD and use each snapshot for pKa calculations"
+      ],
+      "run_simulation_length_ns": 1.0005,
+      "max_run_simulation_length_ns": 1.0005,
+      "total_simulation_length_ns": 41.0205,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "Long MD is explicitly stated as 1 ns and preceded by an additional 0.5 ps fixed-atom MD, giving 1.0005 ns per run; 41 independent runs correspond to the 41 selected wild-type HEWL X-ray structures.",
+      "atom_count": 31904,
+      "atoms_identification_method": "Globular Model - From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted residue count using the globular-model volume estimate.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 129,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "193L",
+          "1AKI",
+          "1BGI",
+          "1F0W",
+          "1F10",
+          "1HEL",
+          "1HSX",
+          "1HSW",
+          "1LKR-A",
+          "1LKR-B",
+          "1LMA",
+          "1LSA",
+          "1LSB",
+          "1LSC",
+          "1LSD",
+          "1LSE",
+          "1LSF",
+          "1LYS-A",
+          "1LYS-B",
+          "1LYZ",
+          "1LZA",
+          "1LZT",
+          "1QTK",
+          "1UCO-A",
+          "1UCO-B",
+          "2LYM",
+          "2LYZ",
+          "2LZT",
+          "3LYM",
+          "3LYT",
+          "3LYZ",
+          "3LZT",
+          "4LYM",
+          "4LYT",
+          "4LZT",
+          "5LYM",
+          "5LYT",
+          "5LYZ",
+          "6LYT",
+          "6LYZ",
+          "7LYZ"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "The paper does not report the total number of atoms for the solvated MD systems."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular formulas for the solvated system (protein composition + water/ions counts) are provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit simulation box volume (or complete box side lengths) is reported."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No radius of gyration (Rg) values are provided."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "usable",
+            "reason": "HEWL residue count (129 residues) is explicitly given; globular-model atom-count estimation can be applied."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "The extraction pass does not use PDB browsing; residue count from PDB is not explicitly stated for the MD setup."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "No explicit atom count is stated or implied with sufficient detail to infer an exact solvated atom count."
+          }
+        ],
+        "chosen_method": "Globular Model - From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": 129,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "Globular Model - From Volume",
+            "estimate": 31904
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "S3_MD_Glu35-_Asp52-",
+      "system_name": "HEWL MD with Glu35 deprotonated, Asp52 deprotonated",
+      "system_role": "comparison",
+      "system_description": "Additional MD simulation(s) exploring protonation-state dependence. This entry corresponds to the protonation state where both Glu 35 and Asp 52 are in their deprotonated form (Table 6).",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "3.0"
+      ],
+      "force_field": [
+        "GROMACS standard force field (unspecified)"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": 10,
+      "production_ensemble": null,
+      "barostat": null,
+      "thermostat": "Berendsen temperature coupling to 300 K",
+      "long_range_electrostatics": "Coulombic interactions with 10 Å cutoff; dielectric constant = 1 (long-range method not specified)",
+      "independent_runs": 1,
+      "protocol_method": [
+        "Same MD protocol as described for energy minimizations and molecular dynamics simulations (EM + 0.5 ps fixed-atom MD + MD with Berendsen thermostat, 2 fs timestep, 10 Å Coulomb cutoff and dielectric constant 1)",
+        "Set protonation state: Glu 35 deprotonated, Asp 52 deprotonated (Table 6)"
+      ],
+      "run_simulation_length_ns": 1.0005,
+      "max_run_simulation_length_ns": 1.0005,
+      "total_simulation_length_ns": 1.0005,
+      "simulation_length_identification_method": "Inferenced from text",
+      "simulation_length_reasoning_summary": "The paper does not explicitly repeat the short/long MD durations for the additional protonation-state simulations in Table 6. Table 6 reports both average-pKa-from-snapshots and pKa-from-average-titration-curve values, consistent with the snapshot-based approach used for long MD; therefore long MD (1 ns) plus the 0.5 ps fixed-atom pre-step was used for estimating run length.",
+      "atom_count": 31904,
+      "atoms_identification_method": "Globular Model - From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted residue count using the globular-model volume estimate.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 129,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "The paper does not report the total number of atoms for the solvated MD systems."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular formulas for the solvated system (protein composition + water/ions counts) are provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit simulation box volume (or complete box side lengths) is reported."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No radius of gyration (Rg) values are provided."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "usable",
+            "reason": "HEWL residue count (129 residues) is explicitly given; globular-model atom-count estimation can be applied."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "The extraction pass does not use PDB browsing; residue count from PDB is not explicitly stated for the MD setup."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "No explicit atom count is stated or implied with sufficient detail to infer an exact solvated atom count."
+          }
+        ],
+        "chosen_method": "Globular Model - From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": 129,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "Globular Model - From Volume",
+            "estimate": 31904
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "S4_MD_Glu35H-_Asp52-",
+      "system_name": "HEWL MD with Glu35 protonated, Asp52 deprotonated",
+      "system_role": "comparison",
+      "system_description": "Additional MD simulation(s) exploring protonation-state dependence. This entry corresponds to protonation where Glu 35 is protonated and Asp 52 is deprotonated (Table 6).",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "3.0"
+      ],
+      "force_field": [
+        "GROMACS standard force field (unspecified)"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": 10,
+      "production_ensemble": null,
+      "barostat": null,
+      "thermostat": "Berendsen temperature coupling to 300 K",
+      "long_range_electrostatics": "Coulombic interactions with 10 Å cutoff; dielectric constant = 1 (long-range method not specified)",
+      "independent_runs": 1,
+      "protocol_method": [
+        "Same MD protocol as described for energy minimizations and molecular dynamics simulations (EM + 0.5 ps fixed-atom MD + MD with Berendsen thermostat, 2 fs timestep, 10 Å Coulomb cutoff and dielectric constant 1)",
+        "Set protonation state: Glu 35 protonated, Asp 52 deprotonated (Table 6)"
+      ],
+      "run_simulation_length_ns": 1.0005,
+      "max_run_simulation_length_ns": 1.0005,
+      "total_simulation_length_ns": 1.0005,
+      "simulation_length_identification_method": "Inferenced from text",
+      "simulation_length_reasoning_summary": "The protonation-state simulations do not explicitly restate short vs long MD durations. Table 6 includes snapshot-style pKa reporting (average pKa and average titration-curve pKa), so the long-MD duration (1 ns) plus the 0.5 ps fixed pre-step was used to estimate run length.",
+      "atom_count": 31904,
+      "atoms_identification_method": "Globular Model - From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted residue count using the globular-model volume estimate.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 129,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "The paper does not report the total number of atoms for the solvated MD systems."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular formulas for the solvated system (protein composition + water/ions counts) are provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit simulation box volume (or complete box side lengths) is reported."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No radius of gyration (Rg) values are provided."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "usable",
+            "reason": "HEWL residue count (129 residues) is explicitly given; globular-model atom-count estimation can be applied."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "The extraction pass does not use PDB browsing; residue count from PDB is not explicitly stated for the MD setup."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "No explicit atom count is stated or implied with sufficient detail to infer an exact solvated atom count."
+          }
+        ],
+        "chosen_method": "Globular Model - From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": 129,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "Globular Model - From Volume",
+            "estimate": 31904
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "S5_MD_Glu35-_Asp52H",
+      "system_name": "HEWL MD with Glu35 deprotonated, Asp52 protonated",
+      "system_role": "comparison",
+      "system_description": "Additional MD simulation(s) exploring protonation-state dependence. This entry corresponds to protonation where Glu 35 is deprotonated and Asp 52 is protonated (Table 6).",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "3.0"
+      ],
+      "force_field": [
+        "GROMACS standard force field (unspecified)"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": 10,
+      "production_ensemble": null,
+      "barostat": null,
+      "thermostat": "Berendsen temperature coupling to 300 K",
+      "long_range_electrostatics": "Coulombic interactions with 10 Å cutoff; dielectric constant = 1 (long-range method not specified)",
+      "independent_runs": 1,
+      "protocol_method": [
+        "Same MD protocol as described for energy minimizations and molecular dynamics simulations (EM + 0.5 ps fixed-atom MD + MD with Berendsen thermostat, 2 fs timestep, 10 Å Coulomb cutoff and dielectric constant 1)",
+        "Set protonation state: Glu 35 deprotonated, Asp 52 protonated (Table 6)"
+      ],
+      "run_simulation_length_ns": 1.0005,
+      "max_run_simulation_length_ns": 1.0005,
+      "total_simulation_length_ns": 1.0005,
+      "simulation_length_identification_method": "Inferenced from text",
+      "simulation_length_reasoning_summary": "No explicit duration is provided for the protonation-state MD simulations in Table 6. Since Table 6 includes both average-pKa and average-titration-curve pKa values consistent with snapshot workflows, long MD (1 ns) plus the 0.5 ps fixed pre-step was used.",
+      "atom_count": 31904,
+      "atoms_identification_method": "Globular Model - From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted residue count using the globular-model volume estimate.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 129,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "The paper does not report the total number of atoms for the solvated MD systems."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular formulas for the solvated system (protein composition + water/ions counts) are provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit simulation box volume (or complete box side lengths) is reported."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No radius of gyration (Rg) values are provided."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "usable",
+            "reason": "HEWL residue count (129 residues) is explicitly given; globular-model atom-count estimation can be applied."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "The extraction pass does not use PDB browsing; residue count from PDB is not explicitly stated for the MD setup."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "No explicit atom count is stated or implied with sufficient detail to infer an exact solvated atom count."
+          }
+        ],
+        "chosen_method": "Globular Model - From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": 129,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "Globular Model - From Volume",
+            "estimate": 31904
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "S6_MD_Glu35H-_Asp52H",
+      "system_name": "HEWL MD with Glu35 protonated, Asp52 protonated",
+      "system_role": "comparison",
+      "system_description": "Additional MD simulation(s) exploring protonation-state dependence. This entry corresponds to protonation where both Glu 35 and Asp 52 are protonated (Table 6).",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "3.0"
+      ],
+      "force_field": [
+        "GROMACS standard force field (unspecified)"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": 10,
+      "production_ensemble": null,
+      "barostat": null,
+      "thermostat": "Berendsen temperature coupling to 300 K",
+      "long_range_electrostatics": "Coulombic interactions with 10 Å cutoff; dielectric constant = 1 (long-range method not specified)",
+      "independent_runs": 1,
+      "protocol_method": [
+        "Same MD protocol as described for energy minimizations and molecular dynamics simulations (EM + 0.5 ps fixed-atom MD + MD with Berendsen thermostat, 2 fs timestep, 10 Å Coulomb cutoff and dielectric constant 1)",
+        "Set protonation state: Glu 35 protonated, Asp 52 protonated (Table 6)"
+      ],
+      "run_simulation_length_ns": 1.0005,
+      "max_run_simulation_length_ns": 1.0005,
+      "total_simulation_length_ns": 1.0005,
+      "simulation_length_identification_method": "Inferenced from text",
+      "simulation_length_reasoning_summary": "No explicit duration is provided for these protonation-state MD runs. Table 6 reports snapshot- and titration-curve-based pKa calculations; therefore long MD (1 ns) plus the 0.5 ps fixed pre-step was used for run-length estimation.",
+      "atom_count": 31904,
+      "atoms_identification_method": "Globular Model - From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted residue count using the globular-model volume estimate.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 129,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "The paper does not report the total number of atoms for the solvated MD systems."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular formulas for the solvated system (protein composition + water/ions counts) are provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit simulation box volume (or complete box side lengths) is reported."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No radius of gyration (Rg) values are provided."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "usable",
+            "reason": "HEWL residue count (129 residues) is explicitly given; globular-model atom-count estimation can be applied."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "The extraction pass does not use PDB browsing; residue count from PDB is not explicitly stated for the MD setup."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "No explicit atom count is stated or implied with sufficient detail to infer an exact solvated atom count."
+          }
+        ],
+        "chosen_method": "Globular Model - From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": 129,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "Globular Model - From Volume",
+            "estimate": 31904
+          }
+        ],
+        "failure_reason": null
+      }
+    }
+  ],
+  "evidence": {
+    "field_evidence": [
+      {
+        "field_path": "paper.title",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "On the evaluation and optimization of protein X-ray structures for pKa calculations"
+      },
+      {
+        "field_path": "paper.year",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "Protein Science (2003), 12:313–326."
+      },
+      {
+        "field_path": "paper.doi",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "doi/10.1110/ps.0229903"
+      },
+      {
+        "field_path": "screening.article_type",
+        "system_id": null,
+        "page": 1,
+        "section": "Abstract",
+        "snippet": "We furthermore examine the ability of energy minimizations (EM), molecular dynamics (MD) simulations, and structure-perturbation methods ..."
+      },
+      {
+        "field_path": "screening.md_simulation_types",
+        "system_id": null,
+        "page": 13,
+        "section": "Energy minimizations and molecular dynamics simulations",
+        "snippet": "The GROMACS molecular dynamics package (version 3.0) was used for all energy minimizations (EMs) and molecular dynamics (MD) simulations."
+      },
+      {
+        "field_path": "summary_metrics.md_software",
+        "system_id": null,
+        "page": 13,
+        "section": "Energy minimizations and molecular dynamics simulations",
+        "snippet": "The GROMACS molecular dynamics package (version 3.0) was used for all energy minimizations (EMs) and molecular dynamics (MD) simulations."
+      },
+      {
+        "field_path": "summary_metrics.md_software_version",
+        "system_id": null,
+        "page": 13,
+        "section": "Energy minimizations and molecular dynamics simulations",
+        "snippet": "GROMACS (Lindahl et al. 2001) ... (version 3.0)"
+      },
+      {
+        "field_path": "summary_metrics.force_field",
+        "system_id": null,
+        "page": 13,
+        "section": "Energy minimizations and molecular dynamics simulations",
+        "snippet": "The standard GROMACS force field was used in all calculations."
+      },
+      {
+        "field_path": "systems[0].atom_inference_debug.residue_count_from_text",
+        "system_id": "S1_short_MD_pH7_standard",
+        "page": 4,
+        "section": "Hen egg white lysozyme",
+        "snippet": "HEWL is a 129-residue enzyme"
+      },
+      {
+        "field_path": "systems[0].atom_inference_debug.pdb_code_candidates",
+        "system_id": "S1_short_MD_pH7_standard",
+        "page": 5,
+        "section": "Calculating pKa values for 41 HEWL X-ray structures (Table 1)",
+        "snippet": "Table 1 lists 41 HEWL wild-type X-ray structures (e.g., 193L ... 7LYZ)."
+      },
+      {
+        "field_path": "systems[0].md_software",
+        "system_id": "S1_short_MD_pH7_standard",
+        "page": 13,
+        "section": "Energy minimizations and molecular dynamics simulations",
+        "snippet": "The GROMACS ... molecular dynamics package (version 3.0) was used for all energy minimizations (EMs) and molecular dynamics (MD) simulations."
+      },
+      {
+        "field_path": "systems[0].time_step_fs",
+        "system_id": "S1_short_MD_pH7_standard",
+        "page": 13,
+        "section": "Energy minimizations and molecular dynamics simulations",
+        "snippet": "The MD stepsize was 2 fs"
+      },
+      {
+        "field_path": "systems[0].thermostat",
+        "system_id": "S1_short_MD_pH7_standard",
+        "page": 13,
+        "section": "Energy minimizations and molecular dynamics simulations",
+        "snippet": "The MD simulations were carried out with a Berendsen temperature coupling ... to a bath at 300K."
+      },
+      {
+        "field_path": "systems[0].long_range_electrostatics",
+        "system_id": "S1_short_MD_pH7_standard",
+        "page": 13,
+        "section": "Energy minimizations and molecular dynamics simulations",
+        "snippet": "a 10 Å cut-off was used for coulombic interactions which were calculated with a dielectric constant of one."
+      },
+      {
+        "field_path": "systems[0].run_simulation_length_ns",
+        "system_id": "S1_short_MD_pH7_standard",
+        "page": 13,
+        "section": "Energy minimizations and molecular dynamics simulations",
+        "snippet": "Two types of MD simulations were carried out: 200 psec (short) simulations and 1 nsec (long) simulations."
+      },
+      {
+        "field_path": "systems[0].protocol_method",
+        "system_id": "S1_short_MD_pH7_standard",
+        "page": 13,
+        "section": "Energy minimizations and molecular dynamics simulations",
+        "snippet": "Both simulations were preceded by steepest descents minimization ... and by a 0.5 psec MD simulation where all protein atoms were kept fixed."
+      },
+      {
+        "field_path": "systems[0].trajectory_recording_frequency_ps",
+        "system_id": "S1_short_MD_pH7_standard",
+        "page": 13,
+        "section": "Average structures",
+        "snippet": "Average structures ... calculated as the average position ... during the last 100 psec of the run"
+      },
+      {
+        "field_path": "systems[1].trajectory_recording_frequency_ps",
+        "system_id": "S2_long_MD_pH7_standard",
+        "page": 13,
+        "section": "Snapshot structures",
+        "snippet": "snapshot structures were taken every 10 psec. Each frame was used directly for pKa calculations."
+      },
+      {
+        "field_path": "systems[1].run_simulation_length_ns",
+        "system_id": "S2_long_MD_pH7_standard",
+        "page": 13,
+        "section": "Energy minimizations and molecular dynamics simulations",
+        "snippet": "Two types of MD simulations were carried out: ... 1 nsec (long) simulations."
+      },
+      {
+        "field_path": "systems[2].atoms_identification_method",
+        "system_id": "S3_MD_Glu35-_Asp52-",
+        "page": 4,
+        "section": "Hen egg white lysozyme",
+        "snippet": "HEWL is a 129-residue enzyme"
+      },
+      {
+        "field_path": "systems[2].run_simulation_length_ns",
+        "system_id": "S3_MD_Glu35-_Asp52-",
+        "page": 10,
+        "section": "Setting the protonation states (Table 6)",
+        "snippet": "Table 6. Effect of changing protonation states in molecular dynamics simulations"
+      }
+    ]
+  }
+}

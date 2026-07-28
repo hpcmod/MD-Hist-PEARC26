@@ -1,0 +1,677 @@
+{
+  "paper": {
+    "title": "Heterogeneous catalysis in complex, condensed reaction media",
+    "year": 2017,
+    "doi": "10.1016/j.cattod.2016.08.025"
+  },
+  "screening": {
+    "article_type": [
+      "Original Research"
+    ],
+    "md_simulation_types": [
+      "All-Atomic"
+    ],
+    "is_original_research": true,
+    "has_relevant_atomistic_md": true,
+    "eligible_for_full_extraction": true,
+    "extraction_status": "eligible_for_full_extraction",
+    "screening_reason": null
+  },
+  "summary_metrics": {
+    "md_focus": "Phenomena study",
+    "simulation_or_experiment": "Both",
+    "area": "Chemistry",
+    "us_federal_funding_agencies": [
+      "DoE"
+    ],
+    "funding_award_ids": [],
+    "hpc_center": [
+      "PNNL Institutional Computing facilities"
+    ],
+    "access_teragrid_xsede_award_ids": [],
+    "access_teragrid_xsede_resources": [],
+    "md_software": [
+      "CP2K",
+      "GROMACS"
+    ],
+    "md_software_version": [],
+    "force_field": [
+      "OPLS all-atom (organic atoms C/H/O)",
+      "TIP3P (water model)",
+      "CLAYFF (alumina)",
+      "Modified Pd non-bonded parameters (to match phenol binding; UFF-derived equilibrium distance)"
+    ],
+    "time_step_fs": [],
+    "trajectory_recording_frequency_ps": [],
+    "production_ensemble": [
+      "NVT"
+    ],
+    "barostat": null,
+    "thermostat": null,
+    "long_range_electrostatics": null,
+    "number_of_simulated_systems": 5,
+    "total_independent_runs": null,
+    "typical_number_of_repetitions": null,
+    "max_number_of_repetitions": null,
+    "typical_run_simulation_length_ns": null,
+    "max_simulation_length_ns": null,
+    "total_simulation_length_ns": null,
+    "typical_atoms_count": null,
+    "max_atoms_count": null,
+    "atoms_identification_method": "Unknown",
+    "protocol_method": [
+      "Construct idealized lipophilic/hydrophilic support models (graphene, hydrogen-terminated diamond, Lewis acidic alumina, hydroxyl-terminated alumina) and Pd(111).",
+      "Prepare a solvent mixture consisting of 2 mol% phenol in water and simulate adsorption/speciation near each surface at 50, 100, and 250 °C.",
+      "Run NVT simulations with positions of all surface atoms frozen to sample solvent behavior near the interface.",
+      "Use classical MD in GROMACS with OPLS all-atom for organic atoms, TIP3P for water, and CLAYFF for alumina; use modified Pd non-bonded interaction parameters to match phenol binding energies.",
+      "Estimate entropy contributions using a tight mesh of MD simulations spaced 10 K apart and parse energy/entropy via numerical differentiation of the free-energy relation."
+    ],
+    "can_atoms_be_inferred": false,
+    "can_simulation_length_be_inferred": true,
+    "atoms_reasoning_summary": "No explicit total atom count or cell volume/dimensions are provided for the Pd(111) system.",
+    "simulation_length_identification_method": "Inferenced from text",
+    "simulation_length_reasoning_summary": "The text states that each simulation ran for over 100 ns to ensure sampling/speciation, but it does not provide exact per-run lengths per system/temperature, nor the total number of temperature mesh simulations. Therefore, exact run lengths and totals cannot be computed.",
+    "summary_derivation_note": "Eligible atomistic (All-Atomic) MD systems were counted as the five distinct surface models simulated against the 2 mol% phenol/water mixture (graphene, diamond, Al2O3, hydroxyl-terminated Al2O3, Pd(111)). Typical/max atom counts and durations are left null because the paper does not report required inputs for precise atom counting or exact MD lengths."
+  },
+  "systems": [
+    {
+      "system_id": "Graphene_support",
+      "system_name": "Graphene (lipophilic support) / phenol-water interfacial MD",
+      "system_role": "comparison",
+      "system_description": "NVT classical all-atom MD of a 2 mol% phenol in water mixture adjacent to a graphene surface model; used to derive binding/speciation and free-energy curves for phenol adsorption across temperatures relevant to hydrotreating (50, 100, 250 °C).",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [],
+      "force_field": [
+        "OPLS all-atom (for organic atoms C/H/O)",
+        "TIP3P (water model)",
+        "Modified non-bonded Pd/phenol parameters not applicable to this system",
+        "CLAYFF not applicable to this system"
+      ],
+      "time_step_fs": null,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NVT",
+      "barostat": null,
+      "thermostat": null,
+      "long_range_electrostatics": null,
+      "independent_runs": null,
+      "protocol_method": [
+        "Simulate phenol/water mixture near a graphene surface model with all surface atoms frozen during NVT.",
+        "Cover adsorption/speciation behavior at 50, 100, and 250 °C and sample to ensure proper speciation in the cybotactic region."
+      ],
+      "run_simulation_length_ns": null,
+      "max_run_simulation_length_ns": null,
+      "total_simulation_length_ns": null,
+      "simulation_length_identification_method": "Inferenced from text",
+      "simulation_length_reasoning_summary": "The paper states each simulation ran for over 100 ns; however, it does not provide exact values per temperature mesh for this specific surface, so precise run and total lengths are not extractable.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "No explicit total atom count, simulation box volume/dimensions, or other sufficient atom-count inputs (e.g., Rg, residue count, PDB-based counts, chemical formula with molecule numbers) are reported for this graphene system.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count is given for the graphene/phenol-water simulation cell."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "The paper does not provide the total numbers of phenol molecules and water molecules (or a chemical formula with counts for the modeled cell)."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "The simulation box volume (nm^3) is not reported."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius (Rg) values are reported for the graphene system."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Residue counts for a globular macromolecule are not applicable/provided."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code and no PDB-based residue-count information are provided."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "missing_inputs",
+            "reason": "Only the mixture composition (2 mol% phenol in water) and qualitative model details are given; no atom-count-determining quantities are extractable."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    },
+    {
+      "system_id": "Diamond_support",
+      "system_name": "Hydrogen-terminated diamond (lipophilic support) / phenol-water interfacial MD",
+      "system_role": "comparison",
+      "system_description": "NVT classical all-atom MD of a 2 mol% phenol in water mixture adjacent to a hydrogen-terminated diamond surface model; used to derive binding/speciation and free-energy curves for phenol adsorption across 50, 100, and 250 °C.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [],
+      "force_field": [
+        "OPLS all-atom (for organic atoms C/H/O)",
+        "TIP3P (water model)",
+        "Modified Pd/phenol parameters not applicable to this system",
+        "CLAYFF not applicable to this system"
+      ],
+      "time_step_fs": null,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NVT",
+      "barostat": null,
+      "thermostat": null,
+      "long_range_electrostatics": null,
+      "independent_runs": null,
+      "protocol_method": [
+        "Simulate phenol/water mixture near a hydrogen-terminated diamond surface with all surface atoms frozen during NVT.",
+        "Cover adsorption/speciation behavior at 50, 100, and 250 °C."
+      ],
+      "run_simulation_length_ns": null,
+      "max_run_simulation_length_ns": null,
+      "total_simulation_length_ns": null,
+      "simulation_length_identification_method": "Inferenced from text",
+      "simulation_length_reasoning_summary": "The paper states each simulation ran for over 100 ns; exact per-system per-temperature run durations are not provided, preventing precise extraction of run and total lengths.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "No explicit atom count, simulation box volume/dimensions, gyration radius, residue count, or PDB-based residue information is provided for the diamond system.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count is given for the diamond/phenol-water simulation cell."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "The paper does not provide the total numbers of phenol molecules and water molecules."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Simulation box volume (nm^3) is not reported."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius values are reported for this system."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No residue count for a globular macromolecule is provided."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code and no PDB residue-count info are provided."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "missing_inputs",
+            "reason": "Only mixture composition and qualitative modeling choices are given; atom-count-determining cell details are missing."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    },
+    {
+      "system_id": "Al2O3_support",
+      "system_name": "Lewis acidic alumina (Al2O3, hydrophilic) / phenol-water interfacial MD",
+      "system_role": "comparison",
+      "system_description": "NVT classical all-atom MD of a 2 mol% phenol in water mixture adjacent to a Lewis acidic alumina surface model; used to derive binding/speciation and free-energy curves for phenol adsorption across 50, 100, and 250 °C.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [],
+      "force_field": [
+        "OPLS all-atom (for organic atoms C/H/O)",
+        "TIP3P (water model)",
+        "CLAYFF (alumina)"
+      ],
+      "time_step_fs": null,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NVT",
+      "barostat": null,
+      "thermostat": null,
+      "long_range_electrostatics": null,
+      "independent_runs": null,
+      "protocol_method": [
+        "Simulate phenol/water mixture near a Lewis acidic alumina surface with all surface atoms frozen during NVT.",
+        "Cover adsorption/speciation behavior at 50, 100, and 250 °C."
+      ],
+      "run_simulation_length_ns": null,
+      "max_run_simulation_length_ns": null,
+      "total_simulation_length_ns": null,
+      "simulation_length_identification_method": "Inferenced from text",
+      "simulation_length_reasoning_summary": "The paper notes each simulation ran for over 100 ns, but does not give exact run length values per temperature and per surface.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "The paper specifies the force field models and composition of the liquid phase, but does not report explicit total atom count, simulation box volume/dimensions, or other quantitative atom-count inputs.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count is reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "Total counts of phenol molecules and water molecules in the simulation cell are not provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "The simulation box volume is not reported."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No Rg (gyration radius) values are reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No residue count is provided (not a protein/globular macromolecule case)."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code and no PDB residue-count information are provided."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "missing_inputs",
+            "reason": "Text does not provide enough cell-level quantitative information to infer atom count."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    },
+    {
+      "system_id": "Hydroxy_terminated_Al2O3_support",
+      "system_name": "Hydroxyl-terminated alumina (hydrophilic) / phenol-water interfacial MD",
+      "system_role": "secondary",
+      "system_description": "NVT classical all-atom MD of a 2 mol% phenol in water mixture adjacent to a hydroxyl-terminated alumina surface model; used to derive binding/speciation and free-energy curves for phenol adsorption across 50, 100, and 250 °C.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [],
+      "force_field": [
+        "OPLS all-atom (for organic atoms C/H/O)",
+        "TIP3P (water model)",
+        "CLAYFF (alumina)"
+      ],
+      "time_step_fs": null,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NVT",
+      "barostat": null,
+      "thermostat": null,
+      "long_range_electrostatics": null,
+      "independent_runs": null,
+      "protocol_method": [
+        "Simulate phenol/water mixture near hydroxyl-terminated alumina with all surface atoms frozen during NVT.",
+        "Cover adsorption/speciation behavior at 50, 100, and 250 °C."
+      ],
+      "run_simulation_length_ns": null,
+      "max_run_simulation_length_ns": null,
+      "total_simulation_length_ns": null,
+      "simulation_length_identification_method": "Inferenced from text",
+      "simulation_length_reasoning_summary": "The paper specifies simulations were run for over 100 ns, but does not give exact per-temperature per-surface run durations, so extracted numeric totals are not possible.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "No explicit atom counts or simulation box volume/dimensions are provided for the hydroxyl-terminated alumina system.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count is stated."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "The paper does not specify the numbers of phenol molecules and water molecules used in the simulation cell."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Simulation box volume is not reported."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No Rg values are provided."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No residue count is provided."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code or residue-count info is given."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "missing_inputs",
+            "reason": "Only mixture composition and force-field models are described; no cell-level atom-count inputs are given."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    },
+    {
+      "system_id": "Pd111_surface",
+      "system_name": "Pd(111) (phenol strongly adsorbing surface) / phenol-water interfacial MD",
+      "system_role": "primary",
+      "system_description": "NVT classical all-atom MD of a 2 mol% phenol in water mixture adjacent to a Pd(111) surface, with Pd/phenol non-bonded interaction parameters adjusted to reproduce phenol binding energies; used to derive binding/speciation and free-energy curves for phenol adsorption across 50, 100, and 250 °C.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [],
+      "force_field": [
+        "OPLS all-atom (for organic atoms C/H/O)",
+        "TIP3P (water model)",
+        "Pd atoms: modified non-bonded well depth to match phenol binding energies; equilibrium distance taken from UFF"
+      ],
+      "time_step_fs": null,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NVT",
+      "barostat": null,
+      "thermostat": null,
+      "long_range_electrostatics": null,
+      "independent_runs": null,
+      "protocol_method": [
+        "Simulate phenol/water mixture adjacent to a Pd(111) surface with all surface atoms frozen during NVT.",
+        "Use modified Pd non-bonded interaction parameters (well depth adjusted to match phenol binding energies; equilibrium distance from UFF).",
+        "Cover adsorption/speciation behavior at 50, 100, and 250 °C."
+      ],
+      "run_simulation_length_ns": null,
+      "max_run_simulation_length_ns": null,
+      "total_simulation_length_ns": null,
+      "simulation_length_identification_method": "Inferenced from text",
+      "simulation_length_reasoning_summary": "The article states each simulation ran for over 100 ns, but does not provide exact per-temperature runtime numbers; thus precise extraction of run and total simulation lengths is not possible.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "No explicit total atom count or cell volume/dimensions are provided for the Pd(111) system.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count is reported for the Pd(111) simulation cell."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "Total counts of phenol and water molecules are not provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Simulation box volume is not reported."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No Rg values are reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Residue counts are not provided."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code/residue-count information is provided."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "missing_inputs",
+            "reason": "Text gives composition and force-field parameterization but no atom-count-determining quantitative cell information."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    }
+  ],
+  "evidence": {
+    "field_evidence": [
+      {
+        "field_path": "paper.title",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "Heterogeneous catalysis in complex, condensed reaction media"
+      },
+      {
+        "field_path": "paper.year",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "Catalysis Today 289 (2017) 231–236"
+      },
+      {
+        "field_path": "paper.doi",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "http://dx.doi.org/10.1016/j.cattod.2016.08.025"
+      },
+      {
+        "field_path": "screening.article_type",
+        "system_id": null,
+        "page": 1,
+        "section": "Abstract",
+        "snippet": "Molecular simulation results of the cybotactic region adjacent to different catalyst surfaces..."
+      },
+      {
+        "field_path": "screening.md_simulation_types",
+        "system_id": null,
+        "page": 2,
+        "section": "Methods",
+        "snippet": "Classical molecular dynamics (MD) was used to simulate the surface-solvent mixture systems, using Gromacs..."
+      },
+      {
+        "field_path": "systems[4].md_software",
+        "system_id": "Pd111_surface",
+        "page": 2,
+        "section": "Methods",
+        "snippet": "Classical molecular dynamics (MD) was used to simulate the surface-solvent mixture systems, using Gromacs [19] software."
+      },
+      {
+        "field_path": "systems[4].force_field",
+        "system_id": "Pd111_surface",
+        "page": 2,
+        "section": "Methods",
+        "snippet": "The OPLS all atom force field was used for organic atoms (C,H,O) except for water molecules, which were modeled with TIP3P... For Pd atoms, the well depth... was changed to match the phenol binding energies..."
+      },
+      {
+        "field_path": "systems[0].protocol_method",
+        "system_id": "Graphene_support",
+        "page": 2,
+        "section": "Methods",
+        "snippet": "Our analysis focused on a solvent mixture containing 2 mol% phenol in water and its adsorption at 50, 100 and 250 °C... Graphene, lipophilic but preferentially adsorbs aromatics..."
+      },
+      {
+        "field_path": "systems[1].protocol_method",
+        "system_id": "Diamond_support",
+        "page": 2,
+        "section": "Methods",
+        "snippet": "Hydrogen terminated diamond, lipophilic with weak sticking to all organics."
+      },
+      {
+        "field_path": "systems[2].protocol_method",
+        "system_id": "Al2O3_support",
+        "page": 2,
+        "section": "Methods",
+        "snippet": "Lewis acidic alumina, hydrophilic."
+      },
+      {
+        "field_path": "systems[3].protocol_method",
+        "system_id": "Hydroxy_terminated_Al2O3_support",
+        "page": 2,
+        "section": "Methods",
+        "snippet": "Hydroxy-terminated alumina, hydrophilic but able to bind both phenol and water via hydrogen bonds."
+      },
+      {
+        "field_path": "systems[4].protocol_method",
+        "system_id": "Pd111_surface",
+        "page": 2,
+        "section": "Methods",
+        "snippet": "In addition, we modeled the interaction of the fluid phase with a Pd(111) surface, which binds phenol strongly."
+      },
+      {
+        "field_path": "systems[0].simulation_length_identification_method",
+        "system_id": "Graphene_support",
+        "page": 3,
+        "section": "Methods",
+        "snippet": "Each simulation ran for over 100 ns to assure sufficient sampling and proper speciation at the cybotactic region."
+      },
+      {
+        "field_path": "systems[0].production_ensemble",
+        "system_id": "Graphene_support",
+        "page": 3,
+        "section": "Methods",
+        "snippet": "In all simulations, the positions of all surface atoms were frozen during canonical ensemble (NVT) simulations..."
+      },
+      {
+        "field_path": "summary_metrics.us_federal_funding_agencies",
+        "system_id": null,
+        "page": 6,
+        "section": "Funding",
+        "snippet": "This work was supported by the US Department of Energy, Office of Energy Efficiency and Renewable Energy, Bioenergy Technologies Office."
+      },
+      {
+        "field_path": "summary_metrics.hpc_center",
+        "system_id": null,
+        "page": 6,
+        "section": "Acknowledgements",
+        "snippet": "Computational work was performed using PNNL Institutional Computing facilities."
+      }
+    ]
+  }
+}

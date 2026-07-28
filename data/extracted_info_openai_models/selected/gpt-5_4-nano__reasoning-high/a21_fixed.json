@@ -1,0 +1,533 @@
+{
+  "paper": {
+    "title": "Dynamics of water confined in lyotropic liquid crystals: Molecular dynamics simulations of the dynamic structure factor",
+    "year": 2016,
+    "doi": "10.1063/1.4942471"
+  },
+  "screening": {
+    "article_type": [
+      "Original Research"
+    ],
+    "md_simulation_types": [
+      "United-Atom"
+    ],
+    "is_original_research": true,
+    "has_relevant_atomistic_md": true,
+    "eligible_for_full_extraction": true,
+    "extraction_status": "eligible_for_full_extraction",
+    "screening_reason": null
+  },
+  "summary_metrics": {
+    "md_focus": "Methods",
+    "simulation_or_experiment": "Simulation",
+    "area": "Chemistry",
+    "us_federal_funding_agencies": [
+      "DoE"
+    ],
+    "funding_award_ids": [
+      "DE-SC0010328",
+      "TG-CHE090065"
+    ],
+    "hpc_center": [
+      "XSEDE",
+      "UW-Madison Center for High Throughput Computing (CHTC)"
+    ],
+    "access_teragrid_xsede_award_ids": [
+      "TG-CHE090065"
+    ],
+    "access_teragrid_xsede_resources": [
+      "XSEDE allocations"
+    ],
+    "md_software": [
+      "GROMACS",
+      "MATLAB"
+    ],
+    "md_software_version": [
+      "4.5.4",
+      "7.10.0 (R2010a)"
+    ],
+    "force_field": [
+      "GROMOS45a3 (united atom force field) for surfactants",
+      "GROMOS force field for ions",
+      "SPC water model"
+    ],
+    "time_step_fs": [
+      1
+    ],
+    "trajectory_recording_frequency_ps": [
+      0.001,
+      10
+    ],
+    "production_ensemble": [
+      "NPT"
+    ],
+    "barostat": "Berendsen barostat",
+    "thermostat": "Berendsen thermostat",
+    "long_range_electrostatics": "PME (particle-mesh Ewald)",
+    "number_of_simulated_systems": 3,
+    "total_independent_runs": 6,
+    "typical_number_of_repetitions": null,
+    "max_number_of_repetitions": null,
+    "typical_run_simulation_length_ns": 30,
+    "max_simulation_length_ns": 30.002,
+    "total_simulation_length_ns": 42.006,
+    "typical_atoms_count": null,
+    "max_atoms_count": null,
+    "atoms_identification_method": "Unknown",
+    "protocol_method": [
+      "Two MD trajectories per phase at 300 K and 1 atm: a short 2 ps trajectory saved every 1 fs (used for short-time Fs(Q,t)) and a longer production trajectory (Hex/Gyr: 6 ns; Lam: 30 ns) saved less frequently (Hex/Gyr: every 1 ps; Lam: every 10 ps) (used for Ss(Q,ω) via Fourier transform of Fs(Q,t)).",
+      "Leapfrog integrator with 1 fs time step; Lennard-Jones interactions switched to zero at 1 nm.",
+      "Electrostatics via PME with real-space cutoff 1.4 nm; SETTLE used to keep water rigid.",
+      "Temperature and pressure controlled with Berendsen thermostat (coupling time 0.5 ps) and Berendsen barostat (coupling time 1 ps).",
+      "Self-assembled phases generated following Mondal et al.; surfactant modeled at united-atom level."
+    ],
+    "can_atoms_be_inferred": false,
+    "can_simulation_length_be_inferred": true,
+    "atoms_reasoning_summary": "Atom counts were not explicitly reported and cannot be uniquely inferred from the provided counts (surf. and water) because the full atomistic composition for the united-atom surfactant and counterions/ion count under the modeling scheme is not explicitly specified, and box dimensions are not given.",
+    "simulation_length_identification_method": "Direct",
+    "simulation_length_reasoning_summary": "For each phase, the paper states two trajectory lengths: 2 ps (short) plus production of 6 ns (Hex, Gyr) or 30 ns (Lam). Converting 2 ps = 0.002 ns and summing gives per-system totals of 6.002 ns, 6.002 ns, and 30.002 ns; the cumulative eligible total is 42.006 ns.",
+    "summary_derivation_note": "Typical values were taken from the most emphasized highly confined phase (lamellar) where the longest production trajectory (30 ns) is reported. Total simulation time sums the short (2 ps) and production lengths across the three eligible phases."
+  },
+  "systems": [
+    {
+      "system_id": "Na-74_Hexagonal_50wt",
+      "system_name": "Na-74 lyotropic Gemini surfactant: Hexagonal phase (50 wt% surfactant)",
+      "system_role": "secondary",
+      "system_description": "Hexagonal morphology with 216 surfactants and 5280 water molecules; surfactant:water = 1:24; water-channel confinement width 1.3 nm.",
+      "md_simulation_type": "United-Atom",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "4.5.4"
+      ],
+      "force_field": [
+        "GROMOS45a3 (united atom force field) for surfactants",
+        "GROMOS force field for ions",
+        "SPC water model"
+      ],
+      "time_step_fs": 1,
+      "trajectory_recording_frequency_ps": 1,
+      "production_ensemble": "NPT",
+      "barostat": "Berendsen barostat",
+      "thermostat": "Berendsen thermostat",
+      "long_range_electrostatics": "PME (particle-mesh Ewald)",
+      "independent_runs": 2,
+      "protocol_method": [
+        "Short trajectory: 2 ps, coordinates saved every 1 fs.",
+        "Long trajectory: 6 ns for the hexagonal phase, coordinates saved every 1 ps.",
+        "1 fs time step with leapfrog integration (GROMACS-4.5.4).",
+        "Lennard-Jones switched to zero at 1 nm; PME for Coulomb interactions; SETTLE constrains water.",
+        "NPT control with Berendsen thermostat (0.5 ps coupling) and Berendsen barostat (1 ps coupling)."
+      ],
+      "run_simulation_length_ns": 6,
+      "max_run_simulation_length_ns": 6,
+      "total_simulation_length_ns": 6.002,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "Production (long) trajectory length for Hex is directly stated as 6 ns, and an additional short trajectory of 2 ps (0.002 ns) is directly stated for all phases; total = 6 + 0.002 = 6.002 ns.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "Atom counts were not explicitly reported and cannot be uniquely inferred from the provided counts (surf. and water) because the full atomistic composition for the united-atom surfactant and counterions/ion count under the modeling scheme is not explicitly specified, and box dimensions are not given.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "Total atom count for the simulated system (including surfactant UA atoms and ions) is not explicitly provided."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "A complete all-atom chemical formula (with an atom accounting compatible with the united-atom mapping) and explicit counterion composition/count are not provided as text."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Simulation box dimensions/volume are not provided."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit gyration radius candidates are reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "Residue count for a globular biomolecular model is not applicable/not provided for this surfactant system."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code candidates are provided."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "While water molecules are counted, the UA surfactant atom count (and counterion count) needed for total atoms cannot be determined from the provided text."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    },
+    {
+      "system_id": "Na-74_Gyroid_65wt",
+      "system_name": "Na-74 lyotropic Gemini surfactant: Gyroid phase (65 wt% surfactant)",
+      "system_role": "secondary",
+      "system_description": "Gyroid morphology with 250 surfactants and 3225 water molecules; surfactant:water = 1:13; water-channel confinement width 1.0 nm.",
+      "md_simulation_type": "United-Atom",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "4.5.4"
+      ],
+      "force_field": [
+        "GROMOS45a3 (united atom force field) for surfactants",
+        "GROMOS force field for ions",
+        "SPC water model"
+      ],
+      "time_step_fs": 1,
+      "trajectory_recording_frequency_ps": 1,
+      "production_ensemble": "NPT",
+      "barostat": "Berendsen barostat",
+      "thermostat": "Berendsen thermostat",
+      "long_range_electrostatics": "PME (particle-mesh Ewald)",
+      "independent_runs": 2,
+      "protocol_method": [
+        "Short trajectory: 2 ps, coordinates saved every 1 fs.",
+        "Long trajectory: 6 ns for the gyroid phase, coordinates saved every 1 ps.",
+        "1 fs time step with leapfrog integration (GROMACS-4.5.4).",
+        "Lennard-Jones switched to zero at 1 nm; PME for Coulomb interactions; SETTLE constrains water.",
+        "NPT control with Berendsen thermostat (0.5 ps coupling) and Berendsen barostat (1 ps coupling)."
+      ],
+      "run_simulation_length_ns": 6,
+      "max_run_simulation_length_ns": 6,
+      "total_simulation_length_ns": 6.002,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "Production (long) trajectory length for Gyr is directly stated as 6 ns, and an additional short trajectory of 2 ps (0.002 ns) is directly stated for all phases; total = 6 + 0.002 = 6.002 ns.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "Atom counts were not explicitly reported and cannot be uniquely inferred from the provided counts (surf. and water) because the full atomistic composition for the united-atom surfactant and counterions/ion count under the modeling scheme is not explicitly specified, and box dimensions are not given.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "Total atom count for the simulated system (including surfactant UA atoms and ions) is not explicitly provided."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "A complete all-atom chemical formula (with an atom accounting compatible with the united-atom mapping) and explicit counterion composition/count are not provided as text."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Simulation box dimensions/volume are not provided."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit gyration radius candidates are reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "Residue count for a globular biomolecular model is not applicable/not provided for this surfactant system."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code candidates are provided."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "While water molecules are counted, the UA surfactant atom count (and counterion count) needed for total atoms cannot be determined from the provided text."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    },
+    {
+      "system_id": "Na-74_Lamellar_80wt",
+      "system_name": "Na-74 lyotropic Gemini surfactant: Lamellar phase (80 wt% surfactant)",
+      "system_role": "primary",
+      "system_description": "Lamellar morphology with 100 surfactants and 614 water molecules; surfactant:water = 1:6; water-channel confinement width 0.8 nm.",
+      "md_simulation_type": "United-Atom",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "4.5.4"
+      ],
+      "force_field": [
+        "GROMOS45a3 (united atom force field) for surfactants",
+        "GROMOS force field for ions",
+        "SPC water model"
+      ],
+      "time_step_fs": 1,
+      "trajectory_recording_frequency_ps": 10,
+      "production_ensemble": "NPT",
+      "barostat": "Berendsen barostat",
+      "thermostat": "Berendsen thermostat",
+      "long_range_electrostatics": "PME (particle-mesh Ewald)",
+      "independent_runs": 2,
+      "protocol_method": [
+        "Short trajectory: 2 ps, coordinates saved every 1 fs.",
+        "Long trajectory: 30 ns for the lamellar phase, coordinates saved every 10 ps.",
+        "1 fs time step with leapfrog integration (GROMACS-4.5.4).",
+        "Lennard-Jones switched to zero at 1 nm; PME for Coulomb interactions; SETTLE constrains water.",
+        "NPT control with Berendsen thermostat (0.5 ps coupling) and Berendsen barostat (1 ps coupling)."
+      ],
+      "run_simulation_length_ns": 30,
+      "max_run_simulation_length_ns": 30,
+      "total_simulation_length_ns": 30.002,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "Production (long) trajectory length for Lam is directly stated as 30 ns, and an additional short trajectory of 2 ps (0.002 ns) is directly stated for all phases; total = 30 + 0.002 = 30.002 ns.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "Atom counts were not explicitly reported and cannot be uniquely inferred from the provided counts (surf. and water) because the full atomistic composition for the united-atom surfactant and counterions/ion count under the modeling scheme is not explicitly specified, and box dimensions are not given.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "Total atom count for the simulated system (including surfactant UA atoms and ions) is not explicitly provided."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "A complete all-atom chemical formula (with an atom accounting compatible with the united-atom mapping) and explicit counterion composition/count are not provided as text."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Simulation box dimensions/volume are not provided."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit gyration radius candidates are reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "Residue count for a globular biomolecular model is not applicable/not provided for this surfactant system."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code candidates are provided."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "While water molecules are counted, the UA surfactant atom count (and counterion count) needed for total atoms cannot be determined from the provided text."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    }
+  ],
+  "evidence": {
+    "field_evidence": [
+      {
+        "field_path": "paper.title",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "Dynamics of water confined in lyotropic liquid crystals: Molecular dynamics simulations of the dynamic structure factor"
+      },
+      {
+        "field_path": "paper.year",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "RESEARCH ARTICLE | FEBRUARY 24 2016"
+      },
+      {
+        "field_path": "paper.doi",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "https://doi.org/10.1063/1.4942471"
+      },
+      {
+        "field_path": "screening.article_type",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "RESEARCH ARTICLE"
+      },
+      {
+        "field_path": "screening.md_simulation_types",
+        "system_id": null,
+        "page": 3,
+        "section": "II. MOLECULAR DYNAMICS SIMULATIONS",
+        "snippet": "The surfactant molecules are modeled at the united atom level using the GROMOS45a3 united atom force field..."
+      },
+      {
+        "field_path": "systems[0].system_description",
+        "system_id": "Na-74_Hexagonal_50wt",
+        "page": 3,
+        "section": "TABLE I. Details of systems studied.",
+        "snippet": "50 Hexagonal 216 5280 1:24 1.3"
+      },
+      {
+        "field_path": "systems[1].system_description",
+        "system_id": "Na-74_Gyroid_65wt",
+        "page": 3,
+        "section": "TABLE I. Details of systems studied.",
+        "snippet": "65 Gyroid 250 3225 1:13 1.0"
+      },
+      {
+        "field_path": "systems[2].system_description",
+        "system_id": "Na-74_Lamellar_80wt",
+        "page": 3,
+        "section": "TABLE I. Details of systems studied.",
+        "snippet": "80 Lamellar 100 614 1:6 0.8"
+      },
+      {
+        "field_path": "systems[0].md_simulation_type",
+        "system_id": "Na-74_Hexagonal_50wt",
+        "page": 3,
+        "section": "II. MOLECULAR DYNAMICS SIMULATIONS",
+        "snippet": "modeled at the united atom level using the GROMOS45a3 united atom force field"
+      },
+      {
+        "field_path": "systems[0].md_software",
+        "system_id": "Na-74_Hexagonal_50wt",
+        "page": 3,
+        "section": "II. MOLECULAR DYNAMICS SIMULATIONS",
+        "snippet": "implemented in the GROMACS-4.5.4 software package"
+      },
+      {
+        "field_path": "systems[0].force_field",
+        "system_id": "Na-74_Hexagonal_50wt",
+        "page": 3,
+        "section": "II. MOLECULAR DYNAMICS SIMULATIONS",
+        "snippet": "surfactant molecules are modeled at the united atom level using the GROMOS45a3 united atom force field... counterions and water are treated at the atomistic level using the GROMOS force field and the SPC model"
+      },
+      {
+        "field_path": "systems[0].time_step_fs",
+        "system_id": "Na-74_Hexagonal_50wt",
+        "page": 3,
+        "section": "II. MOLECULAR DYNAMICS SIMULATIONS",
+        "snippet": "All simulations are carried out with a time step of 1 fs"
+      },
+      {
+        "field_path": "systems[0].protocol_method",
+        "system_id": "Na-74_Hexagonal_50wt",
+        "page": 3,
+        "section": "II. MOLECULAR DYNAMICS SIMULATIONS",
+        "snippet": "The first simulation for all phases is a trajectory of length 2 ps... saved every 1 fs. The second simulation is a longer trajectory (6 ns for the gyroid and hexagonal phases...) where the co-ordinates are saved less frequently (1 ps for the gyroid and hexagonal phases...)"
+      },
+      {
+        "field_path": "systems[2].trajectory_recording_frequency_ps",
+        "system_id": "Na-74_Lamellar_80wt",
+        "page": 3,
+        "section": "II. MOLECULAR DYNAMICS SIMULATIONS",
+        "snippet": "the longer trajectory (30 ns for the lamellar phase) where the co-ordinates are saved less frequently (10 ps for lamellar phase)"
+      },
+      {
+        "field_path": "systems[0].production_ensemble",
+        "system_id": "Na-74_Hexagonal_50wt",
+        "page": 3,
+        "section": "II. MOLECULAR DYNAMICS SIMULATIONS",
+        "snippet": "pressure of 1 atm... maintained using a Berendsen thermostat... and a Berendsen barostat"
+      },
+      {
+        "field_path": "systems[0].long_range_electrostatics",
+        "system_id": "Na-74_Hexagonal_50wt",
+        "page": 3,
+        "section": "II. MOLECULAR DYNAMICS SIMULATIONS",
+        "snippet": "The PME method is used for the Coulomb interactions"
+      },
+      {
+        "field_path": "summary_metrics.total_simulation_length_ns",
+        "system_id": null,
+        "page": 3,
+        "section": "II. MOLECULAR DYNAMICS SIMULATIONS",
+        "snippet": "trajectory of length 2 ps... second simulation... 6 ns for the gyroid and hexagonal phases and 30 ns for the lamellar phase"
+      },
+      {
+        "field_path": "summary_metrics.us_federal_funding_agencies",
+        "system_id": null,
+        "page": 8,
+        "section": "ACKNOWLEDGMENTS",
+        "snippet": "work supported by the Department of Energy under Award No. DE-SC0010328"
+      },
+      {
+        "field_path": "summary_metrics.access_teragrid_xsede_award_ids",
+        "system_id": null,
+        "page": 8,
+        "section": "ACKNOWLEDGMENTS",
+        "snippet": "Extreme Science and Engineering Discovery Environment (XSEDE) allocations under Grant No. TG-CHE090065"
+      }
+    ]
+  }
+}

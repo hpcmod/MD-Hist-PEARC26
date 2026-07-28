@@ -1,0 +1,676 @@
+{
+  "paper": {
+    "title": "Nobiletin and Tangeretin facilitate interfacial migration and inhibit lipid digestion through their binding interactions with bile salts",
+    "year": 2025,
+    "doi": "10.1016/j.foodchem.2025.146232"
+  },
+  "screening": {
+    "article_type": [
+      "Original Research"
+    ],
+    "md_simulation_types": [
+      "All-Atomic"
+    ],
+    "is_original_research": true,
+    "has_relevant_atomistic_md": true,
+    "eligible_for_full_extraction": true,
+    "extraction_status": "eligible_for_full_extraction",
+    "screening_reason": null
+  },
+  "summary_metrics": {
+    "md_focus": "Phenomena study",
+    "simulation_or_experiment": "Both",
+    "area": "Chemistry",
+    "us_federal_funding_agencies": [
+      "No"
+    ],
+    "funding_award_ids": [
+      "32302001",
+      "32272254",
+      "23YF1446500"
+    ],
+    "hpc_center": [],
+    "access_teragrid_xsede_award_ids": [],
+    "access_teragrid_xsede_resources": [],
+    "md_software": [
+      "GROMACS"
+    ],
+    "md_software_version": [
+      "21.6"
+    ],
+    "force_field": [
+      "GAFF2",
+      "TIP3P"
+    ],
+    "time_step_fs": [
+      2
+    ],
+    "trajectory_recording_frequency_ps": [],
+    "production_ensemble": [
+      "NPT"
+    ],
+    "barostat": "Parrinello-Rahman",
+    "thermostat": "V-rescale",
+    "long_range_electrostatics": "Particle Mesh Ewald (PME)",
+    "number_of_simulated_systems": 4,
+    "total_independent_runs": null,
+    "typical_number_of_repetitions": null,
+    "max_number_of_repetitions": null,
+    "typical_run_simulation_length_ns": 245,
+    "max_simulation_length_ns": 245,
+    "total_simulation_length_ns": 980,
+    "typical_atoms_count": 74235,
+    "max_atoms_count": 74235,
+    "atoms_identification_method": "From Volume",
+    "protocol_method": [
+      "Use GAFF2 for small molecules (insert-molecules for triolein) and TIP3P water",
+      "Energy minimization (steepest descent) followed by oil-phase equilibration: 10 ns NVT then 20 ns NPT",
+      "Expand box along z and add bile salts (40 BS molecules), then energy minimization",
+      "Oil-water biphasic equilibration with positional restraints: 5 ns NVT then 10 ns NPT",
+      "Release restraints and run production dynamics: 200 ns with V-rescale thermostat and Parrinello-Rahman barostat (PME electrostatics; LINCS constraints; 2 fs timestep)"
+    ],
+    "can_atoms_be_inferred": true,
+    "can_simulation_length_be_inferred": true,
+    "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+    "simulation_length_identification_method": "Summed over segments",
+    "simulation_length_reasoning_summary": "Total duration per system was computed by summing explicitly stated MD segments: oil-phase equilibration (10 ns NVT + 20 ns NPT), biphasic equilibration (5 ns NVT + 10 ns NPT), and production (200 ns) = 245 ns per eligible system.",
+    "summary_derivation_note": "Eligible systems were the atomistic oil-water biphasic production setups with control (no inhibitor), and with Orlistat, Nobiletin (NBT), and Tangeretin (TAN). Typical values were taken from the primary system (NBT). Total simulation length sums the per-system totals (245 ns × 4). Typical/max atom counts match because all eligible systems use the same final box dimensions."
+  },
+  "systems": [
+    {
+      "system_id": "nbt",
+      "system_name": "Triolein + bile salts (BS) in oil-water box; NBT added (inhibitor)",
+      "system_role": "primary",
+      "system_description": "Atomistic oil-water biphasic system with 100 triolein molecules and 40 BS molecules; NBT added as inhibitor, with restrained equilibration followed by 200 ns production.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "21.6"
+      ],
+      "force_field": [
+        "GAFF2",
+        "TIP3P"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello-Rahman",
+      "thermostat": "V-rescale",
+      "long_range_electrostatics": "Particle Mesh Ewald (PME)",
+      "independent_runs": null,
+      "protocol_method": [
+        "Generate topologies for small molecules using GAFF2",
+        "Insert 100 triolein molecules into a simulation box (initially 15 × 15 × 8 nm); add NBT to the experimental group; run steepest-descent energy minimization",
+        "Oil-phase equilibration: 10 ns NVT at 298.15 K, then 20 ns NPT at 0.1 MPa (box volume reduced by 50%)",
+        "Center oil phase; expand box along z from 7.0 × 7.0 × 3.7 nm to 7.0 × 7.0 × 15 nm",
+        "Add 40 BS molecules to aqueous phase; use TIP3P water; add counterions for charge neutrality; minimize energy",
+        "Biphasic equilibration: 5 ns NVT then 10 ns NPT with positional restraints on non-hydrogen atoms (restraint mentioned as 1000 kJ/mol nm2)",
+        "Release restraints and run production for 200 ns"
+      ],
+      "run_simulation_length_ns": 245,
+      "max_run_simulation_length_ns": 245,
+      "total_simulation_length_ns": 245,
+      "simulation_length_identification_method": "Summed over segments",
+      "simulation_length_reasoning_summary": "245 ns = 10 ns (NVT oil) + 20 ns (NPT oil) + 5 ns (NVT biphasic) + 10 ns (NPT biphasic) + 200 ns (production).",
+      "atom_count": 74235,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          7,
+          7,
+          15
+        ],
+        "box_volume_nm3": 735,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count for the simulated system was reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No complete molecular formula/counts for all species in the final box (including number of water molecules) were provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "usable",
+            "reason": "Final simulation box side lengths along x/y/z were explicitly provided, enabling computation of box volume for the specified heuristic."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius (Rg) candidates were provided."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No amino-acid residue count was provided (system is small-molecule/oil/water/BS)."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB codes/residue information were provided for the simulated system."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "Text does not provide enough to infer an atom count reliably without using the box-volume heuristic."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 735.0,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 74235
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "tan",
+      "system_name": "Triolein + bile salts (BS) in oil-water box; TAN added (inhibitor)",
+      "system_role": "secondary",
+      "system_description": "Atomistic oil-water biphasic system with 100 triolein molecules and 40 BS molecules; TAN added, with restrained equilibration followed by 200 ns production.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "21.6"
+      ],
+      "force_field": [
+        "GAFF2",
+        "TIP3P"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello-Rahman",
+      "thermostat": "V-rescale",
+      "long_range_electrostatics": "Particle Mesh Ewald (PME)",
+      "independent_runs": null,
+      "protocol_method": [
+        "Generate topologies for small molecules using GAFF2",
+        "Insert 100 triolein molecules into a simulation box (initially 15 × 15 × 8 nm); add TAN to the experimental group; run steepest-descent energy minimization",
+        "Oil-phase equilibration: 10 ns NVT at 298.15 K, then 20 ns NPT at 0.1 MPa (box volume reduced by 50%)",
+        "Center oil phase; expand box along z from 7.0 × 7.0 × 3.7 nm to 7.0 × 7.0 × 15 nm",
+        "Add 40 BS molecules to aqueous phase; use TIP3P water; add counterions for charge neutrality; minimize energy",
+        "Biphasic equilibration: 5 ns NVT then 10 ns NPT with positional restraints on non-hydrogen atoms (restraint mentioned as 1000 kJ/mol nm2)",
+        "Release restraints and run production for 200 ns"
+      ],
+      "run_simulation_length_ns": 245,
+      "max_run_simulation_length_ns": 245,
+      "total_simulation_length_ns": 245,
+      "simulation_length_identification_method": "Summed over segments",
+      "simulation_length_reasoning_summary": "245 ns = 10 ns (NVT oil) + 20 ns (NPT oil) + 5 ns (NVT biphasic) + 10 ns (NPT biphasic) + 200 ns (production).",
+      "atom_count": 74235,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          7,
+          7,
+          15
+        ],
+        "box_volume_nm3": 735,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count for the simulated system was reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No complete molecular formula/counts for all species in the final box (including number of water molecules) were provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "usable",
+            "reason": "Final simulation box side lengths along x/y/z were explicitly provided, enabling computation of box volume for the specified heuristic."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius (Rg) candidates were provided."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No amino-acid residue count was provided (system is small-molecule/oil/water/BS)."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB codes/residue information were provided for the simulated system."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "Text does not provide enough to infer an atom count reliably without using the box-volume heuristic."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 735.0,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 74235
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "orlistat",
+      "system_name": "Triolein + bile salts (BS) in oil-water box; Orlistat added (control inhibitor)",
+      "system_role": "comparison",
+      "system_description": "Atomistic oil-water biphasic system with 100 triolein molecules and 40 BS molecules; Orlistat added, with restrained equilibration followed by 200 ns production.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "21.6"
+      ],
+      "force_field": [
+        "GAFF2",
+        "TIP3P"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello-Rahman",
+      "thermostat": "V-rescale",
+      "long_range_electrostatics": "Particle Mesh Ewald (PME)",
+      "independent_runs": null,
+      "protocol_method": [
+        "Generate topologies for small molecules using GAFF2",
+        "Insert 100 triolein molecules into a simulation box (initially 15 × 15 × 8 nm); add Orlistat to the experimental group; run steepest-descent energy minimization",
+        "Oil-phase equilibration: 10 ns NVT at 298.15 K, then 20 ns NPT at 0.1 MPa (box volume reduced by 50%)",
+        "Center oil phase; expand box along z from 7.0 × 7.0 × 3.7 nm to 7.0 × 7.0 × 15 nm",
+        "Add 40 BS molecules to aqueous phase; use TIP3P water; add counterions for charge neutrality; minimize energy",
+        "Biphasic equilibration: 5 ns NVT then 10 ns NPT with positional restraints on non-hydrogen atoms (restraint mentioned as 1000 kJ/mol nm2)",
+        "Release restraints and run production for 200 ns"
+      ],
+      "run_simulation_length_ns": 245,
+      "max_run_simulation_length_ns": 245,
+      "total_simulation_length_ns": 245,
+      "simulation_length_identification_method": "Summed over segments",
+      "simulation_length_reasoning_summary": "245 ns = 10 ns (NVT oil) + 20 ns (NPT oil) + 5 ns (NVT biphasic) + 10 ns (NPT biphasic) + 200 ns (production).",
+      "atom_count": 74235,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          7,
+          7,
+          15
+        ],
+        "box_volume_nm3": 735,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count for the simulated system was reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No complete molecular formula/counts for all species in the final box (including number of water molecules) were provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "usable",
+            "reason": "Final simulation box side lengths along x/y/z were explicitly provided, enabling computation of box volume for the specified heuristic."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius (Rg) candidates were provided."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No amino-acid residue count was provided (system is small-molecule/oil/water/BS)."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB codes/residue information were provided for the simulated system."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "Text does not provide enough to infer an atom count reliably without using the box-volume heuristic."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 735.0,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 74235
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "blank",
+      "system_name": "Triolein + bile salts (BS) in oil-water box; no inhibitor (control)",
+      "system_role": "control",
+      "system_description": "Atomistic oil-water biphasic system with 100 triolein molecules and 40 BS molecules; no inhibitor added, with restrained equilibration followed by 200 ns production.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "21.6"
+      ],
+      "force_field": [
+        "GAFF2",
+        "TIP3P"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello-Rahman",
+      "thermostat": "V-rescale",
+      "long_range_electrostatics": "Particle Mesh Ewald (PME)",
+      "independent_runs": null,
+      "protocol_method": [
+        "Generate topologies for small molecules using GAFF2",
+        "Insert 100 triolein molecules into a simulation box (initially 15 × 15 × 8 nm); no inhibitor added; run steepest-descent energy minimization",
+        "Oil-phase equilibration: 10 ns NVT at 298.15 K, then 20 ns NPT at 0.1 MPa (box volume reduced by 50%)",
+        "Center oil phase; expand box along z from 7.0 × 7.0 × 3.7 nm to 7.0 × 7.0 × 15 nm",
+        "Add 40 BS molecules to aqueous phase; use TIP3P water; add counterions for charge neutrality; minimize energy",
+        "Biphasic equilibration: 5 ns NVT then 10 ns NPT with positional restraints on non-hydrogen atoms (restraint mentioned as 1000 kJ/mol nm2)",
+        "Release restraints and run production for 200 ns"
+      ],
+      "run_simulation_length_ns": 245,
+      "max_run_simulation_length_ns": 245,
+      "total_simulation_length_ns": 245,
+      "simulation_length_identification_method": "Summed over segments",
+      "simulation_length_reasoning_summary": "245 ns = 10 ns (NVT oil) + 20 ns (NPT oil) + 5 ns (NVT biphasic) + 10 ns (NPT biphasic) + 200 ns (production).",
+      "atom_count": 74235,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          7,
+          7,
+          15
+        ],
+        "box_volume_nm3": 735,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count for the simulated system was reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No complete molecular formula/counts for all species in the final box (including number of water molecules) were provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "usable",
+            "reason": "Final simulation box side lengths along x/y/z were explicitly provided, enabling computation of box volume for the specified heuristic."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius (Rg) candidates were provided."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No amino-acid residue count was provided (system is small-molecule/oil/water/BS)."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB codes/residue information were provided for the simulated system."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "Text does not provide enough to infer an atom count reliably without using the box-volume heuristic."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 735.0,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 74235
+          }
+        ],
+        "failure_reason": null
+      }
+    }
+  ],
+  "evidence": {
+    "field_evidence": [
+      {
+        "field_path": "paper.title",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "Nobiletin and Tangeretin facilitate interfacial migration and inhibit lipid digestion through their binding interactions with bile salts"
+      },
+      {
+        "field_path": "paper.year",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "Food Chemistry 495 (2025) 146232"
+      },
+      {
+        "field_path": "paper.doi",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "https://doi.org/10.1016/j.foodchem.2025.146232"
+      },
+      {
+        "field_path": "screening.article_type",
+        "system_id": null,
+        "page": 1,
+        "section": "Abstract",
+        "snippet": "This study used fourier transform infrared spectroscopy, molecular dynamics simulation, rheological analysis, and FFA release kinetics measurement..."
+      },
+      {
+        "field_path": "screening.md_simulation_types",
+        "system_id": null,
+        "page": 3,
+        "section": "2.9 Dynamics simulation",
+        "snippet": "The system underwent energy minimization... A 10 ns NVT ensemble simulation... a 20 ns NPT ensemble simulation... Subsequently... a production simulation of 200 ns was performed."
+      },
+      {
+        "field_path": "systems[0].md_simulation_type",
+        "system_id": "nbt",
+        "page": 3,
+        "section": "2.9.2 Molecular dynamics simulations of the oil-water biphasic system",
+        "snippet": "TIP3P water model was employed throughout all simulations... LINCS algorithm was employed to constrain all bonds in the system."
+      },
+      {
+        "field_path": "systems[0].md_software",
+        "system_id": "nbt",
+        "page": 3,
+        "section": "2.9.2 Molecular dynamics simulations of the oil-water biphasic system",
+        "snippet": "insert-molecules tool in GROMACS 21.6"
+      },
+      {
+        "field_path": "systems[0].md_software_version",
+        "system_id": "nbt",
+        "page": 3,
+        "section": "2.9.2 Molecular dynamics simulations of the oil-water biphasic system",
+        "snippet": "insert-molecules tool in GROMACS 21.6"
+      },
+      {
+        "field_path": "systems[0].force_field",
+        "system_id": "nbt",
+        "page": 3,
+        "section": "2.9.2 Molecular dynamics simulations of the oil-water biphasic system",
+        "snippet": "topological parameters for small molecules were generated utilizing the GAFF2 force field... The TIP3P water model was employed throughout all simulations"
+      },
+      {
+        "field_path": "systems[0].time_step_fs",
+        "system_id": "nbt",
+        "page": 3,
+        "section": "2.9.2 Molecular dynamics simulations of the oil-water biphasic system",
+        "snippet": "Long-range electrostatic interactions were evaluated via the Particle Mesh Ewald method... with an integration time step of 2 fs."
+      },
+      {
+        "field_path": "systems[0].barostat",
+        "system_id": "nbt",
+        "page": 3,
+        "section": "2.9.2 Molecular dynamics simulations of the oil-water biphasic system",
+        "snippet": "Temperature and pressure were regulated throughout all systems using the V-rescale... and Parrinello-Rahman"
+      },
+      {
+        "field_path": "systems[0].thermostat",
+        "system_id": "nbt",
+        "page": 3,
+        "section": "2.9.2 Molecular dynamics simulations of the oil-water biphasic system",
+        "snippet": "Temperature and pressure were regulated throughout all systems using the V-rescale... and Parrinello-Rahman"
+      },
+      {
+        "field_path": "systems[0].long_range_electrostatics",
+        "system_id": "nbt",
+        "page": 3,
+        "section": "2.9.2 Molecular dynamics simulations of the oil-water biphasic system",
+        "snippet": "Long-range electrostatic interactions were evaluated via the Particle Mesh Ewald method"
+      },
+      {
+        "field_path": "systems[0].run_simulation_length_ns",
+        "system_id": "nbt",
+        "page": 3,
+        "section": "2.9.2 Molecular dynamics simulations of the oil-water biphasic system",
+        "snippet": "a 10 ns NVT... a 20 ns NPT... In the oil-water biphasic system... initially equilibrated for 5 ns in the NVT... followed by a 10 ns NPT equilibration... production simulation of 200 ns was performed."
+      },
+      {
+        "field_path": "systems[0].total_simulation_length_ns",
+        "system_id": "nbt",
+        "page": 3,
+        "section": "2.9.2 Molecular dynamics simulations of the oil-water biphasic system",
+        "snippet": "10 ns NVT... 20 ns NPT... 5 ns in the NVT... 10 ns NPT... production simulation of 200 ns"
+      },
+      {
+        "field_path": "systems[0].atom_inference_debug.box_side_lengths_nm",
+        "system_id": "nbt",
+        "page": 3,
+        "section": "2.9.2 Molecular dynamics simulations of the oil-water biphasic system",
+        "snippet": "box dimensions were then expanded along the z-axis from 7.0 × 7.0 × 3.7 nm to 7.0 × 7.0 × 15 nm."
+      },
+      {
+        "field_path": "systems[0].atom_inference_debug.box_volume_nm3",
+        "system_id": "nbt",
+        "page": 3,
+        "section": "2.9.2 Molecular dynamics simulations of the oil-water biphasic system",
+        "snippet": "expanded along the z-axis from 7.0 × 7.0 × 3.7 nm to 7.0 × 7.0 × 15 nm"
+      },
+      {
+        "field_path": "summary_metrics.total_simulation_length_ns",
+        "system_id": null,
+        "page": 3,
+        "section": "2.9.2 Molecular dynamics simulations of the oil-water biphasic system",
+        "snippet": "production simulation of 200 ns was performed... oil-phase equilibration: 10 ns NVT and 20 ns NPT... biphasic equilibration: 5 ns NVT and 10 ns NPT"
+      },
+      {
+        "field_path": "summary_metrics.typical_atoms_count",
+        "system_id": null,
+        "page": 3,
+        "section": "2.9.2 Molecular dynamics simulations of the oil-water biphasic system",
+        "snippet": "expanded... to 7.0 × 7.0 × 15 nm (box side lengths used for atom-count heuristic)"
+      },
+      {
+        "field_path": "summary_metrics.max_atoms_count",
+        "system_id": null,
+        "page": 3,
+        "section": "2.9.2 Molecular dynamics simulations of the oil-water biphasic system",
+        "snippet": "expanded... to 7.0 × 7.0 × 15 nm"
+      },
+      {
+        "field_path": "evidence.funding_award_ids",
+        "system_id": null,
+        "page": 10,
+        "section": "Acknowledgments",
+        "snippet": "financially sponsored by National Natural Science Foundation of China [32302001, 32272254], Shanghai Sailing Program [23YF1446500]"
+      }
+    ]
+  }
+}

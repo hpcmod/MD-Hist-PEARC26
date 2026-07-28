@@ -1,0 +1,2073 @@
+{
+  "result": {
+    "paper": {
+      "title": "Molecular Simulation of Multistate Peptide Dynamics: A Comparison Between Microsecond Timescale Sampling and Multiple Shorter Trajectories",
+      "year": 2008,
+      "doi": "10.1002/jcc.20935"
+    },
+    "screening": {
+      "article_type": [
+        "Original Research"
+      ],
+      "md_simulation_types": [
+        "United-Atom"
+      ],
+      "is_original_research": true,
+      "has_relevant_atomistic_md": true,
+      "eligible_for_full_extraction": true,
+      "extraction_status": "eligible_for_full_extraction",
+      "screening_reason": null
+    },
+    "summary_metrics": {
+      "md_focus": "Methods",
+      "simulation_or_experiment": "Simulation",
+      "area": "Biomolecules",
+      "us_federal_funding_agencies": [
+        "NSF",
+        "DoE"
+      ],
+      "funding_award_ids": [],
+      "hpc_center": [],
+      "access_teragrid_xsede_award_ids": [],
+      "access_teragrid_xsede_resources": [],
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "3.1.4"
+      ],
+      "force_field": [
+        "GROMOS96 43A1"
+      ],
+      "time_step_fs": [
+        5
+      ],
+      "trajectory_recording_frequency_ps": [
+        1,
+        100
+      ],
+      "production_ensemble": [
+        "NPT"
+      ],
+      "barostat": "Berendsen weak pressure coupling (sP = 4.0 ps)",
+      "thermostat": "Berendsen temperature coupling (sT = 0.1 ps)",
+      "long_range_electrostatics": "Particle Mesh Ewald (PME)",
+      "number_of_simulated_systems": 6,
+      "total_independent_runs": 3202,
+      "typical_number_of_repetitions": 800,
+      "max_number_of_repetitions": 800,
+      "typical_run_simulation_length_ns": 250,
+      "max_simulation_length_ns": 200000,
+      "total_simulation_length_ns": 803200,
+      "typical_atoms_count": 8484,
+      "max_atoms_count": 8484,
+      "atoms_identification_method": "From Volume",
+      "protocol_method": [
+        "Energy minimization (steepest descent, 5000 steps)",
+        "Solvent equilibration in SPC water (50 ps with peptide position restraints)",
+        "Equilibration (100 ps without restraints; Maxwellian velocities at 300 K)",
+        "Production under NPT with Berendsen thermostat/barostat and PME electrostatics; constraints: SETTLE (water) and LINCS (peptide)",
+        "FL production: 2 trajectories of 1.6 μs each, analysis snapshots every 1 ps",
+        "MS production: 4 sets of ~800 independent trajectories of ~250 ns each, analysis snapshots every 100 ps"
+      ],
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atoms_reasoning_summary": "Box volume is reported as ~84 nm^3 (from dodecahedral box dimensions). Using the defined approximation N_atoms = 101 * Volume_nm3 gives 101 * 84 = 8484 atoms.",
+      "simulation_length_identification_method": "From repetitions and per-run length",
+      "simulation_length_reasoning_summary": "FL run length is explicitly given as 1.6 μs per trajectory (1 run per system). MS run length is ~250 ns per trajectory with ~800 trajectories per MS set; totals use total = repetitions * per-run length, matching Table 1 total simulation times.",
+      "summary_derivation_note": "Eligible systems include 6 distinct starting-conformation setups (2 FL and 4 MS) using a united-atom force-field treatment (GROMOS96 43A1). Total simulation duration is the sum of per-system totals (FL: 1.6 μs + 1.6 μs; MS: 4 × 200 μs). Typical values are taken from the primary MS-ran system (800 trajectories of ~250 ns each)."
+    },
+    "systems": [
+      {
+        "system_id": "FL-ran",
+        "system_name": "FL-ran (elongated random coil starting structure)",
+        "system_role": "comparison",
+        "system_description": "RN24 peptide in explicit SPC solvent in a dodecahedral box; starting structure is elongated random coil; few-long microsecond trajectory (FL).",
+        "md_simulation_type": "United-Atom",
+        "is_relevant_atomistic_md": true,
+        "md_software": [
+          "GROMACS"
+        ],
+        "md_software_version": [
+          "3.1.4"
+        ],
+        "force_field": [
+          "GROMOS96 43A1"
+        ],
+        "time_step_fs": 5,
+        "trajectory_recording_frequency_ps": 1,
+        "production_ensemble": "NPT",
+        "barostat": "Berendsen weak pressure coupling (sP = 4.0 ps)",
+        "thermostat": "Berendsen temperature coupling (sT = 0.1 ps)",
+        "long_range_electrostatics": "Particle Mesh Ewald (PME)",
+        "independent_runs": 1,
+        "protocol_method": [
+          "Generate ideal α-helical and elongated random coil starting structures (Macromodel).",
+          "Protonate histidine at one nitrogen atom; add 1 Cl− for electroneutrality.",
+          "Place peptide in dodecahedral solvent box with SPC water; use GROMACS v3.1.4 with GROMOS96 43A1.",
+          "Constrain bond lengths (SETTLE for water; LINCS for peptide).",
+          "Electrostatics: PME; real-space cutoff 0.9 nm; Lennard-Jones twin-range cutoff 0.9–1.4 nm.",
+          "Temperature coupling at 300 K (Berendsen, sT = 0.1 ps) and pressure at 1 bar (weak coupling, sP = 4.0 ps).",
+          "Energy minimize (steepest descent, 5000 steps).",
+          "Equilibrate solvent (50 ps with peptide restraints), then 100 ps without restraints; initialize velocities from Maxwell distribution.",
+          "Production: 1.6 μs FL-ran trajectory; save peptide structures every 1 ps."
+        ],
+        "run_simulation_length_ns": 1600,
+        "max_run_simulation_length_ns": 1600,
+        "total_simulation_length_ns": 1600,
+        "simulation_length_identification_method": "Direct",
+        "simulation_length_reasoning_summary": "FL trajectories are stated to be run for 1.6 μs each; this system has 1 simulation.",
+        "atom_count": 8484,
+        "atoms_identification_method": "From Volume",
+        "atoms_reasoning_summary": "Use reported dodecahedral box dimensions (average ~4.9, 4.9, 3.5 nm) giving volume ~84 nm^3 and the defined approximation N_atoms = 101 * Volume_nm3.",
+        "can_atoms_be_inferred": true,
+        "can_simulation_length_be_inferred": true,
+        "atom_inference_debug": {
+          "direct_atom_count": null,
+          "box_side_lengths_nm": [
+            4.9,
+            4.9,
+            3.5
+          ],
+          "box_volume_nm3": 84,
+          "rg_candidates_nm": [
+            0.672
+          ],
+          "residue_count_from_text": 13,
+          "residue_count_from_figures": null,
+          "pdb_code_candidates": [],
+          "residue_count_from_pdb": null,
+          "chemical_formula_components": [],
+          "method_attempts": [
+            {
+              "method": "Direct",
+              "status": "missing_inputs",
+              "reason": "No explicit total atom count for the simulated system is reported."
+            },
+            {
+              "method": "From Chemical Formula",
+              "status": "missing_inputs",
+              "reason": "Molecular formula/atom counts for the RN24 peptide are not provided explicitly."
+            },
+            {
+              "method": "From Volume",
+              "status": "usable",
+              "reason": "Box volume is reported as ~84 nm^3."
+            },
+            {
+              "method": "Gyration Radius - From Volume",
+              "status": "usable",
+              "reason": "An average Rg is reported for this simulation set."
+            },
+            {
+              "method": "Globular Model - From Volume",
+              "status": "usable",
+              "reason": "RN24 is stated to contain 13 residues, enabling the globular-model estimate."
+            },
+            {
+              "method": "From PDB-Bank - Globular Model - From Volume",
+              "status": "missing_inputs",
+              "reason": "No PDB code is provided."
+            },
+            {
+              "method": "Inferenced from text",
+              "status": "rejected",
+              "reason": "No direct atom-count estimate derived from the text is explicitly given."
+            }
+          ],
+          "chosen_method": "From Volume",
+          "chosen_inputs": {
+            "direct_atom_count": null,
+            "box_volume_nm3": 84,
+            "rg_nm": null,
+            "residues": null,
+            "chemical_formula_components_used": []
+          },
+          "candidate_atom_estimates": [
+            {
+              "method": "From Volume",
+              "estimate": 8484
+            },
+            {
+              "method": "Gyration Radius - From Volume",
+              "estimate": 13746
+            },
+            {
+              "method": "Globular Model - From Volume",
+              "estimate": 12820
+            }
+          ],
+          "failure_reason": null
+        }
+      },
+      {
+        "system_id": "FL-hel",
+        "system_name": "FL-hel (α-helical starting structure)",
+        "system_role": "comparison",
+        "system_description": "RN24 peptide in explicit SPC solvent in a dodecahedral box; starting structure is α-helical; few-long microsecond trajectory (FL).",
+        "md_simulation_type": "United-Atom",
+        "is_relevant_atomistic_md": true,
+        "md_software": [
+          "GROMACS"
+        ],
+        "md_software_version": [
+          "3.1.4"
+        ],
+        "force_field": [
+          "GROMOS96 43A1"
+        ],
+        "time_step_fs": 5,
+        "trajectory_recording_frequency_ps": 1,
+        "production_ensemble": "NPT",
+        "barostat": "Berendsen weak pressure coupling (sP = 4.0 ps)",
+        "thermostat": "Berendsen temperature coupling (sT = 0.1 ps)",
+        "long_range_electrostatics": "Particle Mesh Ewald (PME)",
+        "independent_runs": 1,
+        "protocol_method": [
+          "Protonate histidine at one nitrogen atom; add 1 Cl− for electroneutrality.",
+          "Place peptide in dodecahedral solvent box with SPC water; use GROMACS v3.1.4 with GROMOS96 43A1.",
+          "Constraints: SETTLE (water) and LINCS (peptide); PME electrostatics; 0.9 nm real-space cutoff; Lennard-Jones 0.9–1.4 nm.",
+          "Temperature coupling at 300 K (Berendsen, sT = 0.1 ps) and pressure at 1 bar (weak coupling, sP = 4.0 ps).",
+          "Energy minimize (steepest descent, 5000 steps), then equilibrate solvent (50 ps restrained) and 100 ps without restraints.",
+          "Production: 1.6 μs FL-hel trajectory; save peptide structures every 1 ps."
+        ],
+        "run_simulation_length_ns": 1600,
+        "max_run_simulation_length_ns": 1600,
+        "total_simulation_length_ns": 1600,
+        "simulation_length_identification_method": "Direct",
+        "simulation_length_reasoning_summary": "FL trajectories are stated to be run for 1.6 μs each; this system has 1 simulation.",
+        "atom_count": 8484,
+        "atoms_identification_method": "From Volume",
+        "atoms_reasoning_summary": "Use reported dodecahedral box dimensions (average ~4.9, 4.9, 3.5 nm) giving volume ~84 nm^3 and the defined approximation N_atoms = 101 * Volume_nm3.",
+        "can_atoms_be_inferred": true,
+        "can_simulation_length_be_inferred": true,
+        "atom_inference_debug": {
+          "direct_atom_count": null,
+          "box_side_lengths_nm": [
+            4.9,
+            4.9,
+            3.5
+          ],
+          "box_volume_nm3": 84,
+          "rg_candidates_nm": [
+            0.67
+          ],
+          "residue_count_from_text": 13,
+          "residue_count_from_figures": null,
+          "pdb_code_candidates": [],
+          "residue_count_from_pdb": null,
+          "chemical_formula_components": [],
+          "method_attempts": [
+            {
+              "method": "Direct",
+              "status": "missing_inputs",
+              "reason": "No explicit total atom count for the simulated system is reported."
+            },
+            {
+              "method": "From Chemical Formula",
+              "status": "missing_inputs",
+              "reason": "Molecular formula/atom counts for the RN24 peptide are not provided explicitly."
+            },
+            {
+              "method": "From Volume",
+              "status": "usable",
+              "reason": "Box volume is reported as ~84 nm^3."
+            },
+            {
+              "method": "Gyration Radius - From Volume",
+              "status": "usable",
+              "reason": "An average Rg is reported for this simulation set."
+            },
+            {
+              "method": "Globular Model - From Volume",
+              "status": "usable",
+              "reason": "RN24 is stated to contain 13 residues, enabling the globular-model estimate."
+            },
+            {
+              "method": "From PDB-Bank - Globular Model - From Volume",
+              "status": "missing_inputs",
+              "reason": "No PDB code is provided."
+            },
+            {
+              "method": "Inferenced from text",
+              "status": "rejected",
+              "reason": "No direct atom-count estimate derived from the text is explicitly given."
+            }
+          ],
+          "chosen_method": "From Volume",
+          "chosen_inputs": {
+            "direct_atom_count": null,
+            "box_volume_nm3": 84,
+            "rg_nm": null,
+            "residues": null,
+            "chemical_formula_components_used": []
+          },
+          "candidate_atom_estimates": [
+            {
+              "method": "From Volume",
+              "estimate": 8484
+            },
+            {
+              "method": "Gyration Radius - From Volume",
+              "estimate": 13716
+            },
+            {
+              "method": "Globular Model - From Volume",
+              "estimate": 12820
+            }
+          ],
+          "failure_reason": null
+        }
+      },
+      {
+        "system_id": "MS-ran",
+        "system_name": "MS-ran (random coil starting structure)",
+        "system_role": "primary",
+        "system_description": "RN24 peptide in explicit SPC solvent; multiple short independent trajectories starting from elongated random coil structure (MS sampling).",
+        "md_simulation_type": "United-Atom",
+        "is_relevant_atomistic_md": true,
+        "md_software": [
+          "GROMACS"
+        ],
+        "md_software_version": [
+          "3.1.4"
+        ],
+        "force_field": [
+          "GROMOS96 43A1"
+        ],
+        "time_step_fs": 5,
+        "trajectory_recording_frequency_ps": 100,
+        "production_ensemble": "NPT",
+        "barostat": "Berendsen weak pressure coupling (sP = 4.0 ps)",
+        "thermostat": "Berendsen temperature coupling (sT = 0.1 ps)",
+        "long_range_electrostatics": "Particle Mesh Ewald (PME)",
+        "independent_runs": 800,
+        "protocol_method": [
+          "MS trajectories are generated on the Folding@Home distributed computing network.",
+          "Starting structures for MS sampling include the random coil and α-helical structures from FL; additional structures (b-hairpin, parallel b-sheet) are sampled during FL.",
+          "Use identical force field and simulation parameters as FL (GROMOS96 43A1 in explicit SPC water with PME).",
+          "Production: each independent MS trajectory is ~250 ns; save peptide structures every 100 ps."
+        ],
+        "run_simulation_length_ns": 250,
+        "max_run_simulation_length_ns": 250,
+        "total_simulation_length_ns": 200000,
+        "simulation_length_identification_method": "From repetitions and per-run length",
+        "simulation_length_reasoning_summary": "MS-ran uses ~800 independent trajectories of ~250 ns each; total simulation time is therefore ~800 * 250 ns = 200,000 ns (reported as ~200 μs in Table 1).",
+        "atom_count": 8484,
+        "atoms_identification_method": "From Volume",
+        "atoms_reasoning_summary": "Use reported dodecahedral box dimensions (average ~4.9, 4.9, 3.5 nm) giving volume ~84 nm^3 and the defined approximation N_atoms = 101 * Volume_nm3.",
+        "can_atoms_be_inferred": true,
+        "can_simulation_length_be_inferred": true,
+        "atom_inference_debug": {
+          "direct_atom_count": null,
+          "box_side_lengths_nm": [
+            4.9,
+            4.9,
+            3.5
+          ],
+          "box_volume_nm3": 84,
+          "rg_candidates_nm": [
+            0.659
+          ],
+          "residue_count_from_text": 13,
+          "residue_count_from_figures": null,
+          "pdb_code_candidates": [],
+          "residue_count_from_pdb": null,
+          "chemical_formula_components": [],
+          "method_attempts": [
+            {
+              "method": "Direct",
+              "status": "missing_inputs",
+              "reason": "No explicit total atom count for the simulated system is reported."
+            },
+            {
+              "method": "From Chemical Formula",
+              "status": "missing_inputs",
+              "reason": "Molecular formula/atom counts for the RN24 peptide are not provided explicitly."
+            },
+            {
+              "method": "From Volume",
+              "status": "usable",
+              "reason": "Box volume is reported as ~84 nm^3."
+            },
+            {
+              "method": "Gyration Radius - From Volume",
+              "status": "usable",
+              "reason": "An average Rg is reported for this simulation set."
+            },
+            {
+              "method": "Globular Model - From Volume",
+              "status": "usable",
+              "reason": "RN24 is stated to contain 13 residues, enabling the globular-model estimate."
+            },
+            {
+              "method": "From PDB-Bank - Globular Model - From Volume",
+              "status": "missing_inputs",
+              "reason": "No PDB code is provided."
+            },
+            {
+              "method": "Inferenced from text",
+              "status": "rejected",
+              "reason": "No direct atom-count estimate derived from the text is explicitly given."
+            }
+          ],
+          "chosen_method": "From Volume",
+          "chosen_inputs": {
+            "direct_atom_count": null,
+            "box_volume_nm3": 84,
+            "rg_nm": null,
+            "residues": null,
+            "chemical_formula_components_used": []
+          },
+          "candidate_atom_estimates": [
+            {
+              "method": "From Volume",
+              "estimate": 8484
+            },
+            {
+              "method": "Gyration Radius - From Volume",
+              "estimate": 13534
+            },
+            {
+              "method": "Globular Model - From Volume",
+              "estimate": 12820
+            }
+          ],
+          "failure_reason": null
+        }
+      },
+      {
+        "system_id": "MS-hel",
+        "system_name": "MS-hel (α-helical starting structure)",
+        "system_role": "secondary",
+        "system_description": "RN24 peptide in explicit SPC solvent; multiple short independent trajectories starting from α-helical structure (MS sampling).",
+        "md_simulation_type": "United-Atom",
+        "is_relevant_atomistic_md": true,
+        "md_software": [
+          "GROMACS"
+        ],
+        "md_software_version": [
+          "3.1.4"
+        ],
+        "force_field": [
+          "GROMOS96 43A1"
+        ],
+        "time_step_fs": 5,
+        "trajectory_recording_frequency_ps": 100,
+        "production_ensemble": "NPT",
+        "barostat": "Berendsen weak pressure coupling (sP = 4.0 ps)",
+        "thermostat": "Berendsen temperature coupling (sT = 0.1 ps)",
+        "long_range_electrostatics": "Particle Mesh Ewald (PME)",
+        "independent_runs": 800,
+        "protocol_method": [
+          "Use identical force field and simulation parameters as FL (GROMOS96 43A1; explicit SPC water; PME electrostatics).",
+          "Starting structure is α-helical (from FL sampling).",
+          "Run ~800 independent MS trajectories of ~250 ns each; save structures every 100 ps."
+        ],
+        "run_simulation_length_ns": 250,
+        "max_run_simulation_length_ns": 250,
+        "total_simulation_length_ns": 200000,
+        "simulation_length_identification_method": "From repetitions and per-run length",
+        "simulation_length_reasoning_summary": "MS-hel uses ~800 independent trajectories of ~250 ns each; total simulation time is ~200,000 ns (reported as ~200 μs in Table 1).",
+        "atom_count": 8484,
+        "atoms_identification_method": "From Volume",
+        "atoms_reasoning_summary": "Use reported dodecahedral box dimensions (average ~4.9, 4.9, 3.5 nm) giving volume ~84 nm^3 and the defined approximation N_atoms = 101 * Volume_nm3.",
+        "can_atoms_be_inferred": true,
+        "can_simulation_length_be_inferred": true,
+        "atom_inference_debug": {
+          "direct_atom_count": null,
+          "box_side_lengths_nm": [
+            4.9,
+            4.9,
+            3.5
+          ],
+          "box_volume_nm3": 84,
+          "rg_candidates_nm": [
+            0.666
+          ],
+          "residue_count_from_text": 13,
+          "residue_count_from_figures": null,
+          "pdb_code_candidates": [],
+          "residue_count_from_pdb": null,
+          "chemical_formula_components": [],
+          "method_attempts": [
+            {
+              "method": "Direct",
+              "status": "missing_inputs",
+              "reason": "No explicit total atom count for the simulated system is reported."
+            },
+            {
+              "method": "From Chemical Formula",
+              "status": "missing_inputs",
+              "reason": "Molecular formula/atom counts for the RN24 peptide are not provided explicitly."
+            },
+            {
+              "method": "From Volume",
+              "status": "usable",
+              "reason": "Box volume is reported as ~84 nm^3."
+            },
+            {
+              "method": "Gyration Radius - From Volume",
+              "status": "usable",
+              "reason": "An average Rg is reported for this simulation set."
+            },
+            {
+              "method": "Globular Model - From Volume",
+              "status": "usable",
+              "reason": "RN24 is stated to contain 13 residues, enabling the globular-model estimate."
+            },
+            {
+              "method": "From PDB-Bank - Globular Model - From Volume",
+              "status": "missing_inputs",
+              "reason": "No PDB code is provided."
+            },
+            {
+              "method": "Inferenced from text",
+              "status": "rejected",
+              "reason": "No direct atom-count estimate derived from the text is explicitly given."
+            }
+          ],
+          "chosen_method": "From Volume",
+          "chosen_inputs": {
+            "direct_atom_count": null,
+            "box_volume_nm3": 84,
+            "rg_nm": null,
+            "residues": null,
+            "chemical_formula_components_used": []
+          },
+          "candidate_atom_estimates": [
+            {
+              "method": "From Volume",
+              "estimate": 8484
+            },
+            {
+              "method": "Gyration Radius - From Volume",
+              "estimate": 13656
+            },
+            {
+              "method": "Globular Model - From Volume",
+              "estimate": 12820
+            }
+          ],
+          "failure_reason": null
+        }
+      },
+      {
+        "system_id": "MS-hp",
+        "system_name": "MS-hp (b-hairpin starting structure)",
+        "system_role": "secondary",
+        "system_description": "RN24 peptide in explicit SPC solvent; multiple short independent trajectories starting from a β-hairpin structure sampled during FL (MS sampling).",
+        "md_simulation_type": "United-Atom",
+        "is_relevant_atomistic_md": true,
+        "md_software": [
+          "GROMACS"
+        ],
+        "md_software_version": [
+          "3.1.4"
+        ],
+        "force_field": [
+          "GROMOS96 43A1"
+        ],
+        "time_step_fs": 5,
+        "trajectory_recording_frequency_ps": 100,
+        "production_ensemble": "NPT",
+        "barostat": "Berendsen weak pressure coupling (sP = 4.0 ps)",
+        "thermostat": "Berendsen temperature coupling (sT = 0.1 ps)",
+        "long_range_electrostatics": "Particle Mesh Ewald (PME)",
+        "independent_runs": 800,
+        "protocol_method": [
+          "Starting structure for this MS set is a β-hairpin sampled during FL simulations.",
+          "Use the same force field and simulation parameters as in FL (GROMOS96 43A1; PME; Berendsen coupling; constraints).",
+          "Run ~800 independent trajectories of ~250 ns each; save structures every 100 ps."
+        ],
+        "run_simulation_length_ns": 250,
+        "max_run_simulation_length_ns": 250,
+        "total_simulation_length_ns": 200000,
+        "simulation_length_identification_method": "From repetitions and per-run length",
+        "simulation_length_reasoning_summary": "MS-hp uses ~800 independent trajectories of ~250 ns each; total simulation time is ~200,000 ns (reported as ~200 μs in Table 1).",
+        "atom_count": 8484,
+        "atoms_identification_method": "From Volume",
+        "atoms_reasoning_summary": "Use reported dodecahedral box dimensions (average ~4.9, 4.9, 3.5 nm) giving volume ~84 nm^3 and the defined approximation N_atoms = 101 * Volume_nm3.",
+        "can_atoms_be_inferred": true,
+        "can_simulation_length_be_inferred": true,
+        "atom_inference_debug": {
+          "direct_atom_count": null,
+          "box_side_lengths_nm": [
+            4.9,
+            4.9,
+            3.5
+          ],
+          "box_volume_nm3": 84,
+          "rg_candidates_nm": [
+            0.664
+          ],
+          "residue_count_from_text": 13,
+          "residue_count_from_figures": null,
+          "pdb_code_candidates": [],
+          "residue_count_from_pdb": null,
+          "chemical_formula_components": [],
+          "method_attempts": [
+            {
+              "method": "Direct",
+              "status": "missing_inputs",
+              "reason": "No explicit total atom count for the simulated system is reported."
+            },
+            {
+              "method": "From Chemical Formula",
+              "status": "missing_inputs",
+              "reason": "Molecular formula/atom counts for the RN24 peptide are not provided explicitly."
+            },
+            {
+              "method": "From Volume",
+              "status": "usable",
+              "reason": "Box volume is reported as ~84 nm^3."
+            },
+            {
+              "method": "Gyration Radius - From Volume",
+              "status": "usable",
+              "reason": "An average Rg is reported for this simulation set."
+            },
+            {
+              "method": "Globular Model - From Volume",
+              "status": "usable",
+              "reason": "RN24 is stated to contain 13 residues, enabling the globular-model estimate."
+            },
+            {
+              "method": "From PDB-Bank - Globular Model - From Volume",
+              "status": "missing_inputs",
+              "reason": "No PDB code is provided."
+            },
+            {
+              "method": "Inferenced from text",
+              "status": "rejected",
+              "reason": "No direct atom-count estimate derived from the text is explicitly given."
+            }
+          ],
+          "chosen_method": "From Volume",
+          "chosen_inputs": {
+            "direct_atom_count": null,
+            "box_volume_nm3": 84,
+            "rg_nm": null,
+            "residues": null,
+            "chemical_formula_components_used": []
+          },
+          "candidate_atom_estimates": [
+            {
+              "method": "From Volume",
+              "estimate": 8484
+            },
+            {
+              "method": "Gyration Radius - From Volume",
+              "estimate": 13626
+            },
+            {
+              "method": "Globular Model - From Volume",
+              "estimate": 12820
+            }
+          ],
+          "failure_reason": null
+        }
+      },
+      {
+        "system_id": "MS-sh",
+        "system_name": "MS-sh (parallel β-sheet starting structure)",
+        "system_role": "secondary",
+        "system_description": "RN24 peptide in explicit SPC solvent; multiple short independent trajectories starting from a parallel β-sheet structure sampled during FL (MS sampling).",
+        "md_simulation_type": "United-Atom",
+        "is_relevant_atomistic_md": true,
+        "md_software": [
+          "GROMACS"
+        ],
+        "md_software_version": [
+          "3.1.4"
+        ],
+        "force_field": [
+          "GROMOS96 43A1"
+        ],
+        "time_step_fs": 5,
+        "trajectory_recording_frequency_ps": 100,
+        "production_ensemble": "NPT",
+        "barostat": "Berendsen weak pressure coupling (sP = 4.0 ps)",
+        "thermostat": "Berendsen temperature coupling (sT = 0.1 ps)",
+        "long_range_electrostatics": "Particle Mesh Ewald (PME)",
+        "independent_runs": 800,
+        "protocol_method": [
+          "Starting structure for this MS set is a parallel β-sheet sampled during FL simulations.",
+          "Use identical force field and simulation parameters as in FL (GROMOS96 43A1; explicit SPC water; PME; Berendsen coupling).",
+          "Run ~800 independent trajectories of ~250 ns each; save structures every 100 ps."
+        ],
+        "run_simulation_length_ns": 250,
+        "max_run_simulation_length_ns": 250,
+        "total_simulation_length_ns": 200000,
+        "simulation_length_identification_method": "From repetitions and per-run length",
+        "simulation_length_reasoning_summary": "MS-sh uses ~800 independent trajectories of ~250 ns each; total simulation time is ~200,000 ns (reported as ~200 μs in Table 1).",
+        "atom_count": 8484,
+        "atoms_identification_method": "From Volume",
+        "atoms_reasoning_summary": "Use reported dodecahedral box dimensions (average ~4.9, 4.9, 3.5 nm) giving volume ~84 nm^3 and the defined approximation N_atoms = 101 * Volume_nm3.",
+        "can_atoms_be_inferred": true,
+        "can_simulation_length_be_inferred": true,
+        "atom_inference_debug": {
+          "direct_atom_count": null,
+          "box_side_lengths_nm": [
+            4.9,
+            4.9,
+            3.5
+          ],
+          "box_volume_nm3": 84,
+          "rg_candidates_nm": [
+            0.652
+          ],
+          "residue_count_from_text": 13,
+          "residue_count_from_figures": null,
+          "pdb_code_candidates": [],
+          "residue_count_from_pdb": null,
+          "chemical_formula_components": [],
+          "method_attempts": [
+            {
+              "method": "Direct",
+              "status": "missing_inputs",
+              "reason": "No explicit total atom count for the simulated system is reported."
+            },
+            {
+              "method": "From Chemical Formula",
+              "status": "missing_inputs",
+              "reason": "Molecular formula/atom counts for the RN24 peptide are not provided explicitly."
+            },
+            {
+              "method": "From Volume",
+              "status": "usable",
+              "reason": "Box volume is reported as ~84 nm^3."
+            },
+            {
+              "method": "Gyration Radius - From Volume",
+              "status": "usable",
+              "reason": "An average Rg is reported for this simulation set."
+            },
+            {
+              "method": "Globular Model - From Volume",
+              "status": "usable",
+              "reason": "RN24 is stated to contain 13 residues, enabling the globular-model estimate."
+            },
+            {
+              "method": "From PDB-Bank - Globular Model - From Volume",
+              "status": "missing_inputs",
+              "reason": "No PDB code is provided."
+            },
+            {
+              "method": "Inferenced from text",
+              "status": "rejected",
+              "reason": "No direct atom-count estimate derived from the text is explicitly given."
+            }
+          ],
+          "chosen_method": "From Volume",
+          "chosen_inputs": {
+            "direct_atom_count": null,
+            "box_volume_nm3": 84,
+            "rg_nm": null,
+            "residues": null,
+            "chemical_formula_components_used": []
+          },
+          "candidate_atom_estimates": [
+            {
+              "method": "From Volume",
+              "estimate": 8484
+            },
+            {
+              "method": "Gyration Radius - From Volume",
+              "estimate": 13408
+            },
+            {
+              "method": "Globular Model - From Volume",
+              "estimate": 12820
+            }
+          ],
+          "failure_reason": null
+        }
+      }
+    ],
+    "evidence": {
+      "field_evidence": [
+        {
+          "field_path": "paper.title",
+          "system_id": null,
+          "page": 1,
+          "section": null,
+          "snippet": "Molecular Simulation of Multistate Peptide Dynamics: A Comparison Between Microsecond Timescale Sampling and Multiple Shorter Trajectories"
+        },
+        {
+          "field_path": "paper.year",
+          "system_id": null,
+          "page": 1,
+          "section": null,
+          "snippet": "Published online 28 February 2008 ... J Comput Chem ... 2008"
+        },
+        {
+          "field_path": "paper.doi",
+          "system_id": null,
+          "page": 1,
+          "section": null,
+          "snippet": "DOI 10.1002/jcc.20935"
+        },
+        {
+          "field_path": "screening.article_type",
+          "system_id": null,
+          "page": 1,
+          "section": null,
+          "snippet": "Methods ... Results ... Conclusions"
+        },
+        {
+          "field_path": "screening.md_simulation_types",
+          "system_id": null,
+          "page": 3,
+          "section": "Analysis",
+          "snippet": "aliphatic hydrogen atoms in the GROMOS96 43A1 force field are treated using a united-atom model"
+        },
+        {
+          "field_path": "summary_metrics.total_simulation_length_ns",
+          "system_id": null,
+          "page": 3,
+          "section": "Table 1",
+          "snippet": "Total simulation time (ls) ... FL (total) 3.2 ... MS (total) 800"
+        },
+        {
+          "field_path": "summary_metrics.typical_atoms_count",
+          "system_id": null,
+          "page": 2,
+          "section": "FL Sampling",
+          "snippet": "XX, YY, and ZZ components ... about 4.9, 4.9, and 3.5 nm, yielding a volume of ~84 nm3"
+        },
+        {
+          "field_path": "summary_metrics.max_atoms_count",
+          "system_id": null,
+          "page": 2,
+          "section": "FL Sampling",
+          "snippet": "yielding a volume of ~84 nm3"
+        },
+        {
+          "field_path": "systems[0].md_software_version",
+          "system_id": "FL-ran",
+          "page": 2,
+          "section": "FL Sampling",
+          "snippet": "All simulations were carried out in version 3.1.4 of the GROMACS package"
+        },
+        {
+          "field_path": "systems[0].force_field",
+          "system_id": "FL-ran",
+          "page": 2,
+          "section": "FL Sampling",
+          "snippet": "using the GROMOS96 43A1 force field"
+        },
+        {
+          "field_path": "systems[0].time_step_fs",
+          "system_id": "FL-ran",
+          "page": 2,
+          "section": "FL Sampling",
+          "snippet": "integration time step of 5 fs"
+        },
+        {
+          "field_path": "systems[0].trajectory_recording_frequency_ps",
+          "system_id": "FL-ran",
+          "page": 2,
+          "section": "FL Sampling",
+          "snippet": "Peptide structures were saved for analysis every 1 ps."
+        },
+        {
+          "field_path": "systems[0].independent_runs",
+          "system_id": "FL-ran",
+          "page": 3,
+          "section": "Table 1",
+          "snippet": "Number of simulations 1 (FL-ran)"
+        },
+        {
+          "field_path": "systems[0].run_simulation_length_ns",
+          "system_id": "FL-ran",
+          "page": 3,
+          "section": "Table 1",
+          "snippet": "Total simulation time (ls) 1.6 (FL-ran)"
+        },
+        {
+          "field_path": "systems[0].rg_candidates_nm",
+          "system_id": "FL-ran",
+          "page": 3,
+          "section": "Table 1",
+          "snippet": "\\Rg [ (nm) 0.672"
+        },
+        {
+          "field_path": "systems[0].atom_inference_debug.residue_count_from_text",
+          "system_id": "FL-ran",
+          "page": 2,
+          "section": "Introduction",
+          "snippet": "RN24 ... constituted by the 13 amino-terminal residues ... sequence Ac-AETAAAKFLRAHA-NH2"
+        },
+        {
+          "field_path": "systems[0].atom_inference_debug.box_side_lengths_nm",
+          "system_id": "FL-ran",
+          "page": 2,
+          "section": "FL Sampling",
+          "snippet": "XX, YY, and ZZ components ... about 4.9, 4.9, and 3.5 nm"
+        },
+        {
+          "field_path": "systems[0].atom_inference_debug.box_volume_nm3",
+          "system_id": "FL-ran",
+          "page": 2,
+          "section": "FL Sampling",
+          "snippet": "yielding a volume of ~84 nm3"
+        },
+        {
+          "field_path": "systems[0].atom_count",
+          "system_id": "FL-ran",
+          "page": 2,
+          "section": "FL Sampling",
+          "snippet": "volume of ~84 nm3"
+        },
+        {
+          "field_path": "systems[1].run_simulation_length_ns",
+          "system_id": "FL-hel",
+          "page": 3,
+          "section": "Table 1",
+          "snippet": "Total simulation time (ls) 1.6 (FL-hel)"
+        },
+        {
+          "field_path": "systems[2].independent_runs",
+          "system_id": "MS-ran",
+          "page": 3,
+          "section": "Table 1",
+          "snippet": "Number of simulations ~800 (MS-ran)"
+        },
+        {
+          "field_path": "systems[2].trajectory_recording_frequency_ps",
+          "system_id": "MS-ran",
+          "page": 3,
+          "section": "MS Sampling",
+          "snippet": "structures saved every 100 ps."
+        },
+        {
+          "field_path": "systems[2].run_simulation_length_ns",
+          "system_id": "MS-ran",
+          "page": 3,
+          "section": "MS Sampling",
+          "snippet": "consisted of ~800 trajectories of ~250 ns each"
+        },
+        {
+          "field_path": "systems[2].rg_candidates_nm",
+          "system_id": "MS-ran",
+          "page": 3,
+          "section": "Table 1",
+          "snippet": "\\Rg [ (nm) 0.659"
+        },
+        {
+          "field_path": "systems[2].atom_inference_debug.rg_candidates_nm",
+          "system_id": "MS-ran",
+          "page": 3,
+          "section": "Table 1",
+          "snippet": "\\Rg [ (nm) 0.659"
+        },
+        {
+          "field_path": "systems[2].atom_inference_debug.box_volume_nm3",
+          "system_id": "MS-ran",
+          "page": 2,
+          "section": "FL Sampling",
+          "snippet": "yielding a volume of ~84 nm3"
+        },
+        {
+          "field_path": "systems[3].run_simulation_length_ns",
+          "system_id": "MS-hel",
+          "page": 3,
+          "section": "MS Sampling",
+          "snippet": "trajectories of ~250 ns each"
+        },
+        {
+          "field_path": "systems[4].run_simulation_length_ns",
+          "system_id": "MS-hp",
+          "page": 3,
+          "section": "MS Sampling",
+          "snippet": "trajectories of ~250 ns each"
+        },
+        {
+          "field_path": "systems[5].run_simulation_length_ns",
+          "system_id": "MS-sh",
+          "page": 3,
+          "section": "MS Sampling",
+          "snippet": "trajectories of ~250 ns each"
+        },
+        {
+          "field_path": "systems[2].production_ensemble",
+          "system_id": "MS-ran",
+          "page": 2,
+          "section": "FL Sampling",
+          "snippet": "pressure was kept at 1 bar using weak pressure coupling"
+        },
+        {
+          "field_path": "systems[2].long_range_electrostatics",
+          "system_id": "MS-ran",
+          "page": 2,
+          "section": "FL Sampling",
+          "snippet": "electrostatic forces utilized the Particle Mesh Ewald (PME) method"
+        },
+        {
+          "field_path": "systems[2].md_simulation_type",
+          "system_id": "MS-ran",
+          "page": 3,
+          "section": "Analysis",
+          "snippet": "aliphatic hydrogen atoms ... treated using a united-atom model"
+        }
+      ]
+    }
+  },
+  "metrics": {
+    "input_tokens": 27908,
+    "cached_input_tokens": 3840,
+    "output_tokens": 23696,
+    "reasoning_tokens": 14011,
+    "total_tokens": 51604,
+    "response_id": "resp_0a2dc60e7ae90fa30169c0466c2498819795f24b07eaf69dec",
+    "status": "completed",
+    "model": "gpt-5.4-nano-2026-03-17",
+    "wall_seconds": 115.45484960684553
+  },
+  "uploaded_file_id": "file-Hs6M9PzXUapRoJ6Db8TDkj",
+  "raw_response": {
+    "id": "resp_0a2dc60e7ae90fa30169c0466c2498819795f24b07eaf69dec",
+    "created_at": 1774208621.0,
+    "error": null,
+    "incomplete_details": null,
+    "instructions": null,
+    "metadata": {},
+    "model": "gpt-5.4-nano-2026-03-17",
+    "object": "response",
+    "output": [
+      {
+        "id": "rs_0a2dc60e7ae90fa30169c0466dbdb4819798b9fbf07249222e",
+        "summary": [],
+        "type": "reasoning",
+        "content": null,
+        "encrypted_content": null,
+        "status": null
+      },
+      {
+        "id": "msg_0a2dc60e7ae90fa30169c046b0118481978387ba1c76d1acd4",
+        "content": [
+          {
+            "annotations": [],
+            "text": "{\n  \"paper\": {\n    \"title\": \"Molecular Simulation of Multistate Peptide Dynamics: A Comparison Between Microsecond Timescale Sampling and Multiple Shorter Trajectories\",\n    \"year\": 2008,\n    \"doi\": \"10.1002/jcc.20935\"\n  },\n  \"screening\": {\n    \"article_type\": [\n      \"Original Research\"\n    ],\n    \"md_simulation_types\": [\n      \"United-Atom\"\n    ],\n    \"is_original_research\": true,\n    \"has_relevant_atomistic_md\": true,\n    \"eligible_for_full_extraction\": true,\n    \"extraction_status\": \"eligible_for_full_extraction\",\n    \"screening_reason\": null\n  },\n  \"summary_metrics\": {\n    \"md_focus\": \"Methods\",\n    \"simulation_or_experiment\": \"Simulation\",\n    \"area\": \"Biomolecules\",\n    \"us_federal_funding_agencies\": [\n      \"NSF\",\n      \"DoE\"\n    ],\n    \"funding_award_ids\": [],\n    \"hpc_center\": [],\n    \"access_teragrid_xsede_award_ids\": [],\n    \"access_teragrid_xsede_resources\": [],\n    \"md_software\": [\n      \"GROMACS\"\n    ],\n    \"md_software_version\": [\n      \"3.1.4\"\n    ],\n    \"force_field\": [\n      \"GROMOS96 43A1\"\n    ],\n    \"time_step_fs\": [\n      5\n    ],\n    \"trajectory_recording_frequency_ps\": [\n      1,\n      100\n    ],\n    \"production_ensemble\": [\n      \"NPT\"\n    ],\n    \"barostat\": \"Berendsen weak pressure coupling (sP = 4.0 ps)\",\n    \"thermostat\": \"Berendsen temperature coupling (sT = 0.1 ps)\",\n    \"long_range_electrostatics\": \"Particle Mesh Ewald (PME)\",\n    \"number_of_simulated_systems\": 6,\n    \"total_independent_runs\": 3202,\n    \"typical_number_of_repetitions\": 800,\n    \"max_number_of_repetitions\": 800,\n    \"typical_run_simulation_length_ns\": 250,\n    \"max_simulation_length_ns\": 200000,\n    \"total_simulation_length_ns\": 803200,\n    \"typical_atoms_count\": 8484,\n    \"max_atoms_count\": 8484,\n    \"atoms_identification_method\": \"From Volume\",\n    \"protocol_method\": [\n      \"Energy minimization (steepest descent, 5000 steps)\",\n      \"Solvent equilibration in SPC water (50 ps with peptide position restraints)\",\n      \"Equilibration (100 ps without restraints; Maxwellian velocities at 300 K)\",\n      \"Production under NPT with Berendsen thermostat/barostat and PME electrostatics; constraints: SETTLE (water) and LINCS (peptide)\",\n      \"FL production: 2 trajectories of 1.6 μs each, analysis snapshots every 1 ps\",\n      \"MS production: 4 sets of ~800 independent trajectories of ~250 ns each, analysis snapshots every 100 ps\"\n    ],\n    \"can_atoms_be_inferred\": true,\n    \"can_simulation_length_be_inferred\": true,\n    \"atoms_reasoning_summary\": \"Box volume is reported as ~84 nm^3 (from dodecahedral box dimensions). Using the defined approximation N_atoms = 101 * Volume_nm3 gives 101 * 84 = 8484 atoms.\",\n    \"simulation_length_identification_method\": \"From repetitions and per-run length\",\n    \"simulation_length_reasoning_summary\": \"FL run length is explicitly given as 1.6 μs per trajectory (1 run per system). MS run length is ~250 ns per trajectory with ~800 trajectories per MS set; totals use total = repetitions * per-run length, matching Table 1 total simulation times.\",\n    \"summary_derivation_note\": \"Eligible systems include 6 distinct starting-conformation setups (2 FL and 4 MS) using a united-atom force-field treatment (GROMOS96 43A1). Total simulation duration is the sum of per-system totals (FL: 1.6 μs + 1.6 μs; MS: 4 × 200 μs). Typical values are taken from the primary MS-ran system (800 trajectories of ~250 ns each).\"\n  },\n  \"systems\": [\n    {\n      \"system_id\": \"FL-ran\",\n      \"system_name\": \"FL-ran (elongated random coil starting structure)\",\n      \"system_role\": \"comparison\",\n      \"system_description\": \"RN24 peptide in explicit SPC solvent in a dodecahedral box; starting structure is elongated random coil; few-long microsecond trajectory (FL).\",\n      \"md_simulation_type\": \"United-Atom\",\n      \"is_relevant_atomistic_md\": true,\n      \"md_software\": [\n        \"GROMACS\"\n      ],\n      \"md_software_version\": [\n        \"3.1.4\"\n      ],\n      \"force_field\": [\n        \"GROMOS96 43A1\"\n      ],\n      \"time_step_fs\": 5,\n      \"trajectory_recording_frequency_ps\": 1,\n      \"production_ensemble\": \"NPT\",\n      \"barostat\": \"Berendsen weak pressure coupling (sP = 4.0 ps)\",\n      \"thermostat\": \"Berendsen temperature coupling (sT = 0.1 ps)\",\n      \"long_range_electrostatics\": \"Particle Mesh Ewald (PME)\",\n      \"independent_runs\": 1,\n      \"protocol_method\": [\n        \"Generate ideal α-helical and elongated random coil starting structures (Macromodel).\",\n        \"Protonate histidine at one nitrogen atom; add 1 Cl− for electroneutrality.\",\n        \"Place peptide in dodecahedral solvent box with SPC water; use GROMACS v3.1.4 with GROMOS96 43A1.\",\n        \"Constrain bond lengths (SETTLE for water; LINCS for peptide).\",\n        \"Electrostatics: PME; real-space cutoff 0.9 nm; Lennard-Jones twin-range cutoff 0.9–1.4 nm.\",\n        \"Temperature coupling at 300 K (Berendsen, sT = 0.1 ps) and pressure at 1 bar (weak coupling, sP = 4.0 ps).\",\n        \"Energy minimize (steepest descent, 5000 steps).\",\n        \"Equilibrate solvent (50 ps with peptide restraints), then 100 ps without restraints; initialize velocities from Maxwell distribution.\",\n        \"Production: 1.6 μs FL-ran trajectory; save peptide structures every 1 ps.\"\n      ],\n      \"run_simulation_length_ns\": 1600,\n      \"max_run_simulation_length_ns\": 1600,\n      \"total_simulation_length_ns\": 1600,\n      \"simulation_length_identification_method\": \"Direct\",\n      \"simulation_length_reasoning_summary\": \"FL trajectories are stated to be run for 1.6 μs each; this system has 1 simulation.\",\n      \"atom_count\": 8484,\n      \"atoms_identification_method\": \"From Volume\",\n      \"atoms_reasoning_summary\": \"Use reported dodecahedral box dimensions (average ~4.9, 4.9, 3.5 nm) giving volume ~84 nm^3 and the defined approximation N_atoms = 101 * Volume_nm3.\",\n      \"can_atoms_be_inferred\": true,\n      \"can_simulation_length_be_inferred\": true,\n      \"atom_inference_debug\": {\n        \"direct_atom_count\": null,\n        \"box_side_lengths_nm\": [\n          4.9,\n          4.9,\n          3.5\n        ],\n        \"box_volume_nm3\": 84,\n        \"rg_candidates_nm\": [\n          0.672\n        ],\n        \"residue_count_from_text\": 13,\n        \"residue_count_from_figures\": null,\n        \"pdb_code_candidates\": [],\n        \"residue_count_from_pdb\": null,\n        \"chemical_formula_components\": [],\n        \"method_attempts\": [\n          {\n            \"method\": \"Direct\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No explicit total atom count for the simulated system is reported.\"\n          },\n          {\n            \"method\": \"From Chemical Formula\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"Molecular formula/atom counts for the RN24 peptide are not provided explicitly.\"\n          },\n          {\n            \"method\": \"From Volume\",\n            \"status\": \"usable\",\n            \"reason\": \"Box volume is reported as ~84 nm^3.\"\n          },\n          {\n            \"method\": \"Gyration Radius - From Volume\",\n            \"status\": \"usable\",\n            \"reason\": \"An average Rg is reported for this simulation set.\"\n          },\n          {\n            \"method\": \"Globular Model - From Volume\",\n            \"status\": \"usable\",\n            \"reason\": \"RN24 is stated to contain 13 residues, enabling the globular-model estimate.\"\n          },\n          {\n            \"method\": \"From PDB-Bank - Globular Model - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No PDB code is provided.\"\n          },\n          {\n            \"method\": \"Inferenced from text\",\n            \"status\": \"rejected\",\n            \"reason\": \"No direct atom-count estimate derived from the text is explicitly given.\"\n          }\n        ],\n        \"chosen_method\": \"From Volume\",\n        \"chosen_inputs\": {\n          \"direct_atom_count\": null,\n          \"box_volume_nm3\": 84,\n          \"rg_nm\": null,\n          \"residues\": null,\n          \"chemical_formula_components_used\": []\n        },\n        \"candidate_atom_estimates\": [\n          {\n            \"method\": \"From Volume\",\n            \"estimate\": 8484\n          },\n          {\n            \"method\": \"Gyration Radius - From Volume\",\n            \"estimate\": 13746\n          },\n          {\n            \"method\": \"Globular Model - From Volume\",\n            \"estimate\": 12820\n          }\n        ],\n        \"failure_reason\": null\n      }\n    },\n    {\n      \"system_id\": \"FL-hel\",\n      \"system_name\": \"FL-hel (α-helical starting structure)\",\n      \"system_role\": \"comparison\",\n      \"system_description\": \"RN24 peptide in explicit SPC solvent in a dodecahedral box; starting structure is α-helical; few-long microsecond trajectory (FL).\",\n      \"md_simulation_type\": \"United-Atom\",\n      \"is_relevant_atomistic_md\": true,\n      \"md_software\": [\n        \"GROMACS\"\n      ],\n      \"md_software_version\": [\n        \"3.1.4\"\n      ],\n      \"force_field\": [\n        \"GROMOS96 43A1\"\n      ],\n      \"time_step_fs\": 5,\n      \"trajectory_recording_frequency_ps\": 1,\n      \"production_ensemble\": \"NPT\",\n      \"barostat\": \"Berendsen weak pressure coupling (sP = 4.0 ps)\",\n      \"thermostat\": \"Berendsen temperature coupling (sT = 0.1 ps)\",\n      \"long_range_electrostatics\": \"Particle Mesh Ewald (PME)\",\n      \"independent_runs\": 1,\n      \"protocol_method\": [\n        \"Protonate histidine at one nitrogen atom; add 1 Cl− for electroneutrality.\",\n        \"Place peptide in dodecahedral solvent box with SPC water; use GROMACS v3.1.4 with GROMOS96 43A1.\",\n        \"Constraints: SETTLE (water) and LINCS (peptide); PME electrostatics; 0.9 nm real-space cutoff; Lennard-Jones 0.9–1.4 nm.\",\n        \"Temperature coupling at 300 K (Berendsen, sT = 0.1 ps) and pressure at 1 bar (weak coupling, sP = 4.0 ps).\",\n        \"Energy minimize (steepest descent, 5000 steps), then equilibrate solvent (50 ps restrained) and 100 ps without restraints.\",\n        \"Production: 1.6 μs FL-hel trajectory; save peptide structures every 1 ps.\"\n      ],\n      \"run_simulation_length_ns\": 1600,\n      \"max_run_simulation_length_ns\": 1600,\n      \"total_simulation_length_ns\": 1600,\n      \"simulation_length_identification_method\": \"Direct\",\n      \"simulation_length_reasoning_summary\": \"FL trajectories are stated to be run for 1.6 μs each; this system has 1 simulation.\",\n      \"atom_count\": 8484,\n      \"atoms_identification_method\": \"From Volume\",\n      \"atoms_reasoning_summary\": \"Use reported dodecahedral box dimensions (average ~4.9, 4.9, 3.5 nm) giving volume ~84 nm^3 and the defined approximation N_atoms = 101 * Volume_nm3.\",\n      \"can_atoms_be_inferred\": true,\n      \"can_simulation_length_be_inferred\": true,\n      \"atom_inference_debug\": {\n        \"direct_atom_count\": null,\n        \"box_side_lengths_nm\": [\n          4.9,\n          4.9,\n          3.5\n        ],\n        \"box_volume_nm3\": 84,\n        \"rg_candidates_nm\": [\n          0.67\n        ],\n        \"residue_count_from_text\": 13,\n        \"residue_count_from_figures\": null,\n        \"pdb_code_candidates\": [],\n        \"residue_count_from_pdb\": null,\n        \"chemical_formula_components\": [],\n        \"method_attempts\": [\n          {\n            \"method\": \"Direct\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No explicit total atom count for the simulated system is reported.\"\n          },\n          {\n            \"method\": \"From Chemical Formula\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"Molecular formula/atom counts for the RN24 peptide are not provided explicitly.\"\n          },\n          {\n            \"method\": \"From Volume\",\n            \"status\": \"usable\",\n            \"reason\": \"Box volume is reported as ~84 nm^3.\"\n          },\n          {\n            \"method\": \"Gyration Radius - From Volume\",\n            \"status\": \"usable\",\n            \"reason\": \"An average Rg is reported for this simulation set.\"\n          },\n          {\n            \"method\": \"Globular Model - From Volume\",\n            \"status\": \"usable\",\n            \"reason\": \"RN24 is stated to contain 13 residues, enabling the globular-model estimate.\"\n          },\n          {\n            \"method\": \"From PDB-Bank - Globular Model - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No PDB code is provided.\"\n          },\n          {\n            \"method\": \"Inferenced from text\",\n            \"status\": \"rejected\",\n            \"reason\": \"No direct atom-count estimate derived from the text is explicitly given.\"\n          }\n        ],\n        \"chosen_method\": \"From Volume\",\n        \"chosen_inputs\": {\n          \"direct_atom_count\": null,\n          \"box_volume_nm3\": 84,\n          \"rg_nm\": null,\n          \"residues\": null,\n          \"chemical_formula_components_used\": []\n        },\n        \"candidate_atom_estimates\": [\n          {\n            \"method\": \"From Volume\",\n            \"estimate\": 8484\n          },\n          {\n            \"method\": \"Gyration Radius - From Volume\",\n            \"estimate\": 13716\n          },\n          {\n            \"method\": \"Globular Model - From Volume\",\n            \"estimate\": 12820\n          }\n        ],\n        \"failure_reason\": null\n      }\n    },\n    {\n      \"system_id\": \"MS-ran\",\n      \"system_name\": \"MS-ran (random coil starting structure)\",\n      \"system_role\": \"primary\",\n      \"system_description\": \"RN24 peptide in explicit SPC solvent; multiple short independent trajectories starting from elongated random coil structure (MS sampling).\",\n      \"md_simulation_type\": \"United-Atom\",\n      \"is_relevant_atomistic_md\": true,\n      \"md_software\": [\n        \"GROMACS\"\n      ],\n      \"md_software_version\": [\n        \"3.1.4\"\n      ],\n      \"force_field\": [\n        \"GROMOS96 43A1\"\n      ],\n      \"time_step_fs\": 5,\n      \"trajectory_recording_frequency_ps\": 100,\n      \"production_ensemble\": \"NPT\",\n      \"barostat\": \"Berendsen weak pressure coupling (sP = 4.0 ps)\",\n      \"thermostat\": \"Berendsen temperature coupling (sT = 0.1 ps)\",\n      \"long_range_electrostatics\": \"Particle Mesh Ewald (PME)\",\n      \"independent_runs\": 800,\n      \"protocol_method\": [\n        \"MS trajectories are generated on the Folding@Home distributed computing network.\",\n        \"Starting structures for MS sampling include the random coil and α-helical structures from FL; additional structures (b-hairpin, parallel b-sheet) are sampled during FL.\",\n        \"Use identical force field and simulation parameters as FL (GROMOS96 43A1 in explicit SPC water with PME).\",\n        \"Production: each independent MS trajectory is ~250 ns; save peptide structures every 100 ps.\"\n      ],\n      \"run_simulation_length_ns\": 250,\n      \"max_run_simulation_length_ns\": 250,\n      \"total_simulation_length_ns\": 200000,\n      \"simulation_length_identification_method\": \"From repetitions and per-run length\",\n      \"simulation_length_reasoning_summary\": \"MS-ran uses ~800 independent trajectories of ~250 ns each; total simulation time is therefore ~800 * 250 ns = 200,000 ns (reported as ~200 μs in Table 1).\",\n      \"atom_count\": 8484,\n      \"atoms_identification_method\": \"From Volume\",\n      \"atoms_reasoning_summary\": \"Use reported dodecahedral box dimensions (average ~4.9, 4.9, 3.5 nm) giving volume ~84 nm^3 and the defined approximation N_atoms = 101 * Volume_nm3.\",\n      \"can_atoms_be_inferred\": true,\n      \"can_simulation_length_be_inferred\": true,\n      \"atom_inference_debug\": {\n        \"direct_atom_count\": null,\n        \"box_side_lengths_nm\": [\n          4.9,\n          4.9,\n          3.5\n        ],\n        \"box_volume_nm3\": 84,\n        \"rg_candidates_nm\": [\n          0.659\n        ],\n        \"residue_count_from_text\": 13,\n        \"residue_count_from_figures\": null,\n        \"pdb_code_candidates\": [],\n        \"residue_count_from_pdb\": null,\n        \"chemical_formula_components\": [],\n        \"method_attempts\": [\n          {\n            \"method\": \"Direct\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No explicit total atom count for the simulated system is reported.\"\n          },\n          {\n            \"method\": \"From Chemical Formula\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"Molecular formula/atom counts for the RN24 peptide are not provided explicitly.\"\n          },\n          {\n            \"method\": \"From Volume\",\n            \"status\": \"usable\",\n            \"reason\": \"Box volume is reported as ~84 nm^3.\"\n          },\n          {\n            \"method\": \"Gyration Radius - From Volume\",\n            \"status\": \"usable\",\n            \"reason\": \"An average Rg is reported for this simulation set.\"\n          },\n          {\n            \"method\": \"Globular Model - From Volume\",\n            \"status\": \"usable\",\n            \"reason\": \"RN24 is stated to contain 13 residues, enabling the globular-model estimate.\"\n          },\n          {\n            \"method\": \"From PDB-Bank - Globular Model - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No PDB code is provided.\"\n          },\n          {\n            \"method\": \"Inferenced from text\",\n            \"status\": \"rejected\",\n            \"reason\": \"No direct atom-count estimate derived from the text is explicitly given.\"\n          }\n        ],\n        \"chosen_method\": \"From Volume\",\n        \"chosen_inputs\": {\n          \"direct_atom_count\": null,\n          \"box_volume_nm3\": 84,\n          \"rg_nm\": null,\n          \"residues\": null,\n          \"chemical_formula_components_used\": []\n        },\n        \"candidate_atom_estimates\": [\n          {\n            \"method\": \"From Volume\",\n            \"estimate\": 8484\n          },\n          {\n            \"method\": \"Gyration Radius - From Volume\",\n            \"estimate\": 13534\n          },\n          {\n            \"method\": \"Globular Model - From Volume\",\n            \"estimate\": 12820\n          }\n        ],\n        \"failure_reason\": null\n      }\n    },\n    {\n      \"system_id\": \"MS-hel\",\n      \"system_name\": \"MS-hel (α-helical starting structure)\",\n      \"system_role\": \"secondary\",\n      \"system_description\": \"RN24 peptide in explicit SPC solvent; multiple short independent trajectories starting from α-helical structure (MS sampling).\",\n      \"md_simulation_type\": \"United-Atom\",\n      \"is_relevant_atomistic_md\": true,\n      \"md_software\": [\n        \"GROMACS\"\n      ],\n      \"md_software_version\": [\n        \"3.1.4\"\n      ],\n      \"force_field\": [\n        \"GROMOS96 43A1\"\n      ],\n      \"time_step_fs\": 5,\n      \"trajectory_recording_frequency_ps\": 100,\n      \"production_ensemble\": \"NPT\",\n      \"barostat\": \"Berendsen weak pressure coupling (sP = 4.0 ps)\",\n      \"thermostat\": \"Berendsen temperature coupling (sT = 0.1 ps)\",\n      \"long_range_electrostatics\": \"Particle Mesh Ewald (PME)\",\n      \"independent_runs\": 800,\n      \"protocol_method\": [\n        \"Use identical force field and simulation parameters as FL (GROMOS96 43A1; explicit SPC water; PME electrostatics).\",\n        \"Starting structure is α-helical (from FL sampling).\",\n        \"Run ~800 independent MS trajectories of ~250 ns each; save structures every 100 ps.\"\n      ],\n      \"run_simulation_length_ns\": 250,\n      \"max_run_simulation_length_ns\": 250,\n      \"total_simulation_length_ns\": 200000,\n      \"simulation_length_identification_method\": \"From repetitions and per-run length\",\n      \"simulation_length_reasoning_summary\": \"MS-hel uses ~800 independent trajectories of ~250 ns each; total simulation time is ~200,000 ns (reported as ~200 μs in Table 1).\",\n      \"atom_count\": 8484,\n      \"atoms_identification_method\": \"From Volume\",\n      \"atoms_reasoning_summary\": \"Use reported dodecahedral box dimensions (average ~4.9, 4.9, 3.5 nm) giving volume ~84 nm^3 and the defined approximation N_atoms = 101 * Volume_nm3.\",\n      \"can_atoms_be_inferred\": true,\n      \"can_simulation_length_be_inferred\": true,\n      \"atom_inference_debug\": {\n        \"direct_atom_count\": null,\n        \"box_side_lengths_nm\": [\n          4.9,\n          4.9,\n          3.5\n        ],\n        \"box_volume_nm3\": 84,\n        \"rg_candidates_nm\": [\n          0.666\n        ],\n        \"residue_count_from_text\": 13,\n        \"residue_count_from_figures\": null,\n        \"pdb_code_candidates\": [],\n        \"residue_count_from_pdb\": null,\n        \"chemical_formula_components\": [],\n        \"method_attempts\": [\n          {\n            \"method\": \"Direct\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No explicit total atom count for the simulated system is reported.\"\n          },\n          {\n            \"method\": \"From Chemical Formula\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"Molecular formula/atom counts for the RN24 peptide are not provided explicitly.\"\n          },\n          {\n            \"method\": \"From Volume\",\n            \"status\": \"usable\",\n            \"reason\": \"Box volume is reported as ~84 nm^3.\"\n          },\n          {\n            \"method\": \"Gyration Radius - From Volume\",\n            \"status\": \"usable\",\n            \"reason\": \"An average Rg is reported for this simulation set.\"\n          },\n          {\n            \"method\": \"Globular Model - From Volume\",\n            \"status\": \"usable\",\n            \"reason\": \"RN24 is stated to contain 13 residues, enabling the globular-model estimate.\"\n          },\n          {\n            \"method\": \"From PDB-Bank - Globular Model - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No PDB code is provided.\"\n          },\n          {\n            \"method\": \"Inferenced from text\",\n            \"status\": \"rejected\",\n            \"reason\": \"No direct atom-count estimate derived from the text is explicitly given.\"\n          }\n        ],\n        \"chosen_method\": \"From Volume\",\n        \"chosen_inputs\": {\n          \"direct_atom_count\": null,\n          \"box_volume_nm3\": 84,\n          \"rg_nm\": null,\n          \"residues\": null,\n          \"chemical_formula_components_used\": []\n        },\n        \"candidate_atom_estimates\": [\n          {\n            \"method\": \"From Volume\",\n            \"estimate\": 8484\n          },\n          {\n            \"method\": \"Gyration Radius - From Volume\",\n            \"estimate\": 13656\n          },\n          {\n            \"method\": \"Globular Model - From Volume\",\n            \"estimate\": 12820\n          }\n        ],\n        \"failure_reason\": null\n      }\n    },\n    {\n      \"system_id\": \"MS-hp\",\n      \"system_name\": \"MS-hp (b-hairpin starting structure)\",\n      \"system_role\": \"secondary\",\n      \"system_description\": \"RN24 peptide in explicit SPC solvent; multiple short independent trajectories starting from a β-hairpin structure sampled during FL (MS sampling).\",\n      \"md_simulation_type\": \"United-Atom\",\n      \"is_relevant_atomistic_md\": true,\n      \"md_software\": [\n        \"GROMACS\"\n      ],\n      \"md_software_version\": [\n        \"3.1.4\"\n      ],\n      \"force_field\": [\n        \"GROMOS96 43A1\"\n      ],\n      \"time_step_fs\": 5,\n      \"trajectory_recording_frequency_ps\": 100,\n      \"production_ensemble\": \"NPT\",\n      \"barostat\": \"Berendsen weak pressure coupling (sP = 4.0 ps)\",\n      \"thermostat\": \"Berendsen temperature coupling (sT = 0.1 ps)\",\n      \"long_range_electrostatics\": \"Particle Mesh Ewald (PME)\",\n      \"independent_runs\": 800,\n      \"protocol_method\": [\n        \"Starting structure for this MS set is a β-hairpin sampled during FL simulations.\",\n        \"Use the same force field and simulation parameters as in FL (GROMOS96 43A1; PME; Berendsen coupling; constraints).\",\n        \"Run ~800 independent trajectories of ~250 ns each; save structures every 100 ps.\"\n      ],\n      \"run_simulation_length_ns\": 250,\n      \"max_run_simulation_length_ns\": 250,\n      \"total_simulation_length_ns\": 200000,\n      \"simulation_length_identification_method\": \"From repetitions and per-run length\",\n      \"simulation_length_reasoning_summary\": \"MS-hp uses ~800 independent trajectories of ~250 ns each; total simulation time is ~200,000 ns (reported as ~200 μs in Table 1).\",\n      \"atom_count\": 8484,\n      \"atoms_identification_method\": \"From Volume\",\n      \"atoms_reasoning_summary\": \"Use reported dodecahedral box dimensions (average ~4.9, 4.9, 3.5 nm) giving volume ~84 nm^3 and the defined approximation N_atoms = 101 * Volume_nm3.\",\n      \"can_atoms_be_inferred\": true,\n      \"can_simulation_length_be_inferred\": true,\n      \"atom_inference_debug\": {\n        \"direct_atom_count\": null,\n        \"box_side_lengths_nm\": [\n          4.9,\n          4.9,\n          3.5\n        ],\n        \"box_volume_nm3\": 84,\n        \"rg_candidates_nm\": [\n          0.664\n        ],\n        \"residue_count_from_text\": 13,\n        \"residue_count_from_figures\": null,\n        \"pdb_code_candidates\": [],\n        \"residue_count_from_pdb\": null,\n        \"chemical_formula_components\": [],\n        \"method_attempts\": [\n          {\n            \"method\": \"Direct\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No explicit total atom count for the simulated system is reported.\"\n          },\n          {\n            \"method\": \"From Chemical Formula\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"Molecular formula/atom counts for the RN24 peptide are not provided explicitly.\"\n          },\n          {\n            \"method\": \"From Volume\",\n            \"status\": \"usable\",\n            \"reason\": \"Box volume is reported as ~84 nm^3.\"\n          },\n          {\n            \"method\": \"Gyration Radius - From Volume\",\n            \"status\": \"usable\",\n            \"reason\": \"An average Rg is reported for this simulation set.\"\n          },\n          {\n            \"method\": \"Globular Model - From Volume\",\n            \"status\": \"usable\",\n            \"reason\": \"RN24 is stated to contain 13 residues, enabling the globular-model estimate.\"\n          },\n          {\n            \"method\": \"From PDB-Bank - Globular Model - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No PDB code is provided.\"\n          },\n          {\n            \"method\": \"Inferenced from text\",\n            \"status\": \"rejected\",\n            \"reason\": \"No direct atom-count estimate derived from the text is explicitly given.\"\n          }\n        ],\n        \"chosen_method\": \"From Volume\",\n        \"chosen_inputs\": {\n          \"direct_atom_count\": null,\n          \"box_volume_nm3\": 84,\n          \"rg_nm\": null,\n          \"residues\": null,\n          \"chemical_formula_components_used\": []\n        },\n        \"candidate_atom_estimates\": [\n          {\n            \"method\": \"From Volume\",\n            \"estimate\": 8484\n          },\n          {\n            \"method\": \"Gyration Radius - From Volume\",\n            \"estimate\": 13626\n          },\n          {\n            \"method\": \"Globular Model - From Volume\",\n            \"estimate\": 12820\n          }\n        ],\n        \"failure_reason\": null\n      }\n    },\n    {\n      \"system_id\": \"MS-sh\",\n      \"system_name\": \"MS-sh (parallel β-sheet starting structure)\",\n      \"system_role\": \"secondary\",\n      \"system_description\": \"RN24 peptide in explicit SPC solvent; multiple short independent trajectories starting from a parallel β-sheet structure sampled during FL (MS sampling).\",\n      \"md_simulation_type\": \"United-Atom\",\n      \"is_relevant_atomistic_md\": true,\n      \"md_software\": [\n        \"GROMACS\"\n      ],\n      \"md_software_version\": [\n        \"3.1.4\"\n      ],\n      \"force_field\": [\n        \"GROMOS96 43A1\"\n      ],\n      \"time_step_fs\": 5,\n      \"trajectory_recording_frequency_ps\": 100,\n      \"production_ensemble\": \"NPT\",\n      \"barostat\": \"Berendsen weak pressure coupling (sP = 4.0 ps)\",\n      \"thermostat\": \"Berendsen temperature coupling (sT = 0.1 ps)\",\n      \"long_range_electrostatics\": \"Particle Mesh Ewald (PME)\",\n      \"independent_runs\": 800,\n      \"protocol_method\": [\n        \"Starting structure for this MS set is a parallel β-sheet sampled during FL simulations.\",\n        \"Use identical force field and simulation parameters as in FL (GROMOS96 43A1; explicit SPC water; PME; Berendsen coupling).\",\n        \"Run ~800 independent trajectories of ~250 ns each; save structures every 100 ps.\"\n      ],\n      \"run_simulation_length_ns\": 250,\n      \"max_run_simulation_length_ns\": 250,\n      \"total_simulation_length_ns\": 200000,\n      \"simulation_length_identification_method\": \"From repetitions and per-run length\",\n      \"simulation_length_reasoning_summary\": \"MS-sh uses ~800 independent trajectories of ~250 ns each; total simulation time is ~200,000 ns (reported as ~200 μs in Table 1).\",\n      \"atom_count\": 8484,\n      \"atoms_identification_method\": \"From Volume\",\n      \"atoms_reasoning_summary\": \"Use reported dodecahedral box dimensions (average ~4.9, 4.9, 3.5 nm) giving volume ~84 nm^3 and the defined approximation N_atoms = 101 * Volume_nm3.\",\n      \"can_atoms_be_inferred\": true,\n      \"can_simulation_length_be_inferred\": true,\n      \"atom_inference_debug\": {\n        \"direct_atom_count\": null,\n        \"box_side_lengths_nm\": [\n          4.9,\n          4.9,\n          3.5\n        ],\n        \"box_volume_nm3\": 84,\n        \"rg_candidates_nm\": [\n          0.652\n        ],\n        \"residue_count_from_text\": 13,\n        \"residue_count_from_figures\": null,\n        \"pdb_code_candidates\": [],\n        \"residue_count_from_pdb\": null,\n        \"chemical_formula_components\": [],\n        \"method_attempts\": [\n          {\n            \"method\": \"Direct\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No explicit total atom count for the simulated system is reported.\"\n          },\n          {\n            \"method\": \"From Chemical Formula\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"Molecular formula/atom counts for the RN24 peptide are not provided explicitly.\"\n          },\n          {\n            \"method\": \"From Volume\",\n            \"status\": \"usable\",\n            \"reason\": \"Box volume is reported as ~84 nm^3.\"\n          },\n          {\n            \"method\": \"Gyration Radius - From Volume\",\n            \"status\": \"usable\",\n            \"reason\": \"An average Rg is reported for this simulation set.\"\n          },\n          {\n            \"method\": \"Globular Model - From Volume\",\n            \"status\": \"usable\",\n            \"reason\": \"RN24 is stated to contain 13 residues, enabling the globular-model estimate.\"\n          },\n          {\n            \"method\": \"From PDB-Bank - Globular Model - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No PDB code is provided.\"\n          },\n          {\n            \"method\": \"Inferenced from text\",\n            \"status\": \"rejected\",\n            \"reason\": \"No direct atom-count estimate derived from the text is explicitly given.\"\n          }\n        ],\n        \"chosen_method\": \"From Volume\",\n        \"chosen_inputs\": {\n          \"direct_atom_count\": null,\n          \"box_volume_nm3\": 84,\n          \"rg_nm\": null,\n          \"residues\": null,\n          \"chemical_formula_components_used\": []\n        },\n        \"candidate_atom_estimates\": [\n          {\n            \"method\": \"From Volume\",\n            \"estimate\": 8484\n          },\n          {\n            \"method\": \"Gyration Radius - From Volume\",\n            \"estimate\": 13408\n          },\n          {\n            \"method\": \"Globular Model - From Volume\",\n            \"estimate\": 12820\n          }\n        ],\n        \"failure_reason\": null\n      }\n    }\n  ],\n  \"evidence\": {\n    \"field_evidence\": [\n      {\n        \"field_path\": \"paper.title\",\n        \"system_id\": null,\n        \"page\": 1,\n        \"section\": null,\n        \"snippet\": \"Molecular Simulation of Multistate Peptide Dynamics: A Comparison Between Microsecond Timescale Sampling and Multiple Shorter Trajectories\"\n      },\n      {\n        \"field_path\": \"paper.year\",\n        \"system_id\": null,\n        \"page\": 1,\n        \"section\": null,\n        \"snippet\": \"Published online 28 February 2008 ... J Comput Chem ... 2008\"\n      },\n      {\n        \"field_path\": \"paper.doi\",\n        \"system_id\": null,\n        \"page\": 1,\n        \"section\": null,\n        \"snippet\": \"DOI 10.1002/jcc.20935\"\n      },\n      {\n        \"field_path\": \"screening.article_type\",\n        \"system_id\": null,\n        \"page\": 1,\n        \"section\": null,\n        \"snippet\": \"Methods ... Results ... Conclusions\"\n      },\n      {\n        \"field_path\": \"screening.md_simulation_types\",\n        \"system_id\": null,\n        \"page\": 3,\n        \"section\": \"Analysis\",\n        \"snippet\": \"aliphatic hydrogen atoms in the GROMOS96 43A1 force field are treated using a united-atom model\"\n      },\n      {\n        \"field_path\": \"summary_metrics.total_simulation_length_ns\",\n        \"system_id\": null,\n        \"page\": 3,\n        \"section\": \"Table 1\",\n        \"snippet\": \"Total simulation time (ls) ... FL (total) 3.2 ... MS (total) 800\"\n      },\n      {\n        \"field_path\": \"summary_metrics.typical_atoms_count\",\n        \"system_id\": null,\n        \"page\": 2,\n        \"section\": \"FL Sampling\",\n        \"snippet\": \"XX, YY, and ZZ components ... about 4.9, 4.9, and 3.5 nm, yielding a volume of ~84 nm3\"\n      },\n      {\n        \"field_path\": \"summary_metrics.max_atoms_count\",\n        \"system_id\": null,\n        \"page\": 2,\n        \"section\": \"FL Sampling\",\n        \"snippet\": \"yielding a volume of ~84 nm3\"\n      },\n      {\n        \"field_path\": \"systems[0].md_software_version\",\n        \"system_id\": \"FL-ran\",\n        \"page\": 2,\n        \"section\": \"FL Sampling\",\n        \"snippet\": \"All simulations were carried out in version 3.1.4 of the GROMACS package\"\n      },\n      {\n        \"field_path\": \"systems[0].force_field\",\n        \"system_id\": \"FL-ran\",\n        \"page\": 2,\n        \"section\": \"FL Sampling\",\n        \"snippet\": \"using the GROMOS96 43A1 force field\"\n      },\n      {\n        \"field_path\": \"systems[0].time_step_fs\",\n        \"system_id\": \"FL-ran\",\n        \"page\": 2,\n        \"section\": \"FL Sampling\",\n        \"snippet\": \"integration time step of 5 fs\"\n      },\n      {\n        \"field_path\": \"systems[0].trajectory_recording_frequency_ps\",\n        \"system_id\": \"FL-ran\",\n        \"page\": 2,\n        \"section\": \"FL Sampling\",\n        \"snippet\": \"Peptide structures were saved for analysis every 1 ps.\"\n      },\n      {\n        \"field_path\": \"systems[0].independent_runs\",\n        \"system_id\": \"FL-ran\",\n        \"page\": 3,\n        \"section\": \"Table 1\",\n        \"snippet\": \"Number of simulations 1 (FL-ran)\"\n      },\n      {\n        \"field_path\": \"systems[0].run_simulation_length_ns\",\n        \"system_id\": \"FL-ran\",\n        \"page\": 3,\n        \"section\": \"Table 1\",\n        \"snippet\": \"Total simulation time (ls) 1.6 (FL-ran)\"\n      },\n      {\n        \"field_path\": \"systems[0].rg_candidates_nm\",\n        \"system_id\": \"FL-ran\",\n        \"page\": 3,\n        \"section\": \"Table 1\",\n        \"snippet\": \"\\\\Rg [ (nm) 0.672\"\n      },\n      {\n        \"field_path\": \"systems[0].atom_inference_debug.residue_count_from_text\",\n        \"system_id\": \"FL-ran\",\n        \"page\": 2,\n        \"section\": \"Introduction\",\n        \"snippet\": \"RN24 ... constituted by the 13 amino-terminal residues ... sequence Ac-AETAAAKFLRAHA-NH2\"\n      },\n      {\n        \"field_path\": \"systems[0].atom_inference_debug.box_side_lengths_nm\",\n        \"system_id\": \"FL-ran\",\n        \"page\": 2,\n        \"section\": \"FL Sampling\",\n        \"snippet\": \"XX, YY, and ZZ components ... about 4.9, 4.9, and 3.5 nm\"\n      },\n      {\n        \"field_path\": \"systems[0].atom_inference_debug.box_volume_nm3\",\n        \"system_id\": \"FL-ran\",\n        \"page\": 2,\n        \"section\": \"FL Sampling\",\n        \"snippet\": \"yielding a volume of ~84 nm3\"\n      },\n      {\n        \"field_path\": \"systems[0].atom_count\",\n        \"system_id\": \"FL-ran\",\n        \"page\": 2,\n        \"section\": \"FL Sampling\",\n        \"snippet\": \"volume of ~84 nm3\"\n      },\n      {\n        \"field_path\": \"systems[1].run_simulation_length_ns\",\n        \"system_id\": \"FL-hel\",\n        \"page\": 3,\n        \"section\": \"Table 1\",\n        \"snippet\": \"Total simulation time (ls) 1.6 (FL-hel)\"\n      },\n      {\n        \"field_path\": \"systems[2].independent_runs\",\n        \"system_id\": \"MS-ran\",\n        \"page\": 3,\n        \"section\": \"Table 1\",\n        \"snippet\": \"Number of simulations ~800 (MS-ran)\"\n      },\n      {\n        \"field_path\": \"systems[2].trajectory_recording_frequency_ps\",\n        \"system_id\": \"MS-ran\",\n        \"page\": 3,\n        \"section\": \"MS Sampling\",\n        \"snippet\": \"structures saved every 100 ps.\"\n      },\n      {\n        \"field_path\": \"systems[2].run_simulation_length_ns\",\n        \"system_id\": \"MS-ran\",\n        \"page\": 3,\n        \"section\": \"MS Sampling\",\n        \"snippet\": \"consisted of ~800 trajectories of ~250 ns each\"\n      },\n      {\n        \"field_path\": \"systems[2].rg_candidates_nm\",\n        \"system_id\": \"MS-ran\",\n        \"page\": 3,\n        \"section\": \"Table 1\",\n        \"snippet\": \"\\\\Rg [ (nm) 0.659\"\n      },\n      {\n        \"field_path\": \"systems[2].atom_inference_debug.rg_candidates_nm\",\n        \"system_id\": \"MS-ran\",\n        \"page\": 3,\n        \"section\": \"Table 1\",\n        \"snippet\": \"\\\\Rg [ (nm) 0.659\"\n      },\n      {\n        \"field_path\": \"systems[2].atom_inference_debug.box_volume_nm3\",\n        \"system_id\": \"MS-ran\",\n        \"page\": 2,\n        \"section\": \"FL Sampling\",\n        \"snippet\": \"yielding a volume of ~84 nm3\"\n      },\n      {\n        \"field_path\": \"systems[3].run_simulation_length_ns\",\n        \"system_id\": \"MS-hel\",\n        \"page\": 3,\n        \"section\": \"MS Sampling\",\n        \"snippet\": \"trajectories of ~250 ns each\"\n      },\n      {\n        \"field_path\": \"systems[4].run_simulation_length_ns\",\n        \"system_id\": \"MS-hp\",\n        \"page\": 3,\n        \"section\": \"MS Sampling\",\n        \"snippet\": \"trajectories of ~250 ns each\"\n      },\n      {\n        \"field_path\": \"systems[5].run_simulation_length_ns\",\n        \"system_id\": \"MS-sh\",\n        \"page\": 3,\n        \"section\": \"MS Sampling\",\n        \"snippet\": \"trajectories of ~250 ns each\"\n      },\n      {\n        \"field_path\": \"systems[2].production_ensemble\",\n        \"system_id\": \"MS-ran\",\n        \"page\": 2,\n        \"section\": \"FL Sampling\",\n        \"snippet\": \"pressure was kept at 1 bar using weak pressure coupling\"\n      },\n      {\n        \"field_path\": \"systems[2].long_range_electrostatics\",\n        \"system_id\": \"MS-ran\",\n        \"page\": 2,\n        \"section\": \"FL Sampling\",\n        \"snippet\": \"electrostatic forces utilized the Particle Mesh Ewald (PME) method\"\n      },\n      {\n        \"field_path\": \"systems[2].md_simulation_type\",\n        \"system_id\": \"MS-ran\",\n        \"page\": 3,\n        \"section\": \"Analysis\",\n        \"snippet\": \"aliphatic hydrogen atoms ... treated using a united-atom model\"\n      }\n    ]\n  }\n}",
+            "type": "output_text",
+            "logprobs": []
+          }
+        ],
+        "role": "assistant",
+        "status": "completed",
+        "type": "message",
+        "phase": "final_answer"
+      }
+    ],
+    "parallel_tool_calls": true,
+    "temperature": 1.0,
+    "tool_choice": "auto",
+    "tools": [],
+    "top_p": 0.98,
+    "background": false,
+    "completed_at": 1774208734.0,
+    "conversation": null,
+    "max_output_tokens": null,
+    "max_tool_calls": null,
+    "previous_response_id": null,
+    "prompt": null,
+    "prompt_cache_key": null,
+    "prompt_cache_retention": null,
+    "reasoning": {
+      "effort": "high",
+      "generate_summary": null,
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "status": "completed",
+    "text": {
+      "format": {
+        "name": "md_simulation_characteristics",
+        "schema_": {
+          "title": "md_simulation_characteristics",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "paper",
+            "screening",
+            "summary_metrics",
+            "systems",
+            "evidence"
+          ],
+          "properties": {
+            "paper": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "title",
+                "year",
+                "doi"
+              ],
+              "properties": {
+                "title": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "year": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "doi": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            },
+            "screening": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "article_type",
+                "md_simulation_types",
+                "is_original_research",
+                "has_relevant_atomistic_md",
+                "eligible_for_full_extraction",
+                "extraction_status",
+                "screening_reason"
+              ],
+              "properties": {
+                "article_type": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "Original Research",
+                      "Review",
+                      "Book"
+                    ]
+                  }
+                },
+                "md_simulation_types": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "No",
+                      "All-Atomic",
+                      "United-Atom",
+                      "CG",
+                      "QCMM"
+                    ]
+                  }
+                },
+                "is_original_research": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "has_relevant_atomistic_md": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "eligible_for_full_extraction": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "extraction_status": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "enum": [
+                    "eligible_for_full_extraction",
+                    "stop_review_article",
+                    "stop_not_original_research",
+                    "stop_no_relevant_md",
+                    "stop_only_non_atomistic_md",
+                    "stop_insufficient_evidence",
+                    null
+                  ]
+                },
+                "screening_reason": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            },
+            "summary_metrics": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "additionalProperties": false,
+              "required": [
+                "md_focus",
+                "simulation_or_experiment",
+                "area",
+                "us_federal_funding_agencies",
+                "funding_award_ids",
+                "hpc_center",
+                "access_teragrid_xsede_award_ids",
+                "access_teragrid_xsede_resources",
+                "md_software",
+                "md_software_version",
+                "force_field",
+                "time_step_fs",
+                "trajectory_recording_frequency_ps",
+                "production_ensemble",
+                "barostat",
+                "thermostat",
+                "long_range_electrostatics",
+                "number_of_simulated_systems",
+                "total_independent_runs",
+                "typical_number_of_repetitions",
+                "max_number_of_repetitions",
+                "typical_run_simulation_length_ns",
+                "max_simulation_length_ns",
+                "total_simulation_length_ns",
+                "typical_atoms_count",
+                "max_atoms_count",
+                "atoms_identification_method",
+                "protocol_method",
+                "can_atoms_be_inferred",
+                "can_simulation_length_be_inferred",
+                "atoms_reasoning_summary",
+                "simulation_length_identification_method",
+                "simulation_length_reasoning_summary",
+                "summary_derivation_note"
+              ],
+              "properties": {
+                "md_focus": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "enum": [
+                    "Phenomena study",
+                    "Methods",
+                    "Software",
+                    null
+                  ]
+                },
+                "simulation_or_experiment": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "enum": [
+                    "Simulation",
+                    "Experiment",
+                    "Both",
+                    "Unknown",
+                    null
+                  ]
+                },
+                "area": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "enum": [
+                    "Biomolecules",
+                    "Chemistry",
+                    "Materials Science",
+                    null
+                  ]
+                },
+                "us_federal_funding_agencies": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "NSF",
+                      "NIH",
+                      "DoE",
+                      "No"
+                    ]
+                  }
+                },
+                "funding_award_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "hpc_center": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "access_teragrid_xsede_award_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "access_teragrid_xsede_resources": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "md_software": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "md_software_version": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "force_field": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "time_step_fs": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  }
+                },
+                "trajectory_recording_frequency_ps": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  }
+                },
+                "production_ensemble": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "NPT",
+                      "NVT",
+                      "NVE"
+                    ]
+                  }
+                },
+                "barostat": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "thermostat": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "long_range_electrostatics": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "number_of_simulated_systems": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "total_independent_runs": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "typical_number_of_repetitions": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "max_number_of_repetitions": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "typical_run_simulation_length_ns": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "max_simulation_length_ns": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "total_simulation_length_ns": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "typical_atoms_count": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "max_atoms_count": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "atoms_identification_method": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "enum": [
+                    "Direct",
+                    "From Volume",
+                    "Gyration Radius - From Volume",
+                    "Globular Model - From Volume",
+                    "From Chemical Formula",
+                    "From PDB-Bank - Globular Model - From Volume",
+                    "Inferenced from text",
+                    "Unknown",
+                    null
+                  ]
+                },
+                "protocol_method": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "can_atoms_be_inferred": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "can_simulation_length_be_inferred": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "atoms_reasoning_summary": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "simulation_length_identification_method": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "enum": [
+                    "Direct",
+                    "From steps and timestep",
+                    "From repetitions and per-run length",
+                    "Summed over segments",
+                    "Inferenced from text",
+                    "Unknown",
+                    null
+                  ]
+                },
+                "simulation_length_reasoning_summary": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "summary_derivation_note": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            },
+            "systems": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "system_id",
+                  "system_name",
+                  "system_role",
+                  "system_description",
+                  "md_simulation_type",
+                  "is_relevant_atomistic_md",
+                  "md_software",
+                  "md_software_version",
+                  "force_field",
+                  "time_step_fs",
+                  "trajectory_recording_frequency_ps",
+                  "production_ensemble",
+                  "barostat",
+                  "thermostat",
+                  "long_range_electrostatics",
+                  "independent_runs",
+                  "protocol_method",
+                  "run_simulation_length_ns",
+                  "max_run_simulation_length_ns",
+                  "total_simulation_length_ns",
+                  "simulation_length_identification_method",
+                  "simulation_length_reasoning_summary",
+                  "atom_count",
+                  "atoms_identification_method",
+                  "atoms_reasoning_summary",
+                  "can_atoms_be_inferred",
+                  "can_simulation_length_be_inferred",
+                  "atom_inference_debug"
+                ],
+                "properties": {
+                  "system_id": {
+                    "type": "string"
+                  },
+                  "system_name": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "system_role": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "enum": [
+                      "primary",
+                      "secondary",
+                      "control",
+                      "comparison",
+                      null
+                    ]
+                  },
+                  "system_description": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "md_simulation_type": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "enum": [
+                      "All-Atomic",
+                      "United-Atom",
+                      null
+                    ]
+                  },
+                  "is_relevant_atomistic_md": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  },
+                  "md_software": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "md_software_version": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "force_field": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "time_step_fs": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "trajectory_recording_frequency_ps": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "production_ensemble": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "enum": [
+                      "NPT",
+                      "NVT",
+                      "NVE",
+                      null
+                    ]
+                  },
+                  "barostat": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "thermostat": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "long_range_electrostatics": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "independent_runs": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "protocol_method": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "run_simulation_length_ns": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "max_run_simulation_length_ns": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "total_simulation_length_ns": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "simulation_length_identification_method": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "enum": [
+                      "Direct",
+                      "From steps and timestep",
+                      "From repetitions and per-run length",
+                      "Summed over segments",
+                      "Inferenced from text",
+                      "Unknown",
+                      null
+                    ]
+                  },
+                  "simulation_length_reasoning_summary": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "atom_count": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "atoms_identification_method": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "enum": [
+                      "Direct",
+                      "From Volume",
+                      "Gyration Radius - From Volume",
+                      "Globular Model - From Volume",
+                      "From PDB-Bank - Globular Model - From Volume",
+                      "From Chemical Formula",
+                      "Inferenced from text",
+                      "Unknown",
+                      null
+                    ]
+                  },
+                  "atoms_reasoning_summary": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "can_atoms_be_inferred": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  },
+                  "can_simulation_length_be_inferred": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  },
+                  "atom_inference_debug": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "direct_atom_count",
+                      "box_side_lengths_nm",
+                      "box_volume_nm3",
+                      "rg_candidates_nm",
+                      "residue_count_from_text",
+                      "residue_count_from_figures",
+                      "pdb_code_candidates",
+                      "residue_count_from_pdb",
+                      "chemical_formula_components",
+                      "method_attempts",
+                      "chosen_method",
+                      "chosen_inputs",
+                      "candidate_atom_estimates",
+                      "failure_reason"
+                    ],
+                    "properties": {
+                      "direct_atom_count": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "box_side_lengths_nm": {
+                        "type": "array",
+                        "items": {
+                          "type": "number"
+                        }
+                      },
+                      "box_volume_nm3": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "rg_candidates_nm": {
+                        "type": "array",
+                        "items": {
+                          "type": "number"
+                        }
+                      },
+                      "residue_count_from_text": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "residue_count_from_figures": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "pdb_code_candidates": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "residue_count_from_pdb": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "chemical_formula_components": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "name",
+                            "count",
+                            "atoms_per_molecule"
+                          ],
+                          "properties": {
+                            "name": {
+                              "type": "string"
+                            },
+                            "count": {
+                              "type": [
+                                "integer",
+                                "null"
+                              ]
+                            },
+                            "atoms_per_molecule": {
+                              "type": [
+                                "integer",
+                                "null"
+                              ]
+                            }
+                          }
+                        }
+                      },
+                      "method_attempts": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "method",
+                            "status",
+                            "reason"
+                          ],
+                          "properties": {
+                            "method": {
+                              "type": "string",
+                              "enum": [
+                                "Direct",
+                                "From Chemical Formula",
+                                "From Volume",
+                                "Gyration Radius - From Volume",
+                                "Globular Model - From Volume",
+                                "From PDB-Bank - Globular Model - From Volume",
+                                "Inferenced from text"
+                              ]
+                            },
+                            "status": {
+                              "type": "string",
+                              "enum": [
+                                "usable",
+                                "missing_inputs",
+                                "rejected"
+                              ]
+                            },
+                            "reason": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            }
+                          }
+                        }
+                      },
+                      "chosen_method": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "enum": [
+                          "Direct",
+                          "From Chemical Formula",
+                          "From Volume",
+                          "Gyration Radius - From Volume",
+                          "Globular Model - From Volume",
+                          "From PDB-Bank - Globular Model - From Volume",
+                          "Inferenced from text",
+                          "Unknown",
+                          null
+                        ]
+                      },
+                      "chosen_inputs": {
+                        "type": [
+                          "object",
+                          "null"
+                        ],
+                        "additionalProperties": false,
+                        "required": [
+                          "direct_atom_count",
+                          "box_volume_nm3",
+                          "rg_nm",
+                          "residues",
+                          "chemical_formula_components_used"
+                        ],
+                        "properties": {
+                          "direct_atom_count": {
+                            "type": [
+                              "integer",
+                              "null"
+                            ]
+                          },
+                          "box_volume_nm3": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "rg_nm": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "residues": {
+                            "type": [
+                              "integer",
+                              "null"
+                            ]
+                          },
+                          "chemical_formula_components_used": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "required": [
+                                "name",
+                                "count",
+                                "atoms_per_molecule"
+                              ],
+                              "properties": {
+                                "name": {
+                                  "type": "string"
+                                },
+                                "count": {
+                                  "type": [
+                                    "integer",
+                                    "null"
+                                  ]
+                                },
+                                "atoms_per_molecule": {
+                                  "type": [
+                                    "integer",
+                                    "null"
+                                  ]
+                                }
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "candidate_atom_estimates": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "method",
+                            "estimate"
+                          ],
+                          "properties": {
+                            "method": {
+                              "type": "string"
+                            },
+                            "estimate": {
+                              "type": [
+                                "integer",
+                                "null"
+                              ]
+                            }
+                          }
+                        }
+                      },
+                      "failure_reason": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "evidence": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "field_evidence"
+              ],
+              "properties": {
+                "field_evidence": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "field_path",
+                      "system_id",
+                      "page",
+                      "section",
+                      "snippet"
+                    ],
+                    "properties": {
+                      "field_path": {
+                        "type": "string"
+                      },
+                      "system_id": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "page": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "section": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "snippet": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "type": "json_schema",
+        "description": null,
+        "strict": true
+      },
+      "verbosity": "medium"
+    },
+    "top_logprobs": 0,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 27908,
+      "input_tokens_details": {
+        "cached_tokens": 3840
+      },
+      "output_tokens": 23696,
+      "output_tokens_details": {
+        "reasoning_tokens": 14011
+      },
+      "total_tokens": 51604
+    },
+    "user": null,
+    "billing": {
+      "payer": "developer"
+    },
+    "frequency_penalty": 0.0,
+    "presence_penalty": 0.0,
+    "store": false
+  }
+}

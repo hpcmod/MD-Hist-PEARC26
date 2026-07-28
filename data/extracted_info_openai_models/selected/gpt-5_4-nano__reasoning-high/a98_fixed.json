@@ -1,0 +1,1118 @@
+{
+  "paper": {
+    "title": "Study on the interaction of artificial and natural food colorants with human serum albumin: A computational point of view",
+    "year": 2015,
+    "doi": "10.1016/j.compbiolchem.2015.04.006"
+  },
+  "screening": {
+    "article_type": [
+      "Original Research"
+    ],
+    "md_simulation_types": [
+      "United-Atom"
+    ],
+    "is_original_research": true,
+    "has_relevant_atomistic_md": true,
+    "eligible_for_full_extraction": true,
+    "extraction_status": "eligible_for_full_extraction",
+    "screening_reason": null
+  },
+  "summary_metrics": {
+    "md_focus": "Phenomena study",
+    "simulation_or_experiment": "Simulation",
+    "area": "Biomolecules",
+    "us_federal_funding_agencies": [],
+    "funding_award_ids": [],
+    "hpc_center": [
+      "FCEN-ITIC cluster"
+    ],
+    "access_teragrid_xsede_award_ids": [],
+    "access_teragrid_xsede_resources": [],
+    "md_software": [
+      "Gromacs",
+      "Plumed"
+    ],
+    "md_software_version": [
+      "Gromacs-4.6.3",
+      "Plumed 2.0.1"
+    ],
+    "force_field": [
+      "Gromos45a3"
+    ],
+    "time_step_fs": [
+      2
+    ],
+    "trajectory_recording_frequency_ps": [],
+    "production_ensemble": [
+      "NPT"
+    ],
+    "barostat": "Berendsen",
+    "thermostat": "V-rescale",
+    "long_range_electrostatics": "PME",
+    "number_of_simulated_systems": 9,
+    "total_independent_runs": 9,
+    "typical_number_of_repetitions": null,
+    "max_number_of_repetitions": null,
+    "typical_run_simulation_length_ns": 20,
+    "max_simulation_length_ns": 20,
+    "total_simulation_length_ns": 180,
+    "typical_atoms_count": null,
+    "max_atoms_count": null,
+    "atoms_identification_method": "Unknown",
+    "protocol_method": [
+      "Docking (PatchDock) to generate candidate HSA–ligand poses; select top1 candidate for each ligand",
+      "Prepare ligand for Gromacs using PRODRG",
+      "Run restrained atomistic MD refinement in Gromacs using PLUMED collective variables D (distance from ligand COM to binding-site center) and H (hydrogen-bond counting) to refine poses and bias H-bond formation",
+      "NPT ensemble at 298 K with V-rescale thermostat and Berendsen barostat; PME electrostatics; LINCS constrained bond lengths; 2 fs timestep; 1 nm cutoffs"
+    ],
+    "can_atoms_be_inferred": false,
+    "can_simulation_length_be_inferred": true,
+    "atoms_reasoning_summary": "No explicit atom count or derivable inputs (box dimensions/volume, residue count, gyration radius candidates, chemical formulas) are present in the extracted text.",
+    "simulation_length_identification_method": "Direct",
+    "simulation_length_reasoning_summary": "The restrained docking-refinement MD is stated to run for 20 ns for each HSA–ligand system; summing 20 ns across 9 eligible systems gives 180 ns total.",
+    "summary_derivation_note": "Eligible systems correspond to 5 artificial and 4 natural colorants docked and refined by restrained atomistic MD; each system has a single 20 ns refinement run (top1 docking candidate), yielding 9 independent runs and 180 ns total simulation time. Atom counts remain unknown due to missing geometric/compositional inputs."
+  },
+  "systems": [
+    {
+      "system_id": "HSA-tartrazine",
+      "system_name": "Tartrazine (artificial) - HSA (PDB 1AO6)",
+      "system_role": "primary",
+      "system_description": "Human serum albumin (HSA) refined with tartrazine using restrained collective-variable driven atomistic MD in Gromacs with PLUMED.",
+      "md_simulation_type": "United-Atom",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "Gromacs",
+        "Plumed"
+      ],
+      "md_software_version": [
+        "Gromacs-4.6.3",
+        "Plumed 2.0.1"
+      ],
+      "force_field": [
+        "Gromos45a3"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Berendsen",
+      "thermostat": "V-rescale",
+      "long_range_electrostatics": "PME",
+      "independent_runs": 1,
+      "protocol_method": [
+        "Select top1 PatchDock pose for tartrazine",
+        "Parametrize ligand with PRODRG; solvated in SPC water; minimize and equilibrate",
+        "Run restrained MD in NPT using collective variables D and H via PLUMED to bias binding-site insertion and hydrogen bond formation",
+        "2 fs timestep; LINCS constraints; PME electrostatics; cutoffs set to 1 nm; run length 20 ns"
+      ],
+      "run_simulation_length_ns": 20,
+      "max_run_simulation_length_ns": 20,
+      "total_simulation_length_ns": 20,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "Stated: docking refinement simulations were run under NPT for 20 ns for each protein–ligand system.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "No explicit atom count or derivable inputs (box dimensions/volume, residue count, gyration radius candidates, chemical formulas) are present in the extracted text.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "1AO6"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "The extracted text does not report total atom count for the simulated HSA–tartrazine system."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular formula components/counts for the full simulated system are provided in the extracted text."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No simulation box side lengths or volume are provided in the extracted text."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius (Rg) candidates or values are provided for this system."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No amino-acid residue count is provided in the extracted text."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "While a PDB code (1AO6) is given for HSA, the extracted text does not provide a residue count from PDB."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "The extracted text describes the simulation protocol but does not contain a quantifiable pathway to determine total atom counts."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    },
+    {
+      "system_id": "HSA-quinoline_yellow",
+      "system_name": "Quinoline yellow (artificial) - HSA (PDB 1AO6)",
+      "system_role": "secondary",
+      "system_description": "HSA refined with quinoline yellow using restrained collective-variable driven atomistic MD in Gromacs with PLUMED.",
+      "md_simulation_type": "United-Atom",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "Gromacs",
+        "Plumed"
+      ],
+      "md_software_version": [
+        "Gromacs-4.6.3",
+        "Plumed 2.0.1"
+      ],
+      "force_field": [
+        "Gromos45a3"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Berendsen",
+      "thermostat": "V-rescale",
+      "long_range_electrostatics": "PME",
+      "independent_runs": 1,
+      "protocol_method": [
+        "Select top1 PatchDock pose for quinoline yellow",
+        "Parametrize ligand with PRODRG; solvated in SPC water; minimize and equilibrate",
+        "Run restrained MD in NPT using collective variables D and H via PLUMED to bias binding-site insertion and hydrogen bond formation",
+        "2 fs timestep; LINCS constraints; PME electrostatics; cutoffs set to 1 nm; run length 20 ns"
+      ],
+      "run_simulation_length_ns": 20,
+      "max_run_simulation_length_ns": 20,
+      "total_simulation_length_ns": 20,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "Stated: docking refinement simulations were run under NPT for 20 ns for each protein–ligand system.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "No explicit atom count or derivable inputs (box dimensions/volume, residue count, gyration radius candidates, chemical formulas) are present in the extracted text.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "1AO6"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "The extracted text does not report total atom count for the simulated HSA–quinoline yellow system."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular formula components/counts for the full simulated system are provided in the extracted text."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No simulation box side lengths or volume are provided in the extracted text."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius (Rg) candidates or values are provided for this system."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No amino-acid residue count is provided in the extracted text."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "While a PDB code (1AO6) is given for HSA, the extracted text does not provide a residue count from PDB."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "The extracted text describes the simulation protocol but does not contain a quantifiable pathway to determine total atom counts."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    },
+    {
+      "system_id": "HSA-sunset_yellow",
+      "system_name": "Sunset yellow (artificial) - HSA (PDB 1AO6)",
+      "system_role": "secondary",
+      "system_description": "HSA refined with sunset yellow using restrained collective-variable driven atomistic MD in Gromacs with PLUMED.",
+      "md_simulation_type": "United-Atom",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "Gromacs",
+        "Plumed"
+      ],
+      "md_software_version": [
+        "Gromacs-4.6.3",
+        "Plumed 2.0.1"
+      ],
+      "force_field": [
+        "Gromos45a3"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Berendsen",
+      "thermostat": "V-rescale",
+      "long_range_electrostatics": "PME",
+      "independent_runs": 1,
+      "protocol_method": [
+        "Select top1 PatchDock pose for sunset yellow",
+        "Parametrize ligand with PRODRG; solvated in SPC water; minimize and equilibrate",
+        "Run restrained MD in NPT using collective variables D and H via PLUMED to bias binding-site insertion and hydrogen bond formation",
+        "2 fs timestep; LINCS constraints; PME electrostatics; cutoffs set to 1 nm; run length 20 ns"
+      ],
+      "run_simulation_length_ns": 20,
+      "max_run_simulation_length_ns": 20,
+      "total_simulation_length_ns": 20,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "Stated: docking refinement simulations were run under NPT for 20 ns for each protein–ligand system.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "No explicit atom count or derivable inputs (box dimensions/volume, residue count, gyration radius candidates, chemical formulas) are present in the extracted text.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "1AO6"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "The extracted text does not report total atom count for the simulated HSA–sunset yellow system."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular formula components/counts for the full simulated system are provided in the extracted text."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No simulation box side lengths or volume are provided in the extracted text."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius (Rg) candidates or values are provided for this system."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No amino-acid residue count is provided in the extracted text."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "While a PDB code (1AO6) is given for HSA, the extracted text does not provide a residue count from PDB."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "The extracted text describes the simulation protocol but does not contain a quantifiable pathway to determine total atom counts."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    },
+    {
+      "system_id": "HSA-carmoisine",
+      "system_name": "Carmoisine (artificial) - HSA (PDB 1AO6)",
+      "system_role": "secondary",
+      "system_description": "HSA refined with carmoisine using restrained collective-variable driven atomistic MD in Gromacs with PLUMED.",
+      "md_simulation_type": "United-Atom",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "Gromacs",
+        "Plumed"
+      ],
+      "md_software_version": [
+        "Gromacs-4.6.3",
+        "Plumed 2.0.1"
+      ],
+      "force_field": [
+        "Gromos45a3"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Berendsen",
+      "thermostat": "V-rescale",
+      "long_range_electrostatics": "PME",
+      "independent_runs": 1,
+      "protocol_method": [
+        "Select top1 PatchDock pose for carmoisine",
+        "Parametrize ligand with PRODRG; solvated in SPC water; minimize and equilibrate",
+        "Run restrained MD in NPT using collective variables D and H via PLUMED to bias binding-site insertion and hydrogen bond formation",
+        "2 fs timestep; LINCS constraints; PME electrostatics; cutoffs set to 1 nm; run length 20 ns"
+      ],
+      "run_simulation_length_ns": 20,
+      "max_run_simulation_length_ns": 20,
+      "total_simulation_length_ns": 20,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "Stated: docking refinement simulations were run under NPT for 20 ns for each protein–ligand system.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "No explicit atom count or derivable inputs (box dimensions/volume, residue count, gyration radius candidates, chemical formulas) are present in the extracted text.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "1AO6"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "The extracted text does not report total atom count for the simulated HSA–carmoisine system."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular formula components/counts for the full simulated system are provided in the extracted text."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No simulation box side lengths or volume are provided in the extracted text."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius (Rg) candidates or values are provided for this system."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No amino-acid residue count is provided in the extracted text."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "While a PDB code (1AO6) is given for HSA, the extracted text does not provide a residue count from PDB."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "The extracted text describes the simulation protocol but does not contain a quantifiable pathway to determine total atom counts."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    },
+    {
+      "system_id": "HSA-allura_red",
+      "system_name": "Allura red (artificial) - HSA (PDB 1AO6)",
+      "system_role": "secondary",
+      "system_description": "HSA refined with allura red using restrained collective-variable driven atomistic MD in Gromacs with PLUMED.",
+      "md_simulation_type": "United-Atom",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "Gromacs",
+        "Plumed"
+      ],
+      "md_software_version": [
+        "Gromacs-4.6.3",
+        "Plumed 2.0.1"
+      ],
+      "force_field": [
+        "Gromos45a3"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Berendsen",
+      "thermostat": "V-rescale",
+      "long_range_electrostatics": "PME",
+      "independent_runs": 1,
+      "protocol_method": [
+        "Select top1 PatchDock pose for allura red",
+        "Parametrize ligand with PRODRG; solvated in SPC water; minimize and equilibrate",
+        "Run restrained MD in NPT using collective variables D and H via PLUMED to bias binding-site insertion and hydrogen bond formation",
+        "2 fs timestep; LINCS constraints; PME electrostatics; cutoffs set to 1 nm; run length 20 ns"
+      ],
+      "run_simulation_length_ns": 20,
+      "max_run_simulation_length_ns": 20,
+      "total_simulation_length_ns": 20,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "Stated: docking refinement simulations were run under NPT for 20 ns for each protein–ligand system.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "No explicit atom count or derivable inputs (box dimensions/volume, residue count, gyration radius candidates, chemical formulas) are present in the extracted text.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "1AO6"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "The extracted text does not report total atom count for the simulated HSA–allura red system."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular formula components/counts for the full simulated system are provided in the extracted text."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No simulation box side lengths or volume are provided in the extracted text."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius (Rg) candidates or values are provided for this system."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No amino-acid residue count is provided in the extracted text."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "While a PDB code (1AO6) is given for HSA, the extracted text does not provide a residue count from PDB."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "The extracted text describes the simulation protocol but does not contain a quantifiable pathway to determine total atom counts."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    },
+    {
+      "system_id": "HSA-curcumin",
+      "system_name": "Curcumin (natural) - HSA (PDB 1AO6)",
+      "system_role": "comparison",
+      "system_description": "HSA refined with curcumin (natural equivalent used for comparisons with quinoline yellow and tartrazine) via restrained collective-variable driven atomistic MD.",
+      "md_simulation_type": "United-Atom",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "Gromacs",
+        "Plumed"
+      ],
+      "md_software_version": [
+        "Gromacs-4.6.3",
+        "Plumed 2.0.1"
+      ],
+      "force_field": [
+        "Gromos45a3"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Berendsen",
+      "thermostat": "V-rescale",
+      "long_range_electrostatics": "PME",
+      "independent_runs": 1,
+      "protocol_method": [
+        "Select top1 PatchDock pose for curcumin",
+        "Parametrize ligand with PRODRG; solvated in SPC water; minimize and equilibrate",
+        "Run restrained MD in NPT using collective variables D and H via PLUMED to bias binding-site insertion and hydrogen bond formation",
+        "2 fs timestep; LINCS constraints; PME electrostatics; cutoffs set to 1 nm; run length 20 ns"
+      ],
+      "run_simulation_length_ns": 20,
+      "max_run_simulation_length_ns": 20,
+      "total_simulation_length_ns": 20,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "Stated: docking refinement simulations were run under NPT for 20 ns for each protein–ligand system.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "No explicit atom count or derivable inputs (box dimensions/volume, residue count, gyration radius candidates, chemical formulas) are present in the extracted text.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "1AO6"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "The extracted text does not report total atom count for the simulated HSA–curcumin system."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular formula components/counts for the full simulated system are provided in the extracted text."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No simulation box side lengths or volume are provided in the extracted text."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius (Rg) candidates or values are provided for this system."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No amino-acid residue count is provided in the extracted text."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "While a PDB code (1AO6) is given for HSA, the extracted text does not provide a residue count from PDB."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "The extracted text describes the simulation protocol but does not contain a quantifiable pathway to determine total atom counts."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    },
+    {
+      "system_id": "HSA-carminic_acid",
+      "system_name": "Carminic acid (natural) - HSA (PDB 1AO6)",
+      "system_role": "comparison",
+      "system_description": "HSA refined with carminic acid using restrained collective-variable driven atomistic MD in Gromacs with PLUMED.",
+      "md_simulation_type": "United-Atom",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "Gromacs",
+        "Plumed"
+      ],
+      "md_software_version": [
+        "Gromacs-4.6.3",
+        "Plumed 2.0.1"
+      ],
+      "force_field": [
+        "Gromos45a3"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Berendsen",
+      "thermostat": "V-rescale",
+      "long_range_electrostatics": "PME",
+      "independent_runs": 1,
+      "protocol_method": [
+        "Select top1 PatchDock pose for carminic acid",
+        "Parametrize ligand with PRODRG; solvated in SPC water; minimize and equilibrate",
+        "Run restrained MD in NPT using collective variables D and H via PLUMED to bias binding-site insertion and hydrogen bond formation",
+        "2 fs timestep; LINCS constraints; PME electrostatics; cutoffs set to 1 nm; run length 20 ns"
+      ],
+      "run_simulation_length_ns": 20,
+      "max_run_simulation_length_ns": 20,
+      "total_simulation_length_ns": 20,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "Stated: docking refinement simulations were run under NPT for 20 ns for each protein–ligand system.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "No explicit atom count or derivable inputs (box dimensions/volume, residue count, gyration radius candidates, chemical formulas) are present in the extracted text.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "1AO6"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "The extracted text does not report total atom count for the simulated HSA–carminic acid system."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular formula components/counts for the full simulated system are provided in the extracted text."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No simulation box side lengths or volume are provided in the extracted text."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius (Rg) candidates or values are provided for this system."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No amino-acid residue count is provided in the extracted text."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "While a PDB code (1AO6) is given for HSA, the extracted text does not provide a residue count from PDB."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "The extracted text describes the simulation protocol but does not contain a quantifiable pathway to determine total atom counts."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    },
+    {
+      "system_id": "HSA-peonidin_3_glucoside",
+      "system_name": "Peonidin-3-glucoside (natural) - HSA (PDB 1AO6)",
+      "system_role": "comparison",
+      "system_description": "HSA refined with peonidin-3-glucoside using restrained collective-variable driven atomistic MD in Gromacs with PLUMED.",
+      "md_simulation_type": "United-Atom",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "Gromacs",
+        "Plumed"
+      ],
+      "md_software_version": [
+        "Gromacs-4.6.3",
+        "Plumed 2.0.1"
+      ],
+      "force_field": [
+        "Gromos45a3"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Berendsen",
+      "thermostat": "V-rescale",
+      "long_range_electrostatics": "PME",
+      "independent_runs": 1,
+      "protocol_method": [
+        "Select top1 PatchDock pose for peonidin-3-glucoside",
+        "Parametrize ligand with PRODRG; solvated in SPC water; minimize and equilibrate",
+        "Run restrained MD in NPT using collective variables D and H via PLUMED to bias binding-site insertion and hydrogen bond formation",
+        "2 fs timestep; LINCS constraints; PME electrostatics; cutoffs set to 1 nm; run length 20 ns"
+      ],
+      "run_simulation_length_ns": 20,
+      "max_run_simulation_length_ns": 20,
+      "total_simulation_length_ns": 20,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "Stated: docking refinement simulations were run under NPT for 20 ns for each protein–ligand system.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "No explicit atom count or derivable inputs (box dimensions/volume, residue count, gyration radius candidates, chemical formulas) are present in the extracted text.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "1AO6"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "The extracted text does not report total atom count for the simulated HSA–peonidin-3-glucoside system."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular formula components/counts for the full simulated system are provided in the extracted text."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No simulation box side lengths or volume are provided in the extracted text."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius (Rg) candidates or values are provided for this system."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No amino-acid residue count is provided in the extracted text."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "While a PDB code (1AO6) is given for HSA, the extracted text does not provide a residue count from PDB."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "The extracted text describes the simulation protocol but does not contain a quantifiable pathway to determine total atom counts."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    },
+    {
+      "system_id": "HSA-cyanidin_3_glucoside",
+      "system_name": "Cyanidin-3-glucoside (natural) - HSA (PDB 1AO6)",
+      "system_role": "comparison",
+      "system_description": "HSA refined with cyanidin-3-glucoside using restrained collective-variable driven atomistic MD in Gromacs with PLUMED.",
+      "md_simulation_type": "United-Atom",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "Gromacs",
+        "Plumed"
+      ],
+      "md_software_version": [
+        "Gromacs-4.6.3",
+        "Plumed 2.0.1"
+      ],
+      "force_field": [
+        "Gromos45a3"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Berendsen",
+      "thermostat": "V-rescale",
+      "long_range_electrostatics": "PME",
+      "independent_runs": 1,
+      "protocol_method": [
+        "Select top1 PatchDock pose for cyanidin-3-glucoside",
+        "Parametrize ligand with PRODRG; solvated in SPC water; minimize and equilibrate",
+        "Run restrained MD in NPT using collective variables D and H via PLUMED to bias binding-site insertion and hydrogen bond formation",
+        "2 fs timestep; LINCS constraints; PME electrostatics; cutoffs set to 1 nm; run length 20 ns"
+      ],
+      "run_simulation_length_ns": 20,
+      "max_run_simulation_length_ns": 20,
+      "total_simulation_length_ns": 20,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "Stated: docking refinement simulations were run under NPT for 20 ns for each protein–ligand system.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "No explicit atom count or derivable inputs (box dimensions/volume, residue count, gyration radius candidates, chemical formulas) are present in the extracted text.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "1AO6"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "The extracted text does not report total atom count for the simulated HSA–cyanidin-3-glucoside system."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular formula components/counts for the full simulated system are provided in the extracted text."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No simulation box side lengths or volume are provided in the extracted text."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius (Rg) candidates or values are provided for this system."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No amino-acid residue count is provided in the extracted text."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "While a PDB code (1AO6) is given for HSA, the extracted text does not provide a residue count from PDB."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "The extracted text describes the simulation protocol but does not contain a quantifiable pathway to determine total atom counts."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    }
+  ],
+  "evidence": {
+    "field_evidence": [
+      {
+        "field_path": "paper.title",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "Study on the interaction of artificial and natural food colorants with human serum albumin: A computational point of view"
+      },
+      {
+        "field_path": "paper.year",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "© 2015 Elsevier Ltd. All rights reserved."
+      },
+      {
+        "field_path": "paper.doi",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "http://dx.doi.org/10.1016/j.compbiolchem.2015.04.006"
+      },
+      {
+        "field_path": "screening.article_type",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "Research Article"
+      },
+      {
+        "field_path": "screening.md_simulation_types",
+        "system_id": null,
+        "page": 1,
+        "section": "abstract",
+        "snippet": "further refinement through atomistic molecular dynamics simulations"
+      },
+      {
+        "field_path": "summary_metrics.total_simulation_length_ns",
+        "system_id": null,
+        "page": 3,
+        "section": "2.2 Docking refinement",
+        "snippet": "Docking refinement simulations were run under the NPT ensemble for 20 ns"
+      },
+      {
+        "field_path": "systems[0].simulation_length_identification_method",
+        "system_id": "HSA-tartrazine",
+        "page": 3,
+        "section": "2.2 Docking refinement",
+        "snippet": "Docking refinement simulations were run under the NPT ensemble for 20 ns"
+      },
+      {
+        "field_path": "systems[0].run_simulation_length_ns",
+        "system_id": "HSA-tartrazine",
+        "page": 3,
+        "section": "2.2 Docking refinement",
+        "snippet": "Docking refinement simulations were run under the NPT ensemble for 20 ns"
+      },
+      {
+        "field_path": "systems[0].force_field",
+        "system_id": "HSA-tartrazine",
+        "page": 3,
+        "section": "2.2 Docking refinement",
+        "snippet": "the Gromos45a3 force field"
+      },
+      {
+        "field_path": "systems[0].md_software",
+        "system_id": "HSA-tartrazine",
+        "page": 3,
+        "section": "2.2 Docking refinement",
+        "snippet": "exported to Gromacs package... patched Gromacs-4.6.3 with Plumed 2.0.1"
+      },
+      {
+        "field_path": "systems[0].md_software_version",
+        "system_id": "HSA-tartrazine",
+        "page": 3,
+        "section": "2.2 Docking refinement",
+        "snippet": "restrained MD simulations we patched Gromacs-4.6.3 with Plumed 2.0.1"
+      },
+      {
+        "field_path": "systems[0].time_step_fs",
+        "system_id": "HSA-tartrazine",
+        "page": 3,
+        "section": "2.2 Docking refinement",
+        "snippet": "We used a time step of 2 fs"
+      },
+      {
+        "field_path": "systems[0].thermostat",
+        "system_id": "HSA-tartrazine",
+        "page": 3,
+        "section": "2.2 Docking refinement",
+        "snippet": "using the V-rescale thermostat (Bussi et al., 2007)"
+      },
+      {
+        "field_path": "systems[0].barostat",
+        "system_id": "HSA-tartrazine",
+        "page": 3,
+        "section": "2.2 Docking refinement",
+        "snippet": "and Berendsen’s barostat (Berendsen et al., 1984)"
+      },
+      {
+        "field_path": "systems[0].long_range_electrostatics",
+        "system_id": "HSA-tartrazine",
+        "page": 3,
+        "section": "2.2 Docking refinement",
+        "snippet": "the Particle-Mesh-Ewald (PME) method was used for the long-range electrostatics"
+      },
+      {
+        "field_path": "systems[0].atom_inference_debug.pdb_code_candidates",
+        "system_id": "HSA-tartrazine",
+        "page": 3,
+        "section": "2.1 Docking",
+        "snippet": "The crystal structure of the human serum albumin (HSA) is available in the PDB ... with PDB ID 1AO6"
+      },
+      {
+        "field_path": "summary_metrics.hpc_center",
+        "system_id": null,
+        "page": 5,
+        "section": "Acknowledgements",
+        "snippet": "Computing time granted by FCEN-ITIC cluster is gratefully acknowledged."
+      }
+    ]
+  }
+}

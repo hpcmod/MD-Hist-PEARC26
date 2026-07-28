@@ -1,0 +1,1562 @@
+{
+  "result": {
+    "paper": {
+      "title": "The importance of intramolecular hydrogen bonds on the translocation of the small drug piracetam through a lipid bilayer",
+      "year": 2021,
+      "doi": "10.1039/d0ra09995c"
+    },
+    "screening": {
+      "article_type": [
+        "Original Research"
+      ],
+      "md_simulation_types": [
+        "All-Atomic",
+        "CG"
+      ],
+      "is_original_research": true,
+      "has_relevant_atomistic_md": true,
+      "eligible_for_full_extraction": true,
+      "extraction_status": "eligible_for_full_extraction",
+      "screening_reason": null
+    },
+    "summary_metrics": {
+      "md_focus": "Phenomena study",
+      "simulation_or_experiment": "Simulation",
+      "area": "Biomolecules",
+      "us_federal_funding_agencies": [],
+      "funding_award_ids": [],
+      "hpc_center": [
+        "MareNostrum (PRACE access at Barcelona Supercomputing Center, BSC)"
+      ],
+      "access_teragrid_xsede_award_ids": [],
+      "access_teragrid_xsede_resources": [],
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "2018"
+      ],
+      "force_field": [
+        "SLipids (lipids)",
+        "GAFF (solutes; RESP-derived charges)",
+        "ff99SBildn (ion parameters in GROMACS)",
+        "TIP3P water"
+      ],
+      "time_step_fs": [
+        2
+      ],
+      "trajectory_recording_frequency_ps": [],
+      "production_ensemble": [],
+      "barostat": "Parrinello–Rahman barostat",
+      "thermostat": "Nose–Hoover thermostat",
+      "long_range_electrostatics": "PME (Particle Mesh Ewald)",
+      "number_of_simulated_systems": 3,
+      "total_independent_runs": 114,
+      "typical_number_of_repetitions": null,
+      "max_number_of_repetitions": null,
+      "typical_run_simulation_length_ns": 770,
+      "max_simulation_length_ns": 770,
+      "total_simulation_length_ns": 67260,
+      "typical_atoms_count": null,
+      "max_atoms_count": null,
+      "atoms_identification_method": "Unknown",
+      "protocol_method": [
+        "Build hydrated DOPC bilayer (CHARMM-GUI) with NaCl and TIP3P water",
+        "All-atom MD (GROMACS 2018) with SLipids lipids and GAFF (RESP charges) solutes",
+        "Insert solute replicas at two bilayer depths (water phase and near bilayer center)",
+        "Umbrella sampling along COM distance with 38 windows (per window: 20 ns switching on + 50 ns pulling + 160 ns production at 298.15 K)",
+        "For enthalpy/entropy: additional umbrella sampling at 283.15 K, 313.15 K, 328.15 K with 180 ns per window per temperature",
+        "For IMHB prevention control: apply flat-bottom potential restraining donor–acceptor distance (PCT*)"
+      ],
+      "can_atoms_be_inferred": null,
+      "can_simulation_length_be_inferred": true,
+      "atoms_reasoning_summary": "The paper provides the number of lipids, water molecules, ions, and the solute types, but does not report full atomic composition (molecular formulas for all components, or explicit total atom counts, box dimensions/volumes, or gyration radii). Therefore atom counts cannot be reliably computed in this extraction pass.",
+      "simulation_length_identification_method": "Summed over segments",
+      "simulation_length_reasoning_summary": "For each eligible all-atom system, simulation length was computed per umbrella window by summing the explicitly stated segments at 298.15 K (20 ns interaction switching + 50 ns constant pulling + 160 ns production = 230 ns) and, for PCT and PCM only, adding the explicitly stated extra-temperature umbrella sampling time (3 temperatures × 180 ns per window). This was then multiplied by 38 sampling windows per compound system.",
+      "summary_derivation_note": "typical_* and max_* run lengths are taken from the primary system (PCT). total_simulation_length_ns is the sum of eligible atomistic MD durations across all eligible systems, using the window-based segment lengths explicitly given in the umbrella sampling protocol."
+    },
+    "systems": [
+      {
+        "system_id": "allatom_PCT",
+        "system_name": "PCT (piracetam) translocation in hydrated DOPC bilayer (standard IMHB-allowed)",
+        "system_role": "primary",
+        "system_description": "All-atom hydrated DOPC bilayer (64 DOPC lipids; 32 per leaflet) with TIP3P water (70 waters per lipid) and ~0.15 M NaCl. Two replicas of piracetam (PCT) inserted at different bilayer depths (water phase and near bilayer center). Umbrella sampling along COM distance with 38 windows; per window: 20 ns switching-on + 50 ns pulling + 160 ns production at 298.15 K, plus additional temperatures for enthalpy/entropy (283.15 K, 313.15 K, 328.15 K; 180 ns per window each).",
+        "md_simulation_type": "All-Atomic",
+        "is_relevant_atomistic_md": true,
+        "md_software": [
+          "GROMACS"
+        ],
+        "md_software_version": [
+          "2018"
+        ],
+        "force_field": [
+          "SLipids (lipids)",
+          "GAFF (solutes; RESP-derived charges)",
+          "ff99SBildn ion parameters (in GROMACS)",
+          "TIP3P water"
+        ],
+        "time_step_fs": 2,
+        "trajectory_recording_frequency_ps": null,
+        "production_ensemble": null,
+        "barostat": "Parrinello–Rahman barostat",
+        "thermostat": "Nose–Hoover thermostat",
+        "long_range_electrostatics": "PME (Particle Mesh Ewald)",
+        "independent_runs": 38,
+        "protocol_method": [
+          "Build hydrated bilayer and equilibrate using CHARMM-GUI",
+          "All-atom MD protocol: LINCS on H-bonds; 2 fs integration step; Nose–Hoover thermostat; Parrinello–Rahman barostat; PME electrostatics",
+          "Insert two PCT replicas at different bilayer depths",
+          "Umbrella sampling: switch on interactions (20 ns) with harmonic restraint to initial COM position; constant pulling (50 ns) at pulling rate ~ -0.000074 nm ps-1; production umbrella sampling (160 ns) across 38 COM-distance windows spaced by 0.1 nm",
+          "Enthalpy/entropy decomposition: repeat umbrella sampling at 283.15 K, 313.15 K, and 328.15 K with 180 ns per window per temperature"
+        ],
+        "run_simulation_length_ns": 770,
+        "max_run_simulation_length_ns": 770,
+        "total_simulation_length_ns": 29260,
+        "simulation_length_identification_method": "Summed over segments",
+        "simulation_length_reasoning_summary": "Per umbrella window: 20 ns switching-on + 50 ns pulling + 160 ns production at 298.15 K (=230 ns). Enthalpy/entropy used additional temperatures: 3 temperatures × 180 ns per window (=540 ns). Total per window = 230 + 540 = 770 ns. Multiplied by 38 umbrella windows gives 38 × 770 = 29260 ns.",
+        "atom_count": null,
+        "atoms_identification_method": "Unknown",
+        "atoms_reasoning_summary": "No explicit total atom count, box dimensions/volume, gyration radii, residues, or PDB structures are provided. Although the paper reports counts of lipids and water molecules, it does not provide molecular formulas for all components needed to compute the total atom count unambiguously in this extraction pass.",
+        "can_atoms_be_inferred": false,
+        "can_simulation_length_be_inferred": true,
+        "atom_inference_debug": {
+          "direct_atom_count": null,
+          "box_side_lengths_nm": [],
+          "box_volume_nm3": null,
+          "rg_candidates_nm": [],
+          "residue_count_from_text": null,
+          "residue_count_from_figures": null,
+          "pdb_code_candidates": [],
+          "residue_count_from_pdb": null,
+          "chemical_formula_components": [],
+          "method_attempts": [
+            {
+              "method": "Direct",
+              "status": "missing_inputs",
+              "reason": "No explicit total atom count for the simulated all-atom system is reported."
+            },
+            {
+              "method": "From Chemical Formula",
+              "status": "missing_inputs",
+              "reason": "Molecular formulas/atom counts for all components of the full simulated system (lipids, ions, solutes, water) are not provided in the article text."
+            },
+            {
+              "method": "From Volume",
+              "status": "missing_inputs",
+              "reason": "Box side lengths or box volume are not provided, so a volume-based atom estimate cannot be computed."
+            },
+            {
+              "method": "Gyration Radius - From Volume",
+              "status": "missing_inputs",
+              "reason": "No gyration radius values (Rg) or related atomistic geometry metrics are provided."
+            },
+            {
+              "method": "Globular Model - From Volume",
+              "status": "rejected",
+              "reason": "Globular-model atom counting would require an explicit residue count; no residue counts are provided."
+            },
+            {
+              "method": "From PDB-Bank - Globular Model - From Volume",
+              "status": "missing_inputs",
+              "reason": "No PDB code and no residue count from PDB are provided."
+            },
+            {
+              "method": "Inferenced from text",
+              "status": "rejected",
+              "reason": "Although component counts (e.g., number of lipids and waters) are reported, the article does not provide enough atomic/compositional detail to compute total atom count without external assumptions."
+            }
+          ],
+          "chosen_method": "Unknown",
+          "chosen_inputs": null,
+          "candidate_atom_estimates": [],
+          "failure_reason": "Insufficient information in the article text to compute a reliable total atom count for the full all-atom simulated system."
+        }
+      },
+      {
+        "system_id": "allatom_PCM",
+        "system_name": "PCM (3-oxo-1-pyrrolidine acetamide) translocation in hydrated DOPC bilayer (no IMHB)",
+        "system_role": "secondary",
+        "system_description": "All-atom hydrated DOPC bilayer system identical to PCT case, but using PCM solute (isomer that cannot form the intramolecular hydrogen bond due to larger donor–acceptor distance). Umbrella sampling along COM distance with 38 windows; per window: 20 ns switching-on + 50 ns pulling + 160 ns production at 298.15 K, plus additional temperatures for enthalpy/entropy (283.15 K, 313.15 K, 328.15 K; 180 ns per window each).",
+        "md_simulation_type": "All-Atomic",
+        "is_relevant_atomistic_md": true,
+        "md_software": [
+          "GROMACS"
+        ],
+        "md_software_version": [
+          "2018"
+        ],
+        "force_field": [
+          "SLipids (lipids)",
+          "GAFF (solutes; RESP-derived charges)",
+          "ff99SBildn ion parameters (in GROMACS)",
+          "TIP3P water"
+        ],
+        "time_step_fs": 2,
+        "trajectory_recording_frequency_ps": null,
+        "production_ensemble": null,
+        "barostat": "Parrinello–Rahman barostat",
+        "thermostat": "Nose–Hoover thermostat",
+        "long_range_electrostatics": "PME (Particle Mesh Ewald)",
+        "independent_runs": 38,
+        "protocol_method": [
+          "Build hydrated bilayer and equilibrate using CHARMM-GUI",
+          "All-atom MD protocol: LINCS on H-bonds; 2 fs integration step; Nose–Hoover thermostat; Parrinello–Rahman barostat; PME electrostatics",
+          "Insert two PCM replicas at different bilayer depths",
+          "Umbrella sampling: switch on interactions (20 ns) with harmonic restraint to initial COM position; constant pulling (50 ns) at pulling rate ~ -0.000074 nm ps-1; production umbrella sampling (160 ns) across 38 COM-distance windows spaced by 0.1 nm",
+          "Enthalpy/entropy decomposition: repeat umbrella sampling at 283.15 K, 313.15 K, and 328.15 K with 180 ns per window per temperature"
+        ],
+        "run_simulation_length_ns": 770,
+        "max_run_simulation_length_ns": 770,
+        "total_simulation_length_ns": 29260,
+        "simulation_length_identification_method": "Summed over segments",
+        "simulation_length_reasoning_summary": "Per umbrella window: 20 ns switching-on + 50 ns pulling + 160 ns production at 298.15 K (=230 ns). Enthalpy/entropy used additional temperatures: 3 temperatures × 180 ns per window (=540 ns). Total per window = 230 + 540 = 770 ns. Multiplied by 38 umbrella windows gives 38 × 770 = 29260 ns.",
+        "atom_count": null,
+        "atoms_identification_method": "Unknown",
+        "atoms_reasoning_summary": "No explicit total atom count, box dimensions/volume, gyration radii, residues, or PDB structures are provided. Although the paper reports counts of lipids and water molecules, it does not provide molecular formulas for all components needed to compute the total atom count unambiguously in this extraction pass.",
+        "can_atoms_be_inferred": false,
+        "can_simulation_length_be_inferred": true,
+        "atom_inference_debug": {
+          "direct_atom_count": null,
+          "box_side_lengths_nm": [],
+          "box_volume_nm3": null,
+          "rg_candidates_nm": [],
+          "residue_count_from_text": null,
+          "residue_count_from_figures": null,
+          "pdb_code_candidates": [],
+          "residue_count_from_pdb": null,
+          "chemical_formula_components": [],
+          "method_attempts": [
+            {
+              "method": "Direct",
+              "status": "missing_inputs",
+              "reason": "No explicit total atom count for the simulated all-atom system is reported."
+            },
+            {
+              "method": "From Chemical Formula",
+              "status": "missing_inputs",
+              "reason": "Molecular formulas/atom counts for all components of the full simulated system (lipids, ions, solutes, water) are not provided in the article text."
+            },
+            {
+              "method": "From Volume",
+              "status": "missing_inputs",
+              "reason": "Box side lengths or box volume are not provided, so a volume-based atom estimate cannot be computed."
+            },
+            {
+              "method": "Gyration Radius - From Volume",
+              "status": "missing_inputs",
+              "reason": "No gyration radius values (Rg) or related atomistic geometry metrics are provided."
+            },
+            {
+              "method": "Globular Model - From Volume",
+              "status": "rejected",
+              "reason": "Globular-model atom counting would require an explicit residue count; no residue counts are provided."
+            },
+            {
+              "method": "From PDB-Bank - Globular Model - From Volume",
+              "status": "missing_inputs",
+              "reason": "No PDB code and no residue count from PDB are provided."
+            },
+            {
+              "method": "Inferenced from text",
+              "status": "rejected",
+              "reason": "Although component counts (e.g., number of lipids and waters) are reported, the article does not provide enough atomic/compositional detail to compute total atom count without external assumptions."
+            }
+          ],
+          "chosen_method": "Unknown",
+          "chosen_inputs": null,
+          "candidate_atom_estimates": [],
+          "failure_reason": "Insufficient information in the article text to compute a reliable total atom count for the full all-atom simulated system."
+        }
+      },
+      {
+        "system_id": "allatom_PCT_flatbottom",
+        "system_name": "PCT* (flat-bottom restraint preventing IMHB) translocation in hydrated DOPC bilayer",
+        "system_role": "control",
+        "system_description": "All-atom hydrated DOPC bilayer system as for PCT, but with a flat-bottom potential used to impair formation of the intramolecular hydrogen bond by restraining the donor–acceptor distance (oxo group of the pyrrolidine ring vs. nitrogen atom of the amide group). Umbrella sampling along COM distance with 38 windows at 298.15 K using the flat-bottom restraint.",
+        "md_simulation_type": "All-Atomic",
+        "is_relevant_atomistic_md": true,
+        "md_software": [
+          "GROMACS"
+        ],
+        "md_software_version": [
+          "2018"
+        ],
+        "force_field": [
+          "SLipids (lipids)",
+          "GAFF (solutes; RESP-derived charges)",
+          "ff99SBildn ion parameters (in GROMACS)",
+          "TIP3P water"
+        ],
+        "time_step_fs": 2,
+        "trajectory_recording_frequency_ps": null,
+        "production_ensemble": null,
+        "barostat": "Parrinello–Rahman barostat",
+        "thermostat": "Nose–Hoover thermostat",
+        "long_range_electrostatics": "PME (Particle Mesh Ewald)",
+        "independent_runs": 38,
+        "protocol_method": [
+          "Build hydrated bilayer and equilibrate using CHARMM-GUI",
+          "All-atom MD protocol: LINCS on H-bonds; 2 fs integration step; Nose–Hoover thermostat; Parrinello–Rahman barostat; PME electrostatics",
+          "Umbrella sampling along COM distance with 38 COM-distance windows spaced by 0.1 nm",
+          "Apply flat-bottom potential to PCT to prevent IMHB formation over the translocation coordinate (harmonic restraint only when interatomic distance exceeds ~0.4 nm)",
+          "Per window at 298.15 K: switch on interactions (20 ns) + constant pulling (50 ns) + production (160 ns)"
+        ],
+        "run_simulation_length_ns": 230,
+        "max_run_simulation_length_ns": 230,
+        "total_simulation_length_ns": 8740,
+        "simulation_length_identification_method": "Summed over segments",
+        "simulation_length_reasoning_summary": "Per umbrella window at 298.15 K: 20 ns switching-on + 50 ns constant pulling + 160 ns production = 230 ns. Multiplied by 38 umbrella windows gives 38 × 230 = 8740 ns.",
+        "atom_count": null,
+        "atoms_identification_method": "Unknown",
+        "atoms_reasoning_summary": "No explicit total atom count, box dimensions/volume, gyration radii, residues, or PDB structures are provided. Although the paper reports counts of lipids and water molecules, it does not provide molecular formulas for all components needed to compute the total atom count unambiguously in this extraction pass.",
+        "can_atoms_be_inferred": false,
+        "can_simulation_length_be_inferred": true,
+        "atom_inference_debug": {
+          "direct_atom_count": null,
+          "box_side_lengths_nm": [],
+          "box_volume_nm3": null,
+          "rg_candidates_nm": [],
+          "residue_count_from_text": null,
+          "residue_count_from_figures": null,
+          "pdb_code_candidates": [],
+          "residue_count_from_pdb": null,
+          "chemical_formula_components": [],
+          "method_attempts": [
+            {
+              "method": "Direct",
+              "status": "missing_inputs",
+              "reason": "No explicit total atom count for the simulated all-atom system is reported."
+            },
+            {
+              "method": "From Chemical Formula",
+              "status": "missing_inputs",
+              "reason": "Molecular formulas/atom counts for all components of the full simulated system (lipids, ions, solutes, water) are not provided in the article text."
+            },
+            {
+              "method": "From Volume",
+              "status": "missing_inputs",
+              "reason": "Box side lengths or box volume are not provided, so a volume-based atom estimate cannot be computed."
+            },
+            {
+              "method": "Gyration Radius - From Volume",
+              "status": "missing_inputs",
+              "reason": "No gyration radius values (Rg) or related atomistic geometry metrics are provided."
+            },
+            {
+              "method": "Globular Model - From Volume",
+              "status": "rejected",
+              "reason": "Globular-model atom counting would require an explicit residue count; no residue counts are provided."
+            },
+            {
+              "method": "From PDB-Bank - Globular Model - From Volume",
+              "status": "missing_inputs",
+              "reason": "No PDB code and no residue count from PDB are provided."
+            },
+            {
+              "method": "Inferenced from text",
+              "status": "rejected",
+              "reason": "Although component counts (e.g., number of lipids and waters) are reported, the article does not provide enough atomic/compositional detail to compute total atom count without external assumptions."
+            }
+          ],
+          "chosen_method": "Unknown",
+          "chosen_inputs": null,
+          "candidate_atom_estimates": [],
+          "failure_reason": "Insufficient information in the article text to compute a reliable total atom count for the full all-atom simulated system."
+        }
+      }
+    ],
+    "evidence": {
+      "field_evidence": [
+        {
+          "field_path": "paper.title",
+          "system_id": null,
+          "page": 1,
+          "section": null,
+          "snippet": "The importance of intramolecular hydrogen bonds on the translocation of the small drug piracetam through a lipid bilayer"
+        },
+        {
+          "field_path": "paper.doi",
+          "system_id": null,
+          "page": 1,
+          "section": null,
+          "snippet": "DOI: 10.1039/d0ra09995c"
+        },
+        {
+          "field_path": "screening.md_simulation_types",
+          "system_id": null,
+          "page": 2,
+          "section": "Introduction",
+          "snippet": "Lastly, to get a better understanding of the thermodynamic driving forces... using both all-atom and coarse-grained (CG) MD simulations..."
+        },
+        {
+          "field_path": "systems[0].system_description",
+          "system_id": "allatom_PCT",
+          "page": 2,
+          "section": "System modeling",
+          "snippet": "Our all-atom hydrated bilayer model system was composed of 64 1,2-dioleoyl-sn-glycero-3-phosphocholine (DOPC) lipids (32 lipids per leaflet), a hydration level of 70 water molecules per lipid, and NaCl ions (ca. 0.15 M)."
+        },
+        {
+          "field_path": "systems[0].force_field",
+          "system_id": "allatom_PCT",
+          "page": 2,
+          "section": "System modeling",
+          "snippet": "For describing the lipids, we have used the SLipids force field... We employed the TIP3P water model and used ff99SBildn ion parameters present in GROMACS."
+        },
+        {
+          "field_path": "systems[0].protocol_method",
+          "system_id": "allatom_PCT",
+          "page": 2,
+          "section": "System modeling",
+          "snippet": "After an initial minimization and equilibration of the system, we have inserted two replicas of the studied compounds at different bilayer depths in the simulation box..."
+        },
+        {
+          "field_path": "systems[0].md_software_version",
+          "system_id": "allatom_PCT",
+          "page": 3,
+          "section": "Molecular dynamics simulations parameters",
+          "snippet": "The all-atom simulations were performed with the GROMACS 2018 software..."
+        },
+        {
+          "field_path": "systems[0].time_step_fs",
+          "system_id": "allatom_PCT",
+          "page": 3,
+          "section": "Molecular dynamics simulations parameters",
+          "snippet": "integration time step of 2 fs."
+        },
+        {
+          "field_path": "systems[0].thermostat",
+          "system_id": "allatom_PCT",
+          "page": 3,
+          "section": "Molecular dynamics simulations parameters",
+          "snippet": "Temperature was set to 298.15 K with the Nose–Hoover thermostat (1.0 ps time constant for coupling)"
+        },
+        {
+          "field_path": "systems[0].barostat",
+          "system_id": "allatom_PCT",
+          "page": 3,
+          "section": "Molecular dynamics simulations parameters",
+          "snippet": "semi-isotropic pressure scaling to 1 atm was maintained with the Parrinello–Rahman barostat (5 ps time constant for coupling)."
+        },
+        {
+          "field_path": "systems[0].long_range_electrostatics",
+          "system_id": "allatom_PCT",
+          "page": 3,
+          "section": "Molecular dynamics simulations parameters",
+          "snippet": "long range electrostatic interactions were treated by a Particle Mesh Ewald (PME) scheme."
+        },
+        {
+          "field_path": "systems[0].simulation_length_identification_method",
+          "system_id": "allatom_PCT",
+          "page": 3,
+          "section": "Umbrella sampling simulations and analysis",
+          "snippet": "interactions... switched on during 20 ns... constant pulling simulation of 50 ns... production runs were performed for 160 ns... discretized into 38 sampling windows..."
+        },
+        {
+          "field_path": "systems[0].protocol_method",
+          "system_id": "allatom_PCT",
+          "page": 3,
+          "section": "Umbrella sampling simulations and analysis",
+          "snippet": "The translocation coordinate... discretized into 38 sampling windows spaced by 0.1 nm."
+        },
+        {
+          "field_path": "systems[0].run_simulation_length_ns",
+          "system_id": "allatom_PCT",
+          "page": 4,
+          "section": "Umbrella sampling simulations and analysis",
+          "snippet": "the umbrella sampling simulations were run at three additional temperatures – 283.15 K, 313.15 K and 328.15 K... A total of 180 ns per window were run for each of the mentioned temperatures"
+        },
+        {
+          "field_path": "systems[1].system_description",
+          "system_id": "allatom_PCM",
+          "page": 2,
+          "section": "System modeling",
+          "snippet": "The two molecules are isomers... but PCM cannot form an IMHB due to a higher distance between the hydrogen bond donor and acceptor groups in the molecule."
+        },
+        {
+          "field_path": "systems[2].protocol_method",
+          "system_id": "allatom_PCT_flatbottom",
+          "page": 4,
+          "section": "Umbrella sampling simulations and analysis",
+          "snippet": "Using flat-bottom potentials, we have also restrained PCT and prevented the formation of the IMHB... a flat-bottom potential, where at an interatomic distance of the oxo group... and the nitrogen atom... below ca. 0.4 nm, a harmonic potential... force constant of 1194.2 kcal mol−1 nm−2 was employed."
+        },
+        {
+          "field_path": "systems[2].system_description",
+          "system_id": "allatom_PCT_flatbottom",
+          "page": 3,
+          "section": "Umbrella sampling simulations and analysis",
+          "snippet": "For the calculation of the binding free energies we have considered the energy profiles produced from the last 100 ns of each window of the production runs."
+        },
+        {
+          "field_path": "summary_metrics.total_simulation_length_ns",
+          "system_id": null,
+          "page": 3,
+          "section": "Umbrella sampling simulations and analysis",
+          "snippet": "switched on during 20 ns... constant pulling simulation of 50 ns... production runs for 160 ns... discretized into 38 sampling windows... (and for enthalpy/entropy: 283.15/313.15/328.15 K with 180 ns per window)"
+        },
+        {
+          "field_path": "summary_metrics.hpc_center",
+          "system_id": null,
+          "page": 8,
+          "section": "Acknowledgements",
+          "snippet": "We acknowledge PRACE for awarding us access to MareNostrum at Barcelona Supercomputing Center (BSC), Spain."
+        }
+      ]
+    }
+  },
+  "metrics": {
+    "input_tokens": 24299,
+    "cached_input_tokens": 3840,
+    "output_tokens": 13323,
+    "reasoning_tokens": 6934,
+    "total_tokens": 37622,
+    "response_id": "resp_0e9ad020a32a4f6b0169c03d396c6c819083325f41ccacef51",
+    "status": "completed",
+    "model": "gpt-5.4-nano-2026-03-17",
+    "wall_seconds": 70.50374342733994
+  },
+  "uploaded_file_id": "file-7vC1XtKahWAX2c2LHWjCUU",
+  "raw_response": {
+    "id": "resp_0e9ad020a32a4f6b0169c03d396c6c819083325f41ccacef51",
+    "created_at": 1774206266.0,
+    "error": null,
+    "incomplete_details": null,
+    "instructions": null,
+    "metadata": {},
+    "model": "gpt-5.4-nano-2026-03-17",
+    "object": "response",
+    "output": [
+      {
+        "id": "rs_0e9ad020a32a4f6b0169c03d3b172c81909f7549d873649722",
+        "summary": [],
+        "type": "reasoning",
+        "content": null,
+        "encrypted_content": null,
+        "status": null
+      },
+      {
+        "id": "msg_0e9ad020a32a4f6b0169c03d5e53348190a210e369e5b9cc87",
+        "content": [
+          {
+            "annotations": [],
+            "text": "{\n  \"paper\": {\n    \"title\": \"The importance of intramolecular hydrogen bonds on the translocation of the small drug piracetam through a lipid bilayer\",\n    \"year\": 2021,\n    \"doi\": \"10.1039/d0ra09995c\"\n  },\n  \"screening\": {\n    \"article_type\": [\n      \"Original Research\"\n    ],\n    \"md_simulation_types\": [\n      \"All-Atomic\",\n      \"CG\"\n    ],\n    \"is_original_research\": true,\n    \"has_relevant_atomistic_md\": true,\n    \"eligible_for_full_extraction\": true,\n    \"extraction_status\": \"eligible_for_full_extraction\",\n    \"screening_reason\": null\n  },\n  \"summary_metrics\": {\n    \"md_focus\": \"Phenomena study\",\n    \"simulation_or_experiment\": \"Simulation\",\n    \"area\": \"Biomolecules\",\n    \"us_federal_funding_agencies\": [],\n    \"funding_award_ids\": [],\n    \"hpc_center\": [\n      \"MareNostrum (PRACE access at Barcelona Supercomputing Center, BSC)\"\n    ],\n    \"access_teragrid_xsede_award_ids\": [],\n    \"access_teragrid_xsede_resources\": [],\n    \"md_software\": [\n      \"GROMACS\"\n    ],\n    \"md_software_version\": [\n      \"2018\"\n    ],\n    \"force_field\": [\n      \"SLipids (lipids)\",\n      \"GAFF (solutes; RESP-derived charges)\",\n      \"ff99SBildn (ion parameters in GROMACS)\",\n      \"TIP3P water\"\n    ],\n    \"time_step_fs\": [\n      2\n    ],\n    \"trajectory_recording_frequency_ps\": [],\n    \"production_ensemble\": [],\n    \"barostat\": \"Parrinello–Rahman barostat\",\n    \"thermostat\": \"Nose–Hoover thermostat\",\n    \"long_range_electrostatics\": \"PME (Particle Mesh Ewald)\",\n    \"number_of_simulated_systems\": 3,\n    \"total_independent_runs\": 114,\n    \"typical_number_of_repetitions\": null,\n    \"max_number_of_repetitions\": null,\n    \"typical_run_simulation_length_ns\": 770,\n    \"max_simulation_length_ns\": 770,\n    \"total_simulation_length_ns\": 67260,\n    \"typical_atoms_count\": null,\n    \"max_atoms_count\": null,\n    \"atoms_identification_method\": \"Unknown\",\n    \"protocol_method\": [\n      \"Build hydrated DOPC bilayer (CHARMM-GUI) with NaCl and TIP3P water\",\n      \"All-atom MD (GROMACS 2018) with SLipids lipids and GAFF (RESP charges) solutes\",\n      \"Insert solute replicas at two bilayer depths (water phase and near bilayer center)\",\n      \"Umbrella sampling along COM distance with 38 windows (per window: 20 ns switching on + 50 ns pulling + 160 ns production at 298.15 K)\",\n      \"For enthalpy/entropy: additional umbrella sampling at 283.15 K, 313.15 K, 328.15 K with 180 ns per window per temperature\",\n      \"For IMHB prevention control: apply flat-bottom potential restraining donor–acceptor distance (PCT*)\"\n    ],\n    \"can_atoms_be_inferred\": null,\n    \"can_simulation_length_be_inferred\": true,\n    \"atoms_reasoning_summary\": \"The paper provides the number of lipids, water molecules, ions, and the solute types, but does not report full atomic composition (molecular formulas for all components, or explicit total atom counts, box dimensions/volumes, or gyration radii). Therefore atom counts cannot be reliably computed in this extraction pass.\",\n    \"simulation_length_identification_method\": \"Summed over segments\",\n    \"simulation_length_reasoning_summary\": \"For each eligible all-atom system, simulation length was computed per umbrella window by summing the explicitly stated segments at 298.15 K (20 ns interaction switching + 50 ns constant pulling + 160 ns production = 230 ns) and, for PCT and PCM only, adding the explicitly stated extra-temperature umbrella sampling time (3 temperatures × 180 ns per window). This was then multiplied by 38 sampling windows per compound system.\",\n    \"summary_derivation_note\": \"typical_* and max_* run lengths are taken from the primary system (PCT). total_simulation_length_ns is the sum of eligible atomistic MD durations across all eligible systems, using the window-based segment lengths explicitly given in the umbrella sampling protocol.\"\n  },\n  \"systems\": [\n    {\n      \"system_id\": \"allatom_PCT\",\n      \"system_name\": \"PCT (piracetam) translocation in hydrated DOPC bilayer (standard IMHB-allowed)\",\n      \"system_role\": \"primary\",\n      \"system_description\": \"All-atom hydrated DOPC bilayer (64 DOPC lipids; 32 per leaflet) with TIP3P water (70 waters per lipid) and ~0.15 M NaCl. Two replicas of piracetam (PCT) inserted at different bilayer depths (water phase and near bilayer center). Umbrella sampling along COM distance with 38 windows; per window: 20 ns switching-on + 50 ns pulling + 160 ns production at 298.15 K, plus additional temperatures for enthalpy/entropy (283.15 K, 313.15 K, 328.15 K; 180 ns per window each).\",\n      \"md_simulation_type\": \"All-Atomic\",\n      \"is_relevant_atomistic_md\": true,\n      \"md_software\": [\n        \"GROMACS\"\n      ],\n      \"md_software_version\": [\n        \"2018\"\n      ],\n      \"force_field\": [\n        \"SLipids (lipids)\",\n        \"GAFF (solutes; RESP-derived charges)\",\n        \"ff99SBildn ion parameters (in GROMACS)\",\n        \"TIP3P water\"\n      ],\n      \"time_step_fs\": 2,\n      \"trajectory_recording_frequency_ps\": null,\n      \"production_ensemble\": null,\n      \"barostat\": \"Parrinello–Rahman barostat\",\n      \"thermostat\": \"Nose–Hoover thermostat\",\n      \"long_range_electrostatics\": \"PME (Particle Mesh Ewald)\",\n      \"independent_runs\": 38,\n      \"protocol_method\": [\n        \"Build hydrated bilayer and equilibrate using CHARMM-GUI\",\n        \"All-atom MD protocol: LINCS on H-bonds; 2 fs integration step; Nose–Hoover thermostat; Parrinello–Rahman barostat; PME electrostatics\",\n        \"Insert two PCT replicas at different bilayer depths\",\n        \"Umbrella sampling: switch on interactions (20 ns) with harmonic restraint to initial COM position; constant pulling (50 ns) at pulling rate ~ -0.000074 nm ps-1; production umbrella sampling (160 ns) across 38 COM-distance windows spaced by 0.1 nm\",\n        \"Enthalpy/entropy decomposition: repeat umbrella sampling at 283.15 K, 313.15 K, and 328.15 K with 180 ns per window per temperature\"\n      ],\n      \"run_simulation_length_ns\": 770,\n      \"max_run_simulation_length_ns\": 770,\n      \"total_simulation_length_ns\": 29260,\n      \"simulation_length_identification_method\": \"Summed over segments\",\n      \"simulation_length_reasoning_summary\": \"Per umbrella window: 20 ns switching-on + 50 ns pulling + 160 ns production at 298.15 K (=230 ns). Enthalpy/entropy used additional temperatures: 3 temperatures × 180 ns per window (=540 ns). Total per window = 230 + 540 = 770 ns. Multiplied by 38 umbrella windows gives 38 × 770 = 29260 ns.\",\n      \"atom_count\": null,\n      \"atoms_identification_method\": \"Unknown\",\n      \"atoms_reasoning_summary\": \"No explicit total atom count, box dimensions/volume, gyration radii, residues, or PDB structures are provided. Although the paper reports counts of lipids and water molecules, it does not provide molecular formulas for all components needed to compute the total atom count unambiguously in this extraction pass.\",\n      \"can_atoms_be_inferred\": false,\n      \"can_simulation_length_be_inferred\": true,\n      \"atom_inference_debug\": {\n        \"direct_atom_count\": null,\n        \"box_side_lengths_nm\": [],\n        \"box_volume_nm3\": null,\n        \"rg_candidates_nm\": [],\n        \"residue_count_from_text\": null,\n        \"residue_count_from_figures\": null,\n        \"pdb_code_candidates\": [],\n        \"residue_count_from_pdb\": null,\n        \"chemical_formula_components\": [],\n        \"method_attempts\": [\n          {\n            \"method\": \"Direct\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No explicit total atom count for the simulated all-atom system is reported.\"\n          },\n          {\n            \"method\": \"From Chemical Formula\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"Molecular formulas/atom counts for all components of the full simulated system (lipids, ions, solutes, water) are not provided in the article text.\"\n          },\n          {\n            \"method\": \"From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"Box side lengths or box volume are not provided, so a volume-based atom estimate cannot be computed.\"\n          },\n          {\n            \"method\": \"Gyration Radius - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No gyration radius values (Rg) or related atomistic geometry metrics are provided.\"\n          },\n          {\n            \"method\": \"Globular Model - From Volume\",\n            \"status\": \"rejected\",\n            \"reason\": \"Globular-model atom counting would require an explicit residue count; no residue counts are provided.\"\n          },\n          {\n            \"method\": \"From PDB-Bank - Globular Model - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No PDB code and no residue count from PDB are provided.\"\n          },\n          {\n            \"method\": \"Inferenced from text\",\n            \"status\": \"rejected\",\n            \"reason\": \"Although component counts (e.g., number of lipids and waters) are reported, the article does not provide enough atomic/compositional detail to compute total atom count without external assumptions.\"\n          }\n        ],\n        \"chosen_method\": \"Unknown\",\n        \"chosen_inputs\": null,\n        \"candidate_atom_estimates\": [],\n        \"failure_reason\": \"Insufficient information in the article text to compute a reliable total atom count for the full all-atom simulated system.\"\n      }\n    },\n    {\n      \"system_id\": \"allatom_PCM\",\n      \"system_name\": \"PCM (3-oxo-1-pyrrolidine acetamide) translocation in hydrated DOPC bilayer (no IMHB)\",\n      \"system_role\": \"secondary\",\n      \"system_description\": \"All-atom hydrated DOPC bilayer system identical to PCT case, but using PCM solute (isomer that cannot form the intramolecular hydrogen bond due to larger donor–acceptor distance). Umbrella sampling along COM distance with 38 windows; per window: 20 ns switching-on + 50 ns pulling + 160 ns production at 298.15 K, plus additional temperatures for enthalpy/entropy (283.15 K, 313.15 K, 328.15 K; 180 ns per window each).\",\n      \"md_simulation_type\": \"All-Atomic\",\n      \"is_relevant_atomistic_md\": true,\n      \"md_software\": [\n        \"GROMACS\"\n      ],\n      \"md_software_version\": [\n        \"2018\"\n      ],\n      \"force_field\": [\n        \"SLipids (lipids)\",\n        \"GAFF (solutes; RESP-derived charges)\",\n        \"ff99SBildn ion parameters (in GROMACS)\",\n        \"TIP3P water\"\n      ],\n      \"time_step_fs\": 2,\n      \"trajectory_recording_frequency_ps\": null,\n      \"production_ensemble\": null,\n      \"barostat\": \"Parrinello–Rahman barostat\",\n      \"thermostat\": \"Nose–Hoover thermostat\",\n      \"long_range_electrostatics\": \"PME (Particle Mesh Ewald)\",\n      \"independent_runs\": 38,\n      \"protocol_method\": [\n        \"Build hydrated bilayer and equilibrate using CHARMM-GUI\",\n        \"All-atom MD protocol: LINCS on H-bonds; 2 fs integration step; Nose–Hoover thermostat; Parrinello–Rahman barostat; PME electrostatics\",\n        \"Insert two PCM replicas at different bilayer depths\",\n        \"Umbrella sampling: switch on interactions (20 ns) with harmonic restraint to initial COM position; constant pulling (50 ns) at pulling rate ~ -0.000074 nm ps-1; production umbrella sampling (160 ns) across 38 COM-distance windows spaced by 0.1 nm\",\n        \"Enthalpy/entropy decomposition: repeat umbrella sampling at 283.15 K, 313.15 K, and 328.15 K with 180 ns per window per temperature\"\n      ],\n      \"run_simulation_length_ns\": 770,\n      \"max_run_simulation_length_ns\": 770,\n      \"total_simulation_length_ns\": 29260,\n      \"simulation_length_identification_method\": \"Summed over segments\",\n      \"simulation_length_reasoning_summary\": \"Per umbrella window: 20 ns switching-on + 50 ns pulling + 160 ns production at 298.15 K (=230 ns). Enthalpy/entropy used additional temperatures: 3 temperatures × 180 ns per window (=540 ns). Total per window = 230 + 540 = 770 ns. Multiplied by 38 umbrella windows gives 38 × 770 = 29260 ns.\",\n      \"atom_count\": null,\n      \"atoms_identification_method\": \"Unknown\",\n      \"atoms_reasoning_summary\": \"No explicit total atom count, box dimensions/volume, gyration radii, residues, or PDB structures are provided. Although the paper reports counts of lipids and water molecules, it does not provide molecular formulas for all components needed to compute the total atom count unambiguously in this extraction pass.\",\n      \"can_atoms_be_inferred\": false,\n      \"can_simulation_length_be_inferred\": true,\n      \"atom_inference_debug\": {\n        \"direct_atom_count\": null,\n        \"box_side_lengths_nm\": [],\n        \"box_volume_nm3\": null,\n        \"rg_candidates_nm\": [],\n        \"residue_count_from_text\": null,\n        \"residue_count_from_figures\": null,\n        \"pdb_code_candidates\": [],\n        \"residue_count_from_pdb\": null,\n        \"chemical_formula_components\": [],\n        \"method_attempts\": [\n          {\n            \"method\": \"Direct\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No explicit total atom count for the simulated all-atom system is reported.\"\n          },\n          {\n            \"method\": \"From Chemical Formula\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"Molecular formulas/atom counts for all components of the full simulated system (lipids, ions, solutes, water) are not provided in the article text.\"\n          },\n          {\n            \"method\": \"From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"Box side lengths or box volume are not provided, so a volume-based atom estimate cannot be computed.\"\n          },\n          {\n            \"method\": \"Gyration Radius - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No gyration radius values (Rg) or related atomistic geometry metrics are provided.\"\n          },\n          {\n            \"method\": \"Globular Model - From Volume\",\n            \"status\": \"rejected\",\n            \"reason\": \"Globular-model atom counting would require an explicit residue count; no residue counts are provided.\"\n          },\n          {\n            \"method\": \"From PDB-Bank - Globular Model - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No PDB code and no residue count from PDB are provided.\"\n          },\n          {\n            \"method\": \"Inferenced from text\",\n            \"status\": \"rejected\",\n            \"reason\": \"Although component counts (e.g., number of lipids and waters) are reported, the article does not provide enough atomic/compositional detail to compute total atom count without external assumptions.\"\n          }\n        ],\n        \"chosen_method\": \"Unknown\",\n        \"chosen_inputs\": null,\n        \"candidate_atom_estimates\": [],\n        \"failure_reason\": \"Insufficient information in the article text to compute a reliable total atom count for the full all-atom simulated system.\"\n      }\n    },\n    {\n      \"system_id\": \"allatom_PCT_flatbottom\",\n      \"system_name\": \"PCT* (flat-bottom restraint preventing IMHB) translocation in hydrated DOPC bilayer\",\n      \"system_role\": \"control\",\n      \"system_description\": \"All-atom hydrated DOPC bilayer system as for PCT, but with a flat-bottom potential used to impair formation of the intramolecular hydrogen bond by restraining the donor–acceptor distance (oxo group of the pyrrolidine ring vs. nitrogen atom of the amide group). Umbrella sampling along COM distance with 38 windows at 298.15 K using the flat-bottom restraint.\",\n      \"md_simulation_type\": \"All-Atomic\",\n      \"is_relevant_atomistic_md\": true,\n      \"md_software\": [\n        \"GROMACS\"\n      ],\n      \"md_software_version\": [\n        \"2018\"\n      ],\n      \"force_field\": [\n        \"SLipids (lipids)\",\n        \"GAFF (solutes; RESP-derived charges)\",\n        \"ff99SBildn ion parameters (in GROMACS)\",\n        \"TIP3P water\"\n      ],\n      \"time_step_fs\": 2,\n      \"trajectory_recording_frequency_ps\": null,\n      \"production_ensemble\": null,\n      \"barostat\": \"Parrinello–Rahman barostat\",\n      \"thermostat\": \"Nose–Hoover thermostat\",\n      \"long_range_electrostatics\": \"PME (Particle Mesh Ewald)\",\n      \"independent_runs\": 38,\n      \"protocol_method\": [\n        \"Build hydrated bilayer and equilibrate using CHARMM-GUI\",\n        \"All-atom MD protocol: LINCS on H-bonds; 2 fs integration step; Nose–Hoover thermostat; Parrinello–Rahman barostat; PME electrostatics\",\n        \"Umbrella sampling along COM distance with 38 COM-distance windows spaced by 0.1 nm\",\n        \"Apply flat-bottom potential to PCT to prevent IMHB formation over the translocation coordinate (harmonic restraint only when interatomic distance exceeds ~0.4 nm)\",\n        \"Per window at 298.15 K: switch on interactions (20 ns) + constant pulling (50 ns) + production (160 ns)\"\n      ],\n      \"run_simulation_length_ns\": 230,\n      \"max_run_simulation_length_ns\": 230,\n      \"total_simulation_length_ns\": 8740,\n      \"simulation_length_identification_method\": \"Summed over segments\",\n      \"simulation_length_reasoning_summary\": \"Per umbrella window at 298.15 K: 20 ns switching-on + 50 ns constant pulling + 160 ns production = 230 ns. Multiplied by 38 umbrella windows gives 38 × 230 = 8740 ns.\",\n      \"atom_count\": null,\n      \"atoms_identification_method\": \"Unknown\",\n      \"atoms_reasoning_summary\": \"No explicit total atom count, box dimensions/volume, gyration radii, residues, or PDB structures are provided. Although the paper reports counts of lipids and water molecules, it does not provide molecular formulas for all components needed to compute the total atom count unambiguously in this extraction pass.\",\n      \"can_atoms_be_inferred\": false,\n      \"can_simulation_length_be_inferred\": true,\n      \"atom_inference_debug\": {\n        \"direct_atom_count\": null,\n        \"box_side_lengths_nm\": [],\n        \"box_volume_nm3\": null,\n        \"rg_candidates_nm\": [],\n        \"residue_count_from_text\": null,\n        \"residue_count_from_figures\": null,\n        \"pdb_code_candidates\": [],\n        \"residue_count_from_pdb\": null,\n        \"chemical_formula_components\": [],\n        \"method_attempts\": [\n          {\n            \"method\": \"Direct\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No explicit total atom count for the simulated all-atom system is reported.\"\n          },\n          {\n            \"method\": \"From Chemical Formula\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"Molecular formulas/atom counts for all components of the full simulated system (lipids, ions, solutes, water) are not provided in the article text.\"\n          },\n          {\n            \"method\": \"From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"Box side lengths or box volume are not provided, so a volume-based atom estimate cannot be computed.\"\n          },\n          {\n            \"method\": \"Gyration Radius - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No gyration radius values (Rg) or related atomistic geometry metrics are provided.\"\n          },\n          {\n            \"method\": \"Globular Model - From Volume\",\n            \"status\": \"rejected\",\n            \"reason\": \"Globular-model atom counting would require an explicit residue count; no residue counts are provided.\"\n          },\n          {\n            \"method\": \"From PDB-Bank - Globular Model - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No PDB code and no residue count from PDB are provided.\"\n          },\n          {\n            \"method\": \"Inferenced from text\",\n            \"status\": \"rejected\",\n            \"reason\": \"Although component counts (e.g., number of lipids and waters) are reported, the article does not provide enough atomic/compositional detail to compute total atom count without external assumptions.\"\n          }\n        ],\n        \"chosen_method\": \"Unknown\",\n        \"chosen_inputs\": null,\n        \"candidate_atom_estimates\": [],\n        \"failure_reason\": \"Insufficient information in the article text to compute a reliable total atom count for the full all-atom simulated system.\"\n      }\n    }\n  ],\n  \"evidence\": {\n    \"field_evidence\": [\n      {\n        \"field_path\": \"paper.title\",\n        \"system_id\": null,\n        \"page\": 1,\n        \"section\": null,\n        \"snippet\": \"The importance of intramolecular hydrogen bonds on the translocation of the small drug piracetam through a lipid bilayer\"\n      },\n      {\n        \"field_path\": \"paper.doi\",\n        \"system_id\": null,\n        \"page\": 1,\n        \"section\": null,\n        \"snippet\": \"DOI: 10.1039/d0ra09995c\"\n      },\n      {\n        \"field_path\": \"screening.md_simulation_types\",\n        \"system_id\": null,\n        \"page\": 2,\n        \"section\": \"Introduction\",\n        \"snippet\": \"Lastly, to get a better understanding of the thermodynamic driving forces... using both all-atom and coarse-grained (CG) MD simulations...\"\n      },\n      {\n        \"field_path\": \"systems[0].system_description\",\n        \"system_id\": \"allatom_PCT\",\n        \"page\": 2,\n        \"section\": \"System modeling\",\n        \"snippet\": \"Our all-atom hydrated bilayer model system was composed of 64 1,2-dioleoyl-sn-glycero-3-phosphocholine (DOPC) lipids (32 lipids per leaflet), a hydration level of 70 water molecules per lipid, and NaCl ions (ca. 0.15 M).\"\n      },\n      {\n        \"field_path\": \"systems[0].force_field\",\n        \"system_id\": \"allatom_PCT\",\n        \"page\": 2,\n        \"section\": \"System modeling\",\n        \"snippet\": \"For describing the lipids, we have used the SLipids force field... We employed the TIP3P water model and used ff99SBildn ion parameters present in GROMACS.\"\n      },\n      {\n        \"field_path\": \"systems[0].protocol_method\",\n        \"system_id\": \"allatom_PCT\",\n        \"page\": 2,\n        \"section\": \"System modeling\",\n        \"snippet\": \"After an initial minimization and equilibration of the system, we have inserted two replicas of the studied compounds at different bilayer depths in the simulation box...\"\n      },\n      {\n        \"field_path\": \"systems[0].md_software_version\",\n        \"system_id\": \"allatom_PCT\",\n        \"page\": 3,\n        \"section\": \"Molecular dynamics simulations parameters\",\n        \"snippet\": \"The all-atom simulations were performed with the GROMACS 2018 software...\"\n      },\n      {\n        \"field_path\": \"systems[0].time_step_fs\",\n        \"system_id\": \"allatom_PCT\",\n        \"page\": 3,\n        \"section\": \"Molecular dynamics simulations parameters\",\n        \"snippet\": \"integration time step of 2 fs.\"\n      },\n      {\n        \"field_path\": \"systems[0].thermostat\",\n        \"system_id\": \"allatom_PCT\",\n        \"page\": 3,\n        \"section\": \"Molecular dynamics simulations parameters\",\n        \"snippet\": \"Temperature was set to 298.15 K with the Nose–Hoover thermostat (1.0 ps time constant for coupling)\"\n      },\n      {\n        \"field_path\": \"systems[0].barostat\",\n        \"system_id\": \"allatom_PCT\",\n        \"page\": 3,\n        \"section\": \"Molecular dynamics simulations parameters\",\n        \"snippet\": \"semi-isotropic pressure scaling to 1 atm was maintained with the Parrinello–Rahman barostat (5 ps time constant for coupling).\"\n      },\n      {\n        \"field_path\": \"systems[0].long_range_electrostatics\",\n        \"system_id\": \"allatom_PCT\",\n        \"page\": 3,\n        \"section\": \"Molecular dynamics simulations parameters\",\n        \"snippet\": \"long range electrostatic interactions were treated by a Particle Mesh Ewald (PME) scheme.\"\n      },\n      {\n        \"field_path\": \"systems[0].simulation_length_identification_method\",\n        \"system_id\": \"allatom_PCT\",\n        \"page\": 3,\n        \"section\": \"Umbrella sampling simulations and analysis\",\n        \"snippet\": \"interactions... switched on during 20 ns... constant pulling simulation of 50 ns... production runs were performed for 160 ns... discretized into 38 sampling windows...\"\n      },\n      {\n        \"field_path\": \"systems[0].protocol_method\",\n        \"system_id\": \"allatom_PCT\",\n        \"page\": 3,\n        \"section\": \"Umbrella sampling simulations and analysis\",\n        \"snippet\": \"The translocation coordinate... discretized into 38 sampling windows spaced by 0.1 nm.\"\n      },\n      {\n        \"field_path\": \"systems[0].run_simulation_length_ns\",\n        \"system_id\": \"allatom_PCT\",\n        \"page\": 4,\n        \"section\": \"Umbrella sampling simulations and analysis\",\n        \"snippet\": \"the umbrella sampling simulations were run at three additional temperatures – 283.15 K, 313.15 K and 328.15 K... A total of 180 ns per window were run for each of the mentioned temperatures\"\n      },\n      {\n        \"field_path\": \"systems[1].system_description\",\n        \"system_id\": \"allatom_PCM\",\n        \"page\": 2,\n        \"section\": \"System modeling\",\n        \"snippet\": \"The two molecules are isomers... but PCM cannot form an IMHB due to a higher distance between the hydrogen bond donor and acceptor groups in the molecule.\"\n      },\n      {\n        \"field_path\": \"systems[2].protocol_method\",\n        \"system_id\": \"allatom_PCT_flatbottom\",\n        \"page\": 4,\n        \"section\": \"Umbrella sampling simulations and analysis\",\n        \"snippet\": \"Using flat-bottom potentials, we have also restrained PCT and prevented the formation of the IMHB... a flat-bottom potential, where at an interatomic distance of the oxo group... and the nitrogen atom... below ca. 0.4 nm, a harmonic potential... force constant of 1194.2 kcal mol−1 nm−2 was employed.\"\n      },\n      {\n        \"field_path\": \"systems[2].system_description\",\n        \"system_id\": \"allatom_PCT_flatbottom\",\n        \"page\": 3,\n        \"section\": \"Umbrella sampling simulations and analysis\",\n        \"snippet\": \"For the calculation of the binding free energies we have considered the energy profiles produced from the last 100 ns of each window of the production runs.\"\n      },\n      {\n        \"field_path\": \"summary_metrics.total_simulation_length_ns\",\n        \"system_id\": null,\n        \"page\": 3,\n        \"section\": \"Umbrella sampling simulations and analysis\",\n        \"snippet\": \"switched on during 20 ns... constant pulling simulation of 50 ns... production runs for 160 ns... discretized into 38 sampling windows... (and for enthalpy/entropy: 283.15/313.15/328.15 K with 180 ns per window)\"\n      },\n      {\n        \"field_path\": \"summary_metrics.hpc_center\",\n        \"system_id\": null,\n        \"page\": 8,\n        \"section\": \"Acknowledgements\",\n        \"snippet\": \"We acknowledge PRACE for awarding us access to MareNostrum at Barcelona Supercomputing Center (BSC), Spain.\"\n      }\n    ]\n  }\n}",
+            "type": "output_text",
+            "logprobs": []
+          }
+        ],
+        "role": "assistant",
+        "status": "completed",
+        "type": "message",
+        "phase": "final_answer"
+      }
+    ],
+    "parallel_tool_calls": true,
+    "temperature": 1.0,
+    "tool_choice": "auto",
+    "tools": [],
+    "top_p": 0.98,
+    "background": false,
+    "completed_at": 1774206335.0,
+    "conversation": null,
+    "max_output_tokens": null,
+    "max_tool_calls": null,
+    "previous_response_id": null,
+    "prompt": null,
+    "prompt_cache_key": null,
+    "prompt_cache_retention": null,
+    "reasoning": {
+      "effort": "high",
+      "generate_summary": null,
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "status": "completed",
+    "text": {
+      "format": {
+        "name": "md_simulation_characteristics",
+        "schema_": {
+          "title": "md_simulation_characteristics",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "paper",
+            "screening",
+            "summary_metrics",
+            "systems",
+            "evidence"
+          ],
+          "properties": {
+            "paper": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "title",
+                "year",
+                "doi"
+              ],
+              "properties": {
+                "title": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "year": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "doi": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            },
+            "screening": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "article_type",
+                "md_simulation_types",
+                "is_original_research",
+                "has_relevant_atomistic_md",
+                "eligible_for_full_extraction",
+                "extraction_status",
+                "screening_reason"
+              ],
+              "properties": {
+                "article_type": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "Original Research",
+                      "Review",
+                      "Book"
+                    ]
+                  }
+                },
+                "md_simulation_types": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "No",
+                      "All-Atomic",
+                      "United-Atom",
+                      "CG",
+                      "QCMM"
+                    ]
+                  }
+                },
+                "is_original_research": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "has_relevant_atomistic_md": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "eligible_for_full_extraction": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "extraction_status": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "enum": [
+                    "eligible_for_full_extraction",
+                    "stop_review_article",
+                    "stop_not_original_research",
+                    "stop_no_relevant_md",
+                    "stop_only_non_atomistic_md",
+                    "stop_insufficient_evidence",
+                    null
+                  ]
+                },
+                "screening_reason": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            },
+            "summary_metrics": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "additionalProperties": false,
+              "required": [
+                "md_focus",
+                "simulation_or_experiment",
+                "area",
+                "us_federal_funding_agencies",
+                "funding_award_ids",
+                "hpc_center",
+                "access_teragrid_xsede_award_ids",
+                "access_teragrid_xsede_resources",
+                "md_software",
+                "md_software_version",
+                "force_field",
+                "time_step_fs",
+                "trajectory_recording_frequency_ps",
+                "production_ensemble",
+                "barostat",
+                "thermostat",
+                "long_range_electrostatics",
+                "number_of_simulated_systems",
+                "total_independent_runs",
+                "typical_number_of_repetitions",
+                "max_number_of_repetitions",
+                "typical_run_simulation_length_ns",
+                "max_simulation_length_ns",
+                "total_simulation_length_ns",
+                "typical_atoms_count",
+                "max_atoms_count",
+                "atoms_identification_method",
+                "protocol_method",
+                "can_atoms_be_inferred",
+                "can_simulation_length_be_inferred",
+                "atoms_reasoning_summary",
+                "simulation_length_identification_method",
+                "simulation_length_reasoning_summary",
+                "summary_derivation_note"
+              ],
+              "properties": {
+                "md_focus": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "enum": [
+                    "Phenomena study",
+                    "Methods",
+                    "Software",
+                    null
+                  ]
+                },
+                "simulation_or_experiment": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "enum": [
+                    "Simulation",
+                    "Experiment",
+                    "Both",
+                    "Unknown",
+                    null
+                  ]
+                },
+                "area": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "enum": [
+                    "Biomolecules",
+                    "Chemistry",
+                    "Materials Science",
+                    null
+                  ]
+                },
+                "us_federal_funding_agencies": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "NSF",
+                      "NIH",
+                      "DoE",
+                      "No"
+                    ]
+                  }
+                },
+                "funding_award_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "hpc_center": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "access_teragrid_xsede_award_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "access_teragrid_xsede_resources": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "md_software": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "md_software_version": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "force_field": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "time_step_fs": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  }
+                },
+                "trajectory_recording_frequency_ps": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  }
+                },
+                "production_ensemble": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "NPT",
+                      "NVT",
+                      "NVE"
+                    ]
+                  }
+                },
+                "barostat": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "thermostat": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "long_range_electrostatics": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "number_of_simulated_systems": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "total_independent_runs": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "typical_number_of_repetitions": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "max_number_of_repetitions": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "typical_run_simulation_length_ns": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "max_simulation_length_ns": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "total_simulation_length_ns": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "typical_atoms_count": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "max_atoms_count": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "atoms_identification_method": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "enum": [
+                    "Direct",
+                    "From Volume",
+                    "Gyration Radius - From Volume",
+                    "Globular Model - From Volume",
+                    "From Chemical Formula",
+                    "From PDB-Bank - Globular Model - From Volume",
+                    "Inferenced from text",
+                    "Unknown",
+                    null
+                  ]
+                },
+                "protocol_method": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "can_atoms_be_inferred": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "can_simulation_length_be_inferred": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "atoms_reasoning_summary": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "simulation_length_identification_method": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "enum": [
+                    "Direct",
+                    "From steps and timestep",
+                    "From repetitions and per-run length",
+                    "Summed over segments",
+                    "Inferenced from text",
+                    "Unknown",
+                    null
+                  ]
+                },
+                "simulation_length_reasoning_summary": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "summary_derivation_note": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            },
+            "systems": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "system_id",
+                  "system_name",
+                  "system_role",
+                  "system_description",
+                  "md_simulation_type",
+                  "is_relevant_atomistic_md",
+                  "md_software",
+                  "md_software_version",
+                  "force_field",
+                  "time_step_fs",
+                  "trajectory_recording_frequency_ps",
+                  "production_ensemble",
+                  "barostat",
+                  "thermostat",
+                  "long_range_electrostatics",
+                  "independent_runs",
+                  "protocol_method",
+                  "run_simulation_length_ns",
+                  "max_run_simulation_length_ns",
+                  "total_simulation_length_ns",
+                  "simulation_length_identification_method",
+                  "simulation_length_reasoning_summary",
+                  "atom_count",
+                  "atoms_identification_method",
+                  "atoms_reasoning_summary",
+                  "can_atoms_be_inferred",
+                  "can_simulation_length_be_inferred",
+                  "atom_inference_debug"
+                ],
+                "properties": {
+                  "system_id": {
+                    "type": "string"
+                  },
+                  "system_name": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "system_role": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "enum": [
+                      "primary",
+                      "secondary",
+                      "control",
+                      "comparison",
+                      null
+                    ]
+                  },
+                  "system_description": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "md_simulation_type": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "enum": [
+                      "All-Atomic",
+                      "United-Atom",
+                      null
+                    ]
+                  },
+                  "is_relevant_atomistic_md": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  },
+                  "md_software": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "md_software_version": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "force_field": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "time_step_fs": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "trajectory_recording_frequency_ps": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "production_ensemble": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "enum": [
+                      "NPT",
+                      "NVT",
+                      "NVE",
+                      null
+                    ]
+                  },
+                  "barostat": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "thermostat": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "long_range_electrostatics": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "independent_runs": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "protocol_method": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "run_simulation_length_ns": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "max_run_simulation_length_ns": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "total_simulation_length_ns": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "simulation_length_identification_method": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "enum": [
+                      "Direct",
+                      "From steps and timestep",
+                      "From repetitions and per-run length",
+                      "Summed over segments",
+                      "Inferenced from text",
+                      "Unknown",
+                      null
+                    ]
+                  },
+                  "simulation_length_reasoning_summary": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "atom_count": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "atoms_identification_method": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "enum": [
+                      "Direct",
+                      "From Volume",
+                      "Gyration Radius - From Volume",
+                      "Globular Model - From Volume",
+                      "From PDB-Bank - Globular Model - From Volume",
+                      "From Chemical Formula",
+                      "Inferenced from text",
+                      "Unknown",
+                      null
+                    ]
+                  },
+                  "atoms_reasoning_summary": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "can_atoms_be_inferred": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  },
+                  "can_simulation_length_be_inferred": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  },
+                  "atom_inference_debug": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "direct_atom_count",
+                      "box_side_lengths_nm",
+                      "box_volume_nm3",
+                      "rg_candidates_nm",
+                      "residue_count_from_text",
+                      "residue_count_from_figures",
+                      "pdb_code_candidates",
+                      "residue_count_from_pdb",
+                      "chemical_formula_components",
+                      "method_attempts",
+                      "chosen_method",
+                      "chosen_inputs",
+                      "candidate_atom_estimates",
+                      "failure_reason"
+                    ],
+                    "properties": {
+                      "direct_atom_count": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "box_side_lengths_nm": {
+                        "type": "array",
+                        "items": {
+                          "type": "number"
+                        }
+                      },
+                      "box_volume_nm3": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "rg_candidates_nm": {
+                        "type": "array",
+                        "items": {
+                          "type": "number"
+                        }
+                      },
+                      "residue_count_from_text": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "residue_count_from_figures": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "pdb_code_candidates": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "residue_count_from_pdb": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "chemical_formula_components": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "name",
+                            "count",
+                            "atoms_per_molecule"
+                          ],
+                          "properties": {
+                            "name": {
+                              "type": "string"
+                            },
+                            "count": {
+                              "type": [
+                                "integer",
+                                "null"
+                              ]
+                            },
+                            "atoms_per_molecule": {
+                              "type": [
+                                "integer",
+                                "null"
+                              ]
+                            }
+                          }
+                        }
+                      },
+                      "method_attempts": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "method",
+                            "status",
+                            "reason"
+                          ],
+                          "properties": {
+                            "method": {
+                              "type": "string",
+                              "enum": [
+                                "Direct",
+                                "From Chemical Formula",
+                                "From Volume",
+                                "Gyration Radius - From Volume",
+                                "Globular Model - From Volume",
+                                "From PDB-Bank - Globular Model - From Volume",
+                                "Inferenced from text"
+                              ]
+                            },
+                            "status": {
+                              "type": "string",
+                              "enum": [
+                                "usable",
+                                "missing_inputs",
+                                "rejected"
+                              ]
+                            },
+                            "reason": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            }
+                          }
+                        }
+                      },
+                      "chosen_method": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "enum": [
+                          "Direct",
+                          "From Chemical Formula",
+                          "From Volume",
+                          "Gyration Radius - From Volume",
+                          "Globular Model - From Volume",
+                          "From PDB-Bank - Globular Model - From Volume",
+                          "Inferenced from text",
+                          "Unknown",
+                          null
+                        ]
+                      },
+                      "chosen_inputs": {
+                        "type": [
+                          "object",
+                          "null"
+                        ],
+                        "additionalProperties": false,
+                        "required": [
+                          "direct_atom_count",
+                          "box_volume_nm3",
+                          "rg_nm",
+                          "residues",
+                          "chemical_formula_components_used"
+                        ],
+                        "properties": {
+                          "direct_atom_count": {
+                            "type": [
+                              "integer",
+                              "null"
+                            ]
+                          },
+                          "box_volume_nm3": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "rg_nm": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "residues": {
+                            "type": [
+                              "integer",
+                              "null"
+                            ]
+                          },
+                          "chemical_formula_components_used": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "required": [
+                                "name",
+                                "count",
+                                "atoms_per_molecule"
+                              ],
+                              "properties": {
+                                "name": {
+                                  "type": "string"
+                                },
+                                "count": {
+                                  "type": [
+                                    "integer",
+                                    "null"
+                                  ]
+                                },
+                                "atoms_per_molecule": {
+                                  "type": [
+                                    "integer",
+                                    "null"
+                                  ]
+                                }
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "candidate_atom_estimates": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "method",
+                            "estimate"
+                          ],
+                          "properties": {
+                            "method": {
+                              "type": "string"
+                            },
+                            "estimate": {
+                              "type": [
+                                "integer",
+                                "null"
+                              ]
+                            }
+                          }
+                        }
+                      },
+                      "failure_reason": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "evidence": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "field_evidence"
+              ],
+              "properties": {
+                "field_evidence": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "field_path",
+                      "system_id",
+                      "page",
+                      "section",
+                      "snippet"
+                    ],
+                    "properties": {
+                      "field_path": {
+                        "type": "string"
+                      },
+                      "system_id": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "page": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "section": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "snippet": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "type": "json_schema",
+        "description": null,
+        "strict": true
+      },
+      "verbosity": "medium"
+    },
+    "top_logprobs": 0,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 24299,
+      "input_tokens_details": {
+        "cached_tokens": 3840
+      },
+      "output_tokens": 13323,
+      "output_tokens_details": {
+        "reasoning_tokens": 6934
+      },
+      "total_tokens": 37622
+    },
+    "user": null,
+    "billing": {
+      "payer": "developer"
+    },
+    "frequency_penalty": 0.0,
+    "presence_penalty": 0.0,
+    "store": false
+  }
+}

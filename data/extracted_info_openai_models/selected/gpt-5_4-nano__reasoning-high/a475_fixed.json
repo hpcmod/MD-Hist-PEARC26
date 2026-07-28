@@ -1,0 +1,324 @@
+{
+  "paper": {
+    "title": "A membrane-inserted structural model of the yeast mitofusin Fzo1",
+    "year": 2017,
+    "doi": "10.1038/s41598-017-10687-2"
+  },
+  "screening": {
+    "article_type": [
+      "Original Research"
+    ],
+    "md_simulation_types": [
+      "All-Atomic"
+    ],
+    "is_original_research": true,
+    "has_relevant_atomistic_md": true,
+    "eligible_for_full_extraction": true,
+    "extraction_status": "eligible_for_full_extraction",
+    "screening_reason": "Scientific Reports article describing hybrid modelling and all-atom MD simulations in a hydrated lipid bilayer (eligible AA/UA)."
+  },
+  "summary_metrics": {
+    "md_focus": "Phenomena study",
+    "simulation_or_experiment": "Both",
+    "area": "Biomolecules",
+    "us_federal_funding_agencies": [
+      "No"
+    ],
+    "funding_award_ids": [
+      "ANR-11-LABX-0011",
+      "2016-072292",
+      "INE 20100518343",
+      "276912"
+    ],
+    "hpc_center": [
+      "GENCI-CINES"
+    ],
+    "access_teragrid_xsede_award_ids": [],
+    "access_teragrid_xsede_resources": [],
+    "md_software": [
+      "GROMACS"
+    ],
+    "md_software_version": [
+      "5.0.4"
+    ],
+    "force_field": [
+      "CHARMM36"
+    ],
+    "time_step_fs": [
+      2
+    ],
+    "trajectory_recording_frequency_ps": [
+      50
+    ],
+    "production_ensemble": [
+      "NPT"
+    ],
+    "barostat": null,
+    "thermostat": null,
+    "long_range_electrostatics": "PME",
+    "number_of_simulated_systems": 1,
+    "total_independent_runs": 3,
+    "typical_number_of_repetitions": 3,
+    "max_number_of_repetitions": 3,
+    "typical_run_simulation_length_ns": 500,
+    "max_simulation_length_ns": 500,
+    "total_simulation_length_ns": 1750,
+    "typical_atoms_count": 95577,
+    "max_atoms_count": 95577,
+    "atoms_identification_method": "Globular Model - From Volume",
+    "protocol_method": [
+      "Homology modelling of Fzo1 in complex with GDP using BDLP templates (MODELLER v9.15), manual alignment refinement, and CHARMM-GUI membrane placement.",
+      "Simulation setup in GROMACS 5.0.4: mixed 1:1 POPC/POPE bilayer (156 POPC + 156 POPE), 150 mM KCl, TIP3P water, PME electrostatics, LINCS constraints.",
+      "Energy minimization (8000 steps), thermalization at 310 K in NVT (200 ps, 2 fs timestep) with protein heavy-atom restraints, then NPT equilibration (10 ns then total 250 ns) with gradually relaxed restraints.",
+      "Production: 3 replicas of the same equilibrated system (Fzo1.I/II/III) in NPT with 2 fs timestep; coordinates saved every 50 ps; first 100 ns not used for analysis."
+    ],
+    "can_atoms_be_inferred": true,
+    "can_simulation_length_be_inferred": true,
+    "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted residue count using the globular-model volume estimate.",
+    "simulation_length_identification_method": "Direct",
+    "simulation_length_reasoning_summary": "Production length is given as three 500-ns MD trajectories (Fzo1.I/II/III). The same system is additionally equilibrated for a total of 250 ns before the replicas, so total per system is 250 ns + 3*500 ns = 1750 ns.",
+    "summary_derivation_note": "Only one eligible AA/All-atom system is present (Fzo1-GDP in a hydrated mixed lipid bilayer). Typical/max values are taken from the production replica length (500 ns) of the primary system; total simulation time includes the reported 250 ns equilibration plus three 500-ns production replicas."
+  },
+  "systems": [
+    {
+      "system_id": "system_1",
+      "system_name": "Fzo1 (GDP-bound) embedded in mixed POPC/POPE lipid bilayer with 150 mM KCl",
+      "system_role": "primary",
+      "system_description": "Full-atom homology model of yeast mitofusin Fzo1 in complex with GDP, embedded in a fully hydrated 1:1 POPC/POPE membrane and simulated in the NPT ensemble.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "5.0.4"
+      ],
+      "force_field": [
+        "CHARMM36"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": 50,
+      "production_ensemble": "NPT",
+      "barostat": null,
+      "thermostat": null,
+      "long_range_electrostatics": "PME",
+      "independent_runs": 3,
+      "protocol_method": [
+        "Build Fzo1-GDP complex by homology modelling (BDLP templates) and orient protein in membrane using CHARMM-GUI/PPM with manual adjustments.",
+        "Assemble simulation: 156 POPC + 156 POPE in a mixed bilayer, 150 mM KCl, and TIP3P water (CHARMM-GUI Membrane Builder). Place one Mg2+ ion between GDP phosphates; add K+ counterions to neutralize.",
+        "Run energy minimization (8000 steps), then NVT thermalization at 310 K (200 ps) with protein heavy-atom restraints; then NPT equilibration (10 ns restraints for lipids relaxation) and total equilibration of 250 ns with gradually relaxed restraints; maintain GDP H-bond network restraints.",
+        "Run production replicas (Fzo1.I/II/III) in NPT under periodic boundary conditions; timestep 2 fs; save atomic positions every 50 ps; first 100 ns excluded from analysis."
+      ],
+      "run_simulation_length_ns": 500,
+      "max_run_simulation_length_ns": 500,
+      "total_simulation_length_ns": 1750,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "The paper states stability was assessed in three 500-ns MD trajectories (Fzo1.I/II/III). Methods further state a total of 250 ns equilibration before production replicas, yielding 250 + 3*500 = 1750 ns total per system.",
+      "atom_count": 95577,
+      "atoms_identification_method": "Globular Model - From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted residue count using the globular-model volume estimate.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 755,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "Total number of atoms for the full solvated system (protein + lipids + water + ions) is not reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "Although the paper specifies counts of POPC/POPE and water/ions, it does not provide molecular formulas with atoms-per-molecule needed to compute the full system atom count from chemical composition."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Box dimensions/volume are not reported, so volume-based atom estimation cannot be applied."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No radius of gyration (Rg) values are reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "A protein residue count can be inferred, but the globular-model atom estimate does not account for lipids/water/ions, so it cannot provide the full system atom count used for system-level extraction."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB identifier for the complete simulated Fzo1-GDP structure is provided in the article text."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "Only protein residue range information can be inferred; total system atom count for the solvated bilayer cannot be derived without missing atom-count inputs (e.g., box volume or per-component atoms-per-molecule)."
+          }
+        ],
+        "chosen_method": "Globular Model - From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": 755,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "Globular Model - From Volume",
+            "estimate": 95577
+          }
+        ],
+        "failure_reason": null
+      }
+    }
+  ],
+  "evidence": {
+    "field_evidence": [
+      {
+        "field_path": "paper.title",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "A membrane-inserted structural model of the yeast mitofusin Fzo1"
+      },
+      {
+        "field_path": "paper.doi",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "DOI:10.1038/s41598-017-10687-2"
+      },
+      {
+        "field_path": "paper.year",
+        "system_id": null,
+        "page": 17,
+        "section": null,
+        "snippet": "© The Author(s) 2017"
+      },
+      {
+        "field_path": "screening.article_type",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "SCIentIfIC REPOrTS ... investigates the structure and dynamics ... combining molecular modelling and all-atom molecular dynamics simulations ..."
+      },
+      {
+        "field_path": "screening.md_simulation_types",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "combining molecular modelling and all-atom molecular dynamics simulations in a lipid bilayer"
+      },
+      {
+        "field_path": "systems[0].md_simulation_type",
+        "system_id": "system_1",
+        "page": 13,
+        "section": "Simulation setup and equilibration",
+        "snippet": "The simulation system was assembled using the CHARMM-GUI Membrane Builder with the CHARMM36 force field."
+      },
+      {
+        "field_path": "systems[0].md_software",
+        "system_id": "system_1",
+        "page": 13,
+        "section": "Simulation setup and equilibration",
+        "snippet": "The GROMACS 5.0.4 program was used to perform the MD simulations69."
+      },
+      {
+        "field_path": "systems[0].md_software_version",
+        "system_id": "system_1",
+        "page": 13,
+        "section": "Simulation setup and equilibration",
+        "snippet": "The GROMACS 5.0.4 program was used ..."
+      },
+      {
+        "field_path": "systems[0].force_field",
+        "system_id": "system_1",
+        "page": 13,
+        "section": "Simulation setup and equilibration",
+        "snippet": "CHARMM-GUI Membrane Builder70 with the CHARMM36 force field71."
+      },
+      {
+        "field_path": "systems[0].long_range_electrostatics",
+        "system_id": "system_1",
+        "page": 13,
+        "section": "Simulation setup and equilibration",
+        "snippet": "Long-range electrostatics were managed using the particle-mesh Ewald (PME) method76."
+      },
+      {
+        "field_path": "systems[0].time_step_fs",
+        "system_id": "system_1",
+        "page": 13,
+        "section": "Simulation setup and equilibration",
+        "snippet": "The structure was thermalized at 310K for 200ps ... with a time step of 2 fs ... After 250 ns of equilibration ... simulated ... with an integration time step of 2 fs"
+      },
+      {
+        "field_path": "systems[0].trajectory_recording_frequency_ps",
+        "system_id": "system_1",
+        "page": 13,
+        "section": "Simulation setup and equilibration",
+        "snippet": "Atomic positions were saved every 50ps"
+      },
+      {
+        "field_path": "systems[0].independent_runs",
+        "system_id": "system_1",
+        "page": 13,
+        "section": "Simulation setup and equilibration",
+        "snippet": "After 250 ns of equilibration, three replicas of the same system (Fzo1.I, Fzo1.II and Fzo1.III) were simulated ..."
+      },
+      {
+        "field_path": "systems[0].run_simulation_length_ns",
+        "system_id": "system_1",
+        "page": 3,
+        "section": null,
+        "snippet": "conformational stability ... assessed in three 500-ns MD trajectories (referred to as Fzo1.I, Fzo1.II and Fzo1.III)."
+      },
+      {
+        "field_path": "systems[0].simulation_length_reasoning_summary",
+        "system_id": "system_1",
+        "page": 13,
+        "section": "Simulation setup and equilibration",
+        "snippet": "further equilibrated for a total of 250ns ... After 250 ns of equilibration, three replicas ... simulated ... for a total of 500ns"
+      },
+      {
+        "field_path": "systems[0].atom_inference_debug.residue_count_from_text",
+        "system_id": "system_1",
+        "page": 2,
+        "section": null,
+        "snippet": "imposed omitting the first 100 amino acids of Fzo1 from the final model."
+      },
+      {
+        "field_path": "systems[0].atom_inference_debug.residue_count_from_text",
+        "system_id": "system_1",
+        "page": 13,
+        "section": "Strategy used to model the Fzo1-GDP complex",
+        "snippet": "reconstitute the predicted fold for the C-terminal fragment (res 826–855)"
+      },
+      {
+        "field_path": "summary_metrics.total_simulation_length_ns",
+        "system_id": null,
+        "page": 3,
+        "section": null,
+        "snippet": "three 500-ns MD trajectories"
+      },
+      {
+        "field_path": "summary_metrics.total_simulation_length_ns",
+        "system_id": null,
+        "page": 13,
+        "section": "Simulation setup and equilibration",
+        "snippet": "further equilibrated for a total of 250ns ... After 250 ns of equilibration, three replicas ... simulated ..."
+      }
+    ]
+  }
+}

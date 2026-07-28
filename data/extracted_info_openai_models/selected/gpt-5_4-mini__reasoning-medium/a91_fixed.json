@@ -1,0 +1,1428 @@
+{
+  "paper": {
+    "title": "RNA G-quadruplex folding is a multi-pathway process driven by conformational entropy",
+    "year": 2024,
+    "doi": "10.1093/nar/gkad1065"
+  },
+  "screening": {
+    "article_type": [
+      "Original Research"
+    ],
+    "md_simulation_types": [
+      "All-Atomic",
+      "CG"
+    ],
+    "is_original_research": true,
+    "has_relevant_atomistic_md": true,
+    "eligible_for_full_extraction": true,
+    "extraction_status": "eligible_for_full_extraction",
+    "screening_reason": "Primary research article; it reports explicit all-atom MD in explicit solvent alongside coarse-grained simulations, so the atomistic MD content is eligible."
+  },
+  "summary_metrics": {
+    "md_focus": "Phenomena study",
+    "simulation_or_experiment": "Both",
+    "area": "Biomolecules",
+    "us_federal_funding_agencies": [
+      "No"
+    ],
+    "funding_award_ids": [
+      "CRC902",
+      "315221747",
+      "440719683",
+      "b119ee"
+    ],
+    "hpc_center": [
+      "NHR@FAU",
+      "GOETHE HLR"
+    ],
+    "access_teragrid_xsede_award_ids": [],
+    "access_teragrid_xsede_resources": [],
+    "md_software": [
+      "Gromacs"
+    ],
+    "md_software_version": [
+      "2018.1"
+    ],
+    "force_field": [
+      "Amber99sb-ildn*",
+      "parambsc0",
+      "chiOL3",
+      "TIP3P water model"
+    ],
+    "time_step_fs": [
+      2
+    ],
+    "trajectory_recording_frequency_ps": [],
+    "production_ensemble": [
+      "NPT"
+    ],
+    "barostat": "Parrinello-Rahman",
+    "thermostat": "velocity rescaling algorithm with a stochastic term",
+    "long_range_electrostatics": "particle mesh Ewald",
+    "number_of_simulated_systems": 10,
+    "total_independent_runs": 19,
+    "typical_number_of_repetitions": 10,
+    "max_number_of_repetitions": 10,
+    "typical_run_simulation_length_ns": 100,
+    "max_simulation_length_ns": 1000,
+    "total_simulation_length_ns": 1900,
+    "typical_atoms_count": 15271,
+    "max_atoms_count": 2727000,
+    "atoms_identification_method": "From Volume",
+    "protocol_method": [
+      "all-atom MD in explicit water",
+      "periodic boundary conditions",
+      "PME electrostatics",
+      "NVT/NPT equilibration",
+      "100 ns production runs"
+    ],
+    "can_atoms_be_inferred": true,
+    "can_simulation_length_be_inferred": true,
+    "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+    "simulation_length_identification_method": "From repetitions and per-run length",
+    "simulation_length_reasoning_summary": "The main all-atom matching set contains 10 independent 100 ns production runs; the other atomistic setups are also 100 ns each. Total duration sums production runs only and excludes the 4 ns equilibration per run.",
+    "summary_derivation_note": "The primary eligible AA system is the 1 M KCl TERRA25 matching set with 10 independent 100 ns runs. Total independent runs and total duration sum the 1 M KCl set, eight additional KCl concentration runs, and the 1 M NaCl comparison run; CG-only simulations were excluded."
+  },
+  "systems": [
+    {
+      "system_id": "AA_KCl_1M_initial",
+      "system_name": "TERRA25 initial conformers in 1 M KCl",
+      "system_role": "primary",
+      "system_description": "Ten SimRNA-derived starting conformations of TERRA25 used for the initial all-atom MD selection/matching set in 1 M KCl.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "Gromacs"
+      ],
+      "md_software_version": [
+        "2018.1"
+      ],
+      "force_field": [
+        "Amber99sb-ildn*",
+        "parambsc0",
+        "chiOL3",
+        "TIP3P water model"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello-Rahman",
+      "thermostat": "velocity rescaling algorithm with a stochastic term",
+      "long_range_electrostatics": "particle mesh Ewald",
+      "independent_runs": 10,
+      "protocol_method": [
+        "all-atom MD in explicit water",
+        "periodic boundary conditions",
+        "PME electrostatics",
+        "NVT/NPT equilibration",
+        "100 ns production runs"
+      ],
+      "run_simulation_length_ns": 100,
+      "max_run_simulation_length_ns": 100,
+      "total_simulation_length_ns": 1000,
+      "simulation_length_identification_method": "From repetitions and per-run length",
+      "simulation_length_reasoning_summary": "Ten independent production runs of 100 ns were reported for the initial 1 M KCl set; equilibration is not included in the total.",
+      "atom_count": 15271,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          5.4,
+          5,
+          5.6
+        ],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 25,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "2KBP"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit atom count reported for the system."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No full molecular formula/component list is explicitly reported."
+          },
+          {
+            "method": "From Volume",
+            "status": "usable",
+            "reason": "Box dimensions are reported, allowing a volume-based estimate."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No radius of gyration is reported for this atom-count estimate."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "usable",
+            "reason": "A 25-residue RNA sequence is explicitly reported, so the residue-based proxy is available."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "A PDB code is given, but no explicit residue count from the PDB is reported in the article."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "A direct box-volume proxy is available and preferred."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 151.2,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 15271
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "AA_KCl_0p48mM",
+      "system_name": "TERRA25 in 0.48 mM KCl",
+      "system_role": "secondary",
+      "system_description": "All-atom explicit-solvent TERRA25 system used for the KCl concentration-matching simulations.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "Gromacs"
+      ],
+      "md_software_version": [
+        "2018.1"
+      ],
+      "force_field": [
+        "Amber99sb-ildn*",
+        "parambsc0",
+        "chiOL3",
+        "TIP3P water model"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello-Rahman",
+      "thermostat": "velocity rescaling algorithm with a stochastic term",
+      "long_range_electrostatics": "particle mesh Ewald",
+      "independent_runs": 1,
+      "protocol_method": [
+        "all-atom MD in explicit water",
+        "periodic boundary conditions",
+        "PME electrostatics",
+        "NVT/NPT equilibration",
+        "100 ns production runs"
+      ],
+      "run_simulation_length_ns": 100,
+      "max_run_simulation_length_ns": 100,
+      "total_simulation_length_ns": 100,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "The paper states a single 100 ns simulation at 0.48 mM KCl; equilibration is not counted in the total.",
+      "atom_count": 2727000,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          30
+        ],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 25,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "2KBP"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit atom count reported for the system."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No full molecular formula/component list is explicitly reported."
+          },
+          {
+            "method": "From Volume",
+            "status": "usable",
+            "reason": "Box dimensions are reported, allowing a volume-based estimate."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No radius of gyration is reported for this atom-count estimate."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "usable",
+            "reason": "A 25-residue RNA sequence is explicitly reported, so the residue-based proxy is available."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "A PDB code is given, but no explicit residue count from the PDB is reported in the article."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "A direct box-volume proxy is available and preferred."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 27000.0,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 2727000
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "AA_KCl_16mM",
+      "system_name": "TERRA25 in 16 mM KCl",
+      "system_role": "secondary",
+      "system_description": "All-atom explicit-solvent TERRA25 system used for the KCl concentration-matching simulations.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "Gromacs"
+      ],
+      "md_software_version": [
+        "2018.1"
+      ],
+      "force_field": [
+        "Amber99sb-ildn*",
+        "parambsc0",
+        "chiOL3",
+        "TIP3P water model"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello-Rahman",
+      "thermostat": "velocity rescaling algorithm with a stochastic term",
+      "long_range_electrostatics": "particle mesh Ewald",
+      "independent_runs": 1,
+      "protocol_method": [
+        "all-atom MD in explicit water",
+        "periodic boundary conditions",
+        "PME electrostatics",
+        "NVT/NPT equilibration",
+        "100 ns production runs"
+      ],
+      "run_simulation_length_ns": 100,
+      "max_run_simulation_length_ns": 100,
+      "total_simulation_length_ns": 100,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "The paper states a single 100 ns simulation at 16 mM KCl; equilibration is not counted in the total.",
+      "atom_count": 340875,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          15
+        ],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 25,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "2KBP"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit atom count reported for the system."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No full molecular formula/component list is explicitly reported."
+          },
+          {
+            "method": "From Volume",
+            "status": "usable",
+            "reason": "Box dimensions are reported, allowing a volume-based estimate."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No radius of gyration is reported for this atom-count estimate."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "usable",
+            "reason": "A 25-residue RNA sequence is explicitly reported, so the residue-based proxy is available."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "A PDB code is given, but no explicit residue count from the PDB is reported in the article."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "A direct box-volume proxy is available and preferred."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 3375.0,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 340875
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "AA_KCl_53mM",
+      "system_name": "TERRA25 in 53 mM KCl",
+      "system_role": "secondary",
+      "system_description": "All-atom explicit-solvent TERRA25 system used for the KCl concentration-matching simulations.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "Gromacs"
+      ],
+      "md_software_version": [
+        "2018.1"
+      ],
+      "force_field": [
+        "Amber99sb-ildn*",
+        "parambsc0",
+        "chiOL3",
+        "TIP3P water model"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello-Rahman",
+      "thermostat": "velocity rescaling algorithm with a stochastic term",
+      "long_range_electrostatics": "particle mesh Ewald",
+      "independent_runs": 1,
+      "protocol_method": [
+        "all-atom MD in explicit water",
+        "periodic boundary conditions",
+        "PME electrostatics",
+        "NVT/NPT equilibration",
+        "100 ns production runs"
+      ],
+      "run_simulation_length_ns": 100,
+      "max_run_simulation_length_ns": 100,
+      "total_simulation_length_ns": 100,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "The paper states a single 100 ns simulation at 53 mM KCl; equilibration is not counted in the total.",
+      "atom_count": 73629,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          9
+        ],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 25,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "2KBP"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit atom count reported for the system."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No full molecular formula/component list is explicitly reported."
+          },
+          {
+            "method": "From Volume",
+            "status": "usable",
+            "reason": "Box dimensions are reported, allowing a volume-based estimate."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No radius of gyration is reported for this atom-count estimate."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "usable",
+            "reason": "A 25-residue RNA sequence is explicitly reported, so the residue-based proxy is available."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "A PDB code is given, but no explicit residue count from the PDB is reported in the article."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "A direct box-volume proxy is available and preferred."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 729.0,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 73629
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "AA_KCl_82mM",
+      "system_name": "TERRA25 in 82 mM KCl",
+      "system_role": "secondary",
+      "system_description": "All-atom explicit-solvent TERRA25 system used for the KCl concentration-matching simulations.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "Gromacs"
+      ],
+      "md_software_version": [
+        "2018.1"
+      ],
+      "force_field": [
+        "Amber99sb-ildn*",
+        "parambsc0",
+        "chiOL3",
+        "TIP3P water model"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello-Rahman",
+      "thermostat": "velocity rescaling algorithm with a stochastic term",
+      "long_range_electrostatics": "particle mesh Ewald",
+      "independent_runs": 1,
+      "protocol_method": [
+        "all-atom MD in explicit water",
+        "periodic boundary conditions",
+        "PME electrostatics",
+        "NVT/NPT equilibration",
+        "100 ns production runs"
+      ],
+      "run_simulation_length_ns": 100,
+      "max_run_simulation_length_ns": 100,
+      "total_simulation_length_ns": 100,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "The paper states a single 100 ns simulation at 82 mM KCl; equilibration is not counted in the total.",
+      "atom_count": 73629,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          9
+        ],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 25,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "2KBP"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit atom count reported for the system."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No full molecular formula/component list is explicitly reported."
+          },
+          {
+            "method": "From Volume",
+            "status": "usable",
+            "reason": "Box dimensions are reported, allowing a volume-based estimate."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No radius of gyration is reported for this atom-count estimate."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "usable",
+            "reason": "A 25-residue RNA sequence is explicitly reported, so the residue-based proxy is available."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "A PDB code is given, but no explicit residue count from the PDB is reported in the article."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "A direct box-volume proxy is available and preferred."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 729.0,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 73629
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "AA_KCl_0p14M",
+      "system_name": "TERRA25 in 0.14 M KCl",
+      "system_role": "secondary",
+      "system_description": "All-atom explicit-solvent TERRA25 system used for the KCl concentration-matching simulations.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "Gromacs"
+      ],
+      "md_software_version": [
+        "2018.1"
+      ],
+      "force_field": [
+        "Amber99sb-ildn*",
+        "parambsc0",
+        "chiOL3",
+        "TIP3P water model"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello-Rahman",
+      "thermostat": "velocity rescaling algorithm with a stochastic term",
+      "long_range_electrostatics": "particle mesh Ewald",
+      "independent_runs": 1,
+      "protocol_method": [
+        "all-atom MD in explicit water",
+        "periodic boundary conditions",
+        "PME electrostatics",
+        "NVT/NPT equilibration",
+        "100 ns production runs"
+      ],
+      "run_simulation_length_ns": 100,
+      "max_run_simulation_length_ns": 100,
+      "total_simulation_length_ns": 100,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "The paper states a single 100 ns simulation at 0.14 M KCl; equilibration is not counted in the total.",
+      "atom_count": 73629,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          9
+        ],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 25,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "2KBP"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit atom count reported for the system."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No full molecular formula/component list is explicitly reported."
+          },
+          {
+            "method": "From Volume",
+            "status": "usable",
+            "reason": "Box dimensions are reported, allowing a volume-based estimate."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No radius of gyration is reported for this atom-count estimate."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "usable",
+            "reason": "A 25-residue RNA sequence is explicitly reported, so the residue-based proxy is available."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "A PDB code is given, but no explicit residue count from the PDB is reported in the article."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "A direct box-volume proxy is available and preferred."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 729.0,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 73629
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "AA_KCl_0p22M",
+      "system_name": "TERRA25 in 0.22 M KCl",
+      "system_role": "secondary",
+      "system_description": "All-atom explicit-solvent TERRA25 system used for the KCl concentration-matching simulations.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "Gromacs"
+      ],
+      "md_software_version": [
+        "2018.1"
+      ],
+      "force_field": [
+        "Amber99sb-ildn*",
+        "parambsc0",
+        "chiOL3",
+        "TIP3P water model"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello-Rahman",
+      "thermostat": "velocity rescaling algorithm with a stochastic term",
+      "long_range_electrostatics": "particle mesh Ewald",
+      "independent_runs": 1,
+      "protocol_method": [
+        "all-atom MD in explicit water",
+        "periodic boundary conditions",
+        "PME electrostatics",
+        "NVT/NPT equilibration",
+        "100 ns production runs"
+      ],
+      "run_simulation_length_ns": 100,
+      "max_run_simulation_length_ns": 100,
+      "total_simulation_length_ns": 100,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "The paper states a single 100 ns simulation at 0.22 M KCl; equilibration is not counted in the total.",
+      "atom_count": 101000,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          10
+        ],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 25,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "2KBP"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit atom count reported for the system."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No full molecular formula/component list is explicitly reported."
+          },
+          {
+            "method": "From Volume",
+            "status": "usable",
+            "reason": "Box dimensions are reported, allowing a volume-based estimate."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No radius of gyration is reported for this atom-count estimate."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "usable",
+            "reason": "A 25-residue RNA sequence is explicitly reported, so the residue-based proxy is available."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "A PDB code is given, but no explicit residue count from the PDB is reported in the article."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "A direct box-volume proxy is available and preferred."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 1000.0,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 101000
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "AA_KCl_1p03M",
+      "system_name": "TERRA25 in 1.03 M KCl",
+      "system_role": "secondary",
+      "system_description": "All-atom explicit-solvent TERRA25 system used for the KCl concentration-matching simulations.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "Gromacs"
+      ],
+      "md_software_version": [
+        "2018.1"
+      ],
+      "force_field": [
+        "Amber99sb-ildn*",
+        "parambsc0",
+        "chiOL3",
+        "TIP3P water model"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello-Rahman",
+      "thermostat": "velocity rescaling algorithm with a stochastic term",
+      "long_range_electrostatics": "particle mesh Ewald",
+      "independent_runs": 1,
+      "protocol_method": [
+        "all-atom MD in explicit water",
+        "periodic boundary conditions",
+        "PME electrostatics",
+        "NVT/NPT equilibration",
+        "100 ns production runs"
+      ],
+      "run_simulation_length_ns": 100,
+      "max_run_simulation_length_ns": 100,
+      "total_simulation_length_ns": 100,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "The paper states a single 100 ns simulation at 1.03 M KCl; equilibration is not counted in the total.",
+      "atom_count": 73629,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          9
+        ],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 25,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "2KBP"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit atom count reported for the system."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No full molecular formula/component list is explicitly reported."
+          },
+          {
+            "method": "From Volume",
+            "status": "usable",
+            "reason": "Box dimensions are reported, allowing a volume-based estimate."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No radius of gyration is reported for this atom-count estimate."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "usable",
+            "reason": "A 25-residue RNA sequence is explicitly reported, so the residue-based proxy is available."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "A PDB code is given, but no explicit residue count from the PDB is reported in the article."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "A direct box-volume proxy is available and preferred."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 729.0,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 73629
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "AA_KCl_1p89M",
+      "system_name": "TERRA25 in 1.89 M KCl",
+      "system_role": "secondary",
+      "system_description": "All-atom explicit-solvent TERRA25 system used for the KCl concentration-matching simulations.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "Gromacs"
+      ],
+      "md_software_version": [
+        "2018.1"
+      ],
+      "force_field": [
+        "Amber99sb-ildn*",
+        "parambsc0",
+        "chiOL3",
+        "TIP3P water model"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello-Rahman",
+      "thermostat": "velocity rescaling algorithm with a stochastic term",
+      "long_range_electrostatics": "particle mesh Ewald",
+      "independent_runs": 1,
+      "protocol_method": [
+        "all-atom MD in explicit water",
+        "periodic boundary conditions",
+        "PME electrostatics",
+        "NVT/NPT equilibration",
+        "100 ns production runs"
+      ],
+      "run_simulation_length_ns": 100,
+      "max_run_simulation_length_ns": 100,
+      "total_simulation_length_ns": 100,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "The paper states a single 100 ns simulation at 1.89 M KCl; equilibration is not counted in the total.",
+      "atom_count": 101000,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          10
+        ],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 25,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "2KBP"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit atom count reported for the system."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No full molecular formula/component list is explicitly reported."
+          },
+          {
+            "method": "From Volume",
+            "status": "usable",
+            "reason": "Box dimensions are reported, allowing a volume-based estimate."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No radius of gyration is reported for this atom-count estimate."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "usable",
+            "reason": "A 25-residue RNA sequence is explicitly reported, so the residue-based proxy is available."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "A PDB code is given, but no explicit residue count from the PDB is reported in the article."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "A direct box-volume proxy is available and preferred."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 1000.0,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 101000
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "AA_NaCl_1M",
+      "system_name": "TERRA25 in 1 M NaCl",
+      "system_role": "comparison",
+      "system_description": "Additional all-atom explicit-solvent TERRA25 simulation used to test the concentration-matching procedure for NaCl.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "Gromacs"
+      ],
+      "md_software_version": [
+        "2018.1"
+      ],
+      "force_field": [
+        "Amber99sb-ildn*",
+        "parambsc0",
+        "chiOL3",
+        "TIP3P water model"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello-Rahman",
+      "thermostat": "velocity rescaling algorithm with a stochastic term",
+      "long_range_electrostatics": "particle mesh Ewald",
+      "independent_runs": 1,
+      "protocol_method": [
+        "all-atom MD in explicit water",
+        "periodic boundary conditions",
+        "PME electrostatics",
+        "NVT/NPT equilibration",
+        "100 ns production runs"
+      ],
+      "run_simulation_length_ns": 100,
+      "max_run_simulation_length_ns": 100,
+      "total_simulation_length_ns": 100,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "The paper states one additional 100 ns NaCl simulation; equilibration is not counted in the total.",
+      "atom_count": 73629,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          9
+        ],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 25,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "2KBP"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit atom count reported for the system."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No full molecular formula/component list is explicitly reported."
+          },
+          {
+            "method": "From Volume",
+            "status": "usable",
+            "reason": "Box dimensions are reported, allowing a volume-based estimate."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No radius of gyration is reported for this atom-count estimate."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "usable",
+            "reason": "A 25-residue RNA sequence is explicitly reported, so the residue-based proxy is available."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "A PDB code is given, but no explicit residue count from the PDB is reported in the article."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "A direct box-volume proxy is available and preferred."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 729.0,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 73629
+          }
+        ],
+        "failure_reason": null
+      }
+    }
+  ],
+  "evidence": {
+    "field_evidence": [
+      {
+        "field_path": "paper.title",
+        "system_id": null,
+        "page": 1,
+        "section": "Header",
+        "snippet": "RNA G-quadruplex folding is a multi-pathway process driven by conformational entropy"
+      },
+      {
+        "field_path": "paper.year",
+        "system_id": null,
+        "page": 1,
+        "section": "Header",
+        "snippet": "Nucleic Acids Research, 2024, 52, 87–100"
+      },
+      {
+        "field_path": "paper.doi",
+        "system_id": null,
+        "page": 1,
+        "section": "Header",
+        "snippet": "https://doi.org/10.1093/nar/gkad1065"
+      },
+      {
+        "field_path": "screening.article_type",
+        "system_id": null,
+        "page": 1,
+        "section": "Abstract",
+        "snippet": "Here, we characterize the folding pathways ... by combining all-atom molecular dynamics and coarse-grained simulations with circular dichroism experiments."
+      },
+      {
+        "field_path": "screening.md_simulation_types",
+        "system_id": null,
+        "page": 1,
+        "section": "Abstract",
+        "snippet": "Here, we characterize the folding pathways ... by combining all-atom molecular dynamics and coarse-grained simulations"
+      },
+      {
+        "field_path": "summary_metrics.total_simulation_length_ns",
+        "system_id": null,
+        "page": 3,
+        "section": "All-atom MD simulations",
+        "snippet": "Each production run was 100 ns long."
+      },
+      {
+        "field_path": "summary_metrics.typical_atoms_count",
+        "system_id": null,
+        "page": 3,
+        "section": "All-atom MD simulations",
+        "snippet": "The structures were initially placed in a rectangular box with dimensions 5.4 × 5.0 × 5.6 nm3."
+      },
+      {
+        "field_path": "summary_metrics.max_atoms_count",
+        "system_id": null,
+        "page": 3,
+        "section": "All-atom MD simulations",
+        "snippet": "For the 0.48 mM KCl simulation, the box size with edge length 30 nm was used."
+      },
+      {
+        "field_path": "summary_metrics.md_software",
+        "system_id": null,
+        "page": 3,
+        "section": "All-atom MD simulations",
+        "snippet": "The MD simulations were performed with Gromacs version 2018.1"
+      },
+      {
+        "field_path": "summary_metrics.force_field",
+        "system_id": null,
+        "page": 3,
+        "section": "All-atom MD simulations",
+        "snippet": "TERRA25 was simulated using parameters from Amber99sb-ildn* force field with parambsc0 and χOL3 corrections and TIP3P water model."
+      },
+      {
+        "field_path": "systems[0].md_simulation_type",
+        "system_id": "AA_KCl_1M_initial",
+        "page": 3,
+        "section": "All-atom MD simulations",
+        "snippet": "The MD simulations were performed with Gromacs version 2018.1"
+      },
+      {
+        "field_path": "systems[0].force_field",
+        "system_id": "AA_KCl_1M_initial",
+        "page": 3,
+        "section": "All-atom MD simulations",
+        "snippet": "TERRA25 was simulated using parameters from Amber99sb-ildn* force field with parambsc0 and χOL3 corrections and TIP3P water model."
+      },
+      {
+        "field_path": "systems[0].atom_count",
+        "system_id": "AA_KCl_1M_initial",
+        "page": 3,
+        "section": "All-atom MD simulations",
+        "snippet": "The structures were initially placed in a rectangular box with dimensions 5.4 × 5.0 × 5.6 nm3."
+      },
+      {
+        "field_path": "systems[0].total_simulation_length_ns",
+        "system_id": "AA_KCl_1M_initial",
+        "page": 3,
+        "section": "All-atom MD simulations",
+        "snippet": "In the first set of simulations, we simulated the 10 conformations obtained from simRNA for which the interatomic potential energy is lowest. 1 M KCl was used in each of the 10 systems."
+      },
+      {
+        "field_path": "systems[1].atom_count",
+        "system_id": "AA_KCl_0p48mM",
+        "page": 3,
+        "section": "All-atom MD simulations",
+        "snippet": "For the 0.48 mM KCl simulation, the box size with edge length 30 nm was used."
+      },
+      {
+        "field_path": "systems[1].total_simulation_length_ns",
+        "system_id": "AA_KCl_0p48mM",
+        "page": 3,
+        "section": "All-atom MD simulations",
+        "snippet": "Each production run was 100 ns long."
+      },
+      {
+        "field_path": "systems[2].atom_count",
+        "system_id": "AA_KCl_16mM",
+        "page": 3,
+        "section": "All-atom MD simulations",
+        "snippet": "For the 16 mM KCl simulation, a box size with edge length 15 nm was used."
+      },
+      {
+        "field_path": "systems[2].total_simulation_length_ns",
+        "system_id": "AA_KCl_16mM",
+        "page": 3,
+        "section": "All-atom MD simulations",
+        "snippet": "Each production run was 100 ns long."
+      },
+      {
+        "field_path": "systems[3].atom_count",
+        "system_id": "AA_KCl_53mM",
+        "page": 3,
+        "section": "All-atom MD simulations",
+        "snippet": "For the 53 mM, 82 mM, 0.14 M and 1.03 M KCl concentrations, we used a smaller box with edge length 9.0 nm."
+      },
+      {
+        "field_path": "systems[3].total_simulation_length_ns",
+        "system_id": "AA_KCl_53mM",
+        "page": 3,
+        "section": "All-atom MD simulations",
+        "snippet": "Each production run was 100 ns long."
+      },
+      {
+        "field_path": "systems[4].atom_count",
+        "system_id": "AA_KCl_82mM",
+        "page": 3,
+        "section": "All-atom MD simulations",
+        "snippet": "For the 53 mM, 82 mM, 0.14 M and 1.03 M KCl concentrations, we used a smaller box with edge length 9.0 nm."
+      },
+      {
+        "field_path": "systems[4].total_simulation_length_ns",
+        "system_id": "AA_KCl_82mM",
+        "page": 3,
+        "section": "All-atom MD simulations",
+        "snippet": "Each production run was 100 ns long."
+      },
+      {
+        "field_path": "systems[5].atom_count",
+        "system_id": "AA_KCl_0p14M",
+        "page": 3,
+        "section": "All-atom MD simulations",
+        "snippet": "For the 53 mM, 82 mM, 0.14 M and 1.03 M KCl concentrations, we used a smaller box with edge length 9.0 nm."
+      },
+      {
+        "field_path": "systems[5].total_simulation_length_ns",
+        "system_id": "AA_KCl_0p14M",
+        "page": 3,
+        "section": "All-atom MD simulations",
+        "snippet": "Each production run was 100 ns long."
+      },
+      {
+        "field_path": "systems[6].atom_count",
+        "system_id": "AA_KCl_0p22M",
+        "page": 3,
+        "section": "All-atom MD simulations",
+        "snippet": "For the KCl concentrations 0.22 and 1.89 M a box size with edge length of 10.0 nm was used."
+      },
+      {
+        "field_path": "systems[6].total_simulation_length_ns",
+        "system_id": "AA_KCl_0p22M",
+        "page": 3,
+        "section": "All-atom MD simulations",
+        "snippet": "Each production run was 100 ns long."
+      },
+      {
+        "field_path": "systems[7].atom_count",
+        "system_id": "AA_KCl_1p03M",
+        "page": 3,
+        "section": "All-atom MD simulations",
+        "snippet": "For the 53 mM, 82 mM, 0.14 M and 1.03 M KCl concentrations, we used a smaller box with edge length 9.0 nm."
+      },
+      {
+        "field_path": "systems[7].total_simulation_length_ns",
+        "system_id": "AA_KCl_1p03M",
+        "page": 3,
+        "section": "All-atom MD simulations",
+        "snippet": "Each production run was 100 ns long."
+      },
+      {
+        "field_path": "systems[8].atom_count",
+        "system_id": "AA_KCl_1p89M",
+        "page": 3,
+        "section": "All-atom MD simulations",
+        "snippet": "For the KCl concentrations 0.22 and 1.89 M a box size with edge length of 10.0 nm was used."
+      },
+      {
+        "field_path": "systems[8].total_simulation_length_ns",
+        "system_id": "AA_KCl_1p89M",
+        "page": 3,
+        "section": "All-atom MD simulations",
+        "snippet": "Each production run was 100 ns long."
+      },
+      {
+        "field_path": "systems[9].atom_count",
+        "system_id": "AA_NaCl_1M",
+        "page": 3,
+        "section": "All-atom MD simulations",
+        "snippet": "The simulation box had an edge length of 9 nm, and it contained 22.744 water molecules."
+      },
+      {
+        "field_path": "systems[9].total_simulation_length_ns",
+        "system_id": "AA_NaCl_1M",
+        "page": 3,
+        "section": "All-atom MD simulations",
+        "snippet": "one additional 100 ns simulation of TERRA25 in 1 M NaCl"
+      }
+    ]
+  }
+}

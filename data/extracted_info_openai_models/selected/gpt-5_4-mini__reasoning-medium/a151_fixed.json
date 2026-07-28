@@ -1,0 +1,2758 @@
+{
+  "paper": {
+    "title": "Nanocrystal Dissolution Kinetics and Solubility Increase Prediction from Molecular Dynamics: The Case of α-, β-, and γ-Glycine",
+    "year": 2017,
+    "doi": "10.1021/acs.molpharmaceut.6b00882"
+  },
+  "screening": {
+    "article_type": [
+      "Original Research"
+    ],
+    "md_simulation_types": [
+      "All-Atomic"
+    ],
+    "is_original_research": true,
+    "has_relevant_atomistic_md": true,
+    "eligible_for_full_extraction": true,
+    "extraction_status": "eligible_for_full_extraction",
+    "screening_reason": "Original research article with explicit atomistic MD simulations of glycine nanocrystal dissolution, water reference, and bulk crystal lattice calculations."
+  },
+  "summary_metrics": {
+    "md_focus": "Phenomena study",
+    "simulation_or_experiment": "Simulation",
+    "area": "Chemistry",
+    "us_federal_funding_agencies": [
+      "NSF"
+    ],
+    "funding_award_ids": [
+      "ACI-1053575",
+      "CHE150072",
+      "8000053025",
+      "8000069224"
+    ],
+    "hpc_center": [
+      "XSEDE",
+      "TACC Stampede",
+      "Purdue RCAC",
+      "Conte supercomputer"
+    ],
+    "access_teragrid_xsede_award_ids": [
+      "CHE150072"
+    ],
+    "access_teragrid_xsede_resources": [
+      "Stampede supercomputer"
+    ],
+    "md_software": [
+      "GROMACS",
+      "LAMMPS",
+      "In-house MD code"
+    ],
+    "md_software_version": [
+      "5.0"
+    ],
+    "force_field": [
+      "GAFF",
+      "CNDO atomic charges",
+      "SPC/E water model"
+    ],
+    "time_step_fs": [
+      2
+    ],
+    "trajectory_recording_frequency_ps": [],
+    "production_ensemble": [
+      "NPT"
+    ],
+    "barostat": "Berendsen isotropic",
+    "thermostat": "Langevin",
+    "long_range_electrostatics": "PME",
+    "number_of_simulated_systems": 25,
+    "total_independent_runs": 224,
+    "typical_number_of_repetitions": 10,
+    "max_number_of_repetitions": 20,
+    "typical_run_simulation_length_ns": 0.5,
+    "max_simulation_length_ns": 7.5,
+    "total_simulation_length_ns": 239,
+    "typical_atoms_count": null,
+    "max_atoms_count": 86595,
+    "atoms_identification_method": "Unknown",
+    "protocol_method": [
+      "Crystal dissolution trajectories for spherical glycine nanocrystals cut from bulk structures",
+      "Bulk water box equilibration and propagation for enthalpy reference",
+      "Bulk glycine lattice equilibration and production runs for solid-state enthalpy",
+      "Extended 1.85 nm α-glycine dissolution trajectories used for liquid-glycine enthalpy"
+    ],
+    "can_atoms_be_inferred": true,
+    "can_simulation_length_be_inferred": true,
+    "atoms_reasoning_summary": "The initial nanocrystal radius is stated, but the exact molecule/atom count for this size is not reported.",
+    "simulation_length_identification_method": "Summed over segments",
+    "simulation_length_reasoning_summary": "Total duration sums the reported MD segments: 12 ns water equilibration plus 2 ns propagation, 3 bulk lattices with 2+2+2+2 ns each, 21 nanocrystal setups with 10 trajectories each at 0.5 ns monitored after 0.1 ns equilibration, and an additional 10 extended 7.5 ns trajectories for the 1.85 nm α-glycine liquid-enthalpy calculation.",
+    "summary_derivation_note": "Typical values were taken from the main dissolution setup (10 trajectories, 0.5 ns monitored per trajectory). Totals include all eligible atomistic MD systems described in the paper: 1 water reference, 3 bulk lattice references, and 21 nanocrystal size/polymorph setups, with the 1.85 nm α-glycine case additionally extended for liquid-glycine enthalpy."
+  },
+  "systems": [
+    {
+      "system_id": "s1",
+      "system_name": "Pure water reference box",
+      "system_role": "control",
+      "system_description": "9.5 nm cubic SPC/E water box used as the water enthalpy reference; equilibrated 6 ns in NVT, then 6 ns in NPT, then propagated for an additional 2 ns.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "5.0"
+      ],
+      "force_field": [
+        "SPC/E water model"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Berendsen isotropic",
+      "thermostat": "Langevin",
+      "long_range_electrostatics": "PME",
+      "independent_runs": 1,
+      "protocol_method": [
+        "SPC/E water box solvation",
+        "6 ns NVT equilibration",
+        "6 ns NPT equilibration",
+        "2 ns MD propagation for enthalpy"
+      ],
+      "run_simulation_length_ns": 2,
+      "max_run_simulation_length_ns": 2,
+      "total_simulation_length_ns": 14,
+      "simulation_length_identification_method": "Summed over segments",
+      "simulation_length_reasoning_summary": "The paper reports 6 ns NVT equilibration, 6 ns NPT equilibration, and an additional 2 ns propagation for the water reference.",
+      "atom_count": 86595,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          9.5
+        ],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No atom count reported for the water box."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "Water molecule count is not stated."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Only side length is given; explicit box volume is not reported."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius is reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Not applicable; no residue count or globular biomolecule model."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code or residue count is reported."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "Text does not provide enough information to determine an exact water molecule count."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 857.375,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 86595
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "s2",
+      "system_name": "Bulk α-glycine lattice",
+      "system_role": "secondary",
+      "system_description": "Triclinic bulk α-glycine crystal used for solid-state enthalpy; equilibrated by minimization, 2 ns NVT, 2 ns isotropic NPT, 2 ns anisotropic NPT, then 2 ns anisotropic NPT production.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "LAMMPS"
+      ],
+      "md_software_version": [],
+      "force_field": [
+        "GAFF",
+        "CNDO atomic charges"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Nose-Hoover chain",
+      "thermostat": "Nose-Hoover chain",
+      "long_range_electrostatics": null,
+      "independent_runs": 1,
+      "protocol_method": [
+        "Energy minimization",
+        "2 ns NVT equilibration",
+        "2 ns isotropic NPT equilibration",
+        "2 ns anisotropic NPT equilibration",
+        "2 ns anisotropic NPT production"
+      ],
+      "run_simulation_length_ns": 2,
+      "max_run_simulation_length_ns": 2,
+      "total_simulation_length_ns": 8,
+      "simulation_length_identification_method": "Summed over segments",
+      "simulation_length_reasoning_summary": "The bulk crystal protocol is explicitly described as 2 ns NVT + 2 ns isotropic NPT + 2 ns anisotropic NPT equilibration plus a 2 ns anisotropic NPT production run.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "The triclinic bulk crystal is described, but the number of molecules/atoms in the unit cell or simulation box is not reported.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No atom count reported for the bulk crystal cell."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No explicit crystal composition count is stated."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No box volume or side lengths are reported."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius is reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No residue count is reported."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code or residue count is reported."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "The text does not provide enough structural information to infer an exact atom count."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    },
+    {
+      "system_id": "s3",
+      "system_name": "Bulk β-glycine lattice",
+      "system_role": "secondary",
+      "system_description": "Triclinic bulk β-glycine crystal used for solid-state enthalpy; equilibrated by minimization, 2 ns NVT, 2 ns isotropic NPT, 2 ns anisotropic NPT, then 2 ns anisotropic NPT production.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "LAMMPS"
+      ],
+      "md_software_version": [],
+      "force_field": [
+        "GAFF",
+        "CNDO atomic charges"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Nose-Hoover chain",
+      "thermostat": "Nose-Hoover chain",
+      "long_range_electrostatics": null,
+      "independent_runs": 1,
+      "protocol_method": [
+        "Energy minimization",
+        "2 ns NVT equilibration",
+        "2 ns isotropic NPT equilibration",
+        "2 ns anisotropic NPT equilibration",
+        "2 ns anisotropic NPT production"
+      ],
+      "run_simulation_length_ns": 2,
+      "max_run_simulation_length_ns": 2,
+      "total_simulation_length_ns": 8,
+      "simulation_length_identification_method": "Summed over segments",
+      "simulation_length_reasoning_summary": "The bulk crystal protocol is explicitly described as 2 ns NVT + 2 ns isotropic NPT + 2 ns anisotropic NPT equilibration plus a 2 ns anisotropic NPT production run.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "The triclinic bulk crystal is described, but the number of molecules/atoms in the unit cell or simulation box is not reported.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No atom count reported for the bulk crystal cell."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No explicit crystal composition count is stated."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No box volume or side lengths are reported."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius is reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No residue count is reported."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code or residue count is reported."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "The text does not provide enough structural information to infer an exact atom count."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    },
+    {
+      "system_id": "s4",
+      "system_name": "Bulk γ-glycine lattice",
+      "system_role": "secondary",
+      "system_description": "Triclinic bulk γ-glycine crystal used for solid-state enthalpy; equilibrated by minimization, 2 ns NVT, 2 ns isotropic NPT, 2 ns anisotropic NPT, then 2 ns anisotropic NPT production.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "LAMMPS"
+      ],
+      "md_software_version": [],
+      "force_field": [
+        "GAFF",
+        "CNDO atomic charges"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Nose-Hoover chain",
+      "thermostat": "Nose-Hoover chain",
+      "long_range_electrostatics": null,
+      "independent_runs": 1,
+      "protocol_method": [
+        "Energy minimization",
+        "2 ns NVT equilibration",
+        "2 ns isotropic NPT equilibration",
+        "2 ns anisotropic NPT equilibration",
+        "2 ns anisotropic NPT production"
+      ],
+      "run_simulation_length_ns": 2,
+      "max_run_simulation_length_ns": 2,
+      "total_simulation_length_ns": 8,
+      "simulation_length_identification_method": "Summed over segments",
+      "simulation_length_reasoning_summary": "The bulk crystal protocol is explicitly described as 2 ns NVT + 2 ns isotropic NPT + 2 ns anisotropic NPT equilibration plus a 2 ns anisotropic NPT production run.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "The triclinic bulk crystal is described, but the number of molecules/atoms in the unit cell or simulation box is not reported.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No atom count reported for the bulk crystal cell."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No explicit crystal composition count is stated."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No box volume or side lengths are reported."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius is reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No residue count is reported."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code or residue count is reported."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "The text does not provide enough structural information to infer an exact atom count."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    },
+    {
+      "system_id": "s5",
+      "system_name": "α-glycine 1.85 nm nanocrystal",
+      "system_role": "secondary",
+      "system_description": "Spherical 1.85 nm α-glycine nanocrystal dissolved in water; 10 short dissolution trajectories (0.1 ns equilibration + 0.5 ns monitored) and 10 extended 7.5 ns trajectories used to determine liquid-glycine enthalpy.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "In-house MD code",
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "5.0"
+      ],
+      "force_field": [
+        "GAFF",
+        "CNDO atomic charges",
+        "SPC/E water model"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Berendsen isotropic",
+      "thermostat": "Langevin",
+      "long_range_electrostatics": "PME",
+      "independent_runs": 20,
+      "protocol_method": [
+        "Seed crystal cut from bulk α-glycine structure",
+        "Solvated with pre-equilibrated water",
+        "Energy minimization",
+        "0.1 ns equilibration",
+        "0.5 ns dissolution monitoring",
+        "Extended 7.5 ns dissolution trajectories for liquid-glycine enthalpy",
+        "10 trajectories for dissolution analysis and 10 trajectories for liquid-glycine enthalpy"
+      ],
+      "run_simulation_length_ns": 0.5,
+      "max_run_simulation_length_ns": 7.5,
+      "total_simulation_length_ns": 81,
+      "simulation_length_identification_method": "Summed over segments",
+      "simulation_length_reasoning_summary": "This setup combines 10 short dissolution trajectories of 0.6 ns each (0.1 ns equilibration + 0.5 ns monitored) and 10 extended 7.5 ns trajectories used to estimate liquid-glycine enthalpy.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "The particle radius and trajectory lengths are given, but the exact number of glycine molecules in the 1.85 nm nanocrystal is not reported.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No atom count reported for the nanocrystal."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "The number of glycine molecules in the crystal is not stated."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No simulation box volume is given."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius is reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No residue count is reported."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code or residue count is reported."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "The text gives the radius and run lengths but not a reliable molecule count for the nanocrystal."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    },
+    {
+      "system_id": "s6",
+      "system_name": "α-glycine 2.00 nm nanocrystal",
+      "system_role": "secondary",
+      "system_description": "Spherical 2.00 nm α-glycine nanocrystal dissolved in water; 10 independent dissolution trajectories with 0.1 ns equilibration and 0.5 ns monitored dissolution.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "In-house MD code",
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "5.0"
+      ],
+      "force_field": [
+        "GAFF",
+        "CNDO atomic charges",
+        "SPC/E water model"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Berendsen isotropic",
+      "thermostat": "Langevin",
+      "long_range_electrostatics": "PME",
+      "independent_runs": 10,
+      "protocol_method": [
+        "Seed crystal cut from bulk α-glycine structure",
+        "Solvated with pre-equilibrated water",
+        "Energy minimization",
+        "0.1 ns equilibration",
+        "0.5 ns dissolution monitoring",
+        "10 independent trajectories"
+      ],
+      "run_simulation_length_ns": 0.5,
+      "max_run_simulation_length_ns": 0.5,
+      "total_simulation_length_ns": 6,
+      "simulation_length_identification_method": "From repetitions and per-run length",
+      "simulation_length_reasoning_summary": "Ten trajectories were launched for this initial particle size, each consisting of 0.1 ns equilibration followed by 0.5 ns monitored dissolution.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "The initial nanocrystal radius is stated, but the exact molecule/atom count for this size is not reported.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No atom count reported for the nanocrystal."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "The number of glycine molecules in the crystal is not stated."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No simulation box volume is given."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius is reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No residue count is reported."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code or residue count is reported."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "The text gives the radius and run lengths but not a reliable molecule count for the nanocrystal."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    },
+    {
+      "system_id": "s7",
+      "system_name": "α-glycine 2.15 nm nanocrystal",
+      "system_role": "secondary",
+      "system_description": "Spherical 2.15 nm α-glycine nanocrystal dissolved in water; 10 independent dissolution trajectories with 0.1 ns equilibration and 0.5 ns monitored dissolution.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "In-house MD code",
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "5.0"
+      ],
+      "force_field": [
+        "GAFF",
+        "CNDO atomic charges",
+        "SPC/E water model"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Berendsen isotropic",
+      "thermostat": "Langevin",
+      "long_range_electrostatics": "PME",
+      "independent_runs": 10,
+      "protocol_method": [
+        "Seed crystal cut from bulk α-glycine structure",
+        "Solvated with pre-equilibrated water",
+        "Energy minimization",
+        "0.1 ns equilibration",
+        "0.5 ns dissolution monitoring",
+        "10 independent trajectories"
+      ],
+      "run_simulation_length_ns": 0.5,
+      "max_run_simulation_length_ns": 0.5,
+      "total_simulation_length_ns": 6,
+      "simulation_length_identification_method": "From repetitions and per-run length",
+      "simulation_length_reasoning_summary": "Ten trajectories were launched for this initial particle size, each consisting of 0.1 ns equilibration followed by 0.5 ns monitored dissolution.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "The initial nanocrystal radius is stated, but the exact molecule/atom count for this size is not reported.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No atom count reported for the nanocrystal."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "The number of glycine molecules in the crystal is not stated."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No simulation box volume is given."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius is reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No residue count is reported."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code or residue count is reported."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "The text gives the radius and run lengths but not a reliable molecule count for the nanocrystal."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    },
+    {
+      "system_id": "s8",
+      "system_name": "α-glycine 2.30 nm nanocrystal",
+      "system_role": "secondary",
+      "system_description": "Spherical 2.30 nm α-glycine nanocrystal dissolved in water; 10 independent dissolution trajectories with 0.1 ns equilibration and 0.5 ns monitored dissolution.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "In-house MD code",
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "5.0"
+      ],
+      "force_field": [
+        "GAFF",
+        "CNDO atomic charges",
+        "SPC/E water model"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Berendsen isotropic",
+      "thermostat": "Langevin",
+      "long_range_electrostatics": "PME",
+      "independent_runs": 10,
+      "protocol_method": [
+        "Seed crystal cut from bulk α-glycine structure",
+        "Solvated with pre-equilibrated water",
+        "Energy minimization",
+        "0.1 ns equilibration",
+        "0.5 ns dissolution monitoring",
+        "10 independent trajectories"
+      ],
+      "run_simulation_length_ns": 0.5,
+      "max_run_simulation_length_ns": 0.5,
+      "total_simulation_length_ns": 6,
+      "simulation_length_identification_method": "From repetitions and per-run length",
+      "simulation_length_reasoning_summary": "Ten trajectories were launched for this initial particle size, each consisting of 0.1 ns equilibration followed by 0.5 ns monitored dissolution.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "The initial nanocrystal radius is stated, but the exact molecule/atom count for this size is not reported.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No atom count reported for the nanocrystal."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "The number of glycine molecules in the crystal is not stated."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No simulation box volume is given."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius is reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No residue count is reported."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code or residue count is reported."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "The text gives the radius and run lengths but not a reliable molecule count for the nanocrystal."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    },
+    {
+      "system_id": "s9",
+      "system_name": "α-glycine 2.45 nm nanocrystal",
+      "system_role": "secondary",
+      "system_description": "Spherical 2.45 nm α-glycine nanocrystal dissolved in water; 10 independent dissolution trajectories with 0.1 ns equilibration and 0.5 ns monitored dissolution.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "In-house MD code",
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "5.0"
+      ],
+      "force_field": [
+        "GAFF",
+        "CNDO atomic charges",
+        "SPC/E water model"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Berendsen isotropic",
+      "thermostat": "Langevin",
+      "long_range_electrostatics": "PME",
+      "independent_runs": 10,
+      "protocol_method": [
+        "Seed crystal cut from bulk α-glycine structure",
+        "Solvated with pre-equilibrated water",
+        "Energy minimization",
+        "0.1 ns equilibration",
+        "0.5 ns dissolution monitoring",
+        "10 independent trajectories"
+      ],
+      "run_simulation_length_ns": 0.5,
+      "max_run_simulation_length_ns": 0.5,
+      "total_simulation_length_ns": 6,
+      "simulation_length_identification_method": "From repetitions and per-run length",
+      "simulation_length_reasoning_summary": "Ten trajectories were launched for this initial particle size, each consisting of 0.1 ns equilibration followed by 0.5 ns monitored dissolution.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "The initial nanocrystal radius is stated, but the exact molecule/atom count for this size is not reported.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No atom count reported for the nanocrystal."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "The number of glycine molecules in the crystal is not stated."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No simulation box volume is given."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius is reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No residue count is reported."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code or residue count is reported."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "The text gives the radius and run lengths but not a reliable molecule count for the nanocrystal."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    },
+    {
+      "system_id": "s10",
+      "system_name": "α-glycine 2.60 nm nanocrystal",
+      "system_role": "secondary",
+      "system_description": "Spherical 2.60 nm α-glycine nanocrystal dissolved in water; 10 independent dissolution trajectories with 0.1 ns equilibration and 0.5 ns monitored dissolution.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "In-house MD code",
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "5.0"
+      ],
+      "force_field": [
+        "GAFF",
+        "CNDO atomic charges",
+        "SPC/E water model"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Berendsen isotropic",
+      "thermostat": "Langevin",
+      "long_range_electrostatics": "PME",
+      "independent_runs": 10,
+      "protocol_method": [
+        "Seed crystal cut from bulk α-glycine structure",
+        "Solvated with pre-equilibrated water",
+        "Energy minimization",
+        "0.1 ns equilibration",
+        "0.5 ns dissolution monitoring",
+        "10 independent trajectories"
+      ],
+      "run_simulation_length_ns": 0.5,
+      "max_run_simulation_length_ns": 0.5,
+      "total_simulation_length_ns": 6,
+      "simulation_length_identification_method": "From repetitions and per-run length",
+      "simulation_length_reasoning_summary": "Ten trajectories were launched for this initial particle size, each consisting of 0.1 ns equilibration followed by 0.5 ns monitored dissolution.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "The initial nanocrystal radius is stated, but the exact molecule/atom count for this size is not reported.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No atom count reported for the nanocrystal."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "The number of glycine molecules in the crystal is not stated."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No simulation box volume is given."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius is reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No residue count is reported."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code or residue count is reported."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "The text gives the radius and run lengths but not a reliable molecule count for the nanocrystal."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    },
+    {
+      "system_id": "s11",
+      "system_name": "α-glycine 3.00 nm nanocrystal",
+      "system_role": "primary",
+      "system_description": "Spherical 3.00 nm α-glycine nanocrystal dissolved in water; 10 independent dissolution trajectories with 0.1 ns equilibration and 0.5 ns monitored dissolution.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "In-house MD code",
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "5.0"
+      ],
+      "force_field": [
+        "GAFF",
+        "CNDO atomic charges",
+        "SPC/E water model"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Berendsen isotropic",
+      "thermostat": "Langevin",
+      "long_range_electrostatics": "PME",
+      "independent_runs": 10,
+      "protocol_method": [
+        "Seed crystal cut from bulk α-glycine structure",
+        "Solvated with pre-equilibrated water",
+        "Energy minimization",
+        "0.1 ns equilibration",
+        "0.5 ns dissolution monitoring",
+        "10 independent trajectories"
+      ],
+      "run_simulation_length_ns": 0.5,
+      "max_run_simulation_length_ns": 0.5,
+      "total_simulation_length_ns": 6,
+      "simulation_length_identification_method": "From repetitions and per-run length",
+      "simulation_length_reasoning_summary": "Ten trajectories were launched for this initial particle size, each consisting of 0.1 ns equilibration followed by 0.5 ns monitored dissolution.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "The initial nanocrystal radius is stated, but the exact molecule/atom count for this size is not reported.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No atom count reported for the nanocrystal."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "The number of glycine molecules in the crystal is not stated."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No simulation box volume is given."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius is reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No residue count is reported."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code or residue count is reported."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "The text gives the radius and run lengths but not a reliable molecule count for the nanocrystal."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    },
+    {
+      "system_id": "s12",
+      "system_name": "β-glycine 1.85 nm nanocrystal",
+      "system_role": "secondary",
+      "system_description": "Spherical 1.85 nm β-glycine nanocrystal dissolved in water; 10 independent dissolution trajectories with 0.1 ns equilibration and 0.5 ns monitored dissolution.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "In-house MD code",
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "5.0"
+      ],
+      "force_field": [
+        "GAFF",
+        "CNDO atomic charges",
+        "SPC/E water model"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Berendsen isotropic",
+      "thermostat": "Langevin",
+      "long_range_electrostatics": "PME",
+      "independent_runs": 10,
+      "protocol_method": [
+        "Seed crystal cut from bulk β-glycine structure",
+        "Solvated with pre-equilibrated water",
+        "Energy minimization",
+        "0.1 ns equilibration",
+        "0.5 ns dissolution monitoring",
+        "10 independent trajectories"
+      ],
+      "run_simulation_length_ns": 0.5,
+      "max_run_simulation_length_ns": 0.5,
+      "total_simulation_length_ns": 6,
+      "simulation_length_identification_method": "From repetitions and per-run length",
+      "simulation_length_reasoning_summary": "Ten trajectories were launched for this initial particle size, each consisting of 0.1 ns equilibration followed by 0.5 ns monitored dissolution.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "The initial nanocrystal radius is stated, but the exact molecule/atom count for this size is not reported.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No atom count reported for the nanocrystal."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "The number of glycine molecules in the crystal is not stated."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No simulation box volume is given."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius is reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No residue count is reported."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code or residue count is reported."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "The text gives the radius and run lengths but not a reliable molecule count for the nanocrystal."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    },
+    {
+      "system_id": "s13",
+      "system_name": "β-glycine 2.00 nm nanocrystal",
+      "system_role": "secondary",
+      "system_description": "Spherical 2.00 nm β-glycine nanocrystal dissolved in water; 10 independent dissolution trajectories with 0.1 ns equilibration and 0.5 ns monitored dissolution.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "In-house MD code",
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "5.0"
+      ],
+      "force_field": [
+        "GAFF",
+        "CNDO atomic charges",
+        "SPC/E water model"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Berendsen isotropic",
+      "thermostat": "Langevin",
+      "long_range_electrostatics": "PME",
+      "independent_runs": 10,
+      "protocol_method": [
+        "Seed crystal cut from bulk β-glycine structure",
+        "Solvated with pre-equilibrated water",
+        "Energy minimization",
+        "0.1 ns equilibration",
+        "0.5 ns dissolution monitoring",
+        "10 independent trajectories"
+      ],
+      "run_simulation_length_ns": 0.5,
+      "max_run_simulation_length_ns": 0.5,
+      "total_simulation_length_ns": 6,
+      "simulation_length_identification_method": "From repetitions and per-run length",
+      "simulation_length_reasoning_summary": "Ten trajectories were launched for this initial particle size, each consisting of 0.1 ns equilibration followed by 0.5 ns monitored dissolution.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "The initial nanocrystal radius is stated, but the exact molecule/atom count for this size is not reported.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No atom count reported for the nanocrystal."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "The number of glycine molecules in the crystal is not stated."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No simulation box volume is given."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius is reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No residue count is reported."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code or residue count is reported."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "The text gives the radius and run lengths but not a reliable molecule count for the nanocrystal."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    },
+    {
+      "system_id": "s14",
+      "system_name": "β-glycine 2.15 nm nanocrystal",
+      "system_role": "secondary",
+      "system_description": "Spherical 2.15 nm β-glycine nanocrystal dissolved in water; 10 independent dissolution trajectories with 0.1 ns equilibration and 0.5 ns monitored dissolution.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "In-house MD code",
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "5.0"
+      ],
+      "force_field": [
+        "GAFF",
+        "CNDO atomic charges",
+        "SPC/E water model"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Berendsen isotropic",
+      "thermostat": "Langevin",
+      "long_range_electrostatics": "PME",
+      "independent_runs": 10,
+      "protocol_method": [
+        "Seed crystal cut from bulk β-glycine structure",
+        "Solvated with pre-equilibrated water",
+        "Energy minimization",
+        "0.1 ns equilibration",
+        "0.5 ns dissolution monitoring",
+        "10 independent trajectories"
+      ],
+      "run_simulation_length_ns": 0.5,
+      "max_run_simulation_length_ns": 0.5,
+      "total_simulation_length_ns": 6,
+      "simulation_length_identification_method": "From repetitions and per-run length",
+      "simulation_length_reasoning_summary": "Ten trajectories were launched for this initial particle size, each consisting of 0.1 ns equilibration followed by 0.5 ns monitored dissolution.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "The initial nanocrystal radius is stated, but the exact molecule/atom count for this size is not reported.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No atom count reported for the nanocrystal."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "The number of glycine molecules in the crystal is not stated."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No simulation box volume is given."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius is reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No residue count is reported."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code or residue count is reported."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "The text gives the radius and run lengths but not a reliable molecule count for the nanocrystal."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    },
+    {
+      "system_id": "s15",
+      "system_name": "β-glycine 2.30 nm nanocrystal",
+      "system_role": "secondary",
+      "system_description": "Spherical 2.30 nm β-glycine nanocrystal dissolved in water; 10 independent dissolution trajectories with 0.1 ns equilibration and 0.5 ns monitored dissolution.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "In-house MD code",
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "5.0"
+      ],
+      "force_field": [
+        "GAFF",
+        "CNDO atomic charges",
+        "SPC/E water model"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Berendsen isotropic",
+      "thermostat": "Langevin",
+      "long_range_electrostatics": "PME",
+      "independent_runs": 10,
+      "protocol_method": [
+        "Seed crystal cut from bulk β-glycine structure",
+        "Solvated with pre-equilibrated water",
+        "Energy minimization",
+        "0.1 ns equilibration",
+        "0.5 ns dissolution monitoring",
+        "10 independent trajectories"
+      ],
+      "run_simulation_length_ns": 0.5,
+      "max_run_simulation_length_ns": 0.5,
+      "total_simulation_length_ns": 6,
+      "simulation_length_identification_method": "From repetitions and per-run length",
+      "simulation_length_reasoning_summary": "Ten trajectories were launched for this initial particle size, each consisting of 0.1 ns equilibration followed by 0.5 ns monitored dissolution.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "The initial nanocrystal radius is stated, but the exact molecule/atom count for this size is not reported.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No atom count reported for the nanocrystal."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "The number of glycine molecules in the crystal is not stated."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No simulation box volume is given."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius is reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No residue count is reported."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code or residue count is reported."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "The text gives the radius and run lengths but not a reliable molecule count for the nanocrystal."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    },
+    {
+      "system_id": "s16",
+      "system_name": "β-glycine 2.45 nm nanocrystal",
+      "system_role": "secondary",
+      "system_description": "Spherical 2.45 nm β-glycine nanocrystal dissolved in water; 10 independent dissolution trajectories with 0.1 ns equilibration and 0.5 ns monitored dissolution.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "In-house MD code",
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "5.0"
+      ],
+      "force_field": [
+        "GAFF",
+        "CNDO atomic charges",
+        "SPC/E water model"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Berendsen isotropic",
+      "thermostat": "Langevin",
+      "long_range_electrostatics": "PME",
+      "independent_runs": 10,
+      "protocol_method": [
+        "Seed crystal cut from bulk β-glycine structure",
+        "Solvated with pre-equilibrated water",
+        "Energy minimization",
+        "0.1 ns equilibration",
+        "0.5 ns dissolution monitoring",
+        "10 independent trajectories"
+      ],
+      "run_simulation_length_ns": 0.5,
+      "max_run_simulation_length_ns": 0.5,
+      "total_simulation_length_ns": 6,
+      "simulation_length_identification_method": "From repetitions and per-run length",
+      "simulation_length_reasoning_summary": "Ten trajectories were launched for this initial particle size, each consisting of 0.1 ns equilibration followed by 0.5 ns monitored dissolution.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "The initial nanocrystal radius is stated, but the exact molecule/atom count for this size is not reported.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No atom count reported for the nanocrystal."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "The number of glycine molecules in the crystal is not stated."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No simulation box volume is given."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius is reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No residue count is reported."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code or residue count is reported."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "The text gives the radius and run lengths but not a reliable molecule count for the nanocrystal."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    },
+    {
+      "system_id": "s17",
+      "system_name": "β-glycine 2.60 nm nanocrystal",
+      "system_role": "secondary",
+      "system_description": "Spherical 2.60 nm β-glycine nanocrystal dissolved in water; 10 independent dissolution trajectories with 0.1 ns equilibration and 0.5 ns monitored dissolution.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "In-house MD code",
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "5.0"
+      ],
+      "force_field": [
+        "GAFF",
+        "CNDO atomic charges",
+        "SPC/E water model"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Berendsen isotropic",
+      "thermostat": "Langevin",
+      "long_range_electrostatics": "PME",
+      "independent_runs": 10,
+      "protocol_method": [
+        "Seed crystal cut from bulk β-glycine structure",
+        "Solvated with pre-equilibrated water",
+        "Energy minimization",
+        "0.1 ns equilibration",
+        "0.5 ns dissolution monitoring",
+        "10 independent trajectories"
+      ],
+      "run_simulation_length_ns": 0.5,
+      "max_run_simulation_length_ns": 0.5,
+      "total_simulation_length_ns": 6,
+      "simulation_length_identification_method": "From repetitions and per-run length",
+      "simulation_length_reasoning_summary": "Ten trajectories were launched for this initial particle size, each consisting of 0.1 ns equilibration followed by 0.5 ns monitored dissolution.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "The initial nanocrystal radius is stated, but the exact molecule/atom count for this size is not reported.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No atom count reported for the nanocrystal."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "The number of glycine molecules in the crystal is not stated."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No simulation box volume is given."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius is reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No residue count is reported."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code or residue count is reported."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "The text gives the radius and run lengths but not a reliable molecule count for the nanocrystal."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    },
+    {
+      "system_id": "s18",
+      "system_name": "β-glycine 3.00 nm nanocrystal",
+      "system_role": "comparison",
+      "system_description": "Spherical 3.00 nm β-glycine nanocrystal dissolved in water; 10 independent dissolution trajectories with 0.1 ns equilibration and 0.5 ns monitored dissolution.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "In-house MD code",
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "5.0"
+      ],
+      "force_field": [
+        "GAFF",
+        "CNDO atomic charges",
+        "SPC/E water model"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Berendsen isotropic",
+      "thermostat": "Langevin",
+      "long_range_electrostatics": "PME",
+      "independent_runs": 10,
+      "protocol_method": [
+        "Seed crystal cut from bulk β-glycine structure",
+        "Solvated with pre-equilibrated water",
+        "Energy minimization",
+        "0.1 ns equilibration",
+        "0.5 ns dissolution monitoring",
+        "10 independent trajectories"
+      ],
+      "run_simulation_length_ns": 0.5,
+      "max_run_simulation_length_ns": 0.5,
+      "total_simulation_length_ns": 6,
+      "simulation_length_identification_method": "From repetitions and per-run length",
+      "simulation_length_reasoning_summary": "Ten trajectories were launched for this initial particle size, each consisting of 0.1 ns equilibration followed by 0.5 ns monitored dissolution.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "The initial nanocrystal radius is stated, but the exact molecule/atom count for this size is not reported.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No atom count reported for the nanocrystal."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "The number of glycine molecules in the crystal is not stated."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No simulation box volume is given."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius is reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No residue count is reported."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code or residue count is reported."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "The text gives the radius and run lengths but not a reliable molecule count for the nanocrystal."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    },
+    {
+      "system_id": "s19",
+      "system_name": "γ-glycine 1.85 nm nanocrystal",
+      "system_role": "secondary",
+      "system_description": "Spherical 1.85 nm γ-glycine nanocrystal dissolved in water; 10 independent dissolution trajectories with 0.1 ns equilibration and 0.5 ns monitored dissolution.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "In-house MD code",
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "5.0"
+      ],
+      "force_field": [
+        "GAFF",
+        "CNDO atomic charges",
+        "SPC/E water model"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Berendsen isotropic",
+      "thermostat": "Langevin",
+      "long_range_electrostatics": "PME",
+      "independent_runs": 10,
+      "protocol_method": [
+        "Seed crystal cut from bulk γ-glycine structure",
+        "Solvated with pre-equilibrated water",
+        "Energy minimization",
+        "0.1 ns equilibration",
+        "0.5 ns dissolution monitoring",
+        "10 independent trajectories"
+      ],
+      "run_simulation_length_ns": 0.5,
+      "max_run_simulation_length_ns": 0.5,
+      "total_simulation_length_ns": 6,
+      "simulation_length_identification_method": "From repetitions and per-run length",
+      "simulation_length_reasoning_summary": "Ten trajectories were launched for this initial particle size, each consisting of 0.1 ns equilibration followed by 0.5 ns monitored dissolution.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "The initial nanocrystal radius is stated, but the exact molecule/atom count for this size is not reported.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No atom count reported for the nanocrystal."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "The number of glycine molecules in the crystal is not stated."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No simulation box volume is given."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius is reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No residue count is reported."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code or residue count is reported."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "The text gives the radius and run lengths but not a reliable molecule count for the nanocrystal."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    },
+    {
+      "system_id": "s20",
+      "system_name": "γ-glycine 2.00 nm nanocrystal",
+      "system_role": "secondary",
+      "system_description": "Spherical 2.00 nm γ-glycine nanocrystal dissolved in water; 10 independent dissolution trajectories with 0.1 ns equilibration and 0.5 ns monitored dissolution.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "In-house MD code",
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "5.0"
+      ],
+      "force_field": [
+        "GAFF",
+        "CNDO atomic charges",
+        "SPC/E water model"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Berendsen isotropic",
+      "thermostat": "Langevin",
+      "long_range_electrostatics": "PME",
+      "independent_runs": 10,
+      "protocol_method": [
+        "Seed crystal cut from bulk γ-glycine structure",
+        "Solvated with pre-equilibrated water",
+        "Energy minimization",
+        "0.1 ns equilibration",
+        "0.5 ns dissolution monitoring",
+        "10 independent trajectories"
+      ],
+      "run_simulation_length_ns": 0.5,
+      "max_run_simulation_length_ns": 0.5,
+      "total_simulation_length_ns": 6,
+      "simulation_length_identification_method": "From repetitions and per-run length",
+      "simulation_length_reasoning_summary": "Ten trajectories were launched for this initial particle size, each consisting of 0.1 ns equilibration followed by 0.5 ns monitored dissolution.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "The initial nanocrystal radius is stated, but the exact molecule/atom count for this size is not reported.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No atom count reported for the nanocrystal."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "The number of glycine molecules in the crystal is not stated."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No simulation box volume is given."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius is reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No residue count is reported."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code or residue count is reported."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "The text gives the radius and run lengths but not a reliable molecule count for the nanocrystal."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    },
+    {
+      "system_id": "s21",
+      "system_name": "γ-glycine 2.15 nm nanocrystal",
+      "system_role": "secondary",
+      "system_description": "Spherical 2.15 nm γ-glycine nanocrystal dissolved in water; 10 independent dissolution trajectories with 0.1 ns equilibration and 0.5 ns monitored dissolution.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "In-house MD code",
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "5.0"
+      ],
+      "force_field": [
+        "GAFF",
+        "CNDO atomic charges",
+        "SPC/E water model"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Berendsen isotropic",
+      "thermostat": "Langevin",
+      "long_range_electrostatics": "PME",
+      "independent_runs": 10,
+      "protocol_method": [
+        "Seed crystal cut from bulk γ-glycine structure",
+        "Solvated with pre-equilibrated water",
+        "Energy minimization",
+        "0.1 ns equilibration",
+        "0.5 ns dissolution monitoring",
+        "10 independent trajectories"
+      ],
+      "run_simulation_length_ns": 0.5,
+      "max_run_simulation_length_ns": 0.5,
+      "total_simulation_length_ns": 6,
+      "simulation_length_identification_method": "From repetitions and per-run length",
+      "simulation_length_reasoning_summary": "Ten trajectories were launched for this initial particle size, each consisting of 0.1 ns equilibration followed by 0.5 ns monitored dissolution.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "The initial nanocrystal radius is stated, but the exact molecule/atom count for this size is not reported.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No atom count reported for the nanocrystal."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "The number of glycine molecules in the crystal is not stated."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No simulation box volume is given."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius is reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No residue count is reported."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code or residue count is reported."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "The text gives the radius and run lengths but not a reliable molecule count for the nanocrystal."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    },
+    {
+      "system_id": "s22",
+      "system_name": "γ-glycine 2.30 nm nanocrystal",
+      "system_role": "secondary",
+      "system_description": "Spherical 2.30 nm γ-glycine nanocrystal dissolved in water; 10 independent dissolution trajectories with 0.1 ns equilibration and 0.5 ns monitored dissolution.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "In-house MD code",
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "5.0"
+      ],
+      "force_field": [
+        "GAFF",
+        "CNDO atomic charges",
+        "SPC/E water model"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Berendsen isotropic",
+      "thermostat": "Langevin",
+      "long_range_electrostatics": "PME",
+      "independent_runs": 10,
+      "protocol_method": [
+        "Seed crystal cut from bulk γ-glycine structure",
+        "Solvated with pre-equilibrated water",
+        "Energy minimization",
+        "0.1 ns equilibration",
+        "0.5 ns dissolution monitoring",
+        "10 independent trajectories"
+      ],
+      "run_simulation_length_ns": 0.5,
+      "max_run_simulation_length_ns": 0.5,
+      "total_simulation_length_ns": 6,
+      "simulation_length_identification_method": "From repetitions and per-run length",
+      "simulation_length_reasoning_summary": "Ten trajectories were launched for this initial particle size, each consisting of 0.1 ns equilibration followed by 0.5 ns monitored dissolution.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "The initial nanocrystal radius is stated, but the exact molecule/atom count for this size is not reported.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No atom count reported for the nanocrystal."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "The number of glycine molecules in the crystal is not stated."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No simulation box volume is given."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius is reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No residue count is reported."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code or residue count is reported."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "The text gives the radius and run lengths but not a reliable molecule count for the nanocrystal."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    },
+    {
+      "system_id": "s23",
+      "system_name": "γ-glycine 2.45 nm nanocrystal",
+      "system_role": "secondary",
+      "system_description": "Spherical 2.45 nm γ-glycine nanocrystal dissolved in water; 10 independent dissolution trajectories with 0.1 ns equilibration and 0.5 ns monitored dissolution.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "In-house MD code",
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "5.0"
+      ],
+      "force_field": [
+        "GAFF",
+        "CNDO atomic charges",
+        "SPC/E water model"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Berendsen isotropic",
+      "thermostat": "Langevin",
+      "long_range_electrostatics": "PME",
+      "independent_runs": 10,
+      "protocol_method": [
+        "Seed crystal cut from bulk γ-glycine structure",
+        "Solvated with pre-equilibrated water",
+        "Energy minimization",
+        "0.1 ns equilibration",
+        "0.5 ns dissolution monitoring",
+        "10 independent trajectories"
+      ],
+      "run_simulation_length_ns": 0.5,
+      "max_run_simulation_length_ns": 0.5,
+      "total_simulation_length_ns": 6,
+      "simulation_length_identification_method": "From repetitions and per-run length",
+      "simulation_length_reasoning_summary": "Ten trajectories were launched for this initial particle size, each consisting of 0.1 ns equilibration followed by 0.5 ns monitored dissolution.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "The initial nanocrystal radius is stated, but the exact molecule/atom count for this size is not reported.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No atom count reported for the nanocrystal."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "The number of glycine molecules in the crystal is not stated."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No simulation box volume is given."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius is reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No residue count is reported."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code or residue count is reported."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "The text gives the radius and run lengths but not a reliable molecule count for the nanocrystal."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    },
+    {
+      "system_id": "s24",
+      "system_name": "γ-glycine 2.60 nm nanocrystal",
+      "system_role": "secondary",
+      "system_description": "Spherical 2.60 nm γ-glycine nanocrystal dissolved in water; 10 independent dissolution trajectories with 0.1 ns equilibration and 0.5 ns monitored dissolution.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "In-house MD code",
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "5.0"
+      ],
+      "force_field": [
+        "GAFF",
+        "CNDO atomic charges",
+        "SPC/E water model"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Berendsen isotropic",
+      "thermostat": "Langevin",
+      "long_range_electrostatics": "PME",
+      "independent_runs": 10,
+      "protocol_method": [
+        "Seed crystal cut from bulk γ-glycine structure",
+        "Solvated with pre-equilibrated water",
+        "Energy minimization",
+        "0.1 ns equilibration",
+        "0.5 ns dissolution monitoring",
+        "10 independent trajectories"
+      ],
+      "run_simulation_length_ns": 0.5,
+      "max_run_simulation_length_ns": 0.5,
+      "total_simulation_length_ns": 6,
+      "simulation_length_identification_method": "From repetitions and per-run length",
+      "simulation_length_reasoning_summary": "Ten trajectories were launched for this initial particle size, each consisting of 0.1 ns equilibration followed by 0.5 ns monitored dissolution.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "The initial nanocrystal radius is stated, but the exact molecule/atom count for this size is not reported.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No atom count reported for the nanocrystal."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "The number of glycine molecules in the crystal is not stated."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No simulation box volume is given."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius is reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No residue count is reported."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code or residue count is reported."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "The text gives the radius and run lengths but not a reliable molecule count for the nanocrystal."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    },
+    {
+      "system_id": "s25",
+      "system_name": "γ-glycine 3.00 nm nanocrystal",
+      "system_role": "comparison",
+      "system_description": "Spherical 3.00 nm γ-glycine nanocrystal dissolved in water; 10 independent dissolution trajectories with 0.1 ns equilibration and 0.5 ns monitored dissolution.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "In-house MD code",
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "5.0"
+      ],
+      "force_field": [
+        "GAFF",
+        "CNDO atomic charges",
+        "SPC/E water model"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Berendsen isotropic",
+      "thermostat": "Langevin",
+      "long_range_electrostatics": "PME",
+      "independent_runs": 10,
+      "protocol_method": [
+        "Seed crystal cut from bulk γ-glycine structure",
+        "Solvated with pre-equilibrated water",
+        "Energy minimization",
+        "0.1 ns equilibration",
+        "0.5 ns dissolution monitoring",
+        "10 independent trajectories"
+      ],
+      "run_simulation_length_ns": 0.5,
+      "max_run_simulation_length_ns": 0.5,
+      "total_simulation_length_ns": 6,
+      "simulation_length_identification_method": "From repetitions and per-run length",
+      "simulation_length_reasoning_summary": "Ten trajectories were launched for this initial particle size, each consisting of 0.1 ns equilibration followed by 0.5 ns monitored dissolution.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "The initial nanocrystal radius is stated, but the exact molecule/atom count for this size is not reported.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No atom count reported for the nanocrystal."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "The number of glycine molecules in the crystal is not stated."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No simulation box volume is given."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius is reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No residue count is reported."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code or residue count is reported."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "The text gives the radius and run lengths but not a reliable molecule count for the nanocrystal."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    }
+  ],
+  "evidence": {
+    "field_evidence": [
+      {
+        "field_path": "paper.title",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "Nanocrystal Dissolution Kinetics and Solubility Increase Prediction from Molecular Dynamics: The Case of α-, β-, and γ-Glycine"
+      },
+      {
+        "field_path": "paper.year",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "Mol. Pharmaceutics 2017, 14, 1023−1032"
+      },
+      {
+        "field_path": "paper.doi",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "DOI: 10.1021/acs.molpharmaceut.6b00882"
+      },
+      {
+        "field_path": "screening.article_type",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "Article"
+      },
+      {
+        "field_path": "screening.md_simulation_types",
+        "system_id": null,
+        "page": 4,
+        "section": "Crystal Dissolution and Water Simulations",
+        "snippet": "In all simulations performed, the GAFF force field with CNDO atomic charges was used to simulate glycine. For water, the SPC/E water model was employed."
+      },
+      {
+        "field_path": "screening.md_simulation_types",
+        "system_id": null,
+        "page": 9,
+        "section": "Discussion/Conclusion",
+        "snippet": "MD provides a simulation methodology in which the dissolution trajectories of organic crystals can be monitored with femtosecond resolution and fully atomistic detail."
+      },
+      {
+        "field_path": "summary_metrics.total_simulation_length_ns",
+        "system_id": "s1",
+        "page": 4,
+        "section": "Crystal Dissolution and Water Simulations",
+        "snippet": "The system was then equilibrated for 6 ns in the NVT ensemble. The system was then equilibrated for an additional 6 ns in the NPT ensemble for a total of 12 ns of equilibration."
+      },
+      {
+        "field_path": "summary_metrics.total_simulation_length_ns",
+        "system_id": "s5",
+        "page": 5,
+        "section": "Crystal Dissolution and Water Simulations",
+        "snippet": "The first 0.1 ns of a crystal dissolution simulation were attributed to equilibration... After equilibration, the dissolution dynamics were monitored for 0.5 ns for parameter estimation and data generation."
+      },
+      {
+        "field_path": "summary_metrics.total_simulation_length_ns",
+        "system_id": "s5",
+        "page": 5,
+        "section": "Crystal Dissolution and Water Simulations",
+        "snippet": "Specifically, all 10 trajectories were simulated for 7.5 ns."
+      },
+      {
+        "field_path": "summary_metrics.total_simulation_length_ns",
+        "system_id": "s2",
+        "page": 5,
+        "section": "Solid State Crystal Lattice Simulations",
+        "snippet": "NVT equilibration for 2 ns; (3) NPT equilibration for 2 ns using isotropic coupling; (4) NPT equilibration for 2 ns using anisotropic pressure coupling... Following equilibration, a production run of 2 ns was performed."
+      },
+      {
+        "field_path": "systems[10].total_simulation_length_ns",
+        "system_id": "s11",
+        "page": 6,
+        "section": "Results",
+        "snippet": "Average dissolution trajectories, along with associated model fit, are plotted for the 3 nm α-, β-, and γ-nanocrystals."
+      },
+      {
+        "field_path": "systems[0].md_simulation_type",
+        "system_id": "s1",
+        "page": 4,
+        "section": "Crystal Dissolution and Water Simulations",
+        "snippet": "In all simulations performed, the GAFF force field with CNDO atomic charges was used to simulate glycine. For water, the SPC/E water model was employed."
+      },
+      {
+        "field_path": "systems[1].md_simulation_type",
+        "system_id": "s2",
+        "page": 5,
+        "section": "Solid State Crystal Lattice Simulations",
+        "snippet": "For the triclinic box based solid-state calculations of α-, β-, and γ-glycine, the LAMMPS simulation package was employed."
+      },
+      {
+        "field_path": "summary_metrics.md_software",
+        "system_id": null,
+        "page": 4,
+        "section": "Crystal Dissolution and Water Simulations",
+        "snippet": "All crystal dissolution simulations were performed using an in-house MD code suited for embarrassingly parallel multiple replica simulations on Intel Xeon Phi coprocessor hardware."
+      }
+    ]
+  }
+}

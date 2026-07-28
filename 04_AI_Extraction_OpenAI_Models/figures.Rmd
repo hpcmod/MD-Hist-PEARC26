@@ -1,0 +1,207 @@
+---
+title: 'GROMACS Articles'
+output:
+  html_document:
+    df_print: paged
+    toc: yes
+    toc_float: yes
+    toc_depth: 4
+    mathjax: null
+  pdf_document: default
+date: "2026-3-17"
+---
+
+```{r setup, include=T}
+# load libraries
+knitr::opts_chunk$set(echo = TRUE)
+
+library(tidyverse)
+library(plotly)
+library(cowplot)
+```
+
+# Load
+
+```{r}
+
+df_all <- read_csv("../data/extracted_info/selected_results.csv")
+
+df_all
+```
+
+
+
+
+```{r, fig.width=8,fig.height=7}
+# add trend
+df <- df_all|>filter(model_name_fullname=="gpt-5.4-mini__reasoning-medium")
+plot_grid(
+    ggplot(df, aes(x=year,y=`max_atoms_count`)) +
+        geom_point(alpha=0.5) +
+        geom_smooth(method = "lm", se = FALSE, color="black") +
+        scale_y_log10(labels = scales::label_comma()) +
+        scale_x_continuous(breaks = seq(2000, 2026, by = 5)) +
+        ylab("Maximal Atoms Count") +
+        xlab("Year"),
+    ggplot(df, aes(x=year,y=`max_simulation_length_ns`)) +
+        geom_point(alpha=0.5) +
+        geom_smooth(method = "lm", se = FALSE, color="black") +
+        scale_y_log10(labels = scales::label_comma()) +
+        scale_x_continuous(breaks = seq(2000, 2026, by = 5)) +
+        ylab("Maximal Simulation Duration, ns") +
+        xlab("Year"),
+    ggplot(df, aes(x=year,y=`total_simulation_length_ns`)) +
+        geom_point(alpha=0.5) +
+        geom_smooth(method = "lm", se = FALSE, color="black") +
+        scale_y_log10(labels = scales::label_comma()) +
+        scale_x_continuous(breaks = seq(2000, 2026, by = 5)) +
+        ylab("Total Simulation Duration, ns") +
+        xlab("Year"),
+    ggplot(df, aes(x=year,y=`max_number_of_repetitions`)) +
+        geom_point(alpha=0.5) +
+        geom_smooth(method = "lm", se = FALSE, color="black") +
+        scale_y_log10(labels = scales::label_comma()) +
+        scale_x_continuous(breaks = seq(2000, 2026, by = 5)) +
+        ylab("Max. Number of Repeated Simulations") +
+        xlab("Year"),
+    ncol=2,
+    labels=c("A","B","C","D")
+)
+
+#ggsave("md_sim_prop.pdf", width=8, height=6)
+```
+
+
+
+
+```{r, fig.width=8,fig.height=7}
+df <- df_all|>filter(model_name_fullname=="gpt-5.4-mini__reasoning-medium")
+df2 <- df_all|>filter(model_name_fullname=="gpt-5.4-nano__reasoning-high")
+# add trend
+plot_grid(
+    ggplot(df, aes(x=year,y=`max_atoms_count`)) +
+        geom_point(alpha=0.5) +
+        geom_smooth(method = "lm", se = TRUE, color="black") +
+        scale_y_log10(labels = scales::label_comma()) +
+        scale_x_continuous(breaks = seq(2000, 2026, by = 5)) +
+        ylab("Maximal Atoms Count") +
+        xlab("Year"),
+    ggplot(df, aes(x=year,y=`max_simulation_length_ns`)) +
+        geom_point(alpha=0.5) +
+        geom_smooth(method = "lm", se = TRUE, color="black") +
+        scale_y_log10(labels = scales::label_comma()) +
+        scale_x_continuous(breaks = seq(2000, 2026, by = 5)) +
+        ylab("Maximal Simulation Duration, ns") +
+        xlab("Year"),
+    ggplot(df, aes(x=year,y=`total_simulation_length_ns`)) +
+        geom_point(alpha=0.5) +
+        geom_smooth(method = "lm", se = TRUE, color="black") +
+        scale_y_log10(labels = scales::label_comma()) +
+        scale_x_continuous(breaks = seq(2000, 2026, by = 5)) +
+        ylab("Total Simulation Duration, ns") +
+        xlab("Year"),
+    ggplot(df, aes(x=year,y=`max_number_of_repetitions`)) +
+        geom_point(alpha=0.5) +
+        geom_smooth(method = "lm", se = TRUE, color="black") +
+        scale_y_log10(labels = scales::label_comma()) +
+        scale_x_continuous(breaks = seq(2000, 2026, by = 5)) +
+        ylab("Max. Number of Repeated Simulations") +
+        xlab("Year"),
+    ncol=2,
+    labels=c("A","B","C","D")
+)
+
+plot_grid(
+    ggplot(df2, aes(x=year,y=`max_atoms_count`)) +
+        geom_point(alpha=0.5) +
+        geom_smooth(method = "lm", se = TRUE, color="black") +
+        scale_y_log10(labels = scales::label_comma()) +
+        scale_x_continuous(breaks = seq(2000, 2026, by = 5)) +
+        ylab("Maximal Atoms Count") +
+        xlab("Year"),
+    ggplot(df2, aes(x=year,y=`max_simulation_length_ns`)) +
+        geom_point(alpha=0.5) +
+        geom_smooth(method = "lm", se = TRUE, color="black") +
+        scale_y_log10(labels = scales::label_comma()) +
+        scale_x_continuous(breaks = seq(2000, 2026, by = 5)) +
+        ylab("Maximal Simulation Duration, ns") +
+        xlab("Year"),
+    ggplot(df2, aes(x=year,y=`total_simulation_length_ns`)) +
+        geom_point(alpha=0.5) +
+        geom_smooth(method = "lm", se = TRUE, color="black") +
+        scale_y_log10(labels = scales::label_comma()) +
+        scale_x_continuous(breaks = seq(2000, 2026, by = 5)) +
+        ylab("Total Simulation Duration, ns") +
+        xlab("Year"),
+    ggplot(df2, aes(x=year,y=`max_number_of_repetitions`)) +
+        geom_point(alpha=0.5) +
+        geom_smooth(method = "lm", se = TRUE, color="black") +
+        scale_y_log10(labels = scales::label_comma()) +
+        scale_x_continuous(breaks = seq(2000, 2026, by = 5)) +
+        ylab("Max. Number of Repeated Simulations") +
+        xlab("Year"),
+    ncol=2,
+    labels=c("A","B","C","D")
+)
+
+#ggsave("md_sim_prop2.pdf", width=8, height=6)
+```
+
+
+```{r, fig.width=8,fig.height=7}
+# add trend
+ggplot(df, aes(x=year,y=`max_atoms_count`, color=area)) +
+        geom_point(alpha=0.5) +
+        geom_smooth(method = "lm", se = T) +
+        scale_y_log10(labels = scales::label_comma()) +
+        scale_x_continuous(breaks = seq(2000, 2026, by = 5)) +
+        ylab("Maximal Atoms Count") +
+        xlab("Year")
+```
+
+
+
+```{r, fig.width=9,fig.height=3.0}
+df2 <- df_all|>filter(model_name_fullname=="gpt-5.4-nano__reasoning-high")
+
+plot_grid(
+    ggplot(df2, aes(x=year,y=`max_atoms_count`)) +
+        geom_point(alpha=0.5) +
+        geom_smooth(method = "lm", se = TRUE, color="black") +
+        scale_y_log10(labels = scales::label_comma(), breaks=c(1000,10000,100000,1000000,10000000),limits=c(1000,10000000)) +
+        scale_x_continuous(breaks = seq(2000, 2026, by = 5)) +
+        ylab("Max. Atoms Count") +
+        xlab("Year"),
+    ggplot(df2, aes(x=year,y=`max_simulation_length_ns`)) +
+        geom_point(alpha=0.5) +
+        geom_smooth(method = "lm", se = TRUE, color="black") +
+        scale_y_log10(labels = scales::label_comma(), breaks=c(1,10,100,1000,10000),limits=c(1,10000)) +
+        scale_x_continuous(breaks = seq(2000, 2026, by = 5)) +
+        ylab("Max. Simulation Duration, ns") +
+        xlab("Year"),
+    ggplot(df2, aes(x=year,y=`total_independent_runs`)) +
+        geom_point(alpha=0.5) +
+        geom_smooth(method = "lm", se = TRUE, color="black") +
+        scale_y_log10(labels = scales::label_comma()) +
+        scale_x_continuous(breaks = seq(2000, 2026, by = 5)) +
+        ylab("Number of Independent Runs") +
+        xlab("Year"),
+    ncol=3,
+    labels=c("A","B","C")
+)
+ggsave("md_sim_prop5.pdf", width=9, height=3.0)
+```
+
+```{r}
+df3 <- df2 |> filter(year>=2005) |> mutate(y2 = year-2005)
+# lets do lm study on df2$year vs log10(df2$max_simulation_length_ns`)
+lm_result <- lm(log10(max_simulation_length_ns) ~ y2-1, data = df3)
+summary(lm_result)
+# does residuals look good?
+plot(lm_result$residuals)
+
+
+
+```
+
+

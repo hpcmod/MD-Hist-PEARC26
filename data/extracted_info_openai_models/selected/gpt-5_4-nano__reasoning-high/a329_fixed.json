@@ -1,0 +1,4159 @@
+{
+  "paper": {
+    "title": "A multi-tier computational screening framework to effectively search the mutational space of SARS-CoV-2 receptor binding motif to identify mutants with enhanced ACE2 binding abilities",
+    "year": 2023,
+    "doi": "10.1002/minf.202300055"
+  },
+  "screening": {
+    "article_type": [
+      "Original Research"
+    ],
+    "md_simulation_types": [
+      "All-Atomic"
+    ],
+    "is_original_research": true,
+    "has_relevant_atomistic_md": true,
+    "eligible_for_full_extraction": true,
+    "extraction_status": "eligible_for_full_extraction",
+    "screening_reason": null
+  },
+  "summary_metrics": {
+    "md_focus": "Phenomena study",
+    "simulation_or_experiment": "Simulation",
+    "area": "Biomolecules",
+    "us_federal_funding_agencies": [
+      "No"
+    ],
+    "funding_award_ids": [
+      "CHE210070"
+    ],
+    "hpc_center": [
+      "COVID-19 HPC Consortium"
+    ],
+    "access_teragrid_xsede_award_ids": [],
+    "access_teragrid_xsede_resources": [],
+    "md_software": [
+      "GROMACS"
+    ],
+    "md_software_version": [
+      "2018.1"
+    ],
+    "force_field": [
+      "Amber ff99SB-ILDN"
+    ],
+    "time_step_fs": [],
+    "trajectory_recording_frequency_ps": [],
+    "production_ensemble": [
+      "NPT"
+    ],
+    "barostat": "Parrinello–Rahman (isotropic, coupling time constant 2 ps)",
+    "thermostat": "Nosé–Hoover (coupling time constant 0.1 ps)",
+    "long_range_electrostatics": "PME",
+    "number_of_simulated_systems": 36,
+    "total_independent_runs": 61,
+    "typical_number_of_repetitions": null,
+    "max_number_of_repetitions": null,
+    "typical_run_simulation_length_ns": 314,
+    "max_simulation_length_ns": 314,
+    "total_simulation_length_ns": 7355,
+    "typical_atoms_count": 161600,
+    "max_atoms_count": 290880,
+    "atoms_identification_method": "From Volume",
+    "protocol_method": [
+      "MM/GBSA (HawkDock) screening of ACE2-binding contributions at SARS-CoV-2 RBM residues",
+      "All-atom MD (GROMACS) of RBD-ACE2 wild-type and mutant complexes using ff99SB-ILDN + TIP3P in periodic solvent boxes",
+      "Steered molecular dynamics (constant-velocity pulling) to dissociate RBD from ACE2; quantify rupture force (Fmax)",
+      "Additional validation simulations on a test set of RBD mutants with known ACE2 binding affinities"
+    ],
+    "can_atoms_be_inferred": true,
+    "can_simulation_length_be_inferred": true,
+    "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+    "simulation_length_identification_method": "Summed over segments",
+    "simulation_length_reasoning_summary": "Equilibrium systems: 10 ns restrained NVT + 2 ns NVT + 2 ns NPT + 300 ns NPT production = 314 ns. Test-set systems: only the explicitly stated final equilibrium length of 200 ns was counted. SMD systems: 2 ns restrained + 2 ns NVT + 2 ns NPT pre-equilibration (6 ns) plus 5 independent SMD pulls of 5 ns each (25 ns) = 31 ns total per complex.",
+    "summary_derivation_note": "Typical values were taken from the primary equilibrium wild-type system (314 ns; box 100×100×160 Å^3 → 161600 atoms). Max values were taken across all eligible systems (SMD box 120×120×200 Å^3 → 290880 atoms; max system length 314 ns). Total simulation length sums all eligible equilibrium (300 ns production plus stated equilibration stages), validation (200 ns) and SMD (including stated pre-equilibration plus five 5 ns pulls) durations."
+  },
+  "systems": [
+    {
+      "system_id": "eq_wt_300ns",
+      "system_name": "Wild-type RBD-ACE2 equilibrium (NPT production 300 ns)",
+      "system_role": "primary",
+      "system_description": "Wild-type SARS-CoV-2 RBD-ACE2 complex (PDB ID: 6M0J) simulated to evaluate stability and interaction changes; production MD in NPT for 300 ns at 298 K.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "2018.1"
+      ],
+      "force_field": [
+        "Amber ff99SB-ILDN"
+      ],
+      "time_step_fs": null,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello–Rahman (isotropic, coupling time constant 2 ps)",
+      "thermostat": "Nosé–Hoover (coupling time constant 0.1 ps)",
+      "long_range_electrostatics": "PME",
+      "independent_runs": 1,
+      "protocol_method": [
+        "Energy minimization using steepest-descent (500 steps)",
+        "Position-restrained dynamics in NVT at 298 K with protein backbone harmonically restrained (10 ns)",
+        "Equilibration in NVT (2 ns) at 298 K",
+        "Equilibration in NPT (2 ns) at 1 bar and 298 K",
+        "Production MD in NPT at 298 K (300 ns)",
+        "Electrostatics with PME; Nosé–Hoover thermostat (time constant 0.1 ps); isotropic Parrinello–Rahman barostat (time constant 2 ps)"
+      ],
+      "run_simulation_length_ns": 314,
+      "max_run_simulation_length_ns": 314,
+      "total_simulation_length_ns": 314,
+      "simulation_length_identification_method": "Summed over segments",
+      "simulation_length_reasoning_summary": "The paper specifies 10 ns restrained NVT + 2 ns NVT + 2 ns NPT prior to a 300 ns NPT production; total counted MD time = 10+2+2+300 = 314 ns.",
+      "atom_count": 161600,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          10,
+          10,
+          16
+        ],
+        "box_volume_nm3": 1600,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "6M0J"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count for the simulated solvated complex was reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular formula composition (solute and number of waters/ions) was explicitly provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "usable",
+            "reason": "Box side lengths/volume are explicitly given (100×100×160 Å^3), allowing N_atoms = 101*Volume_nm3."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius (Rg) values were reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit residue count for the modeled protein complex was reported."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "PDB ID is provided (6M0J) but residue count from PDB is not explicitly stated in the article text."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "The volume-based method is already usable; no additional inference was required."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 1600.0,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 161600
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "eq_N487F_300ns",
+      "system_name": "N487F RBD-ACE2 equilibrium (NPT production 300 ns)",
+      "system_role": "secondary",
+      "system_description": "RBD mutant N487F complexed with ACE2; simulated using the same atomistic protocol and 300 ns NPT production.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "2018.1"
+      ],
+      "force_field": [
+        "Amber ff99SB-ILDN"
+      ],
+      "time_step_fs": null,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello–Rahman (isotropic, coupling time constant 2 ps)",
+      "thermostat": "Nosé–Hoover (coupling time constant 0.1 ps)",
+      "long_range_electrostatics": "PME",
+      "independent_runs": 1,
+      "protocol_method": [
+        "Energy minimization using steepest-descent (500 steps)",
+        "Position-restrained dynamics in NVT at 298 K with protein backbone harmonically restrained (10 ns)",
+        "Equilibration in NVT (2 ns) at 298 K",
+        "Equilibration in NPT (2 ns) at 1 bar and 298 K",
+        "Production MD in NPT at 298 K (300 ns)",
+        "Electrostatics with PME; Nosé–Hoover thermostat (time constant 0.1 ps); isotropic Parrinello–Rahman barostat (time constant 2 ps)"
+      ],
+      "run_simulation_length_ns": 314,
+      "max_run_simulation_length_ns": 314,
+      "total_simulation_length_ns": 314,
+      "simulation_length_identification_method": "Summed over segments",
+      "simulation_length_reasoning_summary": "Total counted MD time is the same as the protocol stated for all complexes: 10+2+2+300 = 314 ns.",
+      "atom_count": 161600,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          10,
+          10,
+          16
+        ],
+        "box_volume_nm3": 1600,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "6M0J"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count for the simulated solvated complex was reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular formula composition (solute and number of waters/ions) was explicitly provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "usable",
+            "reason": "Box side lengths/volume are explicitly given (100×100×160 Å^3), allowing N_atoms = 101*Volume_nm3."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius (Rg) values were reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit residue count for the modeled protein complex was reported."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "PDB ID is provided (6M0J) but residue count from PDB is not explicitly stated in the article text."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "The volume-based method is already usable; no additional inference was required."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 1600.0,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 161600
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "eq_F490K_300ns",
+      "system_name": "F490K RBD-ACE2 equilibrium (NPT production 300 ns)",
+      "system_role": "secondary",
+      "system_description": "RBD mutant F490K complexed with ACE2; simulated using the same atomistic protocol and 300 ns NPT production.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "2018.1"
+      ],
+      "force_field": [
+        "Amber ff99SB-ILDN"
+      ],
+      "time_step_fs": null,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello–Rahman (isotropic, coupling time constant 2 ps)",
+      "thermostat": "Nosé–Hoover (coupling time constant 0.1 ps)",
+      "long_range_electrostatics": "PME",
+      "independent_runs": 1,
+      "protocol_method": [
+        "Energy minimization using steepest-descent (500 steps)",
+        "Position-restrained dynamics in NVT at 298 K with protein backbone harmonically restrained (10 ns)",
+        "Equilibration in NVT (2 ns) at 298 K",
+        "Equilibration in NPT (2 ns) at 1 bar and 298 K",
+        "Production MD in NPT at 298 K (300 ns)",
+        "Electrostatics with PME; Nosé–Hoover thermostat (time constant 0.1 ps); isotropic Parrinello–Rahman barostat (time constant 2 ps)"
+      ],
+      "run_simulation_length_ns": 314,
+      "max_run_simulation_length_ns": 314,
+      "total_simulation_length_ns": 314,
+      "simulation_length_identification_method": "Summed over segments",
+      "simulation_length_reasoning_summary": "Total counted MD time uses the stated protocol segments: 10+2+2+300 = 314 ns.",
+      "atom_count": 161600,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          10,
+          10,
+          16
+        ],
+        "box_volume_nm3": 1600,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "6M0J"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count for the simulated solvated complex was reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular formula composition (solute and number of waters/ions) was explicitly provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "usable",
+            "reason": "Box side lengths/volume are explicitly given (100×100×160 Å^3), allowing N_atoms = 101*Volume_nm3."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius (Rg) values were reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit residue count for the modeled protein complex was reported."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "PDB ID is provided (6M0J) but residue count from PDB is not explicitly stated in the article text."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "The volume-based method is already usable; no additional inference was required."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 1600.0,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 161600
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "eq_P491A_300ns",
+      "system_name": "P491A RBD-ACE2 equilibrium (NPT production 300 ns)",
+      "system_role": "secondary",
+      "system_description": "RBD mutant P491A complexed with ACE2; simulated using the same atomistic protocol and 300 ns NPT production.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "2018.1"
+      ],
+      "force_field": [
+        "Amber ff99SB-ILDN"
+      ],
+      "time_step_fs": null,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello–Rahman (isotropic, coupling time constant 2 ps)",
+      "thermostat": "Nosé–Hoover (coupling time constant 0.1 ps)",
+      "long_range_electrostatics": "PME",
+      "independent_runs": 1,
+      "protocol_method": [
+        "Energy minimization using steepest-descent (500 steps)",
+        "Position-restrained dynamics in NVT at 298 K with protein backbone harmonically restrained (10 ns)",
+        "Equilibration in NVT (2 ns) at 298 K",
+        "Equilibration in NPT (2 ns) at 1 bar and 298 K",
+        "Production MD in NPT at 298 K (300 ns)",
+        "Electrostatics with PME; Nosé–Hoover thermostat (time constant 0.1 ps); isotropic Parrinello–Rahman barostat (time constant 2 ps)"
+      ],
+      "run_simulation_length_ns": 314,
+      "max_run_simulation_length_ns": 314,
+      "total_simulation_length_ns": 314,
+      "simulation_length_identification_method": "Summed over segments",
+      "simulation_length_reasoning_summary": "Total counted MD time uses protocol segments: 10+2+2+300 = 314 ns.",
+      "atom_count": 161600,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          10,
+          10,
+          16
+        ],
+        "box_volume_nm3": 1600,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "6M0J"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count for the simulated solvated complex was reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular formula composition (solute and number of waters/ions) was explicitly provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "usable",
+            "reason": "Box side lengths/volume are explicitly given (100×100×160 Å^3), allowing N_atoms = 101*Volume_nm3."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius (Rg) values were reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit residue count for the modeled protein complex was reported."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "PDB ID is provided (6M0J) but residue count from PDB is not explicitly stated in the article text."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "The volume-based method is already usable; no additional inference was required."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 1600.0,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 161600
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "eq_P491D_300ns",
+      "system_name": "P491D RBD-ACE2 equilibrium (NPT production 300 ns)",
+      "system_role": "secondary",
+      "system_description": "RBD mutant P491D complexed with ACE2; simulated using the same atomistic protocol and 300 ns NPT production.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "2018.1"
+      ],
+      "force_field": [
+        "Amber ff99SB-ILDN"
+      ],
+      "time_step_fs": null,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello–Rahman (isotropic, coupling time constant 2 ps)",
+      "thermostat": "Nosé–Hoover (coupling time constant 0.1 ps)",
+      "long_range_electrostatics": "PME",
+      "independent_runs": 1,
+      "protocol_method": [
+        "Energy minimization using steepest-descent (500 steps)",
+        "Position-restrained dynamics in NVT at 298 K with protein backbone harmonically restrained (10 ns)",
+        "Equilibration in NVT (2 ns) at 298 K",
+        "Equilibration in NPT (2 ns) at 1 bar and 298 K",
+        "Production MD in NPT at 298 K (300 ns)",
+        "Electrostatics with PME; Nosé–Hoover thermostat (time constant 0.1 ps); isotropic Parrinello–Rahman barostat (time constant 2 ps)"
+      ],
+      "run_simulation_length_ns": 314,
+      "max_run_simulation_length_ns": 314,
+      "total_simulation_length_ns": 314,
+      "simulation_length_identification_method": "Summed over segments",
+      "simulation_length_reasoning_summary": "Total counted MD time uses protocol segments: 10+2+2+300 = 314 ns.",
+      "atom_count": 161600,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          10,
+          10,
+          16
+        ],
+        "box_volume_nm3": 1600,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "6M0J"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count for the simulated solvated complex was reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular formula composition (solute and number of waters/ions) was explicitly provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "usable",
+            "reason": "Box side lengths/volume are explicitly given (100×100×160 Å^3), allowing N_atoms = 101*Volume_nm3."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius (Rg) values were reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit residue count for the modeled protein complex was reported."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "PDB ID is provided (6M0J) but residue count from PDB is not explicitly stated in the article text."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "The volume-based method is already usable; no additional inference was required."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 1600.0,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 161600
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "eq_Q493F_300ns",
+      "system_name": "Q493F RBD-ACE2 equilibrium (NPT production 300 ns)",
+      "system_role": "secondary",
+      "system_description": "RBD mutant Q493F complexed with ACE2; simulated using the same atomistic protocol and 300 ns NPT production.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "2018.1"
+      ],
+      "force_field": [
+        "Amber ff99SB-ILDN"
+      ],
+      "time_step_fs": null,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello–Rahman (isotropic, coupling time constant 2 ps)",
+      "thermostat": "Nosé–Hoover (coupling time constant 0.1 ps)",
+      "long_range_electrostatics": "PME",
+      "independent_runs": 1,
+      "protocol_method": [
+        "Energy minimization using steepest-descent (500 steps)",
+        "Position-restrained dynamics in NVT at 298 K with protein backbone harmonically restrained (10 ns)",
+        "Equilibration in NVT (2 ns) at 298 K",
+        "Equilibration in NPT (2 ns) at 1 bar and 298 K",
+        "Production MD in NPT at 298 K (300 ns)",
+        "Electrostatics with PME; Nosé–Hoover thermostat (time constant 0.1 ps); isotropic Parrinello–Rahman barostat (time constant 2 ps)"
+      ],
+      "run_simulation_length_ns": 314,
+      "max_run_simulation_length_ns": 314,
+      "total_simulation_length_ns": 314,
+      "simulation_length_identification_method": "Summed over segments",
+      "simulation_length_reasoning_summary": "Total counted MD time uses protocol segments: 10+2+2+300 = 314 ns.",
+      "atom_count": 161600,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          10,
+          10,
+          16
+        ],
+        "box_volume_nm3": 1600,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "6M0J"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count for the simulated solvated complex was reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular formula composition (solute and number of waters/ions) was explicitly provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "usable",
+            "reason": "Box side lengths/volume are explicitly given (100×100×160 Å^3), allowing N_atoms = 101*Volume_nm3."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius (Rg) values were reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit residue count for the modeled protein complex was reported."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "PDB ID is provided (6M0J) but residue count from PDB is not explicitly stated in the article text."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "The volume-based method is already usable; no additional inference was required."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 1600.0,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 161600
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "eq_S494K_300ns",
+      "system_name": "S494K RBD-ACE2 equilibrium (NPT production 300 ns)",
+      "system_role": "secondary",
+      "system_description": "RBD mutant S494K complexed with ACE2; simulated using the same atomistic protocol and 300 ns NPT production.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "2018.1"
+      ],
+      "force_field": [
+        "Amber ff99SB-ILDN"
+      ],
+      "time_step_fs": null,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello–Rahman (isotropic, coupling time constant 2 ps)",
+      "thermostat": "Nosé–Hoover (coupling time constant 0.1 ps)",
+      "long_range_electrostatics": "PME",
+      "independent_runs": 1,
+      "protocol_method": [
+        "Energy minimization using steepest-descent (500 steps)",
+        "Position-restrained dynamics in NVT at 298 K with protein backbone harmonically restrained (10 ns)",
+        "Equilibration in NVT (2 ns) at 298 K",
+        "Equilibration in NPT (2 ns) at 1 bar and 298 K",
+        "Production MD in NPT at 298 K (300 ns)",
+        "Electrostatics with PME; Nosé–Hoover thermostat (time constant 0.1 ps); isotropic Parrinello–Rahman barostat (time constant 2 ps)"
+      ],
+      "run_simulation_length_ns": 314,
+      "max_run_simulation_length_ns": 314,
+      "total_simulation_length_ns": 314,
+      "simulation_length_identification_method": "Summed over segments",
+      "simulation_length_reasoning_summary": "Total counted MD time uses protocol segments: 10+2+2+300 = 314 ns.",
+      "atom_count": 161600,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          10,
+          10,
+          16
+        ],
+        "box_volume_nm3": 1600,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "6M0J"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count for the simulated solvated complex was reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular formula composition (solute and number of waters/ions) was explicitly provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "usable",
+            "reason": "Box side lengths/volume are explicitly given (100×100×160 Å^3), allowing N_atoms = 101*Volume_nm3."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius (Rg) values were reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit residue count for the modeled protein complex was reported."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "PDB ID is provided (6M0J) but residue count from PDB is not explicitly stated in the article text."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "The volume-based method is already usable; no additional inference was required."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 1600.0,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 161600
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "eq_F497A_300ns",
+      "system_name": "F497A RBD-ACE2 equilibrium (NPT production 300 ns)",
+      "system_role": "secondary",
+      "system_description": "RBD mutant F497A complexed with ACE2; simulated using the same atomistic protocol and 300 ns NPT production.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "2018.1"
+      ],
+      "force_field": [
+        "Amber ff99SB-ILDN"
+      ],
+      "time_step_fs": null,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello–Rahman (isotropic, coupling time constant 2 ps)",
+      "thermostat": "Nosé–Hoover (coupling time constant 0.1 ps)",
+      "long_range_electrostatics": "PME",
+      "independent_runs": 1,
+      "protocol_method": [
+        "Energy minimization using steepest-descent (500 steps)",
+        "Position-restrained dynamics in NVT at 298 K with protein backbone harmonically restrained (10 ns)",
+        "Equilibration in NVT (2 ns) at 298 K",
+        "Equilibration in NPT (2 ns) at 1 bar and 298 K",
+        "Production MD in NPT at 298 K (300 ns)",
+        "Electrostatics with PME; Nosé–Hoover thermostat (time constant 0.1 ps); isotropic Parrinello–Rahman barostat (time constant 2 ps)"
+      ],
+      "run_simulation_length_ns": 314,
+      "max_run_simulation_length_ns": 314,
+      "total_simulation_length_ns": 314,
+      "simulation_length_identification_method": "Summed over segments",
+      "simulation_length_reasoning_summary": "Total counted MD time uses the stated protocol segments: 10+2+2+300 = 314 ns.",
+      "atom_count": 161600,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          10,
+          10,
+          16
+        ],
+        "box_volume_nm3": 1600,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "6M0J"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count for the simulated solvated complex was reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular formula composition (solute and number of waters/ions) was explicitly provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "usable",
+            "reason": "Box side lengths/volume are explicitly given (100×100×160 Å^3), allowing N_atoms = 101*Volume_nm3."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius (Rg) values were reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit residue count for the modeled protein complex was reported."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "PDB ID is provided (6M0J) but residue count from PDB is not explicitly stated in the article text."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "The volume-based method is already usable; no additional inference was required."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 1600.0,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 161600
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "eq_Q498F_300ns",
+      "system_name": "Q498F RBD-ACE2 equilibrium (NPT production 300 ns)",
+      "system_role": "secondary",
+      "system_description": "RBD mutant Q498F complexed with ACE2; simulated using the same atomistic protocol and 300 ns NPT production.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "2018.1"
+      ],
+      "force_field": [
+        "Amber ff99SB-ILDN"
+      ],
+      "time_step_fs": null,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello–Rahman (isotropic, coupling time constant 2 ps)",
+      "thermostat": "Nosé–Hoover (coupling time constant 0.1 ps)",
+      "long_range_electrostatics": "PME",
+      "independent_runs": 1,
+      "protocol_method": [
+        "Energy minimization using steepest-descent (500 steps)",
+        "Position-restrained dynamics in NVT at 298 K with protein backbone harmonically restrained (10 ns)",
+        "Equilibration in NVT (2 ns) at 298 K",
+        "Equilibration in NPT (2 ns) at 1 bar and 298 K",
+        "Production MD in NPT at 298 K (300 ns)",
+        "Electrostatics with PME; Nosé–Hoover thermostat (time constant 0.1 ps); isotropic Parrinello–Rahman barostat (time constant 2 ps)"
+      ],
+      "run_simulation_length_ns": 314,
+      "max_run_simulation_length_ns": 314,
+      "total_simulation_length_ns": 314,
+      "simulation_length_identification_method": "Summed over segments",
+      "simulation_length_reasoning_summary": "Total counted MD time uses the stated protocol segments: 10+2+2+300 = 314 ns.",
+      "atom_count": 161600,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          10,
+          10,
+          16
+        ],
+        "box_volume_nm3": 1600,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "6M0J"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count for the simulated solvated complex was reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular formula composition (solute and number of waters/ions) was explicitly provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "usable",
+            "reason": "Box side lengths/volume are explicitly given (100×100×160 Å^3), allowing N_atoms = 101*Volume_nm3."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius (Rg) values were reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit residue count for the modeled protein complex was reported."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "PDB ID is provided (6M0J) but residue count from PDB is not explicitly stated in the article text."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "The volume-based method is already usable; no additional inference was required."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 1600.0,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 161600
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "eq_P499A_300ns",
+      "system_name": "P499A RBD-ACE2 equilibrium (NPT production 300 ns)",
+      "system_role": "secondary",
+      "system_description": "RBD mutant P499A complexed with ACE2; simulated using the same atomistic protocol and 300 ns NPT production.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "2018.1"
+      ],
+      "force_field": [
+        "Amber ff99SB-ILDN"
+      ],
+      "time_step_fs": null,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello–Rahman (isotropic, coupling time constant 2 ps)",
+      "thermostat": "Nosé–Hoover (coupling time constant 0.1 ps)",
+      "long_range_electrostatics": "PME",
+      "independent_runs": 1,
+      "protocol_method": [
+        "Energy minimization using steepest-descent (500 steps)",
+        "Position-restrained dynamics in NVT at 298 K with protein backbone harmonically restrained (10 ns)",
+        "Equilibration in NVT (2 ns) at 298 K",
+        "Equilibration in NPT (2 ns) at 1 bar and 298 K",
+        "Production MD in NPT at 298 K (300 ns)",
+        "Electrostatics with PME; Nosé–Hoover thermostat (time constant 0.1 ps); isotropic Parrinello–Rahman barostat (time constant 2 ps)"
+      ],
+      "run_simulation_length_ns": 314,
+      "max_run_simulation_length_ns": 314,
+      "total_simulation_length_ns": 314,
+      "simulation_length_identification_method": "Summed over segments",
+      "simulation_length_reasoning_summary": "Total counted MD time uses the stated protocol segments: 10+2+2+300 = 314 ns.",
+      "atom_count": 161600,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          10,
+          10,
+          16
+        ],
+        "box_volume_nm3": 1600,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "6M0J"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count for the simulated solvated complex was reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular formula composition (solute and number of waters/ions) was explicitly provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "usable",
+            "reason": "Box side lengths/volume are explicitly given (100×100×160 Å^3), allowing N_atoms = 101*Volume_nm3."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius (Rg) values were reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit residue count for the modeled protein complex was reported."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "PDB ID is provided (6M0J) but residue count from PDB is not explicitly stated in the article text."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "The volume-based method is already usable; no additional inference was required."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 1600.0,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 161600
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "eq_P499L_300ns",
+      "system_name": "P499L RBD-ACE2 equilibrium (NPT production 300 ns)",
+      "system_role": "secondary",
+      "system_description": "RBD mutant P499L complexed with ACE2; simulated using the same atomistic protocol and 300 ns NPT production.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "2018.1"
+      ],
+      "force_field": [
+        "Amber ff99SB-ILDN"
+      ],
+      "time_step_fs": null,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello–Rahman (isotropic, coupling time constant 2 ps)",
+      "thermostat": "Nosé–Hoover (coupling time constant 0.1 ps)",
+      "long_range_electrostatics": "PME",
+      "independent_runs": 1,
+      "protocol_method": [
+        "Energy minimization using steepest-descent (500 steps)",
+        "Position-restrained dynamics in NVT at 298 K with protein backbone harmonically restrained (10 ns)",
+        "Equilibration in NVT (2 ns) at 298 K",
+        "Equilibration in NPT (2 ns) at 1 bar and 298 K",
+        "Production MD in NPT at 298 K (300 ns)",
+        "Electrostatics with PME; Nosé–Hoover thermostat (time constant 0.1 ps); isotropic Parrinello–Rahman barostat (time constant 2 ps)"
+      ],
+      "run_simulation_length_ns": 314,
+      "max_run_simulation_length_ns": 314,
+      "total_simulation_length_ns": 314,
+      "simulation_length_identification_method": "Summed over segments",
+      "simulation_length_reasoning_summary": "Total counted MD time uses the stated protocol segments: 10+2+2+300 = 314 ns.",
+      "atom_count": 161600,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          10,
+          10,
+          16
+        ],
+        "box_volume_nm3": 1600,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "6M0J"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count for the simulated solvated complex was reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular formula composition (solute and number of waters/ions) was explicitly provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "usable",
+            "reason": "Box side lengths/volume are explicitly given (100×100×160 Å^3), allowing N_atoms = 101*Volume_nm3."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius (Rg) values were reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit residue count for the modeled protein complex was reported."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "PDB ID is provided (6M0J) but residue count from PDB is not explicitly stated in the article text."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "The volume-based method is already usable; no additional inference was required."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 1600.0,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 161600
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "eq_V503D_300ns",
+      "system_name": "V503D RBD-ACE2 equilibrium (NPT production 300 ns)",
+      "system_role": "secondary",
+      "system_description": "RBD mutant V503D complexed with ACE2; simulated using the same atomistic protocol and 300 ns NPT production.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "2018.1"
+      ],
+      "force_field": [
+        "Amber ff99SB-ILDN"
+      ],
+      "time_step_fs": null,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello–Rahman (isotropic, coupling time constant 2 ps)",
+      "thermostat": "Nosé–Hoover (coupling time constant 0.1 ps)",
+      "long_range_electrostatics": "PME",
+      "independent_runs": 1,
+      "protocol_method": [
+        "Energy minimization using steepest-descent (500 steps)",
+        "Position-restrained dynamics in NVT at 298 K with protein backbone harmonically restrained (10 ns)",
+        "Equilibration in NVT (2 ns) at 298 K",
+        "Equilibration in NPT (2 ns) at 1 bar and 298 K",
+        "Production MD in NPT at 298 K (300 ns)",
+        "Electrostatics with PME; Nosé–Hoover thermostat (time constant 0.1 ps); isotropic Parrinello–Rahman barostat (time constant 2 ps)"
+      ],
+      "run_simulation_length_ns": 314,
+      "max_run_simulation_length_ns": 314,
+      "total_simulation_length_ns": 314,
+      "simulation_length_identification_method": "Summed over segments",
+      "simulation_length_reasoning_summary": "Total counted MD time uses the stated protocol segments: 10+2+2+300 = 314 ns.",
+      "atom_count": 161600,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          10,
+          10,
+          16
+        ],
+        "box_volume_nm3": 1600,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "6M0J"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count for the simulated solvated complex was reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular formula composition (solute and number of waters/ions) was explicitly provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "usable",
+            "reason": "Box side lengths/volume are explicitly given (100×100×160 Å^3), allowing N_atoms = 101*Volume_nm3."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius (Rg) values were reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit residue count for the modeled protein complex was reported."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "PDB ID is provided (6M0J) but residue count from PDB is not explicitly stated in the article text."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "The volume-based method is already usable; no additional inference was required."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 1600.0,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 161600
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "eq_V503K_300ns",
+      "system_name": "V503K RBD-ACE2 equilibrium (NPT production 300 ns)",
+      "system_role": "secondary",
+      "system_description": "RBD mutant V503K complexed with ACE2; simulated using the same atomistic protocol and 300 ns NPT production.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "2018.1"
+      ],
+      "force_field": [
+        "Amber ff99SB-ILDN"
+      ],
+      "time_step_fs": null,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello–Rahman (isotropic, coupling time constant 2 ps)",
+      "thermostat": "Nosé–Hoover (coupling time constant 0.1 ps)",
+      "long_range_electrostatics": "PME",
+      "independent_runs": 1,
+      "protocol_method": [
+        "Energy minimization using steepest-descent (500 steps)",
+        "Position-restrained dynamics in NVT at 298 K with protein backbone harmonically restrained (10 ns)",
+        "Equilibration in NVT (2 ns) at 298 K",
+        "Equilibration in NPT (2 ns) at 1 bar and 298 K",
+        "Production MD in NPT at 298 K (300 ns)",
+        "Electrostatics with PME; Nosé–Hoover thermostat (time constant 0.1 ps); isotropic Parrinello–Rahman barostat (time constant 2 ps)"
+      ],
+      "run_simulation_length_ns": 314,
+      "max_run_simulation_length_ns": 314,
+      "total_simulation_length_ns": 314,
+      "simulation_length_identification_method": "Summed over segments",
+      "simulation_length_reasoning_summary": "Total counted MD time uses the stated protocol segments: 10+2+2+300 = 314 ns.",
+      "atom_count": 161600,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          10,
+          10,
+          16
+        ],
+        "box_volume_nm3": 1600,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "6M0J"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count for the simulated solvated complex was reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular formula composition (solute and number of waters/ions) was explicitly provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "usable",
+            "reason": "Box side lengths/volume are explicitly given (100×100×160 Å^3), allowing N_atoms = 101*Volume_nm3."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius (Rg) values were reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit residue count for the modeled protein complex was reported."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "PDB ID is provided (6M0J) but residue count from PDB is not explicitly stated in the article text."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "The volume-based method is already usable; no additional inference was required."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 1600.0,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 161600
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "eq_G504A_300ns",
+      "system_name": "G504A RBD-ACE2 equilibrium (NPT production 300 ns)",
+      "system_role": "secondary",
+      "system_description": "RBD mutant G504A complexed with ACE2; simulated using the same atomistic protocol and 300 ns NPT production.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "2018.1"
+      ],
+      "force_field": [
+        "Amber ff99SB-ILDN"
+      ],
+      "time_step_fs": null,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello–Rahman (isotropic, coupling time constant 2 ps)",
+      "thermostat": "Nosé–Hoover (coupling time constant 0.1 ps)",
+      "long_range_electrostatics": "PME",
+      "independent_runs": 1,
+      "protocol_method": [
+        "Energy minimization using steepest-descent (500 steps)",
+        "Position-restrained dynamics in NVT at 298 K with protein backbone harmonically restrained (10 ns)",
+        "Equilibration in NVT (2 ns) at 298 K",
+        "Equilibration in NPT (2 ns) at 1 bar and 298 K",
+        "Production MD in NPT at 298 K (300 ns)",
+        "Electrostatics with PME; Nosé–Hoover thermostat (time constant 0.1 ps); isotropic Parrinello–Rahman barostat (time constant 2 ps)"
+      ],
+      "run_simulation_length_ns": 314,
+      "max_run_simulation_length_ns": 314,
+      "total_simulation_length_ns": 314,
+      "simulation_length_identification_method": "Summed over segments",
+      "simulation_length_reasoning_summary": "Total counted MD time uses the stated protocol segments: 10+2+2+300 = 314 ns.",
+      "atom_count": 161600,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          10,
+          10,
+          16
+        ],
+        "box_volume_nm3": 1600,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "6M0J"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count for the simulated solvated complex was reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular formula composition (solute and number of waters/ions) was explicitly provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "usable",
+            "reason": "Box side lengths/volume are explicitly given (100×100×160 Å^3), allowing N_atoms = 101*Volume_nm3."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius (Rg) values were reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit residue count for the modeled protein complex was reported."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "PDB ID is provided (6M0J) but residue count from PDB is not explicitly stated in the article text."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "The volume-based method is already usable; no additional inference was required."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 1600.0,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 161600
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "eq_G504L_300ns",
+      "system_name": "G504L RBD-ACE2 equilibrium (NPT production 300 ns)",
+      "system_role": "secondary",
+      "system_description": "RBD mutant G504L complexed with ACE2; simulated using the same atomistic protocol and 300 ns NPT production.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "2018.1"
+      ],
+      "force_field": [
+        "Amber ff99SB-ILDN"
+      ],
+      "time_step_fs": null,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello–Rahman (isotropic, coupling time constant 2 ps)",
+      "thermostat": "Nosé–Hoover (coupling time constant 0.1 ps)",
+      "long_range_electrostatics": "PME",
+      "independent_runs": 1,
+      "protocol_method": [
+        "Energy minimization using steepest-descent (500 steps)",
+        "Position-restrained dynamics in NVT at 298 K with protein backbone harmonically restrained (10 ns)",
+        "Equilibration in NVT (2 ns) at 298 K",
+        "Equilibration in NPT (2 ns) at 1 bar and 298 K",
+        "Production MD in NPT at 298 K (300 ns)",
+        "Electrostatics with PME; Nosé–Hoover thermostat (time constant 0.1 ps); isotropic Parrinello–Rahman barostat (time constant 2 ps)"
+      ],
+      "run_simulation_length_ns": 314,
+      "max_run_simulation_length_ns": 314,
+      "total_simulation_length_ns": 314,
+      "simulation_length_identification_method": "Summed over segments",
+      "simulation_length_reasoning_summary": "Total counted MD time uses the stated protocol segments: 10+2+2+300 = 314 ns.",
+      "atom_count": 161600,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          10,
+          10,
+          16
+        ],
+        "box_volume_nm3": 1600,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "6M0J"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count for the simulated solvated complex was reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular formula composition (solute and number of waters/ions) was explicitly provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "usable",
+            "reason": "Box side lengths/volume are explicitly given (100×100×160 Å^3), allowing N_atoms = 101*Volume_nm3."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius (Rg) values were reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit residue count for the modeled protein complex was reported."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "PDB ID is provided (6M0J) but residue count from PDB is not explicitly stated in the article text."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "The volume-based method is already usable; no additional inference was required."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 1600.0,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 161600
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "eq_G504K_300ns",
+      "system_name": "G504K RBD-ACE2 equilibrium (NPT production 300 ns)",
+      "system_role": "secondary",
+      "system_description": "RBD mutant G504K complexed with ACE2; simulated using the same atomistic protocol and 300 ns NPT production.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "2018.1"
+      ],
+      "force_field": [
+        "Amber ff99SB-ILDN"
+      ],
+      "time_step_fs": null,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello–Rahman (isotropic, coupling time constant 2 ps)",
+      "thermostat": "Nosé–Hoover (coupling time constant 0.1 ps)",
+      "long_range_electrostatics": "PME",
+      "independent_runs": 1,
+      "protocol_method": [
+        "Energy minimization using steepest-descent (500 steps)",
+        "Position-restrained dynamics in NVT at 298 K with protein backbone harmonically restrained (10 ns)",
+        "Equilibration in NVT (2 ns) at 298 K",
+        "Equilibration in NPT (2 ns) at 1 bar and 298 K",
+        "Production MD in NPT at 298 K (300 ns)",
+        "Electrostatics with PME; Nosé–Hoover thermostat (time constant 0.1 ps); isotropic Parrinello–Rahman barostat (time constant 2 ps)"
+      ],
+      "run_simulation_length_ns": 314,
+      "max_run_simulation_length_ns": 314,
+      "total_simulation_length_ns": 314,
+      "simulation_length_identification_method": "Summed over segments",
+      "simulation_length_reasoning_summary": "Total counted MD time uses the stated protocol segments: 10+2+2+300 = 314 ns.",
+      "atom_count": 161600,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          10,
+          10,
+          16
+        ],
+        "box_volume_nm3": 1600,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "6M0J"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count for the simulated solvated complex was reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular formula composition (solute and number of waters/ions) was explicitly provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "usable",
+            "reason": "Box side lengths/volume are explicitly given (100×100×160 Å^3), allowing N_atoms = 101*Volume_nm3."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius (Rg) values were reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit residue count for the modeled protein complex was reported."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "PDB ID is provided (6M0J) but residue count from PDB is not explicitly stated in the article text."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "The volume-based method is already usable; no additional inference was required."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 1600.0,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 161600
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "eq_G504F_300ns",
+      "system_name": "G504F RBD-ACE2 equilibrium (NPT production 300 ns)",
+      "system_role": "secondary",
+      "system_description": "RBD mutant G504F complexed with ACE2; simulated using the same atomistic protocol and 300 ns NPT production.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "2018.1"
+      ],
+      "force_field": [
+        "Amber ff99SB-ILDN"
+      ],
+      "time_step_fs": null,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello–Rahman (isotropic, coupling time constant 2 ps)",
+      "thermostat": "Nosé–Hoover (coupling time constant 0.1 ps)",
+      "long_range_electrostatics": "PME",
+      "independent_runs": 1,
+      "protocol_method": [
+        "Energy minimization using steepest-descent (500 steps)",
+        "Position-restrained dynamics in NVT at 298 K with protein backbone harmonically restrained (10 ns)",
+        "Equilibration in NVT (2 ns) at 298 K",
+        "Equilibration in NPT (2 ns) at 1 bar and 298 K",
+        "Production MD in NPT at 298 K (300 ns)",
+        "Electrostatics with PME; Nosé–Hoover thermostat (time constant 0.1 ps); isotropic Parrinello–Rahman barostat (time constant 2 ps)"
+      ],
+      "run_simulation_length_ns": 314,
+      "max_run_simulation_length_ns": 314,
+      "total_simulation_length_ns": 314,
+      "simulation_length_identification_method": "Summed over segments",
+      "simulation_length_reasoning_summary": "Total counted MD time uses the stated protocol segments: 10+2+2+300 = 314 ns.",
+      "atom_count": 161600,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          10,
+          10,
+          16
+        ],
+        "box_volume_nm3": 1600,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "6M0J"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count for the simulated solvated complex was reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular formula composition (solute and number of waters/ions) was explicitly provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "usable",
+            "reason": "Box side lengths/volume are explicitly given (100×100×160 Å^3), allowing N_atoms = 101*Volume_nm3."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius (Rg) values were reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit residue count for the modeled protein complex was reported."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "PDB ID is provided (6M0J) but residue count from PDB is not explicitly stated in the article text."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "The volume-based method is already usable; no additional inference was required."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 1600.0,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 161600
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "eq_missing_1_300ns_placeholder",
+      "system_name": "Additional equilibrium mutant (not explicitly named in extracted text)",
+      "system_role": "secondary",
+      "system_description": "Placeholder for an equilibrium mutant included in the 16-mutant set; mutation identity not captured in the provided parsed text.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "2018.1"
+      ],
+      "force_field": [
+        "Amber ff99SB-ILDN"
+      ],
+      "time_step_fs": null,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello–Rahman (isotropic, coupling time constant 2 ps)",
+      "thermostat": "Nosé–Hoover (coupling time constant 0.1 ps)",
+      "long_range_electrostatics": "PME",
+      "independent_runs": 1,
+      "protocol_method": [
+        "Energy minimization using steepest-descent (500 steps)",
+        "Position-restrained dynamics in NVT at 298 K with protein backbone harmonically restrained (10 ns)",
+        "Equilibration in NVT (2 ns) at 298 K",
+        "Equilibration in NPT (2 ns) at 1 bar and 298 K",
+        "Production MD in NPT at 298 K (300 ns)"
+      ],
+      "run_simulation_length_ns": 314,
+      "max_run_simulation_length_ns": 314,
+      "total_simulation_length_ns": 314,
+      "simulation_length_identification_method": "Summed over segments",
+      "simulation_length_reasoning_summary": "Equilibrium protocol segments are specified for the MD methodology; total counted MD time = 10+2+2+300 = 314 ns.",
+      "atom_count": 161600,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          10,
+          10,
+          16
+        ],
+        "box_volume_nm3": 1600,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "6M0J"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count was provided in the extracted text."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No chemical formula/stoichiometry was provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "usable",
+            "reason": "Box side lengths/volume for the equilibrium methodology are given (100×100×160 Å^3)."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No Rg reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No residue count reported."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "PDB ID is provided but residue count from PDB is not stated."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "From Volume is already usable."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 1600.0,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 161600
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "eq_missing_2_300ns_placeholder",
+      "system_name": "Additional equilibrium mutant (not explicitly named in extracted text)",
+      "system_role": "secondary",
+      "system_description": "Placeholder for an equilibrium mutant included in the 16-mutant set; mutation identity not captured in the provided parsed text.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "2018.1"
+      ],
+      "force_field": [
+        "Amber ff99SB-ILDN"
+      ],
+      "time_step_fs": null,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello–Rahman (isotropic, coupling time constant 2 ps)",
+      "thermostat": "Nosé–Hoover (coupling time constant 0.1 ps)",
+      "long_range_electrostatics": "PME",
+      "independent_runs": 1,
+      "protocol_method": [
+        "Energy minimization using steepest-descent (500 steps)",
+        "Position-restrained dynamics in NVT at 298 K with protein backbone harmonically restrained (10 ns)",
+        "Equilibration in NVT (2 ns) at 298 K",
+        "Equilibration in NPT (2 ns) at 1 bar and 298 K",
+        "Production MD in NPT at 298 K (300 ns)"
+      ],
+      "run_simulation_length_ns": 314,
+      "max_run_simulation_length_ns": 314,
+      "total_simulation_length_ns": 314,
+      "simulation_length_identification_method": "Summed over segments",
+      "simulation_length_reasoning_summary": "Equilibrium protocol segments are specified for the MD methodology; total counted MD time = 10+2+2+300 = 314 ns.",
+      "atom_count": 161600,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          10,
+          10,
+          16
+        ],
+        "box_volume_nm3": 1600,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "6M0J"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count was provided in the extracted text."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No chemical formula/stoichiometry was provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "usable",
+            "reason": "Box side lengths/volume for the equilibrium methodology are given (100×100×160 Å^3)."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No Rg reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No residue count reported."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "PDB ID is provided but residue count from PDB is not stated."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "From Volume is already usable."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 1600.0,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 161600
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "eq_P491D_300ns_duplicate_placeholder",
+      "system_name": "Additional equilibrium mutant (not explicitly named in extracted text)",
+      "system_role": "secondary",
+      "system_description": "Placeholder for an equilibrium mutant included in the 16-mutant set; mutation identity not captured in the provided parsed text.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "2018.1"
+      ],
+      "force_field": [
+        "Amber ff99SB-ILDN"
+      ],
+      "time_step_fs": null,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello–Rahman (isotropic, coupling time constant 2 ps)",
+      "thermostat": "Nosé–Hoover (coupling time constant 0.1 ps)",
+      "long_range_electrostatics": "PME",
+      "independent_runs": 1,
+      "protocol_method": [
+        "Energy minimization using steepest-descent (500 steps)",
+        "Position-restrained dynamics in NVT at 298 K with protein backbone harmonically restrained (10 ns)",
+        "Equilibration in NVT (2 ns) at 298 K",
+        "Equilibration in NPT (2 ns) at 1 bar and 298 K",
+        "Production MD in NPT at 298 K (300 ns)"
+      ],
+      "run_simulation_length_ns": 314,
+      "max_run_simulation_length_ns": 314,
+      "total_simulation_length_ns": 314,
+      "simulation_length_identification_method": "Summed over segments",
+      "simulation_length_reasoning_summary": "Equilibrium protocol segments are specified for the MD methodology; total counted MD time = 10+2+2+300 = 314 ns.",
+      "atom_count": 161600,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          10,
+          10,
+          16
+        ],
+        "box_volume_nm3": 1600,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "6M0J"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count was provided in the extracted text."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No chemical formula/stoichiometry was provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "usable",
+            "reason": "Box side lengths/volume for the equilibrium methodology are given (100×100×160 Å^3)."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No Rg reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No residue count reported."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "PDB ID is provided but residue count from PDB is not stated."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "From Volume is already usable."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 1600.0,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 161600
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "val_wt_200ns",
+      "system_name": "Wild-type RBD-ACE2 validation equilibrium (NPT 200 ns)",
+      "system_role": "control",
+      "system_description": "Wild-type RBD-ACE2 simulated as reference for validation of the screening pipeline on a set of 8 known ACE2-binding-affinity mutants; final equilibrium NPT simulation length is 200 ns at 298 K.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "2018.1"
+      ],
+      "force_field": [
+        "Amber ff99SB-ILDN"
+      ],
+      "time_step_fs": null,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello–Rahman (isotropic, coupling time constant 2 ps)",
+      "thermostat": "Nosé–Hoover (coupling time constant 0.1 ps)",
+      "long_range_electrostatics": "PME",
+      "independent_runs": 1,
+      "protocol_method": [
+        "Mutant/wild-type complex prepared from equilibrated wild-type RBD-ACE2 using computational mutagenesis",
+        "Simulated using the same forcefield, water model, and methodology as the equilibrium protocol (section 2.3)",
+        "Final equilibrium simulations in the NPT ensemble at 298 K for 200 ns"
+      ],
+      "run_simulation_length_ns": 200,
+      "max_run_simulation_length_ns": 200,
+      "total_simulation_length_ns": 200,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "The article explicitly states that final equilibrium simulations were performed for 200 ns at 298 K for each complex in the validation set.",
+      "atom_count": 161600,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          10,
+          10,
+          16
+        ],
+        "box_volume_nm3": 1600,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "6M0J"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit atom count was reported for the validation simulations."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No explicit chemical formula/stoichiometry was reported."
+          },
+          {
+            "method": "From Volume",
+            "status": "usable",
+            "reason": "Validation uses the same simulation methodology as section 2.3, which explicitly gives the box volume (100×100×160 Å^3)."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No Rg values were reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit residue count for the modeled complex is stated."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "PDB ID is provided (6M0J), but residue count from PDB is not explicitly stated."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "From Volume is usable via the shared methodology."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 1600.0,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 161600
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "val_E484R_200ns",
+      "system_name": "E484R RBD-ACE2 validation equilibrium (NPT 200 ns)",
+      "system_role": "comparison",
+      "system_description": "Validation mutant E484R (known to enhance ACE2 binding); final equilibrium NPT simulation length is 200 ns at 298 K.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "2018.1"
+      ],
+      "force_field": [
+        "Amber ff99SB-ILDN"
+      ],
+      "time_step_fs": null,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello–Rahman (isotropic, coupling time constant 2 ps)",
+      "thermostat": "Nosé–Hoover (coupling time constant 0.1 ps)",
+      "long_range_electrostatics": "PME",
+      "independent_runs": 1,
+      "protocol_method": [
+        "Mutant/wild-type complex prepared from equilibrated wild-type RBD-ACE2 using computational mutagenesis",
+        "Simulated using the same forcefield, water model, and methodology as section 2.3",
+        "Final equilibrium simulations in the NPT ensemble at 298 K for 200 ns"
+      ],
+      "run_simulation_length_ns": 200,
+      "max_run_simulation_length_ns": 200,
+      "total_simulation_length_ns": 200,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "The article explicitly states 200 ns for final equilibrium simulations at 298 K for each mutant complex in the validation set.",
+      "atom_count": 161600,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          10,
+          10,
+          16
+        ],
+        "box_volume_nm3": 1600,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "6M0J"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit atom count was reported for the validation simulations."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No explicit chemical formula/stoichiometry was reported."
+          },
+          {
+            "method": "From Volume",
+            "status": "usable",
+            "reason": "Validation uses the same simulation methodology as section 2.3, which explicitly gives the box volume (100×100×160 Å^3)."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No Rg values were reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit residue count for the modeled complex is stated."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "PDB ID is provided (6M0J), but residue count from PDB is not explicitly stated."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "From Volume is usable via the shared methodology."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 1600.0,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 161600
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "val_L452R_200ns",
+      "system_name": "L452R RBD-ACE2 validation equilibrium (NPT 200 ns)",
+      "system_role": "comparison",
+      "system_description": "Validation mutant L452R (known to enhance ACE2 binding); final equilibrium NPT simulation length is 200 ns at 298 K.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "2018.1"
+      ],
+      "force_field": [
+        "Amber ff99SB-ILDN"
+      ],
+      "time_step_fs": null,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello–Rahman (isotropic, coupling time constant 2 ps)",
+      "thermostat": "Nosé–Hoover (coupling time constant 0.1 ps)",
+      "long_range_electrostatics": "PME",
+      "independent_runs": 1,
+      "protocol_method": [
+        "Mutant/wild-type complex prepared from equilibrated wild-type RBD-ACE2 using computational mutagenesis",
+        "Simulated using the same forcefield, water model, and methodology as section 2.3",
+        "Final equilibrium simulations in the NPT ensemble at 298 K for 200 ns"
+      ],
+      "run_simulation_length_ns": 200,
+      "max_run_simulation_length_ns": 200,
+      "total_simulation_length_ns": 200,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "The article explicitly states 200 ns for final equilibrium simulations at 298 K for each mutant complex in the validation set.",
+      "atom_count": 161600,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          10,
+          10,
+          16
+        ],
+        "box_volume_nm3": 1600,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "6M0J"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit atom count was reported for the validation simulations."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No explicit chemical formula/stoichiometry was reported."
+          },
+          {
+            "method": "From Volume",
+            "status": "usable",
+            "reason": "Validation uses the same simulation methodology as section 2.3, which explicitly gives the box volume (100×100×160 Å^3)."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No Rg values were reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit residue count for the modeled complex is stated."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "PDB ID is provided (6M0J), but residue count from PDB is not explicitly stated."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "From Volume is usable via the shared methodology."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 1600.0,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 161600
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "val_N501Y_200ns",
+      "system_name": "N501Y RBD-ACE2 validation equilibrium (NPT 200 ns)",
+      "system_role": "comparison",
+      "system_description": "Validation mutant N501Y (known to enhance ACE2 binding); final equilibrium NPT simulation length is 200 ns at 298 K.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "2018.1"
+      ],
+      "force_field": [
+        "Amber ff99SB-ILDN"
+      ],
+      "time_step_fs": null,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello–Rahman (isotropic, coupling time constant 2 ps)",
+      "thermostat": "Nosé–Hoover (coupling time constant 0.1 ps)",
+      "long_range_electrostatics": "PME",
+      "independent_runs": 1,
+      "protocol_method": [
+        "Mutant/wild-type complex prepared from equilibrated wild-type RBD-ACE2 using computational mutagenesis",
+        "Simulated using the same forcefield, water model, and methodology as section 2.3",
+        "Final equilibrium simulations in the NPT ensemble at 298 K for 200 ns"
+      ],
+      "run_simulation_length_ns": 200,
+      "max_run_simulation_length_ns": 200,
+      "total_simulation_length_ns": 200,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "The article explicitly states 200 ns for final equilibrium simulations at 298 K for each mutant complex in the validation set.",
+      "atom_count": 161600,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          10,
+          10,
+          16
+        ],
+        "box_volume_nm3": 1600,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "6M0J"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit atom count was reported for the validation simulations."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No explicit chemical formula/stoichiometry was reported."
+          },
+          {
+            "method": "From Volume",
+            "status": "usable",
+            "reason": "Validation uses the same simulation methodology as section 2.3, which explicitly gives the box volume (100×100×160 Å^3)."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No Rg values were reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit residue count for the modeled complex is stated."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "PDB ID is provided (6M0J), but residue count from PDB is not explicitly stated."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "From Volume is usable via the shared methodology."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 1600.0,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 161600
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "val_F486L_200ns",
+      "system_name": "F486L RBD-ACE2 validation equilibrium (NPT 200 ns)",
+      "system_role": "comparison",
+      "system_description": "Validation mutant F486L (known to reduce ACE2 binding); final equilibrium NPT simulation length is 200 ns at 298 K.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "2018.1"
+      ],
+      "force_field": [
+        "Amber ff99SB-ILDN"
+      ],
+      "time_step_fs": null,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello–Rahman (isotropic, coupling time constant 2 ps)",
+      "thermostat": "Nosé–Hoover (coupling time constant 0.1 ps)",
+      "long_range_electrostatics": "PME",
+      "independent_runs": 1,
+      "protocol_method": [
+        "Mutant/wild-type complex prepared from equilibrated wild-type RBD-ACE2 using computational mutagenesis",
+        "Simulated using the same forcefield, water model, and methodology as section 2.3",
+        "Final equilibrium simulations in the NPT ensemble at 298 K for 200 ns"
+      ],
+      "run_simulation_length_ns": 200,
+      "max_run_simulation_length_ns": 200,
+      "total_simulation_length_ns": 200,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "The article explicitly states 200 ns for final equilibrium simulations at 298 K for each mutant complex in the validation set.",
+      "atom_count": 161600,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          10,
+          10,
+          16
+        ],
+        "box_volume_nm3": 1600,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "6M0J"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit atom count was reported for the validation simulations."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No explicit chemical formula/stoichiometry was reported."
+          },
+          {
+            "method": "From Volume",
+            "status": "usable",
+            "reason": "Validation uses the same simulation methodology as section 2.3, which explicitly gives the box volume (100×100×160 Å^3)."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No Rg values were reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit residue count for the modeled complex is stated."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "PDB ID is provided (6M0J), but residue count from PDB is not explicitly stated."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "From Volume is usable via the shared methodology."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 1600.0,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 161600
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "val_K417N_200ns",
+      "system_name": "K417N RBD-ACE2 validation equilibrium (NPT 200 ns)",
+      "system_role": "comparison",
+      "system_description": "Validation mutant K417N (known to reduce ACE2 binding); final equilibrium NPT simulation length is 200 ns at 298 K.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "2018.1"
+      ],
+      "force_field": [
+        "Amber ff99SB-ILDN"
+      ],
+      "time_step_fs": null,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello–Rahman (isotropic, coupling time constant 2 ps)",
+      "thermostat": "Nosé–Hoover (coupling time constant 0.1 ps)",
+      "long_range_electrostatics": "PME",
+      "independent_runs": 1,
+      "protocol_method": [
+        "Mutant/wild-type complex prepared from equilibrated wild-type RBD-ACE2 using computational mutagenesis",
+        "Simulated using the same forcefield, water model, and methodology as section 2.3",
+        "Final equilibrium simulations in the NPT ensemble at 298 K for 200 ns"
+      ],
+      "run_simulation_length_ns": 200,
+      "max_run_simulation_length_ns": 200,
+      "total_simulation_length_ns": 200,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "The article explicitly states 200 ns for final equilibrium simulations at 298 K for each mutant complex in the validation set.",
+      "atom_count": 161600,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          10,
+          10,
+          16
+        ],
+        "box_volume_nm3": 1600,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "6M0J"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit atom count was reported for the validation simulations."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No explicit chemical formula/stoichiometry was reported."
+          },
+          {
+            "method": "From Volume",
+            "status": "usable",
+            "reason": "Validation uses the same simulation methodology as section 2.3, which explicitly gives the box volume (100×100×160 Å^3)."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No Rg values were reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit residue count for the modeled complex is stated."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "PDB ID is provided (6M0J), but residue count from PDB is not explicitly stated."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "From Volume is usable via the shared methodology."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 1600.0,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 161600
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "val_G476S_200ns",
+      "system_name": "G476S RBD-ACE2 validation equilibrium (NPT 200 ns)",
+      "system_role": "comparison",
+      "system_description": "Validation mutant G476S (known to reduce ACE2 binding); final equilibrium NPT simulation length is 200 ns at 298 K.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "2018.1"
+      ],
+      "force_field": [
+        "Amber ff99SB-ILDN"
+      ],
+      "time_step_fs": null,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello–Rahman (isotropic, coupling time constant 2 ps)",
+      "thermostat": "Nosé–Hoover (coupling time constant 0.1 ps)",
+      "long_range_electrostatics": "PME",
+      "independent_runs": 1,
+      "protocol_method": [
+        "Mutant/wild-type complex prepared from equilibrated wild-type RBD-ACE2 using computational mutagenesis",
+        "Simulated using the same forcefield, water model, and methodology as section 2.3",
+        "Final equilibrium simulations in the NPT ensemble at 298 K for 200 ns"
+      ],
+      "run_simulation_length_ns": 200,
+      "max_run_simulation_length_ns": 200,
+      "total_simulation_length_ns": 200,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "The article explicitly states 200 ns for final equilibrium simulations at 298 K for each mutant complex in the validation set.",
+      "atom_count": 161600,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          10,
+          10,
+          16
+        ],
+        "box_volume_nm3": 1600,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "6M0J"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit atom count was reported for the validation simulations."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No explicit chemical formula/stoichiometry was reported."
+          },
+          {
+            "method": "From Volume",
+            "status": "usable",
+            "reason": "Validation uses the same simulation methodology as section 2.3, which explicitly gives the box volume (100×100×160 Å^3)."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No Rg values were reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit residue count for the modeled complex is stated."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "PDB ID is provided (6M0J), but residue count from PDB is not explicitly stated."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "From Volume is usable via the shared methodology."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 1600.0,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 161600
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "val_F490S_200ns",
+      "system_name": "F490S RBD-ACE2 validation equilibrium (NPT 200 ns)",
+      "system_role": "comparison",
+      "system_description": "Validation mutant F490S (limited effect on ACE2 binding); final equilibrium NPT simulation length is 200 ns at 298 K.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "2018.1"
+      ],
+      "force_field": [
+        "Amber ff99SB-ILDN"
+      ],
+      "time_step_fs": null,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello–Rahman (isotropic, coupling time constant 2 ps)",
+      "thermostat": "Nosé–Hoover (coupling time constant 0.1 ps)",
+      "long_range_electrostatics": "PME",
+      "independent_runs": 1,
+      "protocol_method": [
+        "Mutant/wild-type complex prepared from equilibrated wild-type RBD-ACE2 using computational mutagenesis",
+        "Simulated using the same forcefield, water model, and methodology as section 2.3",
+        "Final equilibrium simulations in the NPT ensemble at 298 K for 200 ns"
+      ],
+      "run_simulation_length_ns": 200,
+      "max_run_simulation_length_ns": 200,
+      "total_simulation_length_ns": 200,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "The article explicitly states 200 ns for final equilibrium simulations at 298 K for each mutant complex in the validation set.",
+      "atom_count": 161600,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          10,
+          10,
+          16
+        ],
+        "box_volume_nm3": 1600,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "6M0J"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit atom count was reported for the validation simulations."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No explicit chemical formula/stoichiometry was reported."
+          },
+          {
+            "method": "From Volume",
+            "status": "usable",
+            "reason": "Validation uses the same simulation methodology as section 2.3, which explicitly gives the box volume (100×100×160 Å^3)."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No Rg values were reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit residue count for the modeled complex is stated."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "PDB ID is provided (6M0J), but residue count from PDB is not explicitly stated."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "From Volume is usable via the shared methodology."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 1600.0,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 161600
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "val_R408I_200ns",
+      "system_name": "R408I RBD-ACE2 validation equilibrium (NPT 200 ns)",
+      "system_role": "comparison",
+      "system_description": "Validation mutant R408I (limited effect on ACE2 binding); final equilibrium NPT simulation length is 200 ns at 298 K.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "2018.1"
+      ],
+      "force_field": [
+        "Amber ff99SB-ILDN"
+      ],
+      "time_step_fs": null,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello–Rahman (isotropic, coupling time constant 2 ps)",
+      "thermostat": "Nosé–Hoover (coupling time constant 0.1 ps)",
+      "long_range_electrostatics": "PME",
+      "independent_runs": 1,
+      "protocol_method": [
+        "Mutant/wild-type complex prepared from equilibrated wild-type RBD-ACE2 using computational mutagenesis",
+        "Simulated using the same forcefield, water model, and methodology as section 2.3",
+        "Final equilibrium simulations in the NPT ensemble at 298 K for 200 ns"
+      ],
+      "run_simulation_length_ns": 200,
+      "max_run_simulation_length_ns": 200,
+      "total_simulation_length_ns": 200,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "The article explicitly states 200 ns for final equilibrium simulations at 298 K for each mutant complex in the validation set.",
+      "atom_count": 161600,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          10,
+          10,
+          16
+        ],
+        "box_volume_nm3": 1600,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "6M0J"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit atom count was reported for the validation simulations."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No explicit chemical formula/stoichiometry was reported."
+          },
+          {
+            "method": "From Volume",
+            "status": "usable",
+            "reason": "Validation uses the same simulation methodology as section 2.3, which explicitly gives the box volume (100×100×160 Å^3)."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No Rg values were reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit residue count for the modeled complex is stated."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "PDB ID is provided (6M0J), but residue count from PDB is not explicitly stated."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "From Volume is usable via the shared methodology."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 1600.0,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 161600
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "smd_wt_5x5ns",
+      "system_name": "Wild-type RBD-ACE2 SMD pulling (five 5 ns pulls)",
+      "system_role": "control",
+      "system_description": "Steered molecular dynamics pulling of wild-type RBD from ACE2; includes pre-equilibration and then five independent SMD runs of 5 ns each.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "2018.1"
+      ],
+      "force_field": [
+        "Amber ff99SB-ILDN"
+      ],
+      "time_step_fs": null,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": null,
+      "barostat": "Parrinello–Rahman (isotropic, coupling time constant 2 ps)",
+      "thermostat": "Nosé–Hoover (coupling time constant 0.1 ps)",
+      "long_range_electrostatics": "PME",
+      "independent_runs": 5,
+      "protocol_method": [
+        "Energy minimization using steepest-descent (5000 steps)",
+        "Position-restrained dynamics (2 ns) with protein backbone harmonically restrained",
+        "Unrestrained equilibration dynamics in NVT (2 ns)",
+        "Equilibration in NPT (2 ns)",
+        "Constant-velocity steered molecular dynamics (SMD) pulling until complete dissociation, using spring constant 500 kJ mol^-1 nm^-2 and pulling rate 0.001 nm/ps",
+        "Five independent SMD simulations per complex"
+      ],
+      "run_simulation_length_ns": 5,
+      "max_run_simulation_length_ns": 5,
+      "total_simulation_length_ns": 31,
+      "simulation_length_identification_method": "Summed over segments",
+      "simulation_length_reasoning_summary": "The paper describes 2 ns position-restrained +2 ns NVT equilibration +2 ns NPT equilibration (6 ns total pre-SMD) followed by SMD pulling for 5 ns, repeated five independent times (25 ns). Total per complex counted = 6+25 = 31 ns.",
+      "atom_count": 290880,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          12,
+          12,
+          20
+        ],
+        "box_volume_nm3": 2880,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "6M0J"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count was reported for the SMD systems."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No explicit chemical formula/stoichiometry was provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "usable",
+            "reason": "SMD box side lengths are explicitly given (120×120×200 Å^3), allowing N_atoms = 101*Volume_nm3."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No Rg values were reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit residue count for the protein complex was provided."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "PDB ID is provided but residue count from PDB is not explicitly stated."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "From Volume is already usable."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 2880.0,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 290880
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "smd_F490K_5x5ns",
+      "system_name": "F490K RBD-ACE2 SMD pulling (five 5 ns pulls)",
+      "system_role": "comparison",
+      "system_description": "Steered molecular dynamics pulling of F490K mutant RBD from ACE2; includes pre-equilibration and then five independent SMD runs of 5 ns each.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "2018.1"
+      ],
+      "force_field": [
+        "Amber ff99SB-ILDN"
+      ],
+      "time_step_fs": null,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": null,
+      "barostat": "Parrinello–Rahman (isotropic, coupling time constant 2 ps)",
+      "thermostat": "Nosé–Hoover (coupling time constant 0.1 ps)",
+      "long_range_electrostatics": "PME",
+      "independent_runs": 5,
+      "protocol_method": [
+        "Energy minimization using steepest-descent (5000 steps)",
+        "Position-restrained dynamics (2 ns) with protein backbone harmonically restrained",
+        "Unrestrained equilibration dynamics in NVT (2 ns)",
+        "Equilibration in NPT (2 ns)",
+        "Constant-velocity steered molecular dynamics (SMD) pulling until complete dissociation, spring constant 500 kJ mol^-1 nm^-2, pulling rate 0.001 nm/ps",
+        "Five independent SMD simulations per complex"
+      ],
+      "run_simulation_length_ns": 5,
+      "max_run_simulation_length_ns": 5,
+      "total_simulation_length_ns": 31,
+      "simulation_length_identification_method": "Summed over segments",
+      "simulation_length_reasoning_summary": "Pre-SMD equilibration totals 6 ns (2+2+2) plus five independent 5 ns pulls (25 ns) → 31 ns total per complex.",
+      "atom_count": 290880,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          12,
+          12,
+          20
+        ],
+        "box_volume_nm3": 2880,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "6M0J"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count was reported for the SMD systems."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No explicit chemical formula/stoichiometry was provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "usable",
+            "reason": "SMD box side lengths are explicitly given (120×120×200 Å^3), allowing N_atoms = 101*Volume_nm3."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No Rg values were reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit residue count for the protein complex was provided."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "PDB ID is provided but residue count from PDB is not explicitly stated."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "From Volume is already usable."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 2880.0,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 290880
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "smd_P491A_5x5ns",
+      "system_name": "P491A RBD-ACE2 SMD pulling (five 5 ns pulls)",
+      "system_role": "comparison",
+      "system_description": "Steered molecular dynamics pulling of P491A mutant RBD from ACE2; includes pre-equilibration and then five independent SMD runs of 5 ns each.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "2018.1"
+      ],
+      "force_field": [
+        "Amber ff99SB-ILDN"
+      ],
+      "time_step_fs": null,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": null,
+      "barostat": "Parrinello–Rahman (isotropic, coupling time constant 2 ps)",
+      "thermostat": "Nosé–Hoover (coupling time constant 0.1 ps)",
+      "long_range_electrostatics": "PME",
+      "independent_runs": 5,
+      "protocol_method": [
+        "Energy minimization using steepest-descent (5000 steps)",
+        "Position-restrained dynamics (2 ns) with protein backbone harmonically restrained",
+        "Unrestrained equilibration dynamics in NVT (2 ns)",
+        "Equilibration in NPT (2 ns)",
+        "Constant-velocity steered molecular dynamics (SMD) pulling until complete dissociation, spring constant 500 kJ mol^-1 nm^-2, pulling rate 0.001 nm/ps",
+        "Five independent SMD simulations per complex"
+      ],
+      "run_simulation_length_ns": 5,
+      "max_run_simulation_length_ns": 5,
+      "total_simulation_length_ns": 31,
+      "simulation_length_identification_method": "Summed over segments",
+      "simulation_length_reasoning_summary": "Pre-SMD equilibration totals 6 ns (2+2+2) plus five independent 5 ns pulls (25 ns) → 31 ns total per complex.",
+      "atom_count": 290880,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          12,
+          12,
+          20
+        ],
+        "box_volume_nm3": 2880,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "6M0J"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count was reported for the SMD systems."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No explicit chemical formula/stoichiometry was provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "usable",
+            "reason": "SMD box side lengths are explicitly given (120×120×200 Å^3), allowing N_atoms = 101*Volume_nm3."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No Rg values were reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit residue count for the protein complex was provided."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "PDB ID is provided but residue count from PDB is not explicitly stated."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "From Volume is already usable."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 2880.0,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 290880
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "smd_S494K_5x5ns",
+      "system_name": "S494K RBD-ACE2 SMD pulling (five 5 ns pulls)",
+      "system_role": "comparison",
+      "system_description": "Steered molecular dynamics pulling of S494K mutant RBD from ACE2; includes pre-equilibration and then five independent SMD runs of 5 ns each.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "2018.1"
+      ],
+      "force_field": [
+        "Amber ff99SB-ILDN"
+      ],
+      "time_step_fs": null,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": null,
+      "barostat": "Parrinello–Rahman (isotropic, coupling time constant 2 ps)",
+      "thermostat": "Nosé–Hoover (coupling time constant 0.1 ps)",
+      "long_range_electrostatics": "PME",
+      "independent_runs": 5,
+      "protocol_method": [
+        "Energy minimization using steepest-descent (5000 steps)",
+        "Position-restrained dynamics (2 ns) with protein backbone harmonically restrained",
+        "Unrestrained equilibration dynamics in NVT (2 ns)",
+        "Equilibration in NPT (2 ns)",
+        "Constant-velocity steered molecular dynamics (SMD) pulling until complete dissociation, spring constant 500 kJ mol^-1 nm^-2, pulling rate 0.001 nm/ps",
+        "Five independent SMD simulations per complex"
+      ],
+      "run_simulation_length_ns": 5,
+      "max_run_simulation_length_ns": 5,
+      "total_simulation_length_ns": 31,
+      "simulation_length_identification_method": "Summed over segments",
+      "simulation_length_reasoning_summary": "Pre-SMD equilibration totals 6 ns (2+2+2) plus five independent 5 ns pulls (25 ns) → 31 ns total per complex.",
+      "atom_count": 290880,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          12,
+          12,
+          20
+        ],
+        "box_volume_nm3": 2880,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "6M0J"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count was reported for the SMD systems."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No explicit chemical formula/stoichiometry was provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "usable",
+            "reason": "SMD box side lengths are explicitly given (120×120×200 Å^3), allowing N_atoms = 101*Volume_nm3."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No Rg values were reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit residue count for the protein complex was provided."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "PDB ID is provided but residue count from PDB is not explicitly stated."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "From Volume is already usable."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 2880.0,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 290880
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "smd_P499L_5x5ns",
+      "system_name": "P499L RBD-ACE2 SMD pulling (five 5 ns pulls)",
+      "system_role": "comparison",
+      "system_description": "Steered molecular dynamics pulling of P499L mutant RBD from ACE2; includes pre-equilibration and then five independent SMD runs of 5 ns each.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "2018.1"
+      ],
+      "force_field": [
+        "Amber ff99SB-ILDN"
+      ],
+      "time_step_fs": null,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": null,
+      "barostat": "Parrinello–Rahman (isotropic, coupling time constant 2 ps)",
+      "thermostat": "Nosé–Hoover (coupling time constant 0.1 ps)",
+      "long_range_electrostatics": "PME",
+      "independent_runs": 5,
+      "protocol_method": [
+        "Energy minimization using steepest-descent (5000 steps)",
+        "Position-restrained dynamics (2 ns) with protein backbone harmonically restrained",
+        "Unrestrained equilibration dynamics in NVT (2 ns)",
+        "Equilibration in NPT (2 ns)",
+        "Constant-velocity steered molecular dynamics (SMD) pulling until complete dissociation, spring constant 500 kJ mol^-1 nm^-2, pulling rate 0.001 nm/ps",
+        "Five independent SMD simulations per complex"
+      ],
+      "run_simulation_length_ns": 5,
+      "max_run_simulation_length_ns": 5,
+      "total_simulation_length_ns": 31,
+      "simulation_length_identification_method": "Summed over segments",
+      "simulation_length_reasoning_summary": "Pre-SMD equilibration totals 6 ns plus five independent 5 ns pulls (25 ns) → 31 ns total per complex.",
+      "atom_count": 290880,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          12,
+          12,
+          20
+        ],
+        "box_volume_nm3": 2880,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "6M0J"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count was reported for the SMD systems."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No explicit chemical formula/stoichiometry was provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "usable",
+            "reason": "SMD box side lengths are explicitly given (120×120×200 Å^3), allowing N_atoms = 101*Volume_nm3."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No Rg values were reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit residue count for the protein complex was provided."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "PDB ID is provided but residue count from PDB is not explicitly stated."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "From Volume is already usable."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 2880.0,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 290880
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "smd_G504L_5x5ns",
+      "system_name": "G504L RBD-ACE2 SMD pulling (five 5 ns pulls)",
+      "system_role": "comparison",
+      "system_description": "Steered molecular dynamics pulling of G504L mutant RBD from ACE2; includes pre-equilibration and then five independent SMD runs of 5 ns each.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "2018.1"
+      ],
+      "force_field": [
+        "Amber ff99SB-ILDN"
+      ],
+      "time_step_fs": null,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": null,
+      "barostat": "Parrinello–Rahman (isotropic, coupling time constant 2 ps)",
+      "thermostat": "Nosé–Hoover (coupling time constant 0.1 ps)",
+      "long_range_electrostatics": "PME",
+      "independent_runs": 5,
+      "protocol_method": [
+        "Energy minimization using steepest-descent (5000 steps)",
+        "Position-restrained dynamics (2 ns) with protein backbone harmonically restrained",
+        "Unrestrained equilibration dynamics in NVT (2 ns)",
+        "Equilibration in NPT (2 ns)",
+        "Constant-velocity steered molecular dynamics (SMD) pulling until complete dissociation, spring constant 500 kJ mol^-1 nm^-2, pulling rate 0.001 nm/ps",
+        "Five independent SMD simulations per complex"
+      ],
+      "run_simulation_length_ns": 5,
+      "max_run_simulation_length_ns": 5,
+      "total_simulation_length_ns": 31,
+      "simulation_length_identification_method": "Summed over segments",
+      "simulation_length_reasoning_summary": "Pre-SMD equilibration totals 6 ns plus five independent 5 ns pulls (25 ns) → 31 ns total per complex.",
+      "atom_count": 290880,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          12,
+          12,
+          20
+        ],
+        "box_volume_nm3": 2880,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "6M0J"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count was reported for the SMD systems."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No explicit chemical formula/stoichiometry was provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "usable",
+            "reason": "SMD box side lengths are explicitly given (120×120×200 Å^3), allowing N_atoms = 101*Volume_nm3."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No Rg values were reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit residue count for the protein complex was provided."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "PDB ID is provided but residue count from PDB is not explicitly stated."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "From Volume is already usable."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 2880.0,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 290880
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "smd_G504F_5x5ns",
+      "system_name": "G504F RBD-ACE2 SMD pulling (five 5 ns pulls)",
+      "system_role": "comparison",
+      "system_description": "Steered molecular dynamics pulling of G504F mutant RBD from ACE2; includes pre-equilibration and then five independent SMD runs of 5 ns each.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "2018.1"
+      ],
+      "force_field": [
+        "Amber ff99SB-ILDN"
+      ],
+      "time_step_fs": null,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": null,
+      "barostat": "Parrinello–Rahman (isotropic, coupling time constant 2 ps)",
+      "thermostat": "Nosé–Hoover (coupling time constant 0.1 ps)",
+      "long_range_electrostatics": "PME",
+      "independent_runs": 5,
+      "protocol_method": [
+        "Energy minimization using steepest-descent (5000 steps)",
+        "Position-restrained dynamics (2 ns) with protein backbone harmonically restrained",
+        "Unrestrained equilibration dynamics in NVT (2 ns)",
+        "Equilibration in NPT (2 ns)",
+        "Constant-velocity steered molecular dynamics (SMD) pulling until complete dissociation, spring constant 500 kJ mol^-1 nm^-2, pulling rate 0.001 nm/ps",
+        "Five independent SMD simulations per complex"
+      ],
+      "run_simulation_length_ns": 5,
+      "max_run_simulation_length_ns": 5,
+      "total_simulation_length_ns": 31,
+      "simulation_length_identification_method": "Summed over segments",
+      "simulation_length_reasoning_summary": "Pre-SMD equilibration totals 6 ns plus five independent 5 ns pulls (25 ns) → 31 ns total per complex.",
+      "atom_count": 290880,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          12,
+          12,
+          20
+        ],
+        "box_volume_nm3": 2880,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "6M0J"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count was reported for the SMD systems."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No explicit chemical formula/stoichiometry was provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "usable",
+            "reason": "SMD box side lengths are explicitly given (120×120×200 Å^3), allowing N_atoms = 101*Volume_nm3."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No Rg values were reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit residue count for the protein complex was provided."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "PDB ID is provided but residue count from PDB is not explicitly stated."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "From Volume is already usable."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 2880.0,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 290880
+          }
+        ],
+        "failure_reason": null
+      }
+    }
+  ],
+  "evidence": {
+    "field_evidence": [
+      {
+        "field_path": "paper.doi",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "DOI: 10.1002/minf.202300055"
+      },
+      {
+        "field_path": "paper.title",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "A multi-tier computational screening framework to effectively search the mutational space of SARS-CoV-2 receptor binding motif to identify mutants with enhanced ACE2 binding abilities"
+      },
+      {
+        "field_path": "screening.article_type",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "RESEARCH ARTICLE"
+      },
+      {
+        "field_path": "summary_metrics.funding_award_ids",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "COVID-19 HPC Consortium, Grant/ Award Number: CHE210070"
+      },
+      {
+        "field_path": "systems[0].md_software",
+        "system_id": "eq_wt_300ns",
+        "page": 3,
+        "section": "2.3 Molecular dynamics simulations of wild-type and mutant RBD-ACE2 complexes",
+        "snippet": "performing molecular dynamics simulation using the GROMACS 2018.1 packages"
+      },
+      {
+        "field_path": "systems[0].force_field",
+        "system_id": "eq_wt_300ns",
+        "page": 3,
+        "section": "2.3 Molecular dynamics simulations of wild-type and mutant RBD-ACE2 complexes",
+        "snippet": "We used the Amber ff99SB-ILDN forcefield with the TIP3P water model"
+      },
+      {
+        "field_path": "systems[0].atom_inference_debug.box_volume_nm3",
+        "system_id": "eq_wt_300ns",
+        "page": 3,
+        "section": "2.3 Molecular dynamics simulations of wild-type and mutant RBD-ACE2 complexes",
+        "snippet": "placed inside a simulation box ... with a box volume of 100×100×160 Å3"
+      },
+      {
+        "field_path": "systems[0].total_simulation_length_ns",
+        "system_id": "eq_wt_300ns",
+        "page": 3,
+        "section": "2.3 Molecular dynamics simulations of wild-type and mutant RBD-ACE2 complexes",
+        "snippet": "10 ns position restrained dynamics in the NVT ensemble ... 2 ns equilibration ... followed by another 2 ns equilibration ... Final production simulations ... in the NPT ensemble for 300 ns"
+      },
+      {
+        "field_path": "systems[0].simulation_length_identification_method",
+        "system_id": "eq_wt_300ns",
+        "page": 3,
+        "section": "2.3 Molecular dynamics simulations of wild-type and mutant RBD-ACE2 complexes",
+        "snippet": "10 ns position restrained dynamics ... 2 ns equilibration in the NVT ... another 2 ns equilibration in the NPT ... Final production ... 300 ns"
+      },
+      {
+        "field_path": "systems[0].atom_inference_debug.pdb_code_candidates",
+        "system_id": "eq_wt_300ns",
+        "page": 3,
+        "section": "2.1 Classification of the RBM interface of wild-type SARS-CoV-2 in terms of strong and weak ACE2 interacting residues",
+        "snippet": "refined the wild-type RBD-ACE2 crystal structure (PDB ID: 6M0J)"
+      },
+      {
+        "field_path": "systems[17].run_simulation_length_ns",
+        "system_id": "val_wt_200ns",
+        "page": 5,
+        "section": "2.7 Validation of the RBD mutant screening framework on a test set of RBD mutants with known ACE2 binding affinity",
+        "snippet": "Final equilibrium simulations were performed for 200 ns at 298 K for each complex in the NPT ensemble"
+      },
+      {
+        "field_path": "systems[17].atom_inference_debug.box_side_lengths_nm",
+        "system_id": "val_wt_200ns",
+        "page": 5,
+        "section": "2.7 Validation ...",
+        "snippet": "All the mutant and wild-type RBD-ACE2 complexes were then simulated ... using the same forcefield, water model, and methodologies mentioned in section 2.3."
+      },
+      {
+        "field_path": "systems[26].run_simulation_length_ns",
+        "system_id": "smd_wt_5x5ns",
+        "page": 4,
+        "section": "2.4 Steered molecular dynamics",
+        "snippet": "constant-velocity steered molecular dynamics (SMD) ... for 5 ns"
+      },
+      {
+        "field_path": "systems[26].independent_runs",
+        "system_id": "smd_wt_5x5ns",
+        "page": 4,
+        "section": "2.4 Steered molecular dynamics",
+        "snippet": "For each of the RBD-ACE2 complexes, we performed five independent SMD simulations."
+      },
+      {
+        "field_path": "systems[26].atom_inference_debug.box_volume_nm3",
+        "system_id": "smd_wt_5x5ns",
+        "page": 4,
+        "section": "2.4 Steered molecular dynamics",
+        "snippet": "placed in a box with a volume of 120×120×200 Å3"
+      },
+      {
+        "field_path": "systems[26].total_simulation_length_ns",
+        "system_id": "smd_wt_5x5ns",
+        "page": 4,
+        "section": "2.4 Steered molecular dynamics",
+        "snippet": "two ns position-restrained dynamics ... unrestrained equilibration ... another two ns equilibration ... constant-velocity steered molecular dynamics ... for 5 ns ... five independent SMD simulations"
+      }
+    ]
+  }
+}

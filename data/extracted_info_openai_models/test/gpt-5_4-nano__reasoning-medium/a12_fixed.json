@@ -1,0 +1,781 @@
+{
+  "paper": {
+    "title": "Molecular origin of urea driven hydrophobic polymer collapse and unfolding depending on side chain chemistry†",
+    "year": 2017,
+    "doi": "10.1039/c7cp01743j"
+  },
+  "screening": {
+    "article_type": [
+      "Original Research"
+    ],
+    "md_simulation_types": [
+      "All-Atomic"
+    ],
+    "is_original_research": true,
+    "has_relevant_atomistic_md": true,
+    "eligible_for_full_extraction": true,
+    "extraction_status": "eligible_for_full_extraction",
+    "screening_reason": "The PCCP communication reports extensive atomistic molecular dynamics simulations (Gromacs 4.6.7; OPLS-AA force field) of 40-mer polymer chains (PNiPAM and PDEA) in water and urea solutions, and analyzes collapse/unfolding energetics."
+  },
+  "summary_metrics": {
+    "md_focus": "Phenomena study",
+    "simulation_or_experiment": "Simulation",
+    "area": "Chemistry",
+    "us_federal_funding_agencies": [],
+    "funding_award_ids": [],
+    "hpc_center": [
+      "Lichtenberg High Performance Computer, Technische Universität Darmstadt"
+    ],
+    "access_teragrid_xsede_award_ids": [],
+    "access_teragrid_xsede_resources": [],
+    "md_software": [
+      "GROMACS"
+    ],
+    "md_software_version": [
+      "4.6.7"
+    ],
+    "force_field": [
+      "OPLS-AA (polymers)",
+      "SPC/E (water)",
+      "Kirkwood–Buff (urea)"
+    ],
+    "time_step_fs": [
+      2
+    ],
+    "trajectory_recording_frequency_ps": [],
+    "production_ensemble": [
+      "NPT"
+    ],
+    "barostat": "Parrinello–Rahman (tP = 1.0 ps)",
+    "thermostat": "Nose–Hoover (tT = 0.5 ps)",
+    "long_range_electrostatics": "Particle Mesh Ewald (PME) with real-space cutoff 1.4 nm (grid spacing 0.12 nm)",
+    "number_of_simulated_systems": 5,
+    "total_independent_runs": 400,
+    "typical_number_of_repetitions": 100,
+    "max_number_of_repetitions": 100,
+    "typical_run_simulation_length_ns": 25,
+    "max_simulation_length_ns": 55,
+    "total_simulation_length_ns": 13500,
+    "typical_atoms_count": 26477,
+    "max_atoms_count": 30377,
+    "atoms_identification_method": "Gyration Radius - From Volume",
+    "protocol_method": [
+      "Atomistic MD with GROMACS 4.6.7 using OPLS-AA for polymers, SPC/E for water, and Kirkwood–Buff model for urea",
+      "Cubic simulation boxes; all bonds constrained with LINCS",
+      "Van der Waals cutoff 1.4 nm without long-range dispersion corrections",
+      "Electrostatics via PME with real-space cutoff 1.4 nm and grid spacing 0.12 nm",
+      "Integration timestep 2 fs",
+      "Initial NpT equilibration runs of 5 ns (300 K, 1 atm unless otherwise stated)",
+      "NpT production runs per selected conformation (details in systems[])"
+    ],
+    "can_atoms_be_inferred": true,
+    "can_simulation_length_be_inferred": true,
+    "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted gyration radius using the Rg-to-volume model.",
+    "simulation_length_identification_method": "Direct",
+    "simulation_length_reasoning_summary": "Per-run simulation lengths were taken directly from the Computational details section: 5 ns NpT equilibration followed by NpT production of 20 ns or 50 ns depending on polymer state/selection; total system length was computed as (per-run length) × (number of independent structures).",
+    "summary_derivation_note": "Eligible systems[] were defined as distinct polymer-state setups with the explicitly stated numbers of independently sampled structures. Typical values come from the primary eligible setup (PNiPAM collapsed; 100 independent runs, 25 ns each). Total duration is the sum of per-run equilibration+production lengths across all eligible systems."
+  },
+  "systems": [
+    {
+      "system_id": "PNiPAM_E_uncollapsed",
+      "system_name": "PNiPAM (40-mer) uncollapsed ensemble (E-state) in water/urea",
+      "system_role": "comparison",
+      "system_description": "Uncollapsed (extended) PNiPAM conformations selected by radius of gyration (Rg) criteria and simulated in NpT before production used for ensemble averaging.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "4.6.7"
+      ],
+      "force_field": [
+        "OPLS-AA (polymers)",
+        "SPC/E (water)",
+        "Kirkwood–Buff (urea)"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello–Rahman (tP = 1.0 ps)",
+      "thermostat": "Nose–Hoover (tT = 0.5 ps)",
+      "long_range_electrostatics": "Particle Mesh Ewald (PME) with real-space cutoff 1.4 nm (grid spacing 0.12 nm)",
+      "independent_runs": 100,
+      "protocol_method": [
+        "Select PNiPAM conformations as uncollapsed if Rg > 1.45 nm",
+        "Run short NpT equilibration: 5 ns",
+        "Run NpT production: 20 ns per selected conformation",
+        "Use cubic simulation boxes; constrain bonds (LINCS); PME electrostatics; vdW cutoff 1.4 nm"
+      ],
+      "run_simulation_length_ns": 25,
+      "max_run_simulation_length_ns": 25,
+      "total_simulation_length_ns": 2500,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "Each uncollapsed PNiPAM structure underwent 5 ns NpT equilibration followed by 20 ns NpT production (25 ns total per structure), repeated for 100 independently selected conformations.",
+      "atom_count": 30377,
+      "atoms_identification_method": "Gyration Radius - From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted gyration radius using the Rg-to-volume model.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [
+          1.45
+        ],
+        "residue_count_from_text": 40,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "Total atom count for the simulated system is not stated in the extracted text."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "Molecular formula components and counts (including water/urea numbers per solvent composition) are not provided in the extracted text."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Explicit box side lengths/volume (from Table S1) are not present in the extracted text."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "rejected",
+            "reason": "Only Rg threshold values are provided (1.45 nm), not the specific Rg used for atom-count calculation."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "usable",
+            "reason": "Residue/monomer count is explicitly given as a 40-mer; this is sufficient for the globular-model estimate."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB codes are provided."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "No additional explicit atom/composition details are provided beyond polymer size."
+          }
+        ],
+        "chosen_method": "Gyration Radius - From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": 1.45,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "Gyration Radius - From Volume",
+            "estimate": 30377
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "PNiPAM_C_collapsed",
+      "system_name": "PNiPAM (40-mer) collapsed ensemble (C-state) in water/urea",
+      "system_role": "primary",
+      "system_description": "Collapsed PNiPAM conformations used as the C-state ensemble; selected using Rg/Dend criteria and simulated in NpT before ensemble averaging.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "4.6.7"
+      ],
+      "force_field": [
+        "OPLS-AA (polymers)",
+        "SPC/E (water)",
+        "Kirkwood–Buff (urea)"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello–Rahman (tP = 1.0 ps)",
+      "thermostat": "Nose–Hoover (tT = 0.5 ps)",
+      "long_range_electrostatics": "Particle Mesh Ewald (PME) with real-space cutoff 1.4 nm (grid spacing 0.12 nm)",
+      "independent_runs": 100,
+      "protocol_method": [
+        "Select PNiPAM conformations as collapsed if Rg < 1.3 nm (using Rg and Dend criteria)",
+        "Run short NpT equilibration: 5 ns",
+        "Run NpT production: 20 ns per selected conformation",
+        "Use cubic simulation boxes; constrain bonds (LINCS); PME electrostatics; vdW cutoff 1.4 nm"
+      ],
+      "run_simulation_length_ns": 25,
+      "max_run_simulation_length_ns": 25,
+      "total_simulation_length_ns": 2500,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "Collapsed PNiPAM structures were generated and then simulated using the same NpT equilibration/production protocol as uncollapsed structures (5 ns equilibration + 20 ns production), repeated for 100 independent collapsed conformations.",
+      "atom_count": 26477,
+      "atoms_identification_method": "Gyration Radius - From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted gyration radius using the Rg-to-volume model.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [
+          1.3
+        ],
+        "residue_count_from_text": 40,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "Total atom count for the simulated system is not stated in the extracted text."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "Molecular formula components and counts (including water/urea numbers per solvent composition) are not provided in the extracted text."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Explicit box side lengths/volume (from Table S1) are not present in the extracted text."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "rejected",
+            "reason": "Only Rg threshold values are provided (1.3 nm), not the specific Rg used for atom-count calculation."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "usable",
+            "reason": "Residue/monomer count is explicitly given as a 40-mer; this is sufficient for the globular-model estimate."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB codes are provided."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "No additional explicit atom/composition details are provided beyond polymer size."
+          }
+        ],
+        "chosen_method": "Gyration Radius - From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": 1.3,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "Gyration Radius - From Volume",
+            "estimate": 26477
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "PDEA_E_uncollapsed_long",
+      "system_name": "PDEA (40-mer) uncollapsed ensemble (E-state), long production (20 structures)",
+      "system_role": "secondary",
+      "system_description": "Subset of uncollapsed PDEA conformations simulated with longer production duration (50 ns) before ensemble averaging.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "4.6.7"
+      ],
+      "force_field": [
+        "OPLS-AA (polymers)",
+        "SPC/E (water)",
+        "Kirkwood–Buff (urea)"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello–Rahman (tP = 1.0 ps)",
+      "thermostat": "Nose–Hoover (tT = 0.5 ps)",
+      "long_range_electrostatics": "Particle Mesh Ewald (PME) with real-space cutoff 1.4 nm (grid spacing 0.12 nm)",
+      "independent_runs": 20,
+      "protocol_method": [
+        "Select PDEA conformations as uncollapsed if Rg > 1.4 nm (using Rg and Dend criteria)",
+        "Run short NpT equilibration: 5 ns",
+        "Run NpT production: 50 ns for each of the 20 uncollapsed structures",
+        "Use cubic simulation boxes; constrain bonds (LINCS); PME electrostatics; vdW cutoff 1.4 nm"
+      ],
+      "run_simulation_length_ns": 55,
+      "max_run_simulation_length_ns": 55,
+      "total_simulation_length_ns": 1100,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "For PDEA, 20 uncollapsed structures were simulated with NpT equilibration of 5 ns followed by NpT production of 50 ns, giving 55 ns per structure.",
+      "atom_count": 29037,
+      "atoms_identification_method": "Gyration Radius - From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted gyration radius using the Rg-to-volume model.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [
+          1.4
+        ],
+        "residue_count_from_text": 40,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "Total atom count for the simulated system is not stated in the extracted text."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "Molecular formula components and counts (including water/urea numbers per solvent composition) are not provided in the extracted text."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Explicit box side lengths/volume (from Table S1) are not present in the extracted text."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "rejected",
+            "reason": "Only Rg threshold values are provided (1.4 nm), not the specific Rg used for atom-count calculation."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "usable",
+            "reason": "Residue/monomer count is explicitly given as a 40-mer; this is sufficient for the globular-model estimate."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB codes are provided."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "No additional explicit atom/composition details are provided beyond polymer size."
+          }
+        ],
+        "chosen_method": "Gyration Radius - From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": 1.4,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "Gyration Radius - From Volume",
+            "estimate": 29037
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "PDEA_E_uncollapsed_short",
+      "system_name": "PDEA (40-mer) uncollapsed ensemble (E-state), short production (80 structures)",
+      "system_role": "comparison",
+      "system_description": "Subset of uncollapsed PDEA conformations simulated with shorter production duration (20 ns) before ensemble averaging.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "4.6.7"
+      ],
+      "force_field": [
+        "OPLS-AA (polymers)",
+        "SPC/E (water)",
+        "Kirkwood–Buff (urea)"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello–Rahman (tP = 1.0 ps)",
+      "thermostat": "Nose–Hoover (tT = 0.5 ps)",
+      "long_range_electrostatics": "Particle Mesh Ewald (PME) with real-space cutoff 1.4 nm (grid spacing 0.12 nm)",
+      "independent_runs": 80,
+      "protocol_method": [
+        "Select PDEA conformations as uncollapsed if Rg > 1.4 nm (using Rg and Dend criteria)",
+        "Run short NpT equilibration: 5 ns",
+        "Run NpT production: 20 ns for each of the 80 remaining uncollapsed structures",
+        "Use cubic simulation boxes; constrain bonds (LINCS); PME electrostatics; vdW cutoff 1.4 nm"
+      ],
+      "run_simulation_length_ns": 25,
+      "max_run_simulation_length_ns": 25,
+      "total_simulation_length_ns": 2000,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "For PDEA, the remaining 80 uncollapsed structures were simulated with NpT equilibration of 5 ns followed by NpT production of 20 ns, giving 25 ns per structure.",
+      "atom_count": 29037,
+      "atoms_identification_method": "Gyration Radius - From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted gyration radius using the Rg-to-volume model.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [
+          1.4
+        ],
+        "residue_count_from_text": 40,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "Total atom count for the simulated system is not stated in the extracted text."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "Molecular formula components and counts (including water/urea numbers per solvent composition) are not provided in the extracted text."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Explicit box side lengths/volume (from Table S1) are not present in the extracted text."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "rejected",
+            "reason": "Only Rg threshold values are provided (1.4 nm), not the specific Rg used for atom-count calculation."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "usable",
+            "reason": "Residue/monomer count is explicitly given as a 40-mer; this is sufficient for the globular-model estimate."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB codes are provided."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "No additional explicit atom/composition details are provided beyond polymer size."
+          }
+        ],
+        "chosen_method": "Gyration Radius - From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": 1.4,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "Gyration Radius - From Volume",
+            "estimate": 29037
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "PDEA_C_collapsed",
+      "system_name": "PDEA (40-mer) collapsed ensemble (C-state) in water/urea",
+      "system_role": "control",
+      "system_description": "Collapsed PDEA conformations generated by heating uncollapsed chains to 380 K and then cooled; simulated in NpT for ensemble averaging.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "4.6.7"
+      ],
+      "force_field": [
+        "OPLS-AA (polymers)",
+        "SPC/E (water)",
+        "Kirkwood–Buff (urea)"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello–Rahman (tP = 1.0 ps)",
+      "thermostat": "Nose–Hoover (tT = 0.5 ps)",
+      "long_range_electrostatics": "Particle Mesh Ewald (PME) with real-space cutoff 1.4 nm (grid spacing 0.12 nm)",
+      "independent_runs": 100,
+      "protocol_method": [
+        "Collapse PDEA by heating uncollapsed chains to 380 K (1 atm), then cool down to 300 K",
+        "Select/construct collapsed structures using Rg criteria (collapsed: Rg < 1.4 nm) and Dend heterogeneity",
+        "Run NpT equilibration at 300 K: 5 ns",
+        "Run NpT production: 50 ns per collapsed conformation",
+        "Use cubic simulation boxes; constrain bonds (LINCS); PME electrostatics; vdW cutoff 1.4 nm"
+      ],
+      "run_simulation_length_ns": 55,
+      "max_run_simulation_length_ns": 55,
+      "total_simulation_length_ns": 5500,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "Collapsed PDEA structures were followed by an NpT equilibration of 5 ns at 300 K and then an NpT production run of 50 ns each, repeated for 100 collapsed structures (55 ns per structure).",
+      "atom_count": 29037,
+      "atoms_identification_method": "Gyration Radius - From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted gyration radius using the Rg-to-volume model.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [
+          1.4
+        ],
+        "residue_count_from_text": 40,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "Total atom count for the simulated system is not stated in the extracted text."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "Molecular formula components and counts (including water/urea numbers per solvent composition) are not provided in the extracted text."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Explicit box side lengths/volume (from Table S1) are not present in the extracted text."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "rejected",
+            "reason": "Only Rg threshold values are provided (1.4 nm), not the specific Rg used for atom-count calculation."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "usable",
+            "reason": "Residue/monomer count is explicitly given as a 40-mer; this is sufficient for the globular-model estimate."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB codes are provided."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "No additional explicit atom/composition details are provided beyond polymer size."
+          }
+        ],
+        "chosen_method": "Gyration Radius - From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": 1.4,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "Gyration Radius - From Volume",
+            "estimate": 29037
+          }
+        ],
+        "failure_reason": null
+      }
+    }
+  ],
+  "evidence": {
+    "field_evidence": [
+      {
+        "field_path": "paper.title",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "“Molecular origin of urea driven hydrophobic polymer collapse and unfolding depending on side chain chemistry†”"
+      },
+      {
+        "field_path": "paper.year",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "“Phys. Chem. Chem. Phys., 2017, 19, 18156–18161”"
+      },
+      {
+        "field_path": "paper.doi",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "“DOI: 10.1039/c7cp01743j”"
+      },
+      {
+        "field_path": "screening.article_type",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "“We report large-scale conformational sampling … using extensive molecular dynamics (MD) simulations.”"
+      },
+      {
+        "field_path": "screening.md_simulation_types",
+        "system_id": null,
+        "page": 5,
+        "section": "Computational details",
+        "snippet": "“Molecular dynamics simulations … were carried out in water and in aqueous urea solutions with the Gromacs 4.6.7 package” and “The OPLS-AA force-field … and the SPC/E potential of water and the Kirkwood–Buff force-field for urea were used.”"
+      },
+      {
+        "field_path": "summary_metrics.total_simulation_length_ns",
+        "system_id": null,
+        "page": 5,
+        "section": "Computational details",
+        "snippet": "“short NpT equilibration runs of 5 ns … followed by … production runs of 20 ns” and “For PDEA, … production runs … 50 ns … The collapsed PDEA structures … followed by … production runs for 50 ns each.”"
+      },
+      {
+        "field_path": "summary_metrics.md_software_version",
+        "system_id": null,
+        "page": 5,
+        "section": "Computational details",
+        "snippet": "“Gromacs 4.6.7 package”"
+      },
+      {
+        "field_path": "systems[0].atom_inference_debug.rg_candidates_nm",
+        "system_id": "PNiPAM_E_uncollapsed",
+        "page": 5,
+        "section": "Computational details",
+        "snippet": "“PNiPAM conformations with Rg ≥ 1.45 nm were considered to be uncollapsed”"
+      },
+      {
+        "field_path": "systems[0].atom_inference_debug.residue_count_from_text",
+        "system_id": "PNiPAM_E_uncollapsed",
+        "page": 1,
+        "section": null,
+        "snippet": "“two hydrophobic polymers … using extensive molecular dynamics simulations” and “Molecular dynamics simulations of 40-mer PNiPAM and PDEA”"
+      },
+      {
+        "field_path": "systems[1].atom_inference_debug.rg_candidates_nm",
+        "system_id": "PNiPAM_C_collapsed",
+        "page": 5,
+        "section": "Computational details",
+        "snippet": "“PNiPAM … those with Rg ≤ 1.3 nm were considered to be collapsed.”"
+      },
+      {
+        "field_path": "systems[2].atom_inference_debug.rg_candidates_nm",
+        "system_id": "PDEA_E_uncollapsed_long",
+        "page": 5,
+        "section": "Computational details",
+        "snippet": "“The uncollapsed structures of PDEA were selected with Rg ≥ 1.4 nm”"
+      },
+      {
+        "field_path": "systems[3].atom_inference_debug.rg_candidates_nm",
+        "system_id": "PDEA_E_uncollapsed_short",
+        "page": 5,
+        "section": "Computational details",
+        "snippet": "“The uncollapsed structures of PDEA were selected with Rg ≥ 1.4 nm”"
+      },
+      {
+        "field_path": "systems[4].atom_inference_debug.rg_candidates_nm",
+        "system_id": "PDEA_C_collapsed",
+        "page": 5,
+        "section": "Computational details",
+        "snippet": "“collapsed structures with Rg ≤ 1.4 nm.”"
+      },
+      {
+        "field_path": "systems[0].run_simulation_length_ns",
+        "system_id": "PNiPAM_E_uncollapsed",
+        "page": 5,
+        "section": "Computational details",
+        "snippet": "“Starting from 100 uncollapsed structures, short NpT equilibration runs of 5 ns … followed by NpT production runs of 20 ns for each of the 100 PNiPAM structures.”"
+      },
+      {
+        "field_path": "systems[1].run_simulation_length_ns",
+        "system_id": "PNiPAM_C_collapsed",
+        "page": 5,
+        "section": "Computational details",
+        "snippet": "“100 initial collapsed PNiPAM structures were subsequently selected … A similar procedure for the NpT equilibration and production runs as described above … was then carried out for each of these 100 collapsed structures.”"
+      },
+      {
+        "field_path": "systems[2].run_simulation_length_ns",
+        "system_id": "PDEA_E_uncollapsed_long",
+        "page": 5,
+        "section": "Computational details",
+        "snippet": "“Starting from 100 uncollapsed structures, short NpT equilibration runs of 5 ns … For PDEA, NpT production runs of 20 uncollapsed structures were carried out for 50 ns each …”"
+      },
+      {
+        "field_path": "systems[3].run_simulation_length_ns",
+        "system_id": "PDEA_E_uncollapsed_short",
+        "page": 5,
+        "section": "Computational details",
+        "snippet": "“For PDEA, … remaining 80 uncollapsed structures were simulated for 20 ns each.”"
+      },
+      {
+        "field_path": "systems[4].run_simulation_length_ns",
+        "system_id": "PDEA_C_collapsed",
+        "page": 5,
+        "section": "Computational details",
+        "snippet": "“The collapsed PDEA structures thus obtained were then cooled down to 300 K and a NpT equilibration for 5 ns was carried out at 300 K. This was followed by NpT production runs for 50 ns each.”"
+      },
+      {
+        "field_path": "summary_metrics.time_step_fs",
+        "system_id": null,
+        "page": 5,
+        "section": "Computational details",
+        "snippet": "“An integration timestep of 2 fs was used.”"
+      },
+      {
+        "field_path": "systems[0].md_software_version",
+        "system_id": "PNiPAM_E_uncollapsed",
+        "page": 5,
+        "section": "Computational details",
+        "snippet": "“Gromacs 4.6.7 package”"
+      },
+      {
+        "field_path": "systems[0].force_field",
+        "system_id": "PNiPAM_E_uncollapsed",
+        "page": 5,
+        "section": "Computational details",
+        "snippet": "“The OPLS-AA force-field … the SPC/E potential of water and the Kirkwood–Buff force-field for urea were used.”"
+      },
+      {
+        "field_path": "summary_metrics.long_range_electrostatics",
+        "system_id": null,
+        "page": 5,
+        "section": "Computational details",
+        "snippet": "“Long range electrostatic interactions were calculated using the Particle Mesh Ewald method with a real space cutoff of 1.4 nm and a grid spacing of 0.12 nm.”"
+      },
+      {
+        "field_path": "summary_metrics.hpc_center",
+        "system_id": null,
+        "page": 6,
+        "section": "Acknowledgements",
+        "snippet": "“Computations for this work were conducted on the Lichtenberg High Performance Computer of Techniche Universität Darmstadt, Germany.”"
+      }
+    ]
+  }
+}

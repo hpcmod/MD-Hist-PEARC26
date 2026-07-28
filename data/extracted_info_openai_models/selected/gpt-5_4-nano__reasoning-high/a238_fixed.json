@@ -1,0 +1,874 @@
+{
+  "paper": {
+    "title": "Structural impact of GTP binding on downstream KRAS signaling",
+    "year": 2020,
+    "doi": "10.1039/d0sc03441j"
+  },
+  "screening": {
+    "article_type": [
+      "Original Research"
+    ],
+    "md_simulation_types": [
+      "All-Atomic",
+      "QCMM"
+    ],
+    "is_original_research": true,
+    "has_relevant_atomistic_md": true,
+    "eligible_for_full_extraction": true,
+    "extraction_status": "eligible_for_full_extraction",
+    "screening_reason": "The article reports all-atom molecular dynamics (GROMACS, AMBER-ff99SBildnp*) for KRAS variants and also includes QM/MM calculations (QCMM) for hydrolysis; therefore eligible for full extraction."
+  },
+  "summary_metrics": {
+    "md_focus": "Phenomena study",
+    "simulation_or_experiment": "Both",
+    "area": "Biomolecules",
+    "us_federal_funding_agencies": [],
+    "funding_award_ids": [
+      "NVKP_16-1-2016-0020",
+      "OTKA K116904",
+      "OTKA K116305",
+      "VEKOP-2.3.2-16-2017-00014",
+      "HunProtEx"
+    ],
+    "hpc_center": [],
+    "access_teragrid_xsede_award_ids": [],
+    "access_teragrid_xsede_resources": [],
+    "md_software": [
+      "GROMACS"
+    ],
+    "md_software_version": [],
+    "force_field": [
+      "AMBER-ff99SBildnp*"
+    ],
+    "time_step_fs": [],
+    "trajectory_recording_frequency_ps": [
+      4
+    ],
+    "production_ensemble": [
+      "NPT"
+    ],
+    "barostat": null,
+    "thermostat": null,
+    "long_range_electrostatics": null,
+    "number_of_simulated_systems": 6,
+    "total_independent_runs": null,
+    "typical_number_of_repetitions": null,
+    "max_number_of_repetitions": null,
+    "typical_run_simulation_length_ns": null,
+    "max_simulation_length_ns": 1200,
+    "total_simulation_length_ns": null,
+    "typical_atoms_count": 36866,
+    "max_atoms_count": 36866,
+    "atoms_identification_method": "Globular Model - From Volume",
+    "protocol_method": [
+      "Start from crystal structures (4obe for GDP-bound; 3k8y for GTP-bound) and introduce KRAS mutations",
+      "Solvate in OPC water in dodecahedral boxes with 10 Å minimum protein-to-box distance; neutralize with Na+/Cl and set 0.15 M salt",
+      "Energy minimization; constrained relaxation in multiple steps with an additional NVT step (100 ps)",
+      "Production NPT at 310 K and 1 bar; record snapshots every 4 ps; analyze/cluster last 300 ns for switch-I comparison"
+    ],
+    "can_atoms_be_inferred": true,
+    "can_simulation_length_be_inferred": true,
+    "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted residue count using the globular-model volume estimate.",
+    "simulation_length_identification_method": "Inferenced from text",
+    "simulation_length_reasoning_summary": "The paper states NPT trajectories of 600–1200 ns at 310 K and 1 bar (snapshots every 4 ps). Because exact per-system durations are not specified beyond this range, only the maximum (1200 ns) can be extracted reliably.",
+    "summary_derivation_note": "Eligible AA/UA systems were taken as KRAS WT, G12C, and G12D in both GDP-bound and GTP-bound forms (6 systems total). The maximum simulation length is taken from the stated 600–1200 ns range; total duration cannot be summed because per-system trajectory lengths are not given."
+  },
+  "systems": [
+    {
+      "system_id": "WT_GDP",
+      "system_name": "KRAS WT (1–169), GDP-bound",
+      "system_role": "control",
+      "system_description": "WT KRAS GDP-bound form used for MD starting from a crystal structure.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [],
+      "force_field": [
+        "AMBER-ff99SBildnp*"
+      ],
+      "time_step_fs": null,
+      "trajectory_recording_frequency_ps": 4,
+      "production_ensemble": "NPT",
+      "barostat": null,
+      "thermostat": null,
+      "long_range_electrostatics": null,
+      "independent_runs": null,
+      "protocol_method": [
+        "Start from PDB 4obe (WT KRAS/GDP) and introduce mutations where needed",
+        "Solvate with OPC water molecules in a dodecahedral box (10 Å between any protein atom and the box)",
+        "Neutralize total charge and add Na+/Cl to 0.15 M",
+        "Energy minimization; sequential relaxation with constrained protein atoms in three steps and an additional NVT step (100 ps)",
+        "Run NPT simulations at 310 K and 1 bar; record trajectories for further analysis (snapshots every 4 ps)"
+      ],
+      "run_simulation_length_ns": null,
+      "max_run_simulation_length_ns": 1200,
+      "total_simulation_length_ns": null,
+      "simulation_length_identification_method": "Inferenced from text",
+      "simulation_length_reasoning_summary": "Trajectories were recorded for 600–1200 ns in NPT at 310 K and 1 bar, but exact per-system length is not stated; thus only the upper bound (1200 ns) is extracted.",
+      "atom_count": 36866,
+      "atoms_identification_method": "Globular Model - From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted residue count using the globular-model volume estimate.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 169,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "4obe"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count for the solvated system is reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular/solvent chemical composition counts (e.g., number of waters/ions) are provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit box volume (nm^3) is provided."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius (Rg) values are reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "usable",
+            "reason": "Residue count (1–169) is stated, enabling a globular-model-based atom estimate, though it may not match the full solvated system exactly."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "A PDB code is given, but the required residue count from PDB is not explicitly stated for this extraction pass."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "No sufficient textual detail is available to infer the full system atom count."
+          }
+        ],
+        "chosen_method": "Globular Model - From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": 169,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "Globular Model - From Volume",
+            "estimate": 36866
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "WT_GTP",
+      "system_name": "KRAS WT (1–169), GTP-bound",
+      "system_role": "primary",
+      "system_description": "WT KRAS GTP-bound form used for MD starting from a GTP-bound crystal structure (HRAS variant).",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [],
+      "force_field": [
+        "AMBER-ff99SBildnp*"
+      ],
+      "time_step_fs": null,
+      "trajectory_recording_frequency_ps": 4,
+      "production_ensemble": "NPT",
+      "barostat": null,
+      "thermostat": null,
+      "long_range_electrostatics": null,
+      "independent_runs": null,
+      "protocol_method": [
+        "Start from PDB 3k8y (WT/HRAS-GNP) as the GTP-bound starting model and introduce KRAS variants/mutations",
+        "Solvate with OPC water molecules in a dodecahedral box (10 Å between any protein atom and the box)",
+        "Neutralize total charge and add Na+/Cl to 0.15 M",
+        "Energy minimization; sequential relaxation with constrained protein atoms in three steps and an additional NVT step (100 ps)",
+        "Run NPT simulations at 310 K and 1 bar; record trajectories for further analysis (snapshots every 4 ps)"
+      ],
+      "run_simulation_length_ns": null,
+      "max_run_simulation_length_ns": 1200,
+      "total_simulation_length_ns": null,
+      "simulation_length_identification_method": "Inferenced from text",
+      "simulation_length_reasoning_summary": "Trajectories were recorded for 600–1200 ns in NPT at 310 K and 1 bar, but exact per-system length is not stated; thus only the upper bound (1200 ns) is extracted.",
+      "atom_count": 36866,
+      "atoms_identification_method": "Globular Model - From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted residue count using the globular-model volume estimate.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 169,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "3k8y"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count for the solvated system is reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular/solvent chemical composition counts (e.g., number of waters/ions) are provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit box volume (nm^3) is provided."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius (Rg) values are reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "usable",
+            "reason": "Residue count (1–169) is stated, enabling a globular-model-based atom estimate, though it may not match the full solvated system exactly."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "A PDB code is given, but the required residue count from PDB is not explicitly stated for this extraction pass."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "No sufficient textual detail is available to infer the full system atom count."
+          }
+        ],
+        "chosen_method": "Globular Model - From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": 169,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "Globular Model - From Volume",
+            "estimate": 36866
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "G12C_GDP",
+      "system_name": "KRAS G12C (1–169), GDP-bound",
+      "system_role": "control",
+      "system_description": "G12C KRAS GDP-bound form used for MD.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [],
+      "force_field": [
+        "AMBER-ff99SBildnp*"
+      ],
+      "time_step_fs": null,
+      "trajectory_recording_frequency_ps": 4,
+      "production_ensemble": "NPT",
+      "barostat": null,
+      "thermostat": null,
+      "long_range_electrostatics": null,
+      "independent_runs": null,
+      "protocol_method": [
+        "Start from PDB 4obe (WT KRAS/GDP) and introduce the G12C mutation using Maestro",
+        "Solvate with OPC water molecules in a dodecahedral box (10 Å between any protein atom and the box)",
+        "Neutralize total charge and add Na+/Cl to 0.15 M",
+        "Energy minimization; sequential relaxation with constrained protein atoms in three steps and an additional NVT step (100 ps)",
+        "Run NPT simulations at 310 K and 1 bar; record trajectories for further analysis (snapshots every 4 ps)"
+      ],
+      "run_simulation_length_ns": null,
+      "max_run_simulation_length_ns": 1200,
+      "total_simulation_length_ns": null,
+      "simulation_length_identification_method": "Inferenced from text",
+      "simulation_length_reasoning_summary": "Trajectories were recorded for 600–1200 ns in NPT at 310 K and 1 bar, but exact per-system length is not stated; thus only the upper bound (1200 ns) is extracted.",
+      "atom_count": 36866,
+      "atoms_identification_method": "Globular Model - From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted residue count using the globular-model volume estimate.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 169,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "4obe"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count for the solvated system is reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular/solvent chemical composition counts (e.g., number of waters/ions) are provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit box volume (nm^3) is provided."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius (Rg) values are reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "usable",
+            "reason": "Residue count (1–169) is stated, enabling a globular-model-based atom estimate, though it may not match the full solvated system exactly."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "A PDB code is given, but the required residue count from PDB is not explicitly stated for this extraction pass."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "No sufficient textual detail is available to infer the full system atom count."
+          }
+        ],
+        "chosen_method": "Globular Model - From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": 169,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "Globular Model - From Volume",
+            "estimate": 36866
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "G12C_GTP",
+      "system_name": "KRAS G12C (1–169), GTP-bound",
+      "system_role": "secondary",
+      "system_description": "G12C KRAS GTP-bound form used for MD.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [],
+      "force_field": [
+        "AMBER-ff99SBildnp*"
+      ],
+      "time_step_fs": null,
+      "trajectory_recording_frequency_ps": 4,
+      "production_ensemble": "NPT",
+      "barostat": null,
+      "thermostat": null,
+      "long_range_electrostatics": null,
+      "independent_runs": null,
+      "protocol_method": [
+        "Start from PDB 3k8y (WT/HRAS-GNP) as the GTP-bound starting model and introduce the G12C mutation using Maestro",
+        "Solvate with OPC water molecules in a dodecahedral box (10 Å between any protein atom and the box)",
+        "Neutralize total charge and add Na+/Cl to 0.15 M",
+        "Energy minimization; sequential relaxation with constrained protein atoms in three steps and an additional NVT step (100 ps)",
+        "Run NPT simulations at 310 K and 1 bar; record trajectories for further analysis (snapshots every 4 ps)"
+      ],
+      "run_simulation_length_ns": null,
+      "max_run_simulation_length_ns": 1200,
+      "total_simulation_length_ns": null,
+      "simulation_length_identification_method": "Inferenced from text",
+      "simulation_length_reasoning_summary": "Trajectories were recorded for 600–1200 ns in NPT at 310 K and 1 bar, but exact per-system length is not stated; thus only the upper bound (1200 ns) is extracted.",
+      "atom_count": 36866,
+      "atoms_identification_method": "Globular Model - From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted residue count using the globular-model volume estimate.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 169,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "3k8y"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count for the solvated system is reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular/solvent chemical composition counts (e.g., number of waters/ions) are provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit box volume (nm^3) is provided."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius (Rg) values are reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "usable",
+            "reason": "Residue count (1–169) is stated, enabling a globular-model-based atom estimate, though it may not match the full solvated system exactly."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "A PDB code is given, but the required residue count from PDB is not explicitly stated for this extraction pass."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "No sufficient textual detail is available to infer the full system atom count."
+          }
+        ],
+        "chosen_method": "Globular Model - From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": 169,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "Globular Model - From Volume",
+            "estimate": 36866
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "G12D_GDP",
+      "system_name": "KRAS G12D (1–169), GDP-bound",
+      "system_role": "control",
+      "system_description": "G12D KRAS GDP-bound form used for MD.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [],
+      "force_field": [
+        "AMBER-ff99SBildnp*"
+      ],
+      "time_step_fs": null,
+      "trajectory_recording_frequency_ps": 4,
+      "production_ensemble": "NPT",
+      "barostat": null,
+      "thermostat": null,
+      "long_range_electrostatics": null,
+      "independent_runs": null,
+      "protocol_method": [
+        "Start from PDB 4obe (WT KRAS/GDP) and introduce the G12D mutation using Maestro",
+        "Solvate with OPC water molecules in a dodecahedral box (10 Å between any protein atom and the box)",
+        "Neutralize total charge and add Na+/Cl to 0.15 M",
+        "Energy minimization; sequential relaxation with constrained protein atoms in three steps and an additional NVT step (100 ps)",
+        "Run NPT simulations at 310 K and 1 bar; record trajectories for further analysis (snapshots every 4 ps)"
+      ],
+      "run_simulation_length_ns": null,
+      "max_run_simulation_length_ns": 1200,
+      "total_simulation_length_ns": null,
+      "simulation_length_identification_method": "Inferenced from text",
+      "simulation_length_reasoning_summary": "Trajectories were recorded for 600–1200 ns in NPT at 310 K and 1 bar, but exact per-system length is not stated; thus only the upper bound (1200 ns) is extracted.",
+      "atom_count": 36866,
+      "atoms_identification_method": "Globular Model - From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted residue count using the globular-model volume estimate.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 169,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "4obe"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count for the solvated system is reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular/solvent chemical composition counts (e.g., number of waters/ions) are provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit box volume (nm^3) is provided."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius (Rg) values are reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "usable",
+            "reason": "Residue count (1–169) is stated, enabling a globular-model-based atom estimate, though it may not match the full solvated system exactly."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "A PDB code is given, but the required residue count from PDB is not explicitly stated for this extraction pass."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "No sufficient textual detail is available to infer the full system atom count."
+          }
+        ],
+        "chosen_method": "Globular Model - From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": 169,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "Globular Model - From Volume",
+            "estimate": 36866
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "G12D_GTP",
+      "system_name": "KRAS G12D (1–169), GTP-bound",
+      "system_role": "secondary",
+      "system_description": "G12D KRAS GTP-bound form used for MD.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [],
+      "force_field": [
+        "AMBER-ff99SBildnp*"
+      ],
+      "time_step_fs": null,
+      "trajectory_recording_frequency_ps": 4,
+      "production_ensemble": "NPT",
+      "barostat": null,
+      "thermostat": null,
+      "long_range_electrostatics": null,
+      "independent_runs": null,
+      "protocol_method": [
+        "Start from PDB 3k8y (WT/HRAS-GNP) as the GTP-bound starting model and introduce the G12D mutation using Maestro",
+        "Solvate with OPC water molecules in a dodecahedral box (10 Å between any protein atom and the box)",
+        "Neutralize total charge and add Na+/Cl to 0.15 M",
+        "Energy minimization; sequential relaxation with constrained protein atoms in three steps and an additional NVT step (100 ps)",
+        "Run NPT simulations at 310 K and 1 bar; record trajectories for further analysis (snapshots every 4 ps)"
+      ],
+      "run_simulation_length_ns": null,
+      "max_run_simulation_length_ns": 1200,
+      "total_simulation_length_ns": null,
+      "simulation_length_identification_method": "Inferenced from text",
+      "simulation_length_reasoning_summary": "Trajectories were recorded for 600–1200 ns in NPT at 310 K and 1 bar, but exact per-system length is not stated; thus only the upper bound (1200 ns) is extracted.",
+      "atom_count": 36866,
+      "atoms_identification_method": "Globular Model - From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted residue count using the globular-model volume estimate.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 169,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "3k8y"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count for the solvated system is reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular/solvent chemical composition counts (e.g., number of waters/ions) are provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit box volume (nm^3) is provided."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius (Rg) values are reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "usable",
+            "reason": "Residue count (1–169) is stated, enabling a globular-model-based atom estimate, though it may not match the full solvated system exactly."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "A PDB code is given, but the required residue count from PDB is not explicitly stated for this extraction pass."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "No sufficient textual detail is available to infer the full system atom count."
+          }
+        ],
+        "chosen_method": "Globular Model - From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": 169,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "Globular Model - From Volume",
+            "estimate": 36866
+          }
+        ],
+        "failure_reason": null
+      }
+    }
+  ],
+  "evidence": {
+    "field_evidence": [
+      {
+        "field_path": "paper.title",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "“Structural impact of GTP binding on downstream KRAS signaling”"
+      },
+      {
+        "field_path": "paper.year",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "Chem. Sci., 2020, 11, 9272–9289"
+      },
+      {
+        "field_path": "paper.doi",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "DOI: 10.1039/d0sc03441j"
+      },
+      {
+        "field_path": "screening.article_type",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "“EDGE ARTICLE” reporting experimental characterization and “Molecular dynamics (MD) simulations…”"
+      },
+      {
+        "field_path": "screening.md_simulation_types",
+        "system_id": null,
+        "page": 3,
+        "section": "Molecular dynamics (MD) and QM/MM",
+        "snippet": "“Simulations were carried out as implemented in GROMACS… AMBER-ff99SBildnp* force field.” and “QM/MM calculations were carried out for KRAS-GTP complexes using Jaguar.”"
+      },
+      {
+        "field_path": "systems[0].pdb_code_candidates",
+        "system_id": "WT_GDP",
+        "page": 3,
+        "section": "Molecular dynamics (MD)",
+        "snippet": "“MD simulations were started from two different crystal structures: 4obe (WT KRAS/GDP) for the GDP- and 3k8y (WT/HRAS-GNP) for the GTP-bound forms.”"
+      },
+      {
+        "field_path": "systems[0].atom_inference_debug.residue_count_from_text",
+        "system_id": "WT_GDP",
+        "page": 2,
+        "section": "Expression and purification",
+        "snippet": "“Expression and purification of 15N-labeled KRAS (1–169) WT, G12C and G12D mutants…”"
+      },
+      {
+        "field_path": "systems[1].atom_inference_debug.pdb_code_candidates",
+        "system_id": "WT_GTP",
+        "page": 3,
+        "section": "Molecular dynamics (MD)",
+        "snippet": "“MD simulations were started from… 4obe… for the GDP- and 3k8y… for the GTP-bound forms.”"
+      },
+      {
+        "field_path": "systems[1].atom_inference_debug.residue_count_from_text",
+        "system_id": "WT_GTP",
+        "page": 2,
+        "section": "Expression and purification",
+        "snippet": "“Expression and purification of 15N-labeled KRAS (1–169) WT, G12C and G12D mutants…”"
+      },
+      {
+        "field_path": "systems[0].md_software",
+        "system_id": "WT_GDP",
+        "page": 3,
+        "section": "Molecular dynamics (MD)",
+        "snippet": "“Simulations were carried out as implemented in GROMACS…”"
+      },
+      {
+        "field_path": "systems[0].force_field",
+        "system_id": "WT_GDP",
+        "page": 3,
+        "section": "Molecular dynamics (MD)",
+        "snippet": "“using the AMBER-ff99SBildnp* force field.”"
+      },
+      {
+        "field_path": "systems[0].trajectory_recording_frequency_ps",
+        "system_id": "WT_GDP",
+        "page": 3,
+        "section": "Molecular dynamics (MD)",
+        "snippet": "“collecting snapshots at every 4 ps”"
+      },
+      {
+        "field_path": "systems[0].max_run_simulation_length_ns",
+        "system_id": "WT_GDP",
+        "page": 3,
+        "section": "Molecular dynamics (MD)",
+        "snippet": "“Trajectories of 600–1200 ns NPT simulations at 310 K and 1 bar were recorded…”"
+      },
+      {
+        "field_path": "systems[2].atom_inference_debug.pdb_code_candidates",
+        "system_id": "G12C_GDP",
+        "page": 3,
+        "section": "Molecular dynamics (MD)",
+        "snippet": "“4obe (WT KRAS/GDP) for the GDP- and 3k8y (WT/HRAS-GNP) for the GTP-bound forms.”"
+      },
+      {
+        "field_path": "systems[2].atom_inference_debug.residue_count_from_text",
+        "system_id": "G12C_GDP",
+        "page": 2,
+        "section": "Expression and purification",
+        "snippet": "“Expression and purification of 15N-labeled KRAS (1–169) WT, G12C and G12D mutants…”"
+      },
+      {
+        "field_path": "systems[3].atom_inference_debug.pdb_code_candidates",
+        "system_id": "G12C_GTP",
+        "page": 3,
+        "section": "Molecular dynamics (MD)",
+        "snippet": "“MD simulations were started from… 3k8y… for the GTP-bound forms.”"
+      },
+      {
+        "field_path": "systems[3].atom_inference_debug.residue_count_from_text",
+        "system_id": "G12C_GTP",
+        "page": 2,
+        "section": "Expression and purification",
+        "snippet": "“Expression and purification of 15N-labeled KRAS (1–169) WT, G12C and G12D mutants…”"
+      },
+      {
+        "field_path": "systems[4].atom_inference_debug.pdb_code_candidates",
+        "system_id": "G12D_GDP",
+        "page": 3,
+        "section": "Molecular dynamics (MD)",
+        "snippet": "“4obe (WT KRAS/GDP) for the GDP-…”"
+      },
+      {
+        "field_path": "systems[4].atom_inference_debug.residue_count_from_text",
+        "system_id": "G12D_GDP",
+        "page": 2,
+        "section": "Expression and purification",
+        "snippet": "“Expression and purification of 15N-labeled KRAS (1–169) WT, G12C and G12D mutants…”"
+      },
+      {
+        "field_path": "systems[5].atom_inference_debug.pdb_code_candidates",
+        "system_id": "G12D_GTP",
+        "page": 3,
+        "section": "Molecular dynamics (MD)",
+        "snippet": "“3k8y (WT/HRAS-GNP) for the GTP-bound forms.”"
+      },
+      {
+        "field_path": "systems[5].atom_inference_debug.residue_count_from_text",
+        "system_id": "G12D_GTP",
+        "page": 2,
+        "section": "Expression and purification",
+        "snippet": "“Expression and purification of 15N-labeled KRAS (1–169) WT, G12C and G12D mutants…”"
+      },
+      {
+        "field_path": "summary_metrics.trajectory_recording_frequency_ps",
+        "system_id": null,
+        "page": 3,
+        "section": "Molecular dynamics (MD)",
+        "snippet": "“collecting snapshots at every 4 ps”"
+      },
+      {
+        "field_path": "summary_metrics.max_simulation_length_ns",
+        "system_id": null,
+        "page": 3,
+        "section": "Molecular dynamics (MD)",
+        "snippet": "“Trajectories of 600–1200 ns NPT simulations at 310 K and 1 bar were recorded…”"
+      },
+      {
+        "field_path": "summary_metrics.number_of_simulated_systems",
+        "system_id": null,
+        "page": 4,
+        "section": "Results and discussion",
+        "snippet": "“In this study we considered three systems, WT KRAS and two of its oncogenic mutants, G12C and G12D…”"
+      }
+    ]
+  }
+}

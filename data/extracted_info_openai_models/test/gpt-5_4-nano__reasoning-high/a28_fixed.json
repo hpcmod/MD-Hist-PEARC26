@@ -1,0 +1,404 @@
+{
+  "paper": {
+    "title": "Effect of Interlayer Spacing on the Activity of Layered Manganese Oxide Bilayer Catalysts for the Oxygen Evolution Reaction",
+    "year": 2017,
+    "doi": "10.1021/jacs.6b09184"
+  },
+  "screening": {
+    "article_type": [
+      "Original Research"
+    ],
+    "md_simulation_types": [
+      "All-Atomic"
+    ],
+    "is_original_research": true,
+    "has_relevant_atomistic_md": true,
+    "eligible_for_full_extraction": true,
+    "extraction_status": "eligible_for_full_extraction",
+    "screening_reason": null
+  },
+  "summary_metrics": {
+    "md_focus": "Phenomena study",
+    "simulation_or_experiment": "Both",
+    "area": "Chemistry",
+    "us_federal_funding_agencies": [
+      "DoE"
+    ],
+    "funding_award_ids": [
+      "DE-SC0012575"
+    ],
+    "hpc_center": [],
+    "access_teragrid_xsede_award_ids": [],
+    "access_teragrid_xsede_resources": [],
+    "md_software": [
+      "GROMACS"
+    ],
+    "md_software_version": [
+      "5.2.6"
+    ],
+    "force_field": [
+      "CLAYFF",
+      "SPC/E"
+    ],
+    "time_step_fs": [],
+    "trajectory_recording_frequency_ps": [],
+    "production_ensemble": [
+      "NVT"
+    ],
+    "barostat": null,
+    "thermostat": "canonical velocity rescaling algorithm",
+    "long_range_electrostatics": "Particle Mesh Ewald (PME)",
+    "number_of_simulated_systems": 2,
+    "total_independent_runs": null,
+    "typical_number_of_repetitions": null,
+    "max_number_of_repetitions": null,
+    "typical_run_simulation_length_ns": 10,
+    "max_simulation_length_ns": null,
+    "total_simulation_length_ns": null,
+    "typical_atoms_count": null,
+    "max_atoms_count": null,
+    "atoms_identification_method": "Unknown",
+    "protocol_method": [
+      "Compute PMF as a function of interlayer distance d by running fixed-d simulations of two rigid MnO2 nanosheets with explicit water and ions",
+      "Equilibrate for at least 5 ns then run production for at least 10 ns; compute mean force <Fz> from production and integrate over d (trapezoid rule with 0.01 nm spacing)"
+    ],
+    "can_atoms_be_inferred": false,
+    "can_simulation_length_be_inferred": true,
+    "atoms_reasoning_summary": "Total atom count is not explicitly reported. Although the paper states the number of water molecules used (e.g., 5330) and the MnO2 nanosheet lateral dimensions, it does not provide the total number of MnO2 atoms, the total ion count, or simulation box dimensions/volume needed to compute the full atom count.",
+    "simulation_length_identification_method": "Direct",
+    "simulation_length_reasoning_summary": "The MD protocol states production runs at least 10 ns (after equilibration at least 5 ns); 10 ns was used as the typical production run length. Total duration across all fixed-d windows and independent runs is not computable from the provided text.",
+    "summary_derivation_note": "Eligible systems were taken as the two PMF setups explicitly discussed for 1 M LiCl and 1 M CsCl. Typical run length uses the stated minimum production time (10 ns). Total simulation length and atom counts are left null because the number of fixed-d windows and full system compositions/box dimensions are not reported."
+  },
+  "systems": [
+    {
+      "system_id": "PMF_LiCl_1M",
+      "system_name": "Two rigid MnO2 nanosheets in 1 M LiCl (PMF vs interlayer distance)",
+      "system_role": "secondary",
+      "system_description": "PMF computation for two rigid MnO2 nanosheets as a function of interlayer distance d in 1 M LiCl.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "5.2.6"
+      ],
+      "force_field": [
+        "CLAYFF"
+      ],
+      "time_step_fs": null,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NVT",
+      "barostat": null,
+      "thermostat": "canonical velocity rescaling algorithm",
+      "long_range_electrostatics": "Particle Mesh Ewald (PME)",
+      "independent_runs": null,
+      "protocol_method": [
+        "Run canonical MD at 300 K with explicit representations of water, ions, and MnO2 nanosheets",
+        "Model MnO2, water, and ions with CLAYFF and SPC/E (water)",
+        "Truncate Lennard-Jones interactions at 1 nm; evaluate Coulomb interactions with PME",
+        "Compute the potential of mean force (PMF) as a function of interlayer distance d by performing simulations at fixed d",
+        "Equilibrate for at least 5 ns and then perform production runs at least 10 ns",
+        "At each d, compute the mean force in the z-direction <Fz> from the production trajectories, then obtain free energy by integrating <Fz> over d using the trapezoid rule with 0.01 nm spacing"
+      ],
+      "run_simulation_length_ns": 10,
+      "max_run_simulation_length_ns": null,
+      "total_simulation_length_ns": null,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "The MD description specifies that each fixed-d simulation is equilibrated for at least 5 ns followed by production runs at least 10 ns; the production length (10 ns) was used as the system run length.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "Total atom count is not explicitly reported. Although the paper states the number of water molecules used (e.g., 5330) and the MnO2 nanosheet lateral dimensions, it does not provide the total number of MnO2 atoms, the total ion count, or simulation box dimensions/volume needed to compute the full atom count.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count for the simulated LiCl/ MnO2 system is provided."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "The total chemical composition (including number of MnO2 atoms/sites and total ion counts for the modeled nanosheets and interlayer environment) is not provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Simulation box side lengths/volume are not reported, so volume-based atom estimation cannot be performed."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius (Rg) candidates are reported for the nanosheet system."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "Globular-model atom estimation is designed for amino-acid residues; the simulated system is an inorganic MnO2 nanosheet and residue count is not applicable."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code for the modeled MnO2 nanosheets is provided."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "missing_inputs",
+            "reason": "Water molecule count is given (e.g., 5330), but the MnO2 atom count and total ion count are not, preventing full atom count inference."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    },
+    {
+      "system_id": "PMF_CsCl_1M",
+      "system_name": "Two rigid MnO2 nanosheets in 1 M CsCl (PMF vs interlayer distance)",
+      "system_role": "primary",
+      "system_description": "PMF computation for two rigid MnO2 nanosheets as a function of interlayer distance d in 1 M CsCl.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "5.2.6"
+      ],
+      "force_field": [
+        "CLAYFF"
+      ],
+      "time_step_fs": null,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NVT",
+      "barostat": null,
+      "thermostat": "canonical velocity rescaling algorithm",
+      "long_range_electrostatics": "Particle Mesh Ewald (PME)",
+      "independent_runs": null,
+      "protocol_method": [
+        "Run canonical MD at 300 K with explicit representations of water, ions, and MnO2 nanosheets",
+        "Model MnO2, water, and ions with CLAYFF and SPC/E (water)",
+        "Truncate Lennard-Jones interactions at 1 nm; evaluate Coulomb interactions with PME",
+        "Compute the potential of mean force (PMF) as a function of interlayer distance d by performing simulations at fixed d",
+        "Equilibrate for at least 5 ns and then perform production runs at least 10 ns",
+        "At each d, compute the mean force in the z-direction <Fz> from the production trajectories, then obtain free energy by integrating <Fz> over d using the trapezoid rule with 0.01 nm spacing"
+      ],
+      "run_simulation_length_ns": 10,
+      "max_run_simulation_length_ns": null,
+      "total_simulation_length_ns": null,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "The MD description specifies that each fixed-d simulation is equilibrated for at least 5 ns followed by production runs at least 10 ns; the production length (10 ns) was used as the system run length.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "Total atom count is not explicitly reported. Although the paper states the number of water molecules used (e.g., 5330) and the MnO2 nanosheet lateral dimensions, it does not provide the total number of MnO2 atoms, the total ion count, or simulation box dimensions/volume needed to compute the full atom count.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count for the simulated CsCl/ MnO2 system is provided."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "The total chemical composition (including number of MnO2 atoms/sites and total ion counts for the modeled nanosheets and interlayer environment) is not provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Simulation box side lengths/volume are not reported, so volume-based atom estimation cannot be performed."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius (Rg) candidates are reported for the nanosheet system."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "Globular-model atom estimation is designed for amino-acid residues; the simulated system is an inorganic MnO2 nanosheet and residue count is not applicable."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code for the modeled MnO2 nanosheets is provided."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "missing_inputs",
+            "reason": "Water molecule count is given (e.g., 5330), but the MnO2 atom count and total ion count are not, preventing full atom count inference."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    }
+  ],
+  "evidence": {
+    "field_evidence": [
+      {
+        "field_path": "paper.title",
+        "system_id": null,
+        "page": 1,
+        "section": "Title",
+        "snippet": "Effect of Interlayer Spacing on the Activity of Layered Manganese Oxide Bilayer Catalysts for the Oxygen Evolution Reaction"
+      },
+      {
+        "field_path": "paper.doi",
+        "system_id": null,
+        "page": 1,
+        "section": "Bibliographic information",
+        "snippet": "DOI: 10.1021/jacs.6b09184"
+      },
+      {
+        "field_path": "screening.article_type",
+        "system_id": null,
+        "page": 1,
+        "section": "Header",
+        "snippet": "Article"
+      },
+      {
+        "field_path": "systems[0].system_role",
+        "system_id": "PMF_LiCl_1M",
+        "page": 3,
+        "section": "Figure 3 caption",
+        "snippet": "Figure 3. Free energy as a function of the interlayer distance d for two MnO2 NS (a) in 1 M LiCl and (b) 1 M CsCl."
+      },
+      {
+        "field_path": "systems[1].system_role",
+        "system_id": "PMF_CsCl_1M",
+        "page": 3,
+        "section": "Figure 3 caption",
+        "snippet": "Figure 3. Free energy as a function of the interlayer distance d for two MnO2 NS (a) in 1 M LiCl and (b) 1 M CsCl."
+      },
+      {
+        "field_path": "systems[0].md_software",
+        "system_id": "PMF_LiCl_1M",
+        "page": 8,
+        "section": "MD Simulations and Free Energy Calculations",
+        "snippet": "performed using GROMACS526 in the canonical ensemble"
+      },
+      {
+        "field_path": "systems[0].md_software_version",
+        "system_id": "PMF_LiCl_1M",
+        "page": 8,
+        "section": "MD Simulations and Free Energy Calculations",
+        "snippet": "performed using GROMACS526"
+      },
+      {
+        "field_path": "systems[0].force_field",
+        "system_id": "PMF_LiCl_1M",
+        "page": 8,
+        "section": "MD Simulations and Free Energy Calculations",
+        "snippet": "MnO2, water, and ions were modeled using the CLAYFF force field with the extended simple point charge (SPC/E) water model"
+      },
+      {
+        "field_path": "systems[0].long_range_electrostatics",
+        "system_id": "PMF_LiCl_1M",
+        "page": 8,
+        "section": "MD Simulations and Free Energy Calculations",
+        "snippet": "Coulomb interactions were evaluated using the particle mesh Ewald method."
+      },
+      {
+        "field_path": "systems[0].production_ensemble",
+        "system_id": "PMF_LiCl_1M",
+        "page": 8,
+        "section": "MD Simulations and Free Energy Calculations",
+        "snippet": "All MD simulations included explicit representations of water, ions, and MnO2 NS and were performed using GROMACS526 in the canonical ensemble"
+      },
+      {
+        "field_path": "systems[0].thermostat",
+        "system_id": "PMF_LiCl_1M",
+        "page": 8,
+        "section": "MD Simulations and Free Energy Calculations",
+        "snippet": "A constant temperature of 300 K was maintained using the canonical velocity rescaling algorithm."
+      },
+      {
+        "field_path": "systems[0].run_simulation_length_ns",
+        "system_id": "PMF_LiCl_1M",
+        "page": 8,
+        "section": "MD Simulations and Free Energy Calculations",
+        "snippet": "Each simulation was equilibrated for at least 5 ns followed by production runs at least 10 ns in duration."
+      },
+      {
+        "field_path": "systems[0].protocol_method",
+        "system_id": "PMF_LiCl_1M",
+        "page": 8,
+        "section": "MD Simulations and Free Energy Calculations",
+        "snippet": "PMF ... computed for two rigid MnO2 NS ... by performing simulations at fixed d. At each value of d, the mean force in the z-direction ⟨Fz⟩ was computed ... The free energy was then obtained from integration of this mean force as a function of the interlayer distance"
+      },
+      {
+        "field_path": "systems[0].atom_inference_debug.box_side_lengths_nm",
+        "system_id": "PMF_LiCl_1M",
+        "page": 8,
+        "section": "MD Simulations and Free Energy Calculations",
+        "snippet": "two rigid MnO2 NS with dimensions 3.7 × 3.1 nm2"
+      },
+      {
+        "field_path": "systems[0].atom_inference_debug.residue_count_from_text",
+        "system_id": "PMF_LiCl_1M",
+        "page": 8,
+        "section": "MD Simulations and Free Energy Calculations",
+        "snippet": "rigid MnO2 NS"
+      },
+      {
+        "field_path": "systems[0].atom_inference_debug.chemical_formula_components",
+        "system_id": "PMF_LiCl_1M",
+        "page": 8,
+        "section": "MD Simulations and Free Energy Calculations",
+        "snippet": "Results shown in the text were obtained with 5330 water molecules"
+      },
+      {
+        "field_path": "summary_metrics.us_federal_funding_agencies",
+        "system_id": null,
+        "page": 8,
+        "section": "Acknowledgments",
+        "snippet": "funded by the U.S. Department of Energy, Office of Science, Basic Energy Sciences under Award No. DE-SC0012575."
+      },
+      {
+        "field_path": "summary_metrics.funding_award_ids",
+        "system_id": null,
+        "page": 8,
+        "section": "Acknowledgments",
+        "snippet": "Award No. DE-SC0012575"
+      }
+    ]
+  }
+}

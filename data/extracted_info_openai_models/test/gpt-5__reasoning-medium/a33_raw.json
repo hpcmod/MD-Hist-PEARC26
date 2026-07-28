@@ -1,0 +1,1514 @@
+{
+  "result": {
+    "paper": {
+      "title": "Algorithm to design inhibitors using stereochemically mixed l,d polypeptides: Validation against HIV protease",
+      "year": 2015,
+      "doi": "10.1016/j.ijbiomac.2015.08.029"
+    },
+    "screening": {
+      "article_type": [
+        "Original Research"
+      ],
+      "md_simulation_types": [
+        "United-Atom"
+      ],
+      "is_original_research": true,
+      "has_relevant_atomistic_md": true,
+      "eligible_for_full_extraction": true,
+      "extraction_status": "eligible_for_full_extraction",
+      "screening_reason": "Explicit-solvent MD of peptides using GROMACS with GROMOS-96 43A1 (united-atom) force field; additional vacuum simulated-annealing MD used for fold generation."
+    },
+    "summary_metrics": {
+      "md_focus": "Methods",
+      "simulation_or_experiment": "Simulation",
+      "area": "Biomolecules",
+      "us_federal_funding_agencies": [
+        "No"
+      ],
+      "funding_award_ids": [],
+      "hpc_center": [],
+      "access_teragrid_xsede_award_ids": [],
+      "access_teragrid_xsede_resources": [],
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [],
+      "force_field": [
+        "GROMOS-96 43A1"
+      ],
+      "time_step_fs": [
+        2
+      ],
+      "trajectory_recording_frequency_ps": [],
+      "production_ensemble": [
+        "NVT"
+      ],
+      "barostat": null,
+      "thermostat": null,
+      "long_range_electrostatics": "PME",
+      "number_of_simulated_systems": 2,
+      "total_independent_runs": null,
+      "typical_number_of_repetitions": null,
+      "max_number_of_repetitions": null,
+      "typical_run_simulation_length_ns": 25,
+      "max_simulation_length_ns": 25,
+      "total_simulation_length_ns": null,
+      "typical_atoms_count": null,
+      "max_atoms_count": null,
+      "atoms_identification_method": "Unknown",
+      "protocol_method": [
+        "Simulated annealing MD (vacuum) to generate folds",
+        "Explicit-solvent MD (NVT) with PME for fold relaxation",
+        "Explicit-solvent MD (NVT) to validate optimized sequences"
+      ],
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atoms_reasoning_summary": "No direct box sizes or atom counts. For solvent MD, only peptide size (8 residues) and Rg (~0.43–0.44 nm) are provided; coarse estimates possible via model formulas but no definitive count.",
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "Paper states 25 ns solvent relaxation per selected fold and 10 ns MD for sequence validation; counts of independent runs not explicitly enumerated.",
+      "summary_derivation_note": "Primary system chosen as the 25 ns explicit-solvent relaxation MD of peptide folds; typical values taken from this setup. Total duration could not be aggregated due to unspecified number of independent solvent-relaxed and validation runs."
+    },
+    "systems": [
+      {
+        "system_id": "S1",
+        "system_name": "Solvent-relaxed Ac-Leu8-NHMe peptide folds in explicit water",
+        "system_role": "primary",
+        "system_description": "Peptide folds (Ac-Leu8-NHMe, mixed L/D stereochemistry) relaxed in explicit SPC water with periodic boundaries under NVT.",
+        "md_simulation_type": "United-Atom",
+        "is_relevant_atomistic_md": true,
+        "md_software": [
+          "GROMACS"
+        ],
+        "md_software_version": [],
+        "force_field": [
+          "GROMOS-96 43A1"
+        ],
+        "time_step_fs": 2,
+        "trajectory_recording_frequency_ps": null,
+        "production_ensemble": "NVT",
+        "barostat": null,
+        "thermostat": null,
+        "long_range_electrostatics": "PME",
+        "independent_runs": null,
+        "protocol_method": [
+          "Explicit-solvent MD NVT",
+          "PME electrostatics",
+          "SHAKE constraints"
+        ],
+        "run_simulation_length_ns": 25,
+        "max_run_simulation_length_ns": null,
+        "total_simulation_length_ns": null,
+        "simulation_length_identification_method": "Direct",
+        "simulation_length_reasoning_summary": "Authors state trajectories were sampled up to 25 ns for equilibration of folds.",
+        "atom_count": null,
+        "atoms_identification_method": "Gyration Radius - From Volume",
+        "atoms_reasoning_summary": "Used reported Rg ≈0.43–0.44 nm with the provided approximation formula; no direct box size or atom counts reported.",
+        "can_atoms_be_inferred": true,
+        "can_simulation_length_be_inferred": true,
+        "atom_inference_debug": {
+          "direct_atom_count": null,
+          "box_side_lengths_nm": [],
+          "box_volume_nm3": null,
+          "rg_candidates_nm": [
+            0.43,
+            0.44
+          ],
+          "residue_count_from_text": 8,
+          "residue_count_from_figures": null,
+          "pdb_code_candidates": [],
+          "residue_count_from_pdb": null,
+          "chemical_formula_components": [
+            {
+              "name": "Ac-Leu8-NHMe peptide",
+              "count": 1,
+              "atoms_per_molecule": null
+            },
+            {
+              "name": "SPC water",
+              "count": null,
+              "atoms_per_molecule": 3
+            }
+          ],
+          "method_attempts": [
+            {
+              "method": "Direct",
+              "status": "missing_inputs",
+              "reason": "No explicit total atom count reported for the solvated system."
+            },
+            {
+              "method": "From Chemical Formula",
+              "status": "missing_inputs",
+              "reason": "Water molecule count and exact peptide atomic composition (with hydrogens under UA model) not fully specified."
+            },
+            {
+              "method": "From Volume",
+              "status": "missing_inputs",
+              "reason": "No simulation box dimensions or volume reported."
+            },
+            {
+              "method": "Gyration Radius - From Volume",
+              "status": "usable",
+              "reason": "Rg ~0.43–0.44 nm reported for folds; formula allows rough atom estimate."
+            },
+            {
+              "method": "Globular Model - From Volume",
+              "status": "usable",
+              "reason": "Residue count (8) explicitly stated."
+            },
+            {
+              "method": "From PDB-Bank - Globular Model - From Volume",
+              "status": "missing_inputs",
+              "reason": "No PDB entry for the simulated peptide system."
+            },
+            {
+              "method": "Inferenced from text",
+              "status": "rejected",
+              "reason": "Text lacks sufficient quantitative details for a reliable direct atom count."
+            }
+          ],
+          "chosen_method": "Gyration Radius - From Volume",
+          "chosen_inputs": {
+            "direct_atom_count": null,
+            "box_volume_nm3": null,
+            "rg_nm": 0.43,
+            "residues": null,
+            "chemical_formula_components_used": []
+          },
+          "candidate_atom_estimates": [
+            {
+              "method": "Gyration Radius - From Volume (Rg=0.43 nm)",
+              "estimate": 10219
+            },
+            {
+              "method": "Gyration Radius - From Volume (Rg=0.44 nm)",
+              "estimate": 10352
+            },
+            {
+              "method": "Globular Model - From Volume (residues=8)",
+              "estimate": 11270
+            }
+          ],
+          "failure_reason": null
+        }
+      },
+      {
+        "system_id": "S2",
+        "system_name": "Validation MD of optimized 8-residue peptide sequences in explicit water",
+        "system_role": "secondary",
+        "system_description": "Top-scoring inverse-optimized 8-residue peptide sequences simulated in explicit SPC water to test conformational stability.",
+        "md_simulation_type": "United-Atom",
+        "is_relevant_atomistic_md": true,
+        "md_software": [
+          "GROMACS"
+        ],
+        "md_software_version": [],
+        "force_field": [
+          "GROMOS-96 43A1"
+        ],
+        "time_step_fs": 2,
+        "trajectory_recording_frequency_ps": null,
+        "production_ensemble": "NVT",
+        "barostat": null,
+        "thermostat": null,
+        "long_range_electrostatics": "PME",
+        "independent_runs": null,
+        "protocol_method": [
+          "Explicit-solvent MD NVT",
+          "PME electrostatics",
+          "SHAKE constraints"
+        ],
+        "run_simulation_length_ns": 10,
+        "max_run_simulation_length_ns": null,
+        "total_simulation_length_ns": null,
+        "simulation_length_identification_method": "Direct",
+        "simulation_length_reasoning_summary": "Authors state optimized sequences were evaluated by MD for 10 ns.",
+        "atom_count": null,
+        "atoms_identification_method": "Globular Model - From Volume",
+        "atoms_reasoning_summary": "Each designed peptide has 8 residues; applied the globular-model volume formula; box dimensions and water count not given.",
+        "can_atoms_be_inferred": true,
+        "can_simulation_length_be_inferred": true,
+        "atom_inference_debug": {
+          "direct_atom_count": null,
+          "box_side_lengths_nm": [],
+          "box_volume_nm3": null,
+          "rg_candidates_nm": [],
+          "residue_count_from_text": 8,
+          "residue_count_from_figures": null,
+          "pdb_code_candidates": [],
+          "residue_count_from_pdb": null,
+          "chemical_formula_components": [
+            {
+              "name": "8-residue peptide (Ac-…-NHMe)",
+              "count": 1,
+              "atoms_per_molecule": null
+            },
+            {
+              "name": "SPC water",
+              "count": null,
+              "atoms_per_molecule": 3
+            }
+          ],
+          "method_attempts": [
+            {
+              "method": "Direct",
+              "status": "missing_inputs",
+              "reason": "No explicit atom count provided."
+            },
+            {
+              "method": "From Chemical Formula",
+              "status": "missing_inputs",
+              "reason": "Water count and exact atomic composition under UA not provided."
+            },
+            {
+              "method": "From Volume",
+              "status": "missing_inputs",
+              "reason": "No box size/volume specified."
+            },
+            {
+              "method": "Gyration Radius - From Volume",
+              "status": "missing_inputs",
+              "reason": "No Rg values reported for these validation runs."
+            },
+            {
+              "method": "Globular Model - From Volume",
+              "status": "usable",
+              "reason": "Residue count (8) is known for the validated sequences."
+            },
+            {
+              "method": "From PDB-Bank - Globular Model - From Volume",
+              "status": "missing_inputs",
+              "reason": "No PDB-based residue count for the simulated peptides."
+            },
+            {
+              "method": "Inferenced from text",
+              "status": "rejected",
+              "reason": "Insufficient quantitative detail beyond residue count."
+            }
+          ],
+          "chosen_method": "Globular Model - From Volume",
+          "chosen_inputs": {
+            "direct_atom_count": null,
+            "box_volume_nm3": null,
+            "rg_nm": null,
+            "residues": 8,
+            "chemical_formula_components_used": []
+          },
+          "candidate_atom_estimates": [
+            {
+              "method": "Globular Model - From Volume (residues=8)",
+              "estimate": 11270
+            }
+          ],
+          "failure_reason": null
+        }
+      }
+    ],
+    "evidence": {
+      "field_evidence": [
+        {
+          "field_path": "paper.title",
+          "system_id": null,
+          "page": 1,
+          "section": "Title",
+          "snippet": "Algorithm to design inhibitors using stereochemically mixed l,d polypeptides: Validation against HIV protease"
+        },
+        {
+          "field_path": "paper.year",
+          "system_id": null,
+          "page": 1,
+          "section": "Header",
+          "snippet": "International Journal of Biological Macromolecules 81 (2015) 410–417"
+        },
+        {
+          "field_path": "paper.doi",
+          "system_id": null,
+          "page": 1,
+          "section": "Footer",
+          "snippet": "http://dx.doi.org/10.1016/j.ijbiomac.2015.08.029"
+        },
+        {
+          "field_path": "screening.article_type",
+          "system_id": null,
+          "page": 1,
+          "section": "Abstract",
+          "snippet": "This study presents and validates an algorithm to design polypeptides... The resultant sequences as inhibitors were validated... using molecular dynamics."
+        },
+        {
+          "field_path": "screening.md_simulation_types",
+          "system_id": null,
+          "page": 2,
+          "section": "Methods 2.2",
+          "snippet": "Molecular dynamics was performed in a box of explicit solvent with periodic boundary condition under NVT using gromos-96 43A1 force field of GROMACS package."
+        },
+        {
+          "field_path": "systems[0].md_software",
+          "system_id": "S1",
+          "page": 2,
+          "section": "Methods 2.2",
+          "snippet": "... using gromos-96 43A1 force field [44] of GROMACS package [46]."
+        },
+        {
+          "field_path": "systems[0].force_field",
+          "system_id": "S1",
+          "page": 2,
+          "section": "Methods 2.2",
+          "snippet": "using gromos-96 43A1 force field [44]"
+        },
+        {
+          "field_path": "systems[0].time_step_fs",
+          "system_id": "S1",
+          "page": 2,
+          "section": "Methods 2.2",
+          "snippet": "integration step was 2 fs"
+        },
+        {
+          "field_path": "systems[0].production_ensemble",
+          "system_id": "S1",
+          "page": 2,
+          "section": "Methods 2.2",
+          "snippet": "... with periodic boundary condition under NVT ..."
+        },
+        {
+          "field_path": "systems[0].long_range_electrostatics",
+          "system_id": "S1",
+          "page": 2,
+          "section": "Methods 2.2",
+          "snippet": "electrostatic interactions were treated by particle mesh Ewald (PME) method"
+        },
+        {
+          "field_path": "systems[0].run_simulation_length_ns",
+          "system_id": "S1",
+          "page": 2,
+          "section": "Methods 2.2",
+          "snippet": "The system was energy minimized and the trajectory was sampled up to 25 ns for equilibration."
+        },
+        {
+          "field_path": "systems[0].atom_inference_debug.rg_candidates_nm",
+          "system_id": "S1",
+          "page": 4,
+          "section": "Table 1",
+          "snippet": "Rg (nm) 0.43"
+        },
+        {
+          "field_path": "systems[0].atom_inference_debug.rg_candidates_nm",
+          "system_id": "S1",
+          "page": 4,
+          "section": "Table 2",
+          "snippet": "Rg (nm) 0.44"
+        },
+        {
+          "field_path": "systems[0].atom_inference_debug.residue_count_from_text",
+          "system_id": "S1",
+          "page": 2,
+          "section": "Methods 2.1",
+          "snippet": "Ac-Leu8-NHMe (polyleucine)"
+        },
+        {
+          "field_path": "systems[1].run_simulation_length_ns",
+          "system_id": "S2",
+          "page": 6,
+          "section": "Results 3.4",
+          "snippet": "The sequences were evaluated with molecular dynamics in presence of water (solvent) for 10 ns to test the intrinsic stability of conformation."
+        },
+        {
+          "field_path": "systems[1].md_software",
+          "system_id": "S2",
+          "page": 2,
+          "section": "Methods 2.2",
+          "snippet": "GROMACS package [46]"
+        },
+        {
+          "field_path": "systems[1].force_field",
+          "system_id": "S2",
+          "page": 2,
+          "section": "Methods 2.2",
+          "snippet": "gromos-96 43A1 force field"
+        },
+        {
+          "field_path": "systems[1].time_step_fs",
+          "system_id": "S2",
+          "page": 2,
+          "section": "Methods 2.2",
+          "snippet": "integration step was 2 fs"
+        },
+        {
+          "field_path": "systems[1].production_ensemble",
+          "system_id": "S2",
+          "page": 2,
+          "section": "Methods 2.2",
+          "snippet": "under NVT"
+        },
+        {
+          "field_path": "systems[1].long_range_electrostatics",
+          "system_id": "S2",
+          "page": 2,
+          "section": "Methods 2.2",
+          "snippet": "particle mesh Ewald (PME) method"
+        },
+        {
+          "field_path": "systems[1].atom_inference_debug.residue_count_from_text",
+          "system_id": "S2",
+          "page": 6,
+          "section": "Table 3",
+          "snippet": "Inverse optimized stereospecific sequences ... each entry shows 8-residue sequences (Ac-…-NHMe)."
+        }
+      ]
+    }
+  },
+  "metrics": {
+    "input_tokens": 18595,
+    "cached_input_tokens": 3968,
+    "output_tokens": 11484,
+    "reasoning_tokens": 8448,
+    "total_tokens": 30079,
+    "response_id": "resp_0aa259dacd4ccbed0169bf55382a5c8197bbf0e10e9e505110",
+    "status": "completed",
+    "model": "gpt-5-2025-08-07",
+    "wall_seconds": 161.55140790063888
+  },
+  "uploaded_file_id": "file-CYrrmqjQHWReMTaRbF44eu",
+  "raw_response": {
+    "id": "resp_0aa259dacd4ccbed0169bf55382a5c8197bbf0e10e9e505110",
+    "created_at": 1774146896.0,
+    "error": null,
+    "incomplete_details": null,
+    "instructions": null,
+    "metadata": {},
+    "model": "gpt-5-2025-08-07",
+    "object": "response",
+    "output": [
+      {
+        "id": "rs_0aa259dacd4ccbed0169bf55542b388197ab50321140c1931c",
+        "summary": [],
+        "type": "reasoning",
+        "content": null,
+        "encrypted_content": null,
+        "status": null
+      },
+      {
+        "id": "msg_0aa259dacd4ccbed0169bf55c0450481978e564d35b350142d",
+        "content": [
+          {
+            "annotations": [],
+            "text": "{\"paper\":{\"title\":\"Algorithm to design inhibitors using stereochemically mixed l,d polypeptides: Validation against HIV protease\",\"year\":2015,\"doi\":\"10.1016/j.ijbiomac.2015.08.029\"},\"screening\":{\"article_type\":[\"Original Research\"],\"md_simulation_types\":[\"United-Atom\"],\"is_original_research\":true,\"has_relevant_atomistic_md\":true,\"eligible_for_full_extraction\":true,\"extraction_status\":\"eligible_for_full_extraction\",\"screening_reason\":\"Explicit-solvent MD of peptides using GROMACS with GROMOS-96 43A1 (united-atom) force field; additional vacuum simulated-annealing MD used for fold generation.\"},\"summary_metrics\":{\"md_focus\":\"Methods\",\"simulation_or_experiment\":\"Simulation\",\"area\":\"Biomolecules\",\"us_federal_funding_agencies\":[\"No\"],\"funding_award_ids\":[],\"hpc_center\":[],\"access_teragrid_xsede_award_ids\":[],\"access_teragrid_xsede_resources\":[],\"md_software\":[\"GROMACS\"],\"md_software_version\":[],\"force_field\":[\"GROMOS-96 43A1\"],\"time_step_fs\":[2],\"trajectory_recording_frequency_ps\":[],\"production_ensemble\":[\"NVT\"],\"barostat\":null,\"thermostat\":null,\"long_range_electrostatics\":\"PME\",\"number_of_simulated_systems\":2,\"total_independent_runs\":null,\"typical_number_of_repetitions\":null,\"max_number_of_repetitions\":null,\"typical_run_simulation_length_ns\":25,\"max_simulation_length_ns\":25,\"total_simulation_length_ns\":null,\"typical_atoms_count\":null,\"max_atoms_count\":null,\"atoms_identification_method\":\"Unknown\",\"protocol_method\":[\"Simulated annealing MD (vacuum) to generate folds\",\"Explicit-solvent MD (NVT) with PME for fold relaxation\",\"Explicit-solvent MD (NVT) to validate optimized sequences\"],\"can_atoms_be_inferred\":true,\"can_simulation_length_be_inferred\":true,\"atoms_reasoning_summary\":\"No direct box sizes or atom counts. For solvent MD, only peptide size (8 residues) and Rg (~0.43–0.44 nm) are provided; coarse estimates possible via model formulas but no definitive count.\",\"simulation_length_identification_method\":\"Direct\",\"simulation_length_reasoning_summary\":\"Paper states 25 ns solvent relaxation per selected fold and 10 ns MD for sequence validation; counts of independent runs not explicitly enumerated.\",\"summary_derivation_note\":\"Primary system chosen as the 25 ns explicit-solvent relaxation MD of peptide folds; typical values taken from this setup. Total duration could not be aggregated due to unspecified number of independent solvent-relaxed and validation runs.\"},\"systems\":[{\"system_id\":\"S1\",\"system_name\":\"Solvent-relaxed Ac-Leu8-NHMe peptide folds in explicit water\",\"system_role\":\"primary\",\"system_description\":\"Peptide folds (Ac-Leu8-NHMe, mixed L/D stereochemistry) relaxed in explicit SPC water with periodic boundaries under NVT.\",\"md_simulation_type\":\"United-Atom\",\"is_relevant_atomistic_md\":true,\"md_software\":[\"GROMACS\"],\"md_software_version\":[],\"force_field\":[\"GROMOS-96 43A1\"],\"time_step_fs\":2,\"trajectory_recording_frequency_ps\":null,\"production_ensemble\":\"NVT\",\"barostat\":null,\"thermostat\":null,\"long_range_electrostatics\":\"PME\",\"independent_runs\":null,\"protocol_method\":[\"Explicit-solvent MD NVT\",\"PME electrostatics\",\"SHAKE constraints\"],\"run_simulation_length_ns\":25,\"max_run_simulation_length_ns\":null,\"total_simulation_length_ns\":null,\"simulation_length_identification_method\":\"Direct\",\"simulation_length_reasoning_summary\":\"Authors state trajectories were sampled up to 25 ns for equilibration of folds.\",\"atom_count\":null,\"atoms_identification_method\":\"Gyration Radius - From Volume\",\"atoms_reasoning_summary\":\"Used reported Rg ≈0.43–0.44 nm with the provided approximation formula; no direct box size or atom counts reported.\",\"can_atoms_be_inferred\":true,\"can_simulation_length_be_inferred\":true,\"atom_inference_debug\":{\"direct_atom_count\":null,\"box_side_lengths_nm\":[],\"box_volume_nm3\":null,\"rg_candidates_nm\":[0.43,0.44],\"residue_count_from_text\":8,\"residue_count_from_figures\":null,\"pdb_code_candidates\":[],\"residue_count_from_pdb\":null,\"chemical_formula_components\":[{\"name\":\"Ac-Leu8-NHMe peptide\",\"count\":1,\"atoms_per_molecule\":null},{\"name\":\"SPC water\",\"count\":null,\"atoms_per_molecule\":3}],\"method_attempts\":[{\"method\":\"Direct\",\"status\":\"missing_inputs\",\"reason\":\"No explicit total atom count reported for the solvated system.\"},{\"method\":\"From Chemical Formula\",\"status\":\"missing_inputs\",\"reason\":\"Water molecule count and exact peptide atomic composition (with hydrogens under UA model) not fully specified.\"},{\"method\":\"From Volume\",\"status\":\"missing_inputs\",\"reason\":\"No simulation box dimensions or volume reported.\"},{\"method\":\"Gyration Radius - From Volume\",\"status\":\"usable\",\"reason\":\"Rg ~0.43–0.44 nm reported for folds; formula allows rough atom estimate.\"},{\"method\":\"Globular Model - From Volume\",\"status\":\"usable\",\"reason\":\"Residue count (8) explicitly stated.\"},{\"method\":\"From PDB-Bank - Globular Model - From Volume\",\"status\":\"missing_inputs\",\"reason\":\"No PDB entry for the simulated peptide system.\"},{\"method\":\"Inferenced from text\",\"status\":\"rejected\",\"reason\":\"Text lacks sufficient quantitative details for a reliable direct atom count.\"}],\"chosen_method\":\"Gyration Radius - From Volume\",\"chosen_inputs\":{\"direct_atom_count\":null,\"box_volume_nm3\":null,\"rg_nm\":0.43,\"residues\":null,\"chemical_formula_components_used\":[]},\"candidate_atom_estimates\":[{\"method\":\"Gyration Radius - From Volume (Rg=0.43 nm)\",\"estimate\":10219},{\"method\":\"Gyration Radius - From Volume (Rg=0.44 nm)\",\"estimate\":10352},{\"method\":\"Globular Model - From Volume (residues=8)\",\"estimate\":11270}],\"failure_reason\":null}},{\"system_id\":\"S2\",\"system_name\":\"Validation MD of optimized 8-residue peptide sequences in explicit water\",\"system_role\":\"secondary\",\"system_description\":\"Top-scoring inverse-optimized 8-residue peptide sequences simulated in explicit SPC water to test conformational stability.\",\"md_simulation_type\":\"United-Atom\",\"is_relevant_atomistic_md\":true,\"md_software\":[\"GROMACS\"],\"md_software_version\":[],\"force_field\":[\"GROMOS-96 43A1\"],\"time_step_fs\":2,\"trajectory_recording_frequency_ps\":null,\"production_ensemble\":\"NVT\",\"barostat\":null,\"thermostat\":null,\"long_range_electrostatics\":\"PME\",\"independent_runs\":null,\"protocol_method\":[\"Explicit-solvent MD NVT\",\"PME electrostatics\",\"SHAKE constraints\"],\"run_simulation_length_ns\":10,\"max_run_simulation_length_ns\":null,\"total_simulation_length_ns\":null,\"simulation_length_identification_method\":\"Direct\",\"simulation_length_reasoning_summary\":\"Authors state optimized sequences were evaluated by MD for 10 ns.\",\"atom_count\":null,\"atoms_identification_method\":\"Globular Model - From Volume\",\"atoms_reasoning_summary\":\"Each designed peptide has 8 residues; applied the globular-model volume formula; box dimensions and water count not given.\",\"can_atoms_be_inferred\":true,\"can_simulation_length_be_inferred\":true,\"atom_inference_debug\":{\"direct_atom_count\":null,\"box_side_lengths_nm\":[],\"box_volume_nm3\":null,\"rg_candidates_nm\":[],\"residue_count_from_text\":8,\"residue_count_from_figures\":null,\"pdb_code_candidates\":[],\"residue_count_from_pdb\":null,\"chemical_formula_components\":[{\"name\":\"8-residue peptide (Ac-…-NHMe)\",\"count\":1,\"atoms_per_molecule\":null},{\"name\":\"SPC water\",\"count\":null,\"atoms_per_molecule\":3}],\"method_attempts\":[{\"method\":\"Direct\",\"status\":\"missing_inputs\",\"reason\":\"No explicit atom count provided.\"},{\"method\":\"From Chemical Formula\",\"status\":\"missing_inputs\",\"reason\":\"Water count and exact atomic composition under UA not provided.\"},{\"method\":\"From Volume\",\"status\":\"missing_inputs\",\"reason\":\"No box size/volume specified.\"},{\"method\":\"Gyration Radius - From Volume\",\"status\":\"missing_inputs\",\"reason\":\"No Rg values reported for these validation runs.\"},{\"method\":\"Globular Model - From Volume\",\"status\":\"usable\",\"reason\":\"Residue count (8) is known for the validated sequences.\"},{\"method\":\"From PDB-Bank - Globular Model - From Volume\",\"status\":\"missing_inputs\",\"reason\":\"No PDB-based residue count for the simulated peptides.\"},{\"method\":\"Inferenced from text\",\"status\":\"rejected\",\"reason\":\"Insufficient quantitative detail beyond residue count.\"}],\"chosen_method\":\"Globular Model - From Volume\",\"chosen_inputs\":{\"direct_atom_count\":null,\"box_volume_nm3\":null,\"rg_nm\":null,\"residues\":8,\"chemical_formula_components_used\":[]},\"candidate_atom_estimates\":[{\"method\":\"Globular Model - From Volume (residues=8)\",\"estimate\":11270}],\"failure_reason\":null}}],\"evidence\":{\"field_evidence\":[{\"field_path\":\"paper.title\",\"system_id\":null,\"page\":1,\"section\":\"Title\",\"snippet\":\"Algorithm to design inhibitors using stereochemically mixed l,d polypeptides: Validation against HIV protease\"},{\"field_path\":\"paper.year\",\"system_id\":null,\"page\":1,\"section\":\"Header\",\"snippet\":\"International Journal of Biological Macromolecules 81 (2015) 410–417\"},{\"field_path\":\"paper.doi\",\"system_id\":null,\"page\":1,\"section\":\"Footer\",\"snippet\":\"http://dx.doi.org/10.1016/j.ijbiomac.2015.08.029\"},{\"field_path\":\"screening.article_type\",\"system_id\":null,\"page\":1,\"section\":\"Abstract\",\"snippet\":\"This study presents and validates an algorithm to design polypeptides... The resultant sequences as inhibitors were validated... using molecular dynamics.\"},{\"field_path\":\"screening.md_simulation_types\",\"system_id\":null,\"page\":2,\"section\":\"Methods 2.2\",\"snippet\":\"Molecular dynamics was performed in a box of explicit solvent with periodic boundary condition under NVT using gromos-96 43A1 force field of GROMACS package.\"},{\"field_path\":\"systems[0].md_software\",\"system_id\":\"S1\",\"page\":2,\"section\":\"Methods 2.2\",\"snippet\":\"... using gromos-96 43A1 force field [44] of GROMACS package [46].\"},{\"field_path\":\"systems[0].force_field\",\"system_id\":\"S1\",\"page\":2,\"section\":\"Methods 2.2\",\"snippet\":\"using gromos-96 43A1 force field [44]\"},{\"field_path\":\"systems[0].time_step_fs\",\"system_id\":\"S1\",\"page\":2,\"section\":\"Methods 2.2\",\"snippet\":\"integration step was 2 fs\"},{\"field_path\":\"systems[0].production_ensemble\",\"system_id\":\"S1\",\"page\":2,\"section\":\"Methods 2.2\",\"snippet\":\"... with periodic boundary condition under NVT ...\"},{\"field_path\":\"systems[0].long_range_electrostatics\",\"system_id\":\"S1\",\"page\":2,\"section\":\"Methods 2.2\",\"snippet\":\"electrostatic interactions were treated by particle mesh Ewald (PME) method\"},{\"field_path\":\"systems[0].run_simulation_length_ns\",\"system_id\":\"S1\",\"page\":2,\"section\":\"Methods 2.2\",\"snippet\":\"The system was energy minimized and the trajectory was sampled up to 25 ns for equilibration.\"},{\"field_path\":\"systems[0].atom_inference_debug.rg_candidates_nm\",\"system_id\":\"S1\",\"page\":4,\"section\":\"Table 1\",\"snippet\":\"Rg (nm) 0.43\"},{\"field_path\":\"systems[0].atom_inference_debug.rg_candidates_nm\",\"system_id\":\"S1\",\"page\":4,\"section\":\"Table 2\",\"snippet\":\"Rg (nm) 0.44\"},{\"field_path\":\"systems[0].atom_inference_debug.residue_count_from_text\",\"system_id\":\"S1\",\"page\":2,\"section\":\"Methods 2.1\",\"snippet\":\"Ac-Leu8-NHMe (polyleucine)\"},{\"field_path\":\"systems[1].run_simulation_length_ns\",\"system_id\":\"S2\",\"page\":6,\"section\":\"Results 3.4\",\"snippet\":\"The sequences were evaluated with molecular dynamics in presence of water (solvent) for 10 ns to test the intrinsic stability of conformation.\"},{\"field_path\":\"systems[1].md_software\",\"system_id\":\"S2\",\"page\":2,\"section\":\"Methods 2.2\",\"snippet\":\"GROMACS package [46]\"},{\"field_path\":\"systems[1].force_field\",\"system_id\":\"S2\",\"page\":2,\"section\":\"Methods 2.2\",\"snippet\":\"gromos-96 43A1 force field\"},{\"field_path\":\"systems[1].time_step_fs\",\"system_id\":\"S2\",\"page\":2,\"section\":\"Methods 2.2\",\"snippet\":\"integration step was 2 fs\"},{\"field_path\":\"systems[1].production_ensemble\",\"system_id\":\"S2\",\"page\":2,\"section\":\"Methods 2.2\",\"snippet\":\"under NVT\"},{\"field_path\":\"systems[1].long_range_electrostatics\",\"system_id\":\"S2\",\"page\":2,\"section\":\"Methods 2.2\",\"snippet\":\"particle mesh Ewald (PME) method\"},{\"field_path\":\"systems[1].atom_inference_debug.residue_count_from_text\",\"system_id\":\"S2\",\"page\":6,\"section\":\"Table 3\",\"snippet\":\"Inverse optimized stereospecific sequences ... each entry shows 8-residue sequences (Ac-…-NHMe).\"}]}}",
+            "type": "output_text",
+            "logprobs": []
+          }
+        ],
+        "role": "assistant",
+        "status": "completed",
+        "type": "message",
+        "phase": null
+      }
+    ],
+    "parallel_tool_calls": true,
+    "temperature": 1.0,
+    "tool_choice": "auto",
+    "tools": [],
+    "top_p": 1.0,
+    "background": false,
+    "completed_at": 1774147033.0,
+    "conversation": null,
+    "max_output_tokens": null,
+    "max_tool_calls": null,
+    "previous_response_id": null,
+    "prompt": null,
+    "prompt_cache_key": null,
+    "prompt_cache_retention": null,
+    "reasoning": {
+      "effort": "medium",
+      "generate_summary": null,
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "status": "completed",
+    "text": {
+      "format": {
+        "name": "md_simulation_characteristics",
+        "schema_": {
+          "title": "md_simulation_characteristics",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "paper",
+            "screening",
+            "summary_metrics",
+            "systems",
+            "evidence"
+          ],
+          "properties": {
+            "paper": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "title",
+                "year",
+                "doi"
+              ],
+              "properties": {
+                "title": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "year": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "doi": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            },
+            "screening": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "article_type",
+                "md_simulation_types",
+                "is_original_research",
+                "has_relevant_atomistic_md",
+                "eligible_for_full_extraction",
+                "extraction_status",
+                "screening_reason"
+              ],
+              "properties": {
+                "article_type": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "Original Research",
+                      "Review",
+                      "Book"
+                    ]
+                  }
+                },
+                "md_simulation_types": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "No",
+                      "All-Atomic",
+                      "United-Atom",
+                      "CG",
+                      "QCMM"
+                    ]
+                  }
+                },
+                "is_original_research": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "has_relevant_atomistic_md": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "eligible_for_full_extraction": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "extraction_status": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "enum": [
+                    "eligible_for_full_extraction",
+                    "stop_review_article",
+                    "stop_not_original_research",
+                    "stop_no_relevant_md",
+                    "stop_only_non_atomistic_md",
+                    "stop_insufficient_evidence",
+                    null
+                  ]
+                },
+                "screening_reason": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            },
+            "summary_metrics": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "additionalProperties": false,
+              "required": [
+                "md_focus",
+                "simulation_or_experiment",
+                "area",
+                "us_federal_funding_agencies",
+                "funding_award_ids",
+                "hpc_center",
+                "access_teragrid_xsede_award_ids",
+                "access_teragrid_xsede_resources",
+                "md_software",
+                "md_software_version",
+                "force_field",
+                "time_step_fs",
+                "trajectory_recording_frequency_ps",
+                "production_ensemble",
+                "barostat",
+                "thermostat",
+                "long_range_electrostatics",
+                "number_of_simulated_systems",
+                "total_independent_runs",
+                "typical_number_of_repetitions",
+                "max_number_of_repetitions",
+                "typical_run_simulation_length_ns",
+                "max_simulation_length_ns",
+                "total_simulation_length_ns",
+                "typical_atoms_count",
+                "max_atoms_count",
+                "atoms_identification_method",
+                "protocol_method",
+                "can_atoms_be_inferred",
+                "can_simulation_length_be_inferred",
+                "atoms_reasoning_summary",
+                "simulation_length_identification_method",
+                "simulation_length_reasoning_summary",
+                "summary_derivation_note"
+              ],
+              "properties": {
+                "md_focus": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "enum": [
+                    "Phenomena study",
+                    "Methods",
+                    "Software",
+                    null
+                  ]
+                },
+                "simulation_or_experiment": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "enum": [
+                    "Simulation",
+                    "Experiment",
+                    "Both",
+                    "Unknown",
+                    null
+                  ]
+                },
+                "area": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "enum": [
+                    "Biomolecules",
+                    "Chemistry",
+                    "Materials Science",
+                    null
+                  ]
+                },
+                "us_federal_funding_agencies": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "NSF",
+                      "NIH",
+                      "DoE",
+                      "No"
+                    ]
+                  }
+                },
+                "funding_award_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "hpc_center": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "access_teragrid_xsede_award_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "access_teragrid_xsede_resources": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "md_software": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "md_software_version": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "force_field": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "time_step_fs": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  }
+                },
+                "trajectory_recording_frequency_ps": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  }
+                },
+                "production_ensemble": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "NPT",
+                      "NVT",
+                      "NVE"
+                    ]
+                  }
+                },
+                "barostat": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "thermostat": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "long_range_electrostatics": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "number_of_simulated_systems": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "total_independent_runs": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "typical_number_of_repetitions": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "max_number_of_repetitions": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "typical_run_simulation_length_ns": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "max_simulation_length_ns": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "total_simulation_length_ns": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "typical_atoms_count": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "max_atoms_count": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "atoms_identification_method": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "enum": [
+                    "Direct",
+                    "From Volume",
+                    "Gyration Radius - From Volume",
+                    "Globular Model - From Volume",
+                    "From Chemical Formula",
+                    "From PDB-Bank - Globular Model - From Volume",
+                    "Inferenced from text",
+                    "Unknown",
+                    null
+                  ]
+                },
+                "protocol_method": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "can_atoms_be_inferred": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "can_simulation_length_be_inferred": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "atoms_reasoning_summary": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "simulation_length_identification_method": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "enum": [
+                    "Direct",
+                    "From steps and timestep",
+                    "From repetitions and per-run length",
+                    "Summed over segments",
+                    "Inferenced from text",
+                    "Unknown",
+                    null
+                  ]
+                },
+                "simulation_length_reasoning_summary": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "summary_derivation_note": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            },
+            "systems": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "system_id",
+                  "system_name",
+                  "system_role",
+                  "system_description",
+                  "md_simulation_type",
+                  "is_relevant_atomistic_md",
+                  "md_software",
+                  "md_software_version",
+                  "force_field",
+                  "time_step_fs",
+                  "trajectory_recording_frequency_ps",
+                  "production_ensemble",
+                  "barostat",
+                  "thermostat",
+                  "long_range_electrostatics",
+                  "independent_runs",
+                  "protocol_method",
+                  "run_simulation_length_ns",
+                  "max_run_simulation_length_ns",
+                  "total_simulation_length_ns",
+                  "simulation_length_identification_method",
+                  "simulation_length_reasoning_summary",
+                  "atom_count",
+                  "atoms_identification_method",
+                  "atoms_reasoning_summary",
+                  "can_atoms_be_inferred",
+                  "can_simulation_length_be_inferred",
+                  "atom_inference_debug"
+                ],
+                "properties": {
+                  "system_id": {
+                    "type": "string"
+                  },
+                  "system_name": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "system_role": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "enum": [
+                      "primary",
+                      "secondary",
+                      "control",
+                      "comparison",
+                      null
+                    ]
+                  },
+                  "system_description": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "md_simulation_type": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "enum": [
+                      "All-Atomic",
+                      "United-Atom",
+                      null
+                    ]
+                  },
+                  "is_relevant_atomistic_md": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  },
+                  "md_software": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "md_software_version": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "force_field": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "time_step_fs": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "trajectory_recording_frequency_ps": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "production_ensemble": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "enum": [
+                      "NPT",
+                      "NVT",
+                      "NVE",
+                      null
+                    ]
+                  },
+                  "barostat": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "thermostat": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "long_range_electrostatics": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "independent_runs": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "protocol_method": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "run_simulation_length_ns": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "max_run_simulation_length_ns": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "total_simulation_length_ns": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "simulation_length_identification_method": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "enum": [
+                      "Direct",
+                      "From steps and timestep",
+                      "From repetitions and per-run length",
+                      "Summed over segments",
+                      "Inferenced from text",
+                      "Unknown",
+                      null
+                    ]
+                  },
+                  "simulation_length_reasoning_summary": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "atom_count": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "atoms_identification_method": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "enum": [
+                      "Direct",
+                      "From Volume",
+                      "Gyration Radius - From Volume",
+                      "Globular Model - From Volume",
+                      "From PDB-Bank - Globular Model - From Volume",
+                      "From Chemical Formula",
+                      "Inferenced from text",
+                      "Unknown",
+                      null
+                    ]
+                  },
+                  "atoms_reasoning_summary": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "can_atoms_be_inferred": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  },
+                  "can_simulation_length_be_inferred": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  },
+                  "atom_inference_debug": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "direct_atom_count",
+                      "box_side_lengths_nm",
+                      "box_volume_nm3",
+                      "rg_candidates_nm",
+                      "residue_count_from_text",
+                      "residue_count_from_figures",
+                      "pdb_code_candidates",
+                      "residue_count_from_pdb",
+                      "chemical_formula_components",
+                      "method_attempts",
+                      "chosen_method",
+                      "chosen_inputs",
+                      "candidate_atom_estimates",
+                      "failure_reason"
+                    ],
+                    "properties": {
+                      "direct_atom_count": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "box_side_lengths_nm": {
+                        "type": "array",
+                        "items": {
+                          "type": "number"
+                        }
+                      },
+                      "box_volume_nm3": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "rg_candidates_nm": {
+                        "type": "array",
+                        "items": {
+                          "type": "number"
+                        }
+                      },
+                      "residue_count_from_text": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "residue_count_from_figures": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "pdb_code_candidates": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "residue_count_from_pdb": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "chemical_formula_components": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "name",
+                            "count",
+                            "atoms_per_molecule"
+                          ],
+                          "properties": {
+                            "name": {
+                              "type": "string"
+                            },
+                            "count": {
+                              "type": [
+                                "integer",
+                                "null"
+                              ]
+                            },
+                            "atoms_per_molecule": {
+                              "type": [
+                                "integer",
+                                "null"
+                              ]
+                            }
+                          }
+                        }
+                      },
+                      "method_attempts": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "method",
+                            "status",
+                            "reason"
+                          ],
+                          "properties": {
+                            "method": {
+                              "type": "string",
+                              "enum": [
+                                "Direct",
+                                "From Chemical Formula",
+                                "From Volume",
+                                "Gyration Radius - From Volume",
+                                "Globular Model - From Volume",
+                                "From PDB-Bank - Globular Model - From Volume",
+                                "Inferenced from text"
+                              ]
+                            },
+                            "status": {
+                              "type": "string",
+                              "enum": [
+                                "usable",
+                                "missing_inputs",
+                                "rejected"
+                              ]
+                            },
+                            "reason": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            }
+                          }
+                        }
+                      },
+                      "chosen_method": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "enum": [
+                          "Direct",
+                          "From Chemical Formula",
+                          "From Volume",
+                          "Gyration Radius - From Volume",
+                          "Globular Model - From Volume",
+                          "From PDB-Bank - Globular Model - From Volume",
+                          "Inferenced from text",
+                          "Unknown",
+                          null
+                        ]
+                      },
+                      "chosen_inputs": {
+                        "type": [
+                          "object",
+                          "null"
+                        ],
+                        "additionalProperties": false,
+                        "required": [
+                          "direct_atom_count",
+                          "box_volume_nm3",
+                          "rg_nm",
+                          "residues",
+                          "chemical_formula_components_used"
+                        ],
+                        "properties": {
+                          "direct_atom_count": {
+                            "type": [
+                              "integer",
+                              "null"
+                            ]
+                          },
+                          "box_volume_nm3": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "rg_nm": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "residues": {
+                            "type": [
+                              "integer",
+                              "null"
+                            ]
+                          },
+                          "chemical_formula_components_used": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "required": [
+                                "name",
+                                "count",
+                                "atoms_per_molecule"
+                              ],
+                              "properties": {
+                                "name": {
+                                  "type": "string"
+                                },
+                                "count": {
+                                  "type": [
+                                    "integer",
+                                    "null"
+                                  ]
+                                },
+                                "atoms_per_molecule": {
+                                  "type": [
+                                    "integer",
+                                    "null"
+                                  ]
+                                }
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "candidate_atom_estimates": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "method",
+                            "estimate"
+                          ],
+                          "properties": {
+                            "method": {
+                              "type": "string"
+                            },
+                            "estimate": {
+                              "type": [
+                                "integer",
+                                "null"
+                              ]
+                            }
+                          }
+                        }
+                      },
+                      "failure_reason": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "evidence": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "field_evidence"
+              ],
+              "properties": {
+                "field_evidence": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "field_path",
+                      "system_id",
+                      "page",
+                      "section",
+                      "snippet"
+                    ],
+                    "properties": {
+                      "field_path": {
+                        "type": "string"
+                      },
+                      "system_id": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "page": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "section": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "snippet": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "type": "json_schema",
+        "description": null,
+        "strict": true
+      },
+      "verbosity": "medium"
+    },
+    "top_logprobs": 0,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 18595,
+      "input_tokens_details": {
+        "cached_tokens": 3968
+      },
+      "output_tokens": 11484,
+      "output_tokens_details": {
+        "reasoning_tokens": 8448
+      },
+      "total_tokens": 30079
+    },
+    "user": null,
+    "billing": {
+      "payer": "developer"
+    },
+    "frequency_penalty": 0.0,
+    "presence_penalty": 0.0,
+    "store": false
+  }
+}

@@ -1,0 +1,530 @@
+{
+  "paper": {
+    "title": "Molecular dynamics simulation of membrane in room temperature ionic liquids",
+    "year": 2017,
+    "doi": "10.1063/1.5005466"
+  },
+  "screening": {
+    "article_type": [
+      "Original Research"
+    ],
+    "md_simulation_types": [
+      "All-Atomic"
+    ],
+    "is_original_research": true,
+    "has_relevant_atomistic_md": true,
+    "eligible_for_full_extraction": true,
+    "extraction_status": "eligible_for_full_extraction",
+    "screening_reason": null
+  },
+  "summary_metrics": {
+    "md_focus": "Phenomena study",
+    "simulation_or_experiment": "Simulation",
+    "area": "Materials Science",
+    "us_federal_funding_agencies": [],
+    "funding_award_ids": [],
+    "hpc_center": [],
+    "access_teragrid_xsede_award_ids": [],
+    "access_teragrid_xsede_resources": [],
+    "md_software": [
+      "GROMACS"
+    ],
+    "md_software_version": [],
+    "force_field": [],
+    "time_step_fs": [
+      1
+    ],
+    "trajectory_recording_frequency_ps": [],
+    "production_ensemble": [
+      "NPT"
+    ],
+    "barostat": "Berendsen",
+    "thermostat": "Berendsen",
+    "long_range_electrostatics": "PME (Particle-Mesh Ewald)",
+    "number_of_simulated_systems": 3,
+    "total_independent_runs": null,
+    "typical_number_of_repetitions": null,
+    "max_number_of_repetitions": null,
+    "typical_run_simulation_length_ns": 10,
+    "max_simulation_length_ns": 10,
+    "total_simulation_length_ns": 30,
+    "typical_atoms_count": 21816,
+    "max_atoms_count": 21816,
+    "atoms_identification_method": "From Volume",
+    "protocol_method": [],
+    "can_atoms_be_inferred": true,
+    "can_simulation_length_be_inferred": true,
+    "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+    "simulation_length_identification_method": "From steps and timestep",
+    "simulation_length_reasoning_summary": "Simulation length was computed from 10 × 10^6 integration steps with a 1 fs timestep: 10,000,000 fs = 10 ns per system; three system conditions are reported, giving 30 ns total.",
+    "summary_derivation_note": "typical/max atoms and timestep were taken from the primary system (100 wt% [C2bim]Br). Total simulation time was summed across the three eligible atomistic system conditions (0:100, 50:50, 100:0 IL:water) using the reported 10 ns per system. Independent run counts were not stated, so total_independent_runs is null."
+  },
+  "systems": [
+    {
+      "system_id": "PVDF_100wtIL",
+      "system_name": "PVDF with 100 wt% [C2bim]Br ionic liquid (water = 0)",
+      "system_role": "primary",
+      "system_description": "Flat PVDF membrane (98 PVDF molecules) in a cubic box (60 × 60 × 60 Å^3) containing 448 [C2bim]+ cations and 448 Br− anions (100 wt% IL).",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [],
+      "force_field": [],
+      "time_step_fs": 1,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Berendsen",
+      "thermostat": "Berendsen",
+      "long_range_electrostatics": "PME (4th order interpolation, 0.12 nm grid spacing)",
+      "independent_runs": null,
+      "protocol_method": [
+        "Energy minimization: steepest descent (50,000 steps) with heavy atoms of PVDF restrained (force constant 10^6 kJ mol−1 nm−2), then conjugate gradient (50,000 steps), then unconstrained minimization.",
+        "Production: NVT/NPT controls reported as NVT ensemble; Berendsen thermostat and Berendsen barostat (reference pressure 1 atm, relaxation time 2 ps).",
+        "Electrostatics: PME with 4th order interpolation and 0.12 nm grid spacing.",
+        "Nonbonded interactions cutoff 1.2 nm; neighbor searching updated every 10 steps.",
+        "Bond constraints via LINCS.",
+        "Timestep 1 fs; production length 10 × 10^6 integration steps (10 ns)."
+      ],
+      "run_simulation_length_ns": 10,
+      "max_run_simulation_length_ns": 10,
+      "total_simulation_length_ns": 10,
+      "simulation_length_identification_method": "From steps and timestep",
+      "simulation_length_reasoning_summary": "10 × 10^6 steps at 1 fs timestep → 10 ns.",
+      "atom_count": 21816,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          6,
+          6,
+          6
+        ],
+        "box_volume_nm3": 216,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "Total atom count is not explicitly reported in the provided text."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "Molecular chemical formulas for PVDF repeat unit / [C2bim]+ are not explicitly provided, so exact atom summation cannot be performed from the text."
+          },
+          {
+            "method": "From Volume",
+            "status": "usable",
+            "reason": "Box side lengths are explicitly given, allowing computation of box volume for the schema’s volume-based atom-count estimate."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "rejected",
+            "reason": "No gyration radius (Rg) values are reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "The simulated system is a polymer membrane (PVDF), and no amino-acid residue count is provided."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "No PDB codes or PDB-based residue counts are provided."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "No explicit atom count or sufficient structural details to infer an exact atom count beyond the volume heuristic."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 216.0,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 21816
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "PVDF_50wtIL",
+      "system_name": "PVDF with 50 wt% [C2bim]Br ionic liquid (water = 50 wt%)",
+      "system_role": "secondary",
+      "system_description": "Flat PVDF membrane (98 PVDF molecules) in a cubic box (60 × 60 × 60 Å^3) containing 224 [C2bim]+ cations, 224 Br− anions, and 2888 water molecules (50 wt% IL).",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [],
+      "force_field": [],
+      "time_step_fs": 1,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Berendsen",
+      "thermostat": "Berendsen",
+      "long_range_electrostatics": "PME (4th order interpolation, 0.12 nm grid spacing)",
+      "independent_runs": null,
+      "protocol_method": [
+        "Energy minimization: steepest descent (50,000 steps) with heavy atoms of PVDF restrained (force constant 10^6 kJ mol−1 nm−2), then conjugate gradient (50,000 steps), then unconstrained minimization.",
+        "Production: NVT/NPT controls reported as NVT ensemble; Berendsen thermostat and Berendsen barostat (reference pressure 1 atm, relaxation time 2 ps).",
+        "Electrostatics: PME with 4th order interpolation and 0.12 nm grid spacing.",
+        "Nonbonded interactions cutoff 1.2 nm; neighbor searching updated every 10 steps.",
+        "Bond constraints via LINCS.",
+        "Timestep 1 fs; production length 10 × 10^6 integration steps (10 ns)."
+      ],
+      "run_simulation_length_ns": 10,
+      "max_run_simulation_length_ns": 10,
+      "total_simulation_length_ns": 10,
+      "simulation_length_identification_method": "From steps and timestep",
+      "simulation_length_reasoning_summary": "10 × 10^6 steps at 1 fs timestep → 10 ns.",
+      "atom_count": 21816,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          6,
+          6,
+          6
+        ],
+        "box_volume_nm3": 216,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "Total atom count is not explicitly reported in the provided text."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "Molecular chemical formulas for PVDF repeat unit / [C2bim]+ are not explicitly provided, so exact atom summation cannot be performed from the text."
+          },
+          {
+            "method": "From Volume",
+            "status": "usable",
+            "reason": "Box side lengths are explicitly given, allowing computation of box volume for the schema’s volume-based atom-count estimate."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "rejected",
+            "reason": "No gyration radius (Rg) values are reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "The simulated system is a polymer membrane (PVDF), and no amino-acid residue count is provided."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "No PDB codes or PDB-based residue counts are provided."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "No explicit atom count or sufficient structural details to infer an exact atom count beyond the volume heuristic."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 216.0,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 21816
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "PVDF_0wtIL",
+      "system_name": "PVDF with 0 wt% [C2bim]Br ionic liquid (pure water)",
+      "system_role": "control",
+      "system_description": "Flat PVDF membrane (98 PVDF molecules) in a cubic box (60 × 60 × 60 Å^3) containing 5776 water molecules and no [C2bim]+ / Br− (0 wt% IL).",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [],
+      "force_field": [],
+      "time_step_fs": 1,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Berendsen",
+      "thermostat": "Berendsen",
+      "long_range_electrostatics": "PME (4th order interpolation, 0.12 nm grid spacing)",
+      "independent_runs": null,
+      "protocol_method": [
+        "Energy minimization: steepest descent (50,000 steps) with heavy atoms of PVDF restrained (force constant 10^6 kJ mol−1 nm−2), then conjugate gradient (50,000 steps), then unconstrained minimization.",
+        "Production: NVT/NPT controls reported as NVT ensemble; Berendsen thermostat and Berendsen barostat (reference pressure 1 atm, relaxation time 2 ps).",
+        "Electrostatics: PME with 4th order interpolation and 0.12 nm grid spacing.",
+        "Nonbonded interactions cutoff 1.2 nm; neighbor searching updated every 10 steps.",
+        "Bond constraints via LINCS.",
+        "Timestep 1 fs; production length 10 × 10^6 integration steps (10 ns)."
+      ],
+      "run_simulation_length_ns": 10,
+      "max_run_simulation_length_ns": 10,
+      "total_simulation_length_ns": 10,
+      "simulation_length_identification_method": "From steps and timestep",
+      "simulation_length_reasoning_summary": "10 × 10^6 steps at 1 fs timestep → 10 ns.",
+      "atom_count": 21816,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          6,
+          6,
+          6
+        ],
+        "box_volume_nm3": 216,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "Total atom count is not explicitly reported in the provided text."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "Molecular chemical formulas for PVDF repeat unit / [C2bim]+ are not explicitly provided, so exact atom summation cannot be performed from the text."
+          },
+          {
+            "method": "From Volume",
+            "status": "usable",
+            "reason": "Box side lengths are explicitly given, allowing computation of box volume for the schema’s volume-based atom-count estimate."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "rejected",
+            "reason": "No gyration radius (Rg) values are reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "The simulated system is a polymer membrane (PVDF), and no amino-acid residue count is provided."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "No PDB codes or PDB-based residue counts are provided."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "No explicit atom count or sufficient structural details to infer an exact atom count beyond the volume heuristic."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 216.0,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 21816
+          }
+        ],
+        "failure_reason": null
+      }
+    }
+  ],
+  "evidence": {
+    "field_evidence": [
+      {
+        "field_path": "paper.title",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "Molecular dynamics simulation of membrane in room temperature ionic liquids"
+      },
+      {
+        "field_path": "paper.year",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "RESEARCH ARTICLE | OCTOBER 03 2017"
+      },
+      {
+        "field_path": "paper.doi",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "https://doi.org/10.1063/1.5005466"
+      },
+      {
+        "field_path": "screening.md_simulation_types",
+        "system_id": null,
+        "page": 2,
+        "section": "Abstract",
+        "snippet": "molecular dynamic simulation was done ... in GROMACS"
+      },
+      {
+        "field_path": "screening.article_type",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "RESEARCH ARTICLE"
+      },
+      {
+        "field_path": "systems[0].atom_inference_debug.box_side_lengths_nm",
+        "system_id": "PVDF_100wtIL",
+        "page": 3,
+        "section": "EXPERIMENTAL",
+        "snippet": "The size of the simulation box is set as 60 × 60 × 60 Å3"
+      },
+      {
+        "field_path": "systems[0].atom_inference_debug.box_volume_nm3",
+        "system_id": "PVDF_100wtIL",
+        "page": 3,
+        "section": "EXPERIMENTAL",
+        "snippet": "The size of the simulation box is set as 60 × 60 × 60 Å3"
+      },
+      {
+        "field_path": "systems[0].protocol_method",
+        "system_id": "PVDF_100wtIL",
+        "page": 3,
+        "section": "EXPERIMENTAL",
+        "snippet": "Energy minimization was done ... Steepest descent method was first used with 50000 steps ... Conjugate gradient with 50000 steps"
+      },
+      {
+        "field_path": "systems[0].protocol_method",
+        "system_id": "PVDF_100wtIL",
+        "page": 4,
+        "section": "EXPERIMENTAL",
+        "snippet": "All the simulation were performed in the NVT ensemble for 10 × 106 integration steps wherein each time steps was 1fs"
+      },
+      {
+        "field_path": "systems[0].time_step_fs",
+        "system_id": "PVDF_100wtIL",
+        "page": 4,
+        "section": "EXPERIMENTAL",
+        "snippet": "each time steps was 1fs"
+      },
+      {
+        "field_path": "systems[0].production_ensemble",
+        "system_id": "PVDF_100wtIL",
+        "page": 4,
+        "section": "EXPERIMENTAL",
+        "snippet": "All the simulation were performed in the NVT ensemble"
+      },
+      {
+        "field_path": "systems[0].barostat",
+        "system_id": "PVDF_100wtIL",
+        "page": 3,
+        "section": "EXPERIMENTAL",
+        "snippet": "Berendsen thermorstat and Berendsen barostat were used to control the temperature and pressure respectively."
+      },
+      {
+        "field_path": "systems[0].long_range_electrostatics",
+        "system_id": "PVDF_100wtIL",
+        "page": 3,
+        "section": "EXPERIMENTAL",
+        "snippet": "Particle-Mesh Ewald (PME) electrostatics ... fourth order interpolation, 0.12 nm grid spacing."
+      },
+      {
+        "field_path": "systems[0].protocol_method",
+        "system_id": "PVDF_100wtIL",
+        "page": 3,
+        "section": "EXPERIMENTAL",
+        "snippet": "LINCS was used to constraint the bond lengths."
+      },
+      {
+        "field_path": "systems[0].run_simulation_length_ns",
+        "system_id": "PVDF_100wtIL",
+        "page": 4,
+        "section": "EXPERIMENTAL",
+        "snippet": "All the simulation were performed in the NVT ensemble for 10 × 106 integration steps wherein each time steps was 1fs."
+      },
+      {
+        "field_path": "systems[0].system_description",
+        "system_id": "PVDF_100wtIL",
+        "page": 3,
+        "section": "EXPERIMENTAL",
+        "snippet": "In the simulation box, the number of PVDF is 98 molecules."
+      },
+      {
+        "field_path": "systems[0].system_description",
+        "system_id": "PVDF_100wtIL",
+        "page": 3,
+        "section": "EXPERIMENTAL",
+        "snippet": "TABLE 1 ... [C2bim]Br:H2O ( %wt/wt ) ... 100:0 ... Average Number of Molecules ... Cation 448 ... Anion 448 ... H2O 0"
+      },
+      {
+        "field_path": "systems[1].system_description",
+        "system_id": "PVDF_50wtIL",
+        "page": 3,
+        "section": "EXPERIMENTAL",
+        "snippet": "TABLE 1 ... 50:50 ... Cation 224 ... Anion 224 ... H2O 2888"
+      },
+      {
+        "field_path": "systems[2].system_description",
+        "system_id": "PVDF_0wtIL",
+        "page": 3,
+        "section": "EXPERIMENTAL",
+        "snippet": "TABLE 1 ... 0:100 ... Cation 0 ... Anion 0 ... H2O 5776"
+      },
+      {
+        "field_path": "summary_metrics.total_simulation_length_ns",
+        "system_id": null,
+        "page": 4,
+        "section": "EXPERIMENTAL",
+        "snippet": "All the simulation were performed in the NVT ensemble for 10 × 106 integration steps wherein each time steps was 1fs."
+      },
+      {
+        "field_path": "summary_metrics.typical_atoms_count",
+        "system_id": null,
+        "page": 3,
+        "section": "EXPERIMENTAL",
+        "snippet": "The size of the simulation box is set as 60 × 60 × 60 Å3"
+      }
+    ]
+  }
+}

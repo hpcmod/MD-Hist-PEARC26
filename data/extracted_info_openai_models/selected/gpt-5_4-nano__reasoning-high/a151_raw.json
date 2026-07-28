@@ -1,0 +1,2135 @@
+{
+  "result": {
+    "paper": {
+      "title": "Nanocrystal Dissolution Kinetics and Solubility Increase Prediction from Molecular Dynamics: The Case of α‑, β‑, and γ‑Glycine",
+      "year": 2017,
+      "doi": "10.1021/acs.molpharmaceut.6b00882"
+    },
+    "screening": {
+      "article_type": [
+        "Original Research"
+      ],
+      "md_simulation_types": [
+        "All-Atomic"
+      ],
+      "is_original_research": true,
+      "has_relevant_atomistic_md": true,
+      "eligible_for_full_extraction": true,
+      "extraction_status": "eligible_for_full_extraction",
+      "screening_reason": null
+    },
+    "summary_metrics": {
+      "md_focus": "Phenomena study",
+      "simulation_or_experiment": "Simulation",
+      "area": "Materials Science",
+      "us_federal_funding_agencies": [
+        "NSF"
+      ],
+      "funding_award_ids": [
+        "ACI-1053575"
+      ],
+      "hpc_center": [
+        "Stampede (TACC)",
+        "Conte (Purdue)"
+      ],
+      "access_teragrid_xsede_award_ids": [
+        "CHE150072"
+      ],
+      "access_teragrid_xsede_resources": [
+        "Stampede supercomputer (TACC)",
+        "Conte supercomputer (Purdue)"
+      ],
+      "md_software": [
+        "GROMACS",
+        "In-house MD code",
+        "LAMMPS"
+      ],
+      "md_software_version": [
+        "5.0"
+      ],
+      "force_field": [
+        "GAFF (CNDO atomic charges)",
+        "SPC/E"
+      ],
+      "time_step_fs": [
+        2.0
+      ],
+      "trajectory_recording_frequency_ps": [],
+      "production_ensemble": [
+        "NVT",
+        "NPT"
+      ],
+      "barostat": "Berendsen (isotropic, for water equilibration and crystal dissolution); Nose–Hoover chain pressure control (for solid-state lattice calculations)",
+      "thermostat": "Langevin thermostat (relaxation time 2000 fs, for water equilibration/crystal dissolution); Nose–Hoover chain thermostat (temperature relaxation time 2 ps, for solid-state lattice calculations)",
+      "long_range_electrostatics": "Particle Mesh Ewald (PME) with 1×10−6 error tolerance",
+      "number_of_simulated_systems": 8,
+      "total_independent_runs": 214,
+      "typical_number_of_repetitions": null,
+      "max_number_of_repetitions": null,
+      "typical_run_simulation_length_ns": 0.6,
+      "max_simulation_length_ns": 7.5,
+      "total_simulation_length_ns": 233,
+      "typical_atoms_count": null,
+      "max_atoms_count": null,
+      "atoms_identification_method": "Unknown",
+      "protocol_method": [],
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atoms_reasoning_summary": "No explicit total atom counts, no explicit number of glycine molecules/residues in the solvated/crystal systems, and no box volumes or densities were reported; therefore atom counts cannot be reliably inferred from the provided text.",
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "Simulation durations were taken directly from reported equilibration/production times (e.g., water: 6 ns NVT + 6 ns NPT + 2 ns; dissolution: 0.1 ns equilibration + 0.5 ns monitored dissolution per trajectory; solid-state: 2 ns NVT + 2 ns isotropic NPT + 2 ns anisotropic NPT + 2 ns NPT production; α-glycine liquid enthalpy: 7.5 ns per trajectory for the 1.85 nm case).",
+      "summary_derivation_note": "Total independent runs and total simulation length were computed by combining the reported number of runs (e.g., 10 independent dissolution trajectories per initial crystal and 7 radii per polymorph, with the α 1.85 nm case extended to 7.5 ns) with the explicitly stated run durations for each simulation component. Typical run length corresponds to the primary dissolution-trajectory monitored window (0.6 ns per run)."
+    },
+    "systems": [
+      {
+        "system_id": "water_spce_e_box_9p5nm",
+        "system_name": "SPC/E water box (9.5 nm cubic) for dissolution setup/enthalpy",
+        "system_role": "secondary",
+        "system_description": "Pure water preparation: create 9.5 nm cubic SPC/E water box, equilibrate, then further propagate to compute water enthalpy. Used as the final equilibrated configuration to solvate glycine seed crystals for dissolution simulations.",
+        "md_simulation_type": "All-Atomic",
+        "is_relevant_atomistic_md": true,
+        "md_software": [
+          "GROMACS",
+          "In-house MD code"
+        ],
+        "md_software_version": [
+          "5.0"
+        ],
+        "force_field": [
+          "SPC/E"
+        ],
+        "time_step_fs": 2.0,
+        "trajectory_recording_frequency_ps": null,
+        "production_ensemble": null,
+        "barostat": "Berendsen (isotropic)",
+        "thermostat": "Langevin thermostat",
+        "long_range_electrostatics": "PME",
+        "independent_runs": 1,
+        "protocol_method": [
+          "Solvate SPC/E water into a 9.5 nm cubic box using GROMACS solvate command",
+          "Equilibrate for 6 ns in NVT ensemble at 330 K",
+          "Equilibrate for an additional 6 ns in NPT ensemble at 330 K",
+          "Further propagate the equilibrated SPC/E water box for an additional 2 ns to compute water enthalpy"
+        ],
+        "run_simulation_length_ns": 14,
+        "max_run_simulation_length_ns": 14,
+        "total_simulation_length_ns": 14,
+        "simulation_length_identification_method": "Direct",
+        "simulation_length_reasoning_summary": "Reported explicitly as 6 ns NVT + 6 ns NPT equilibration (=12 ns) plus an additional 2 ns propagation for water enthalpy.",
+        "atom_count": null,
+        "atoms_identification_method": "Unknown",
+        "atoms_reasoning_summary": "Atom count cannot be determined from provided text because the number of water molecules in the 9.5 nm box (and thus total atoms) is not explicitly reported.",
+        "can_atoms_be_inferred": false,
+        "can_simulation_length_be_inferred": true,
+        "atom_inference_debug": {
+          "direct_atom_count": null,
+          "box_side_lengths_nm": [
+            9.5
+          ],
+          "box_volume_nm3": null,
+          "rg_candidates_nm": [],
+          "residue_count_from_text": null,
+          "residue_count_from_figures": null,
+          "pdb_code_candidates": [],
+          "residue_count_from_pdb": null,
+          "chemical_formula_components": [],
+          "method_attempts": [
+            {
+              "method": "Direct",
+              "status": "missing_inputs",
+              "reason": "No explicit total atom count is provided for the water-box system."
+            },
+            {
+              "method": "From Chemical Formula",
+              "status": "missing_inputs",
+              "reason": "The number of water molecules in the box is not explicitly reported, so total atoms from composition cannot be computed."
+            },
+            {
+              "method": "From Volume",
+              "status": "missing_inputs",
+              "reason": "Box volume is not explicitly given as nm^3 in the text (only side length is provided), and no density or molecule count is reported."
+            },
+            {
+              "method": "Gyration Radius - From Volume",
+              "status": "missing_inputs",
+              "reason": "No gyration radius (Rg) candidate is provided."
+            },
+            {
+              "method": "Globular Model - From Volume",
+              "status": "missing_inputs",
+              "reason": "No amino-acid residue count is provided for this system."
+            },
+            {
+              "method": "From PDB-Bank - Globular Model - From Volume",
+              "status": "missing_inputs",
+              "reason": "No PDB code is provided for this system."
+            },
+            {
+              "method": "Inferenced from text",
+              "status": "rejected",
+              "reason": "The necessary intermediate quantity (e.g., number of water molecules/atoms) is not stated."
+            }
+          ],
+          "chosen_method": "Unknown",
+          "chosen_inputs": null,
+          "candidate_atom_estimates": [],
+          "failure_reason": "Insufficient information to estimate atom count (no explicit atom count or water molecule count; no explicit volume in nm^3 or density)."
+        }
+      },
+      {
+        "system_id": "solid_state_alpha_glycine_lattice_330K",
+        "system_name": "Solid-state lattice (α-glycine) enthalpy at 330 K",
+        "system_role": "secondary",
+        "system_description": "Triclinic-box solid-state calculations for α-glycine using LAMMPS; run segments include minimization plus NVT/NPT equilibration and a 2 ns NPT production run to estimate solid-state glycine enthalpy per molecule.",
+        "md_simulation_type": "All-Atomic",
+        "is_relevant_atomistic_md": true,
+        "md_software": [
+          "LAMMPS"
+        ],
+        "md_software_version": [],
+        "force_field": [
+          "GAFF (CNDO atomic charges)"
+        ],
+        "time_step_fs": null,
+        "trajectory_recording_frequency_ps": null,
+        "production_ensemble": "NPT",
+        "barostat": "Nose–Hoover chain (pressure relaxation time 1 ps, isotropic/anisotropic coupling during equilibration and production)",
+        "thermostat": "Nose–Hoover chain (temperature relaxation time 2 ps)",
+        "long_range_electrostatics": null,
+        "independent_runs": 1,
+        "protocol_method": [
+          "Energy minimization (energy and force tolerance 1×10−6)",
+          "NVT equilibration for 2 ns at 330 K",
+          "NPT equilibration for 2 ns (isotropic coupling)",
+          "NPT equilibration for 2 ns (anisotropic pressure coupling)",
+          "2 ns NPT production run with anisotropic pressure coupling; compute solid-state enthalpy as average over production run divided by number of glycine molecules"
+        ],
+        "run_simulation_length_ns": 8,
+        "max_run_simulation_length_ns": 8,
+        "total_simulation_length_ns": 8,
+        "simulation_length_identification_method": "Direct",
+        "simulation_length_reasoning_summary": "MD time segments explicitly listed as 2 ns (NVT) + 2 ns (NPT isotropic) + 2 ns (NPT anisotropic) + 2 ns (production run).",
+        "atom_count": null,
+        "atoms_identification_method": "Unknown",
+        "atoms_reasoning_summary": "The number of glycine molecules in the triclinic simulation lattice is not explicitly provided, so total atom counts cannot be computed from the text.",
+        "can_atoms_be_inferred": false,
+        "can_simulation_length_be_inferred": true,
+        "atom_inference_debug": {
+          "direct_atom_count": null,
+          "box_side_lengths_nm": [],
+          "box_volume_nm3": null,
+          "rg_candidates_nm": [],
+          "residue_count_from_text": null,
+          "residue_count_from_figures": null,
+          "pdb_code_candidates": [],
+          "residue_count_from_pdb": null,
+          "chemical_formula_components": [],
+          "method_attempts": [
+            {
+              "method": "Direct",
+              "status": "missing_inputs",
+              "reason": "No explicit total atom count is reported for the solid-state α-glycine lattice simulation."
+            },
+            {
+              "method": "From Chemical Formula",
+              "status": "missing_inputs",
+              "reason": "The number of glycine molecules in the triclinic simulation cell is not explicitly given."
+            },
+            {
+              "method": "From Volume",
+              "status": "missing_inputs",
+              "reason": "No explicit box dimensions (or volume) are provided for the solid-state triclinic cell."
+            },
+            {
+              "method": "Gyration Radius - From Volume",
+              "status": "missing_inputs",
+              "reason": "No gyration radius (Rg) candidates are provided."
+            },
+            {
+              "method": "Globular Model - From Volume",
+              "status": "missing_inputs",
+              "reason": "No explicit residue (glycine molecule) count is provided for the solid-state simulation cell."
+            },
+            {
+              "method": "From PDB-Bank - Globular Model - From Volume",
+              "status": "missing_inputs",
+              "reason": "No PDB code is provided for this solid-state lattice system."
+            },
+            {
+              "method": "Inferenced from text",
+              "status": "rejected",
+              "reason": "Key quantity required for atom count (number of glycine molecules in the simulation cell) is not stated."
+            }
+          ],
+          "chosen_method": "Unknown",
+          "chosen_inputs": null,
+          "candidate_atom_estimates": [],
+          "failure_reason": "Insufficient information to estimate atom count (no explicit atom/molecule count; no explicit unit-cell dimensions/volume)."
+        }
+      },
+      {
+        "system_id": "solid_state_beta_glycine_lattice_330K",
+        "system_name": "Solid-state lattice (β-glycine) enthalpy at 330 K",
+        "system_role": "secondary",
+        "system_description": "Triclinic-box solid-state calculations for β-glycine using LAMMPS; run segments include minimization plus NVT/NPT equilibration and a 2 ns NPT production run to estimate solid-state glycine enthalpy per molecule.",
+        "md_simulation_type": "All-Atomic",
+        "is_relevant_atomistic_md": true,
+        "md_software": [
+          "LAMMPS"
+        ],
+        "md_software_version": [],
+        "force_field": [
+          "GAFF (CNDO atomic charges)"
+        ],
+        "time_step_fs": null,
+        "trajectory_recording_frequency_ps": null,
+        "production_ensemble": "NPT",
+        "barostat": "Nose–Hoover chain (pressure relaxation time 1 ps, isotropic/anisotropic coupling during equilibration and production)",
+        "thermostat": "Nose–Hoover chain (temperature relaxation time 2 ps)",
+        "long_range_electrostatics": null,
+        "independent_runs": 1,
+        "protocol_method": [
+          "Energy minimization (energy and force tolerance 1×10−6)",
+          "NVT equilibration for 2 ns at 330 K",
+          "NPT equilibration for 2 ns (isotropic coupling)",
+          "NPT equilibration for 2 ns (anisotropic pressure coupling)",
+          "2 ns NPT production run with anisotropic pressure coupling; compute solid-state enthalpy as average over production run divided by number of glycine molecules"
+        ],
+        "run_simulation_length_ns": 8,
+        "max_run_simulation_length_ns": 8,
+        "total_simulation_length_ns": 8,
+        "simulation_length_identification_method": "Direct",
+        "simulation_length_reasoning_summary": "MD time segments explicitly listed as 2 ns (NVT) + 2 ns (NPT isotropic) + 2 ns (NPT anisotropic) + 2 ns (production run).",
+        "atom_count": null,
+        "atoms_identification_method": "Unknown",
+        "atoms_reasoning_summary": "The number of glycine molecules in the triclinic simulation lattice is not explicitly reported, so atom counts cannot be computed from provided text.",
+        "can_atoms_be_inferred": false,
+        "can_simulation_length_be_inferred": true,
+        "atom_inference_debug": {
+          "direct_atom_count": null,
+          "box_side_lengths_nm": [],
+          "box_volume_nm3": null,
+          "rg_candidates_nm": [],
+          "residue_count_from_text": null,
+          "residue_count_from_figures": null,
+          "pdb_code_candidates": [],
+          "residue_count_from_pdb": null,
+          "chemical_formula_components": [],
+          "method_attempts": [
+            {
+              "method": "Direct",
+              "status": "missing_inputs",
+              "reason": "No explicit total atom count is reported for the solid-state β-glycine lattice simulation."
+            },
+            {
+              "method": "From Chemical Formula",
+              "status": "missing_inputs",
+              "reason": "The number of glycine molecules in the triclinic simulation cell is not explicitly given."
+            },
+            {
+              "method": "From Volume",
+              "status": "missing_inputs",
+              "reason": "No explicit box dimensions (or volume) are provided for the solid-state triclinic cell."
+            },
+            {
+              "method": "Gyration Radius - From Volume",
+              "status": "missing_inputs",
+              "reason": "No gyration radius (Rg) candidates are provided."
+            },
+            {
+              "method": "Globular Model - From Volume",
+              "status": "missing_inputs",
+              "reason": "No explicit residue (glycine molecule) count is provided for the solid-state simulation cell."
+            },
+            {
+              "method": "From PDB-Bank - Globular Model - From Volume",
+              "status": "missing_inputs",
+              "reason": "No PDB code is provided for this solid-state lattice system."
+            },
+            {
+              "method": "Inferenced from text",
+              "status": "rejected",
+              "reason": "Key quantity required for atom count (number of glycine molecules in the simulation cell) is not stated."
+            }
+          ],
+          "chosen_method": "Unknown",
+          "chosen_inputs": null,
+          "candidate_atom_estimates": [],
+          "failure_reason": "Insufficient information to estimate atom count (no explicit atom/molecule count; no explicit unit-cell dimensions/volume)."
+        }
+      },
+      {
+        "system_id": "solid_state_gamma_glycine_lattice_330K",
+        "system_name": "Solid-state lattice (γ-glycine) enthalpy at 330 K",
+        "system_role": "secondary",
+        "system_description": "Triclinic-box solid-state calculations for γ-glycine using LAMMPS; run segments include minimization plus NVT/NPT equilibration and a 2 ns NPT production run to estimate solid-state glycine enthalpy per molecule.",
+        "md_simulation_type": "All-Atomic",
+        "is_relevant_atomistic_md": true,
+        "md_software": [
+          "LAMMPS"
+        ],
+        "md_software_version": [],
+        "force_field": [
+          "GAFF (CNDO atomic charges)"
+        ],
+        "time_step_fs": null,
+        "trajectory_recording_frequency_ps": null,
+        "production_ensemble": "NPT",
+        "barostat": "Nose–Hoover chain (pressure relaxation time 1 ps, isotropic/anisotropic coupling during equilibration and production)",
+        "thermostat": "Nose–Hoover chain (temperature relaxation time 2 ps)",
+        "long_range_electrostatics": null,
+        "independent_runs": 1,
+        "protocol_method": [
+          "Energy minimization (energy and force tolerance 1×10−6)",
+          "NVT equilibration for 2 ns at 330 K",
+          "NPT equilibration for 2 ns (isotropic coupling)",
+          "NPT equilibration for 2 ns (anisotropic pressure coupling)",
+          "2 ns NPT production run with anisotropic pressure coupling; compute solid-state enthalpy as average over production run divided by number of glycine molecules"
+        ],
+        "run_simulation_length_ns": 8,
+        "max_run_simulation_length_ns": 8,
+        "total_simulation_length_ns": 8,
+        "simulation_length_identification_method": "Direct",
+        "simulation_length_reasoning_summary": "MD time segments explicitly listed as 2 ns (NVT) + 2 ns (NPT isotropic) + 2 ns (NPT anisotropic) + 2 ns (production run).",
+        "atom_count": null,
+        "atoms_identification_method": "Unknown",
+        "atoms_reasoning_summary": "The number of glycine molecules in the triclinic simulation cell is not explicitly reported, so atom counts cannot be computed from provided text.",
+        "can_atoms_be_inferred": false,
+        "can_simulation_length_be_inferred": true,
+        "atom_inference_debug": {
+          "direct_atom_count": null,
+          "box_side_lengths_nm": [],
+          "box_volume_nm3": null,
+          "rg_candidates_nm": [],
+          "residue_count_from_text": null,
+          "residue_count_from_figures": null,
+          "pdb_code_candidates": [],
+          "residue_count_from_pdb": null,
+          "chemical_formula_components": [],
+          "method_attempts": [
+            {
+              "method": "Direct",
+              "status": "missing_inputs",
+              "reason": "No explicit total atom count is reported for the solid-state γ-glycine lattice simulation."
+            },
+            {
+              "method": "From Chemical Formula",
+              "status": "missing_inputs",
+              "reason": "The number of glycine molecules in the triclinic simulation cell is not explicitly given."
+            },
+            {
+              "method": "From Volume",
+              "status": "missing_inputs",
+              "reason": "No explicit box dimensions (or volume) are provided for the solid-state triclinic cell."
+            },
+            {
+              "method": "Gyration Radius - From Volume",
+              "status": "missing_inputs",
+              "reason": "No gyration radius (Rg) candidates are provided."
+            },
+            {
+              "method": "Globular Model - From Volume",
+              "status": "missing_inputs",
+              "reason": "No explicit residue (glycine molecule) count is provided for the solid-state simulation cell."
+            },
+            {
+              "method": "From PDB-Bank - Globular Model - From Volume",
+              "status": "missing_inputs",
+              "reason": "No PDB code is provided for this solid-state lattice system."
+            },
+            {
+              "method": "Inferenced from text",
+              "status": "rejected",
+              "reason": "Key quantity required for atom count (number of glycine molecules in the simulation cell) is not stated."
+            }
+          ],
+          "chosen_method": "Unknown",
+          "chosen_inputs": null,
+          "candidate_atom_estimates": [],
+          "failure_reason": "Insufficient information to estimate atom count (no explicit atom/molecule count; no explicit unit-cell dimensions/volume)."
+        }
+      },
+      {
+        "system_id": "dissolution_alpha_standard_2p0_to_3p0",
+        "system_name": "Dissolution kinetics (α-glycine) standard trajectories for r=2.0–3.0 nm",
+        "system_role": "primary",
+        "system_description": "Crystal dissolution kinetics trajectories (parameter estimation/data generation) for α-glycine across the subset of seed radii excluding 1.85 nm (since 1.85 nm is extended to 7.5 ns for liquid glycine enthalpy). Each initial α-glycine seed is solvated in the equilibrated 9.5 nm SPC/E water box and simulated for 0.1 ns equilibration plus 0.5 ns monitored dissolution.",
+        "md_simulation_type": "All-Atomic",
+        "is_relevant_atomistic_md": true,
+        "md_software": [
+          "In-house MD code",
+          "GROMACS"
+        ],
+        "md_software_version": [
+          "5.0"
+        ],
+        "force_field": [
+          "GAFF (CNDO atomic charges)",
+          "SPC/E"
+        ],
+        "time_step_fs": 2.0,
+        "trajectory_recording_frequency_ps": null,
+        "production_ensemble": "NPT",
+        "barostat": "Berendsen (isotropic, relaxation time 1000 fs; set point 1 atm)",
+        "thermostat": "Langevin thermostat (relaxation time 2000 fs)",
+        "long_range_electrostatics": "PME (1×10−6 error tolerance)",
+        "independent_runs": 60,
+        "protocol_method": [
+          "Use GAFF (CNDO atomic charges) for glycine; SPC/E for water",
+          "Use periodic boundary conditions; truncate short-range nonbonded forces at 1.2 nm",
+          "Compute electrostatics with PME (1×10−6 error tolerance); PME grid 100×100×100",
+          "Prepare dissolution solvated systems by solvation of polymorph-specific spherical α-glycine seed crystals into equilibrated 9.5 nm cubic SPC/E water box using GROMACS solvate command",
+          "Energy minimize each solvated setup using steepest descent (tolerance 100 kJ/mol/nm)",
+          "Launch 10 independent dissolution trajectories per initial crystal with Maxwellian-randomized velocities",
+          "For each trajectory: 0.1 ns equilibration (no monitoring) followed by monitoring for 0.5 ns to generate dissolution data and estimate parameters"
+        ],
+        "run_simulation_length_ns": 0.6,
+        "max_run_simulation_length_ns": 0.6,
+        "total_simulation_length_ns": 36,
+        "simulation_length_identification_method": "Direct",
+        "simulation_length_reasoning_summary": "Each trajectory is explicitly described as 0.1 ns equilibration plus 0.5 ns monitored dissolution (=0.6 ns total per trajectory).",
+        "atom_count": null,
+        "atoms_identification_method": "Unknown",
+        "atoms_reasoning_summary": "Total atom count is not explicitly provided and the number of glycine molecules in each solvated nanocrystal (and water molecule count) is not given; thus atom counts cannot be derived reliably from text.",
+        "can_atoms_be_inferred": false,
+        "can_simulation_length_be_inferred": true,
+        "atom_inference_debug": {
+          "direct_atom_count": null,
+          "box_side_lengths_nm": [
+            9.5
+          ],
+          "box_volume_nm3": null,
+          "rg_candidates_nm": [],
+          "residue_count_from_text": null,
+          "residue_count_from_figures": null,
+          "pdb_code_candidates": [],
+          "residue_count_from_pdb": null,
+          "chemical_formula_components": [],
+          "method_attempts": [
+            {
+              "method": "Direct",
+              "status": "missing_inputs",
+              "reason": "No explicit total atom count is reported for the solvated dissolution systems."
+            },
+            {
+              "method": "From Chemical Formula",
+              "status": "missing_inputs",
+              "reason": "The number of glycine molecules and the number of water molecules in the solvated box are not explicitly provided."
+            },
+            {
+              "method": "From Volume",
+              "status": "missing_inputs",
+              "reason": "A box volume in nm^3 is not explicitly provided, and no density/molecule count is given to convert volume to atom counts."
+            },
+            {
+              "method": "Gyration Radius - From Volume",
+              "status": "missing_inputs",
+              "reason": "No gyration-radius (Rg) values are reported (only seed radii are listed)."
+            },
+            {
+              "method": "Globular Model - From Volume",
+              "status": "missing_inputs",
+              "reason": "Residue (glycine molecule) count in the seed crystal is not provided explicitly."
+            },
+            {
+              "method": "From PDB-Bank - Globular Model - From Volume",
+              "status": "missing_inputs",
+              "reason": "No PDB code for the seed crystals is provided in the extracted text."
+            },
+            {
+              "method": "Inferenced from text",
+              "status": "rejected",
+              "reason": "Key intermediate quantities needed for atom count are not stated (e.g., number of glycine molecules and water molecules)."
+            }
+          ],
+          "chosen_method": "Unknown",
+          "chosen_inputs": null,
+          "candidate_atom_estimates": [],
+          "failure_reason": "Insufficient information to estimate atom count (no explicit molecule/atom counts; no explicit box volume/density; no residue count)."
+        }
+      },
+      {
+        "system_id": "dissolution_beta_standard_1p85_to_3p0",
+        "system_name": "Dissolution kinetics (β-glycine) trajectories for r=1.85–3.0 nm",
+        "system_role": "secondary",
+        "system_description": "Crystal dissolution kinetics trajectories (parameter estimation/data generation) for β-glycine across all 7 seed radii (1.85–3.0 nm) in the equilibrated 9.5 nm SPC/E water box. Each trajectory uses 0.1 ns equilibration then 0.5 ns monitored dissolution.",
+        "md_simulation_type": "All-Atomic",
+        "is_relevant_atomistic_md": true,
+        "md_software": [
+          "In-house MD code",
+          "GROMACS"
+        ],
+        "md_software_version": [
+          "5.0"
+        ],
+        "force_field": [
+          "GAFF (CNDO atomic charges)",
+          "SPC/E"
+        ],
+        "time_step_fs": 2.0,
+        "trajectory_recording_frequency_ps": null,
+        "production_ensemble": "NPT",
+        "barostat": "Berendsen (isotropic, relaxation time 1000 fs; set point 1 atm)",
+        "thermostat": "Langevin thermostat (relaxation time 2000 fs)",
+        "long_range_electrostatics": "PME (1×10−6 error tolerance)",
+        "independent_runs": 70,
+        "protocol_method": [
+          "Use GAFF (CNDO atomic charges) for glycine; SPC/E for water",
+          "Solvate polymorph-specific spherical β-glycine seed crystals of radii 1.85, 2.0, 2.15, 2.30, 2.45, 2.60, and 3.0 nm into equilibrated 9.5 nm cubic SPC/E water box using GROMACS solvate",
+          "Energy minimize with steepest descent in GROMACS prior to dynamics",
+          "Launch 10 independent dissolution trajectories per initial β-glycine seed crystal",
+          "For each trajectory: 0.1 ns equilibration (no monitoring) then monitor dissolution for 0.5 ns"
+        ],
+        "run_simulation_length_ns": 0.6,
+        "max_run_simulation_length_ns": 0.6,
+        "total_simulation_length_ns": 42,
+        "simulation_length_identification_method": "Direct",
+        "simulation_length_reasoning_summary": "Each trajectory duration is explicitly described as 0.1 ns equilibration + 0.5 ns monitored dissolution (=0.6 ns). Independent trajectories: 10 per each of 7 radii.",
+        "atom_count": null,
+        "atoms_identification_method": "Unknown",
+        "atoms_reasoning_summary": "Atom count cannot be computed because the text does not provide the total number of glycine molecules (and water molecules) for each solvated seed crystal system.",
+        "can_atoms_be_inferred": false,
+        "can_simulation_length_be_inferred": true,
+        "atom_inference_debug": {
+          "direct_atom_count": null,
+          "box_side_lengths_nm": [
+            9.5
+          ],
+          "box_volume_nm3": null,
+          "rg_candidates_nm": [],
+          "residue_count_from_text": null,
+          "residue_count_from_figures": null,
+          "pdb_code_candidates": [],
+          "residue_count_from_pdb": null,
+          "chemical_formula_components": [],
+          "method_attempts": [
+            {
+              "method": "Direct",
+              "status": "missing_inputs",
+              "reason": "No explicit total atom count is reported for the solvated dissolution systems."
+            },
+            {
+              "method": "From Chemical Formula",
+              "status": "missing_inputs",
+              "reason": "The number of glycine molecules and the number of water molecules in the solvated box are not explicitly provided."
+            },
+            {
+              "method": "From Volume",
+              "status": "missing_inputs",
+              "reason": "A box volume in nm^3 is not explicitly provided, and no density/molecule count is given."
+            },
+            {
+              "method": "Gyration Radius - From Volume",
+              "status": "missing_inputs",
+              "reason": "No gyration-radius (Rg) values are reported."
+            },
+            {
+              "method": "Globular Model - From Volume",
+              "status": "missing_inputs",
+              "reason": "Residue (glycine molecule) count is not provided explicitly."
+            },
+            {
+              "method": "From PDB-Bank - Globular Model - From Volume",
+              "status": "missing_inputs",
+              "reason": "No PDB code for the seed crystals is provided in the extracted text."
+            },
+            {
+              "method": "Inferenced from text",
+              "status": "rejected",
+              "reason": "Atom-count required intermediate quantities are not stated."
+            }
+          ],
+          "chosen_method": "Unknown",
+          "chosen_inputs": null,
+          "candidate_atom_estimates": [],
+          "failure_reason": "Insufficient information to estimate atom count (no explicit molecule/atom counts; no explicit box volume/density; no residue count)."
+        }
+      },
+      {
+        "system_id": "dissolution_gamma_standard_1p85_to_3p0",
+        "system_name": "Dissolution kinetics (γ-glycine) trajectories for r=1.85–3.0 nm",
+        "system_role": "secondary",
+        "system_description": "Crystal dissolution kinetics trajectories (parameter estimation/data generation) for γ-glycine across all 7 seed radii (1.85–3.0 nm) in the equilibrated 9.5 nm SPC/E water box. Each trajectory uses 0.1 ns equilibration then 0.5 ns monitored dissolution.",
+        "md_simulation_type": "All-Atomic",
+        "is_relevant_atomistic_md": true,
+        "md_software": [
+          "In-house MD code",
+          "GROMACS"
+        ],
+        "md_software_version": [
+          "5.0"
+        ],
+        "force_field": [
+          "GAFF (CNDO atomic charges)",
+          "SPC/E"
+        ],
+        "time_step_fs": 2.0,
+        "trajectory_recording_frequency_ps": null,
+        "production_ensemble": "NPT",
+        "barostat": "Berendsen (isotropic, relaxation time 1000 fs; set point 1 atm)",
+        "thermostat": "Langevin thermostat (relaxation time 2000 fs)",
+        "long_range_electrostatics": "PME (1×10−6 error tolerance)",
+        "independent_runs": 70,
+        "protocol_method": [
+          "Use GAFF (CNDO atomic charges) for glycine; SPC/E for water",
+          "Solvate polymorph-specific spherical γ-glycine seed crystals of radii 1.85, 2.0, 2.15, 2.30, 2.45, 2.60, and 3.0 nm into equilibrated 9.5 nm cubic SPC/E water box using GROMACS solvate",
+          "Energy minimize with steepest descent in GROMACS prior to dynamics",
+          "Launch 10 independent dissolution trajectories per initial γ-glycine seed crystal",
+          "For each trajectory: 0.1 ns equilibration (no monitoring) then monitor dissolution for 0.5 ns"
+        ],
+        "run_simulation_length_ns": 0.6,
+        "max_run_simulation_length_ns": 0.6,
+        "total_simulation_length_ns": 42,
+        "simulation_length_identification_method": "Direct",
+        "simulation_length_reasoning_summary": "Each trajectory duration is explicitly described as 0.1 ns equilibration + 0.5 ns monitored dissolution (=0.6 ns). Independent trajectories: 10 per each of 7 radii.",
+        "atom_count": null,
+        "atoms_identification_method": "Unknown",
+        "atoms_reasoning_summary": "Atom count cannot be computed because the number of glycine molecules and the number of water molecules are not explicitly reported for these solvated dissolution setups.",
+        "can_atoms_be_inferred": false,
+        "can_simulation_length_be_inferred": true,
+        "atom_inference_debug": {
+          "direct_atom_count": null,
+          "box_side_lengths_nm": [
+            9.5
+          ],
+          "box_volume_nm3": null,
+          "rg_candidates_nm": [],
+          "residue_count_from_text": null,
+          "residue_count_from_figures": null,
+          "pdb_code_candidates": [],
+          "residue_count_from_pdb": null,
+          "chemical_formula_components": [],
+          "method_attempts": [
+            {
+              "method": "Direct",
+              "status": "missing_inputs",
+              "reason": "No explicit total atom count is reported for the solvated dissolution systems."
+            },
+            {
+              "method": "From Chemical Formula",
+              "status": "missing_inputs",
+              "reason": "The number of glycine molecules and the number of water molecules in the solvated box are not explicitly provided."
+            },
+            {
+              "method": "From Volume",
+              "status": "missing_inputs",
+              "reason": "A box volume in nm^3 is not explicitly provided, and no density/molecule count is given."
+            },
+            {
+              "method": "Gyration Radius - From Volume",
+              "status": "missing_inputs",
+              "reason": "No gyration-radius (Rg) values are reported."
+            },
+            {
+              "method": "Globular Model - From Volume",
+              "status": "missing_inputs",
+              "reason": "Residue (glycine molecule) count is not provided explicitly."
+            },
+            {
+              "method": "From PDB-Bank - Globular Model - From Volume",
+              "status": "missing_inputs",
+              "reason": "No PDB code for the seed crystals is provided in the extracted text."
+            },
+            {
+              "method": "Inferenced from text",
+              "status": "rejected",
+              "reason": "Atom-count required intermediate quantities are not stated."
+            }
+          ],
+          "chosen_method": "Unknown",
+          "chosen_inputs": null,
+          "candidate_atom_estimates": [],
+          "failure_reason": "Insufficient information to estimate atom count (no explicit molecule/atom counts; no explicit box volume/density; no residue count)."
+        }
+      },
+      {
+        "system_id": "dissolution_alpha_extended_r_1p85_for_liquid_enthalpy",
+        "system_name": "α-glycine dissolution extended run for liquid glycine enthalpy (r=1.85 nm)",
+        "system_role": "comparison",
+        "system_description": "Extended dissolution trajectories for the 1.85 nm α-glycine seed used to compute liquid glycine enthalpy after (well past) complete dissolution. Ten independent trajectories were simulated for 7.5 ns each; data for liquid enthalpy recorded over the final ns.",
+        "md_simulation_type": "All-Atomic",
+        "is_relevant_atomistic_md": true,
+        "md_software": [
+          "In-house MD code",
+          "GROMACS"
+        ],
+        "md_software_version": [
+          "5.0"
+        ],
+        "force_field": [
+          "GAFF (CNDO atomic charges)",
+          "SPC/E"
+        ],
+        "time_step_fs": 2.0,
+        "trajectory_recording_frequency_ps": null,
+        "production_ensemble": "NPT",
+        "barostat": "Berendsen (isotropic, relaxation time 1000 fs; set point 1 atm)",
+        "thermostat": "Langevin thermostat (relaxation time 2000 fs)",
+        "long_range_electrostatics": "PME (1×10−6 error tolerance)",
+        "independent_runs": 10,
+        "protocol_method": [
+          "Solvate the 1.85 nm α-glycine spherical seed crystal into the equilibrated 9.5 nm SPC/E water box using GROMACS solvate",
+          "Minimize in GROMACS using steepest descent",
+          "Launch 10 independent dissolution trajectories from the minimized initial configuration",
+          "Run each trajectory until well past complete dissolution (7.5 ns total per trajectory)",
+          "Record data over the final ns for liquid glycine enthalpy calculation"
+        ],
+        "run_simulation_length_ns": 7.5,
+        "max_run_simulation_length_ns": 7.5,
+        "total_simulation_length_ns": 75,
+        "simulation_length_identification_method": "Direct",
+        "simulation_length_reasoning_summary": "The text explicitly states that all 10 trajectories were simulated for 7.5 ns for the 1.85 nm α-glycine case used to compute liquid glycine enthalpy.",
+        "atom_count": null,
+        "atoms_identification_method": "Unknown",
+        "atoms_reasoning_summary": "Atom counts are not explicitly given and the number of glycine molecules/water molecules in this solvated nanocrystal configuration is not provided in the extracted text.",
+        "can_atoms_be_inferred": false,
+        "can_simulation_length_be_inferred": true,
+        "atom_inference_debug": {
+          "direct_atom_count": null,
+          "box_side_lengths_nm": [
+            9.5
+          ],
+          "box_volume_nm3": null,
+          "rg_candidates_nm": [],
+          "residue_count_from_text": null,
+          "residue_count_from_figures": null,
+          "pdb_code_candidates": [],
+          "residue_count_from_pdb": null,
+          "chemical_formula_components": [],
+          "method_attempts": [
+            {
+              "method": "Direct",
+              "status": "missing_inputs",
+              "reason": "No explicit total atom count is reported for the extended dissolution system."
+            },
+            {
+              "method": "From Chemical Formula",
+              "status": "missing_inputs",
+              "reason": "The number of glycine and water molecules in the solvated box is not explicitly reported."
+            },
+            {
+              "method": "From Volume",
+              "status": "missing_inputs",
+              "reason": "No explicit nm^3 volume and no density/molecule count are provided."
+            },
+            {
+              "method": "Gyration Radius - From Volume",
+              "status": "missing_inputs",
+              "reason": "No gyration radius (Rg) is reported."
+            },
+            {
+              "method": "Globular Model - From Volume",
+              "status": "missing_inputs",
+              "reason": "No residue count (glycine molecules) is provided for the system."
+            },
+            {
+              "method": "From PDB-Bank - Globular Model - From Volume",
+              "status": "missing_inputs",
+              "reason": "No PDB code is provided for this specific solvated configuration in the extracted text."
+            },
+            {
+              "method": "Inferenced from text",
+              "status": "rejected",
+              "reason": "The necessary intermediate quantities to compute atom count are not stated."
+            }
+          ],
+          "chosen_method": "Unknown",
+          "chosen_inputs": null,
+          "candidate_atom_estimates": [],
+          "failure_reason": "Insufficient information to estimate atom count (no explicit atom/molecule counts; no explicit box volume/density; no residue count)."
+        }
+      }
+    ],
+    "evidence": {
+      "field_evidence": [
+        {
+          "field_path": "paper.title",
+          "system_id": null,
+          "page": 1,
+          "section": null,
+          "snippet": "Nanocrystal Dissolution Kinetics and Solubility Increase Prediction from Molecular Dynamics: The Case of α‑, β‑, and γ‑Glycine"
+        },
+        {
+          "field_path": "paper.year",
+          "system_id": null,
+          "page": 1,
+          "section": null,
+          "snippet": "Mol. Pharmaceutics 2017, 14, 1023−1032"
+        },
+        {
+          "field_path": "paper.doi",
+          "system_id": null,
+          "page": 1,
+          "section": null,
+          "snippet": "DOI: 10.1021/acs.molpharmaceut.6b00882"
+        },
+        {
+          "field_path": "screening.article_type",
+          "system_id": null,
+          "page": 1,
+          "section": null,
+          "snippet": "Article"
+        },
+        {
+          "field_path": "screening.md_simulation_types",
+          "system_id": null,
+          "page": 4,
+          "section": "Crystal Dissolution and Water Simulations",
+          "snippet": "For the systems considered... the GAFF force field with CNDO atomic charges was used to simulate glycine. For water, the SPC/E water model was employed... The shake algorithm was employed to constrain the motion of all bonds containing hydrogen."
+        },
+        {
+          "field_path": "summary_metrics.total_simulation_length_ns",
+          "system_id": null,
+          "page": 4,
+          "section": "Crystal Dissolution and Water Simulations",
+          "snippet": "The system was then equilibrated for an additional 6 ns in the NPT ensemble for a total of 12 ns of equilibration... For all production runs... a 2.0 fs time step."
+        },
+        {
+          "field_path": "summary_metrics.total_simulation_length_ns",
+          "system_id": null,
+          "page": 5,
+          "section": "Crystal Dissolution and Water Simulations",
+          "snippet": "The first 0.1 ns of a crystal dissolution simulation were attributed to equilibration... After equilibration, the dissolution dynamics were monitored for 0.5 ns..."
+        },
+        {
+          "field_path": "summary_metrics.total_simulation_length_ns",
+          "system_id": null,
+          "page": 5,
+          "section": "Crystal Dissolution and Water Simulations",
+          "snippet": "The equilibrated SPC/e water box was further propagated in time using MD for an additional 2 ns."
+        },
+        {
+          "field_path": "summary_metrics.total_simulation_length_ns",
+          "system_id": null,
+          "page": 5,
+          "section": "Crystal Dissolution and Water Simulations",
+          "snippet": "all 10 trajectories were simulated for 7.5 ns. Data was recorded over the final ns."
+        },
+        {
+          "field_path": "systems[0].md_simulation_type",
+          "system_id": "water_spce_e_box_9p5nm",
+          "page": 4,
+          "section": "Crystal Dissolution and Water Simulations",
+          "snippet": "a 9.5 nm cubic box was solvated with SPC/E water molecules..."
+        },
+        {
+          "field_path": "systems[0].md_software",
+          "system_id": "water_spce_e_box_9p5nm",
+          "page": 4,
+          "section": "Crystal Dissolution and Water Simulations",
+          "snippet": "To prepare an initial configuration of water molecules... using the gromacs/5.0 solvate command."
+        },
+        {
+          "field_path": "systems[0].force_field",
+          "system_id": "water_spce_e_box_9p5nm",
+          "page": 4,
+          "section": "Crystal Dissolution and Water Simulations",
+          "snippet": "For water, the SPC/E water model was employed."
+        },
+        {
+          "field_path": "systems[0].atom_inference_debug.box_side_lengths_nm",
+          "system_id": "water_spce_e_box_9p5nm",
+          "page": 4,
+          "section": "Crystal Dissolution and Water Simulations",
+          "snippet": "a 9.5 nm cubic box was solvated with SPC/E water molecules"
+        },
+        {
+          "field_path": "systems[0].run_simulation_length_ns",
+          "system_id": "water_spce_e_box_9p5nm",
+          "page": 4,
+          "section": "Crystal Dissolution and Water Simulations",
+          "snippet": "equilibrated for 6 ns in the NVT ensemble... additional 6 ns in the NPT ensemble for a total of 12 ns of equilibration."
+        },
+        {
+          "field_path": "systems[0].run_simulation_length_ns",
+          "system_id": "water_spce_e_box_9p5nm",
+          "page": 5,
+          "section": "Crystal Dissolution and Water Simulations",
+          "snippet": "equilibrated SPC/e water box was further propagated... for an additional 2 ns."
+        },
+        {
+          "field_path": "systems[1].md_software",
+          "system_id": "solid_state_alpha_glycine_lattice_330K",
+          "page": 5,
+          "section": "Solid State Crystal Lattice Simulations",
+          "snippet": "For the triclinic box based solid-state calculations... the LAMMPS simulation package was employed."
+        },
+        {
+          "field_path": "systems[1].force_field",
+          "system_id": "solid_state_alpha_glycine_lattice_330K",
+          "page": 4,
+          "section": "Crystal Dissolution and Water Simulations",
+          "snippet": "In all simulations performed, the GAFF force field with CNDO atomic charges was used to simulate glycine."
+        },
+        {
+          "field_path": "systems[1].run_simulation_length_ns",
+          "system_id": "solid_state_alpha_glycine_lattice_330K",
+          "page": 5,
+          "section": "Solid State Crystal Lattice Simulations",
+          "snippet": "NVT equilibration for 2 ns; NPT equilibration for 2 ns using isotropic coupling; (4) NPT equilibration for 2 ns using anisotropic pressure coupling... production run of 2 ns was performed"
+        },
+        {
+          "field_path": "systems[2].run_simulation_length_ns",
+          "system_id": "solid_state_beta_glycine_lattice_330K",
+          "page": 5,
+          "section": "Solid State Crystal Lattice Simulations",
+          "snippet": "For all three polymorphs, the crystal lattice was equilibrated at 330 K using the following procedure... NVT equilibration for 2 ns; ... NPT equilibration for 2 ns... anisotropic ... (then) production run of 2 ns"
+        },
+        {
+          "field_path": "systems[3].run_simulation_length_ns",
+          "system_id": "solid_state_gamma_glycine_lattice_330K",
+          "page": 5,
+          "section": "Solid State Crystal Lattice Simulations",
+          "snippet": "For all three polymorphs... (1) energy minimization... (2) NVT equilibration for 2 ns; (3) NPT equilibration for 2 ns... (4) NPT equilibration for 2 ns... production run of 2 ns was performed"
+        },
+        {
+          "field_path": "systems[4].force_field",
+          "system_id": "dissolution_alpha_standard_2p0_to_3p0",
+          "page": 4,
+          "section": "Crystal Dissolution and Water Simulations",
+          "snippet": "GAFF force field with CNDO atomic charges was used to simulate glycine... SPC/E water model was employed."
+        },
+        {
+          "field_path": "systems[4].time_step_fs",
+          "system_id": "dissolution_alpha_standard_2p0_to_3p0",
+          "page": 4,
+          "section": "Crystal Dissolution and Water Simulations",
+          "snippet": "For all production runs, the equations of motion were solved using a velocity Verlet algorithm with a 2.0 fs time step."
+        },
+        {
+          "field_path": "systems[4].independent_runs",
+          "system_id": "dissolution_alpha_standard_2p0_to_3p0",
+          "page": 5,
+          "section": "Crystal Dissolution and Water Simulations",
+          "snippet": "Ten independent crystal dissolution trajectories were then launched from each initial crystal considered."
+        },
+        {
+          "field_path": "systems[4].run_simulation_length_ns",
+          "system_id": "dissolution_alpha_standard_2p0_to_3p0",
+          "page": 5,
+          "section": "Crystal Dissolution and Water Simulations",
+          "snippet": "The first 0.1 ns of a crystal dissolution simulation were attributed to equilibration... dissolution dynamics were monitored for 0.5 ns..."
+        },
+        {
+          "field_path": "systems[4].atom_inference_debug.box_side_lengths_nm",
+          "system_id": "dissolution_alpha_standard_2p0_to_3p0",
+          "page": 4,
+          "section": "Crystal Dissolution and Water Simulations",
+          "snippet": "a 9.5 nm cubic box was solvated with SPC/E water molecules"
+        },
+        {
+          "field_path": "systems[5].independent_runs",
+          "system_id": "dissolution_beta_standard_1p85_to_3p0",
+          "page": 4,
+          "section": "Crystal Dissolution and Water Simulations",
+          "snippet": "Polymorph specific seed crystals were obtained by cutting 1.85, 2.0, 2.15, 2.30, 2.45, 2.60, and 3.0 nm radius α-, β-, and γ-glycine spherical crystals"
+        },
+        {
+          "field_path": "systems[5].run_simulation_length_ns",
+          "system_id": "dissolution_beta_standard_1p85_to_3p0",
+          "page": 5,
+          "section": "Crystal Dissolution and Water Simulations",
+          "snippet": "After equilibration, the dissolution dynamics were monitored for 0.5 ns for parameter estimation and data generation."
+        },
+        {
+          "field_path": "systems[6].independent_runs",
+          "system_id": "dissolution_gamma_standard_1p85_to_3p0",
+          "page": 5,
+          "section": "Crystal Dissolution and Water Simulations",
+          "snippet": "Ten independent crystal dissolution trajectories were then launched from each initial crystal considered."
+        },
+        {
+          "field_path": "systems[7].run_simulation_length_ns",
+          "system_id": "dissolution_alpha_extended_r_1p85_for_liquid_enthalpy",
+          "page": 5,
+          "section": "Crystal Dissolution and Water Simulations",
+          "snippet": "To determine the enthalpy of liquid glycine, the 1.85 nm α-glycine crystal was simulated... all 10 trajectories were simulated for 7.5 ns."
+        },
+        {
+          "field_path": "summary_metrics.md_software",
+          "system_id": null,
+          "page": 4,
+          "section": "Crystal Dissolution and Water Simulations",
+          "snippet": "All crystal dissolution simulations were performed using an in-house MD code... Solvate... using the gromacs/5.0 solvate command... minimized in gromacs/5.0."
+        },
+        {
+          "field_path": "summary_metrics.hpc_center",
+          "system_id": null,
+          "page": 9,
+          "section": "ACKNOWLEDGMENTS",
+          "snippet": "all simulations were performed on Stampede supercomputer at TACC and Conte supercomputer at Purdue."
+        },
+        {
+          "field_path": "summary_metrics.access_teragrid_xsede_award_ids",
+          "system_id": null,
+          "page": 9,
+          "section": "ACKNOWLEDGMENTS",
+          "snippet": "given access to Stampede supercomputer through XSEDE grant CHE150072."
+        },
+        {
+          "field_path": "summary_metrics.us_federal_funding_agencies",
+          "system_id": null,
+          "page": 9,
+          "section": "ACKNOWLEDGMENTS",
+          "snippet": "XSEDE, which is supported by National Science Foundation grant number ACI-1053575."
+        }
+      ]
+    }
+  },
+  "metrics": {
+    "input_tokens": 23519,
+    "cached_input_tokens": 3840,
+    "output_tokens": 24271,
+    "reasoning_tokens": 11924,
+    "total_tokens": 47790,
+    "response_id": "resp_0a5b7ef7083eccc80169c0431efed08196bfe0fc9d6256ac80",
+    "status": "completed",
+    "model": "gpt-5.4-nano-2026-03-17",
+    "wall_seconds": 118.97262949123979
+  },
+  "uploaded_file_id": "file-Qpx5bgXwZXN2vJGFWDRh1N",
+  "raw_response": {
+    "id": "resp_0a5b7ef7083eccc80169c0431efed08196bfe0fc9d6256ac80",
+    "created_at": 1774207776.0,
+    "error": null,
+    "incomplete_details": null,
+    "instructions": null,
+    "metadata": {},
+    "model": "gpt-5.4-nano-2026-03-17",
+    "object": "response",
+    "output": [
+      {
+        "id": "rs_0a5b7ef7083eccc80169c04320b94c8196933076fb10c26660",
+        "summary": [],
+        "type": "reasoning",
+        "content": null,
+        "encrypted_content": null,
+        "status": null
+      },
+      {
+        "id": "msg_0a5b7ef7083eccc80169c043597d248196bb34604147820c9f",
+        "content": [
+          {
+            "annotations": [],
+            "text": "{\n  \"paper\": {\n    \"title\": \"Nanocrystal Dissolution Kinetics and Solubility Increase Prediction from Molecular Dynamics: The Case of α‑, β‑, and γ‑Glycine\",\n    \"year\": 2017,\n    \"doi\": \"10.1021/acs.molpharmaceut.6b00882\"\n  },\n  \"screening\": {\n    \"article_type\": [\n      \"Original Research\"\n    ],\n    \"md_simulation_types\": [\n      \"All-Atomic\"\n    ],\n    \"is_original_research\": true,\n    \"has_relevant_atomistic_md\": true,\n    \"eligible_for_full_extraction\": true,\n    \"extraction_status\": \"eligible_for_full_extraction\",\n    \"screening_reason\": null\n  },\n  \"summary_metrics\": {\n    \"md_focus\": \"Phenomena study\",\n    \"simulation_or_experiment\": \"Simulation\",\n    \"area\": \"Materials Science\",\n    \"us_federal_funding_agencies\": [\n      \"NSF\"\n    ],\n    \"funding_award_ids\": [\n      \"ACI-1053575\"\n    ],\n    \"hpc_center\": [\n      \"Stampede (TACC)\",\n      \"Conte (Purdue)\"\n    ],\n    \"access_teragrid_xsede_award_ids\": [\n      \"CHE150072\"\n    ],\n    \"access_teragrid_xsede_resources\": [\n      \"Stampede supercomputer (TACC)\",\n      \"Conte supercomputer (Purdue)\"\n    ],\n    \"md_software\": [\n      \"GROMACS\",\n      \"In-house MD code\",\n      \"LAMMPS\"\n    ],\n    \"md_software_version\": [\n      \"5.0\"\n    ],\n    \"force_field\": [\n      \"GAFF (CNDO atomic charges)\",\n      \"SPC/E\"\n    ],\n    \"time_step_fs\": [\n      2.0\n    ],\n    \"trajectory_recording_frequency_ps\": [],\n    \"production_ensemble\": [\n      \"NVT\",\n      \"NPT\"\n    ],\n    \"barostat\": \"Berendsen (isotropic, for water equilibration and crystal dissolution); Nose–Hoover chain pressure control (for solid-state lattice calculations)\",\n    \"thermostat\": \"Langevin thermostat (relaxation time 2000 fs, for water equilibration/crystal dissolution); Nose–Hoover chain thermostat (temperature relaxation time 2 ps, for solid-state lattice calculations)\",\n    \"long_range_electrostatics\": \"Particle Mesh Ewald (PME) with 1×10−6 error tolerance\",\n    \"number_of_simulated_systems\": 8,\n    \"total_independent_runs\": 214,\n    \"typical_number_of_repetitions\": null,\n    \"max_number_of_repetitions\": null,\n    \"typical_run_simulation_length_ns\": 0.6,\n    \"max_simulation_length_ns\": 7.5,\n    \"total_simulation_length_ns\": 233,\n    \"typical_atoms_count\": null,\n    \"max_atoms_count\": null,\n    \"atoms_identification_method\": \"Unknown\",\n    \"protocol_method\": [],\n    \"can_atoms_be_inferred\": false,\n    \"can_simulation_length_be_inferred\": true,\n    \"atoms_reasoning_summary\": \"No explicit total atom counts, no explicit number of glycine molecules/residues in the solvated/crystal systems, and no box volumes or densities were reported; therefore atom counts cannot be reliably inferred from the provided text.\",\n    \"simulation_length_identification_method\": \"Direct\",\n    \"simulation_length_reasoning_summary\": \"Simulation durations were taken directly from reported equilibration/production times (e.g., water: 6 ns NVT + 6 ns NPT + 2 ns; dissolution: 0.1 ns equilibration + 0.5 ns monitored dissolution per trajectory; solid-state: 2 ns NVT + 2 ns isotropic NPT + 2 ns anisotropic NPT + 2 ns NPT production; α-glycine liquid enthalpy: 7.5 ns per trajectory for the 1.85 nm case).\",\n    \"summary_derivation_note\": \"Total independent runs and total simulation length were computed by combining the reported number of runs (e.g., 10 independent dissolution trajectories per initial crystal and 7 radii per polymorph, with the α 1.85 nm case extended to 7.5 ns) with the explicitly stated run durations for each simulation component. Typical run length corresponds to the primary dissolution-trajectory monitored window (0.6 ns per run).\"\n  },\n  \"systems\": [\n    {\n      \"system_id\": \"water_spce_e_box_9p5nm\",\n      \"system_name\": \"SPC/E water box (9.5 nm cubic) for dissolution setup/enthalpy\",\n      \"system_role\": \"secondary\",\n      \"system_description\": \"Pure water preparation: create 9.5 nm cubic SPC/E water box, equilibrate, then further propagate to compute water enthalpy. Used as the final equilibrated configuration to solvate glycine seed crystals for dissolution simulations.\",\n      \"md_simulation_type\": \"All-Atomic\",\n      \"is_relevant_atomistic_md\": true,\n      \"md_software\": [\n        \"GROMACS\",\n        \"In-house MD code\"\n      ],\n      \"md_software_version\": [\n        \"5.0\"\n      ],\n      \"force_field\": [\n        \"SPC/E\"\n      ],\n      \"time_step_fs\": 2.0,\n      \"trajectory_recording_frequency_ps\": null,\n      \"production_ensemble\": null,\n      \"barostat\": \"Berendsen (isotropic)\",\n      \"thermostat\": \"Langevin thermostat\",\n      \"long_range_electrostatics\": \"PME\",\n      \"independent_runs\": 1,\n      \"protocol_method\": [\n        \"Solvate SPC/E water into a 9.5 nm cubic box using GROMACS solvate command\",\n        \"Equilibrate for 6 ns in NVT ensemble at 330 K\",\n        \"Equilibrate for an additional 6 ns in NPT ensemble at 330 K\",\n        \"Further propagate the equilibrated SPC/E water box for an additional 2 ns to compute water enthalpy\"\n      ],\n      \"run_simulation_length_ns\": 14,\n      \"max_run_simulation_length_ns\": 14,\n      \"total_simulation_length_ns\": 14,\n      \"simulation_length_identification_method\": \"Direct\",\n      \"simulation_length_reasoning_summary\": \"Reported explicitly as 6 ns NVT + 6 ns NPT equilibration (=12 ns) plus an additional 2 ns propagation for water enthalpy.\",\n      \"atom_count\": null,\n      \"atoms_identification_method\": \"Unknown\",\n      \"atoms_reasoning_summary\": \"Atom count cannot be determined from provided text because the number of water molecules in the 9.5 nm box (and thus total atoms) is not explicitly reported.\",\n      \"can_atoms_be_inferred\": false,\n      \"can_simulation_length_be_inferred\": true,\n      \"atom_inference_debug\": {\n        \"direct_atom_count\": null,\n        \"box_side_lengths_nm\": [\n          9.5\n        ],\n        \"box_volume_nm3\": null,\n        \"rg_candidates_nm\": [],\n        \"residue_count_from_text\": null,\n        \"residue_count_from_figures\": null,\n        \"pdb_code_candidates\": [],\n        \"residue_count_from_pdb\": null,\n        \"chemical_formula_components\": [],\n        \"method_attempts\": [\n          {\n            \"method\": \"Direct\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No explicit total atom count is provided for the water-box system.\"\n          },\n          {\n            \"method\": \"From Chemical Formula\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"The number of water molecules in the box is not explicitly reported, so total atoms from composition cannot be computed.\"\n          },\n          {\n            \"method\": \"From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"Box volume is not explicitly given as nm^3 in the text (only side length is provided), and no density or molecule count is reported.\"\n          },\n          {\n            \"method\": \"Gyration Radius - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No gyration radius (Rg) candidate is provided.\"\n          },\n          {\n            \"method\": \"Globular Model - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No amino-acid residue count is provided for this system.\"\n          },\n          {\n            \"method\": \"From PDB-Bank - Globular Model - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No PDB code is provided for this system.\"\n          },\n          {\n            \"method\": \"Inferenced from text\",\n            \"status\": \"rejected\",\n            \"reason\": \"The necessary intermediate quantity (e.g., number of water molecules/atoms) is not stated.\"\n          }\n        ],\n        \"chosen_method\": \"Unknown\",\n        \"chosen_inputs\": null,\n        \"candidate_atom_estimates\": [],\n        \"failure_reason\": \"Insufficient information to estimate atom count (no explicit atom count or water molecule count; no explicit volume in nm^3 or density).\"\n      }\n    },\n    {\n      \"system_id\": \"solid_state_alpha_glycine_lattice_330K\",\n      \"system_name\": \"Solid-state lattice (α-glycine) enthalpy at 330 K\",\n      \"system_role\": \"secondary\",\n      \"system_description\": \"Triclinic-box solid-state calculations for α-glycine using LAMMPS; run segments include minimization plus NVT/NPT equilibration and a 2 ns NPT production run to estimate solid-state glycine enthalpy per molecule.\",\n      \"md_simulation_type\": \"All-Atomic\",\n      \"is_relevant_atomistic_md\": true,\n      \"md_software\": [\n        \"LAMMPS\"\n      ],\n      \"md_software_version\": [],\n      \"force_field\": [\n        \"GAFF (CNDO atomic charges)\"\n      ],\n      \"time_step_fs\": null,\n      \"trajectory_recording_frequency_ps\": null,\n      \"production_ensemble\": \"NPT\",\n      \"barostat\": \"Nose–Hoover chain (pressure relaxation time 1 ps, isotropic/anisotropic coupling during equilibration and production)\",\n      \"thermostat\": \"Nose–Hoover chain (temperature relaxation time 2 ps)\",\n      \"long_range_electrostatics\": null,\n      \"independent_runs\": 1,\n      \"protocol_method\": [\n        \"Energy minimization (energy and force tolerance 1×10−6)\",\n        \"NVT equilibration for 2 ns at 330 K\",\n        \"NPT equilibration for 2 ns (isotropic coupling)\",\n        \"NPT equilibration for 2 ns (anisotropic pressure coupling)\",\n        \"2 ns NPT production run with anisotropic pressure coupling; compute solid-state enthalpy as average over production run divided by number of glycine molecules\"\n      ],\n      \"run_simulation_length_ns\": 8,\n      \"max_run_simulation_length_ns\": 8,\n      \"total_simulation_length_ns\": 8,\n      \"simulation_length_identification_method\": \"Direct\",\n      \"simulation_length_reasoning_summary\": \"MD time segments explicitly listed as 2 ns (NVT) + 2 ns (NPT isotropic) + 2 ns (NPT anisotropic) + 2 ns (production run).\",\n      \"atom_count\": null,\n      \"atoms_identification_method\": \"Unknown\",\n      \"atoms_reasoning_summary\": \"The number of glycine molecules in the triclinic simulation lattice is not explicitly provided, so total atom counts cannot be computed from the text.\",\n      \"can_atoms_be_inferred\": false,\n      \"can_simulation_length_be_inferred\": true,\n      \"atom_inference_debug\": {\n        \"direct_atom_count\": null,\n        \"box_side_lengths_nm\": [],\n        \"box_volume_nm3\": null,\n        \"rg_candidates_nm\": [],\n        \"residue_count_from_text\": null,\n        \"residue_count_from_figures\": null,\n        \"pdb_code_candidates\": [],\n        \"residue_count_from_pdb\": null,\n        \"chemical_formula_components\": [],\n        \"method_attempts\": [\n          {\n            \"method\": \"Direct\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No explicit total atom count is reported for the solid-state α-glycine lattice simulation.\"\n          },\n          {\n            \"method\": \"From Chemical Formula\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"The number of glycine molecules in the triclinic simulation cell is not explicitly given.\"\n          },\n          {\n            \"method\": \"From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No explicit box dimensions (or volume) are provided for the solid-state triclinic cell.\"\n          },\n          {\n            \"method\": \"Gyration Radius - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No gyration radius (Rg) candidates are provided.\"\n          },\n          {\n            \"method\": \"Globular Model - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No explicit residue (glycine molecule) count is provided for the solid-state simulation cell.\"\n          },\n          {\n            \"method\": \"From PDB-Bank - Globular Model - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No PDB code is provided for this solid-state lattice system.\"\n          },\n          {\n            \"method\": \"Inferenced from text\",\n            \"status\": \"rejected\",\n            \"reason\": \"Key quantity required for atom count (number of glycine molecules in the simulation cell) is not stated.\"\n          }\n        ],\n        \"chosen_method\": \"Unknown\",\n        \"chosen_inputs\": null,\n        \"candidate_atom_estimates\": [],\n        \"failure_reason\": \"Insufficient information to estimate atom count (no explicit atom/molecule count; no explicit unit-cell dimensions/volume).\"\n      }\n    },\n    {\n      \"system_id\": \"solid_state_beta_glycine_lattice_330K\",\n      \"system_name\": \"Solid-state lattice (β-glycine) enthalpy at 330 K\",\n      \"system_role\": \"secondary\",\n      \"system_description\": \"Triclinic-box solid-state calculations for β-glycine using LAMMPS; run segments include minimization plus NVT/NPT equilibration and a 2 ns NPT production run to estimate solid-state glycine enthalpy per molecule.\",\n      \"md_simulation_type\": \"All-Atomic\",\n      \"is_relevant_atomistic_md\": true,\n      \"md_software\": [\n        \"LAMMPS\"\n      ],\n      \"md_software_version\": [],\n      \"force_field\": [\n        \"GAFF (CNDO atomic charges)\"\n      ],\n      \"time_step_fs\": null,\n      \"trajectory_recording_frequency_ps\": null,\n      \"production_ensemble\": \"NPT\",\n      \"barostat\": \"Nose–Hoover chain (pressure relaxation time 1 ps, isotropic/anisotropic coupling during equilibration and production)\",\n      \"thermostat\": \"Nose–Hoover chain (temperature relaxation time 2 ps)\",\n      \"long_range_electrostatics\": null,\n      \"independent_runs\": 1,\n      \"protocol_method\": [\n        \"Energy minimization (energy and force tolerance 1×10−6)\",\n        \"NVT equilibration for 2 ns at 330 K\",\n        \"NPT equilibration for 2 ns (isotropic coupling)\",\n        \"NPT equilibration for 2 ns (anisotropic pressure coupling)\",\n        \"2 ns NPT production run with anisotropic pressure coupling; compute solid-state enthalpy as average over production run divided by number of glycine molecules\"\n      ],\n      \"run_simulation_length_ns\": 8,\n      \"max_run_simulation_length_ns\": 8,\n      \"total_simulation_length_ns\": 8,\n      \"simulation_length_identification_method\": \"Direct\",\n      \"simulation_length_reasoning_summary\": \"MD time segments explicitly listed as 2 ns (NVT) + 2 ns (NPT isotropic) + 2 ns (NPT anisotropic) + 2 ns (production run).\",\n      \"atom_count\": null,\n      \"atoms_identification_method\": \"Unknown\",\n      \"atoms_reasoning_summary\": \"The number of glycine molecules in the triclinic simulation lattice is not explicitly reported, so atom counts cannot be computed from provided text.\",\n      \"can_atoms_be_inferred\": false,\n      \"can_simulation_length_be_inferred\": true,\n      \"atom_inference_debug\": {\n        \"direct_atom_count\": null,\n        \"box_side_lengths_nm\": [],\n        \"box_volume_nm3\": null,\n        \"rg_candidates_nm\": [],\n        \"residue_count_from_text\": null,\n        \"residue_count_from_figures\": null,\n        \"pdb_code_candidates\": [],\n        \"residue_count_from_pdb\": null,\n        \"chemical_formula_components\": [],\n        \"method_attempts\": [\n          {\n            \"method\": \"Direct\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No explicit total atom count is reported for the solid-state β-glycine lattice simulation.\"\n          },\n          {\n            \"method\": \"From Chemical Formula\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"The number of glycine molecules in the triclinic simulation cell is not explicitly given.\"\n          },\n          {\n            \"method\": \"From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No explicit box dimensions (or volume) are provided for the solid-state triclinic cell.\"\n          },\n          {\n            \"method\": \"Gyration Radius - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No gyration radius (Rg) candidates are provided.\"\n          },\n          {\n            \"method\": \"Globular Model - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No explicit residue (glycine molecule) count is provided for the solid-state simulation cell.\"\n          },\n          {\n            \"method\": \"From PDB-Bank - Globular Model - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No PDB code is provided for this solid-state lattice system.\"\n          },\n          {\n            \"method\": \"Inferenced from text\",\n            \"status\": \"rejected\",\n            \"reason\": \"Key quantity required for atom count (number of glycine molecules in the simulation cell) is not stated.\"\n          }\n        ],\n        \"chosen_method\": \"Unknown\",\n        \"chosen_inputs\": null,\n        \"candidate_atom_estimates\": [],\n        \"failure_reason\": \"Insufficient information to estimate atom count (no explicit atom/molecule count; no explicit unit-cell dimensions/volume).\"\n      }\n    },\n    {\n      \"system_id\": \"solid_state_gamma_glycine_lattice_330K\",\n      \"system_name\": \"Solid-state lattice (γ-glycine) enthalpy at 330 K\",\n      \"system_role\": \"secondary\",\n      \"system_description\": \"Triclinic-box solid-state calculations for γ-glycine using LAMMPS; run segments include minimization plus NVT/NPT equilibration and a 2 ns NPT production run to estimate solid-state glycine enthalpy per molecule.\",\n      \"md_simulation_type\": \"All-Atomic\",\n      \"is_relevant_atomistic_md\": true,\n      \"md_software\": [\n        \"LAMMPS\"\n      ],\n      \"md_software_version\": [],\n      \"force_field\": [\n        \"GAFF (CNDO atomic charges)\"\n      ],\n      \"time_step_fs\": null,\n      \"trajectory_recording_frequency_ps\": null,\n      \"production_ensemble\": \"NPT\",\n      \"barostat\": \"Nose–Hoover chain (pressure relaxation time 1 ps, isotropic/anisotropic coupling during equilibration and production)\",\n      \"thermostat\": \"Nose–Hoover chain (temperature relaxation time 2 ps)\",\n      \"long_range_electrostatics\": null,\n      \"independent_runs\": 1,\n      \"protocol_method\": [\n        \"Energy minimization (energy and force tolerance 1×10−6)\",\n        \"NVT equilibration for 2 ns at 330 K\",\n        \"NPT equilibration for 2 ns (isotropic coupling)\",\n        \"NPT equilibration for 2 ns (anisotropic pressure coupling)\",\n        \"2 ns NPT production run with anisotropic pressure coupling; compute solid-state enthalpy as average over production run divided by number of glycine molecules\"\n      ],\n      \"run_simulation_length_ns\": 8,\n      \"max_run_simulation_length_ns\": 8,\n      \"total_simulation_length_ns\": 8,\n      \"simulation_length_identification_method\": \"Direct\",\n      \"simulation_length_reasoning_summary\": \"MD time segments explicitly listed as 2 ns (NVT) + 2 ns (NPT isotropic) + 2 ns (NPT anisotropic) + 2 ns (production run).\",\n      \"atom_count\": null,\n      \"atoms_identification_method\": \"Unknown\",\n      \"atoms_reasoning_summary\": \"The number of glycine molecules in the triclinic simulation cell is not explicitly reported, so atom counts cannot be computed from provided text.\",\n      \"can_atoms_be_inferred\": false,\n      \"can_simulation_length_be_inferred\": true,\n      \"atom_inference_debug\": {\n        \"direct_atom_count\": null,\n        \"box_side_lengths_nm\": [],\n        \"box_volume_nm3\": null,\n        \"rg_candidates_nm\": [],\n        \"residue_count_from_text\": null,\n        \"residue_count_from_figures\": null,\n        \"pdb_code_candidates\": [],\n        \"residue_count_from_pdb\": null,\n        \"chemical_formula_components\": [],\n        \"method_attempts\": [\n          {\n            \"method\": \"Direct\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No explicit total atom count is reported for the solid-state γ-glycine lattice simulation.\"\n          },\n          {\n            \"method\": \"From Chemical Formula\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"The number of glycine molecules in the triclinic simulation cell is not explicitly given.\"\n          },\n          {\n            \"method\": \"From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No explicit box dimensions (or volume) are provided for the solid-state triclinic cell.\"\n          },\n          {\n            \"method\": \"Gyration Radius - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No gyration radius (Rg) candidates are provided.\"\n          },\n          {\n            \"method\": \"Globular Model - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No explicit residue (glycine molecule) count is provided for the solid-state simulation cell.\"\n          },\n          {\n            \"method\": \"From PDB-Bank - Globular Model - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No PDB code is provided for this solid-state lattice system.\"\n          },\n          {\n            \"method\": \"Inferenced from text\",\n            \"status\": \"rejected\",\n            \"reason\": \"Key quantity required for atom count (number of glycine molecules in the simulation cell) is not stated.\"\n          }\n        ],\n        \"chosen_method\": \"Unknown\",\n        \"chosen_inputs\": null,\n        \"candidate_atom_estimates\": [],\n        \"failure_reason\": \"Insufficient information to estimate atom count (no explicit atom/molecule count; no explicit unit-cell dimensions/volume).\"\n      }\n    },\n    {\n      \"system_id\": \"dissolution_alpha_standard_2p0_to_3p0\",\n      \"system_name\": \"Dissolution kinetics (α-glycine) standard trajectories for r=2.0–3.0 nm\",\n      \"system_role\": \"primary\",\n      \"system_description\": \"Crystal dissolution kinetics trajectories (parameter estimation/data generation) for α-glycine across the subset of seed radii excluding 1.85 nm (since 1.85 nm is extended to 7.5 ns for liquid glycine enthalpy). Each initial α-glycine seed is solvated in the equilibrated 9.5 nm SPC/E water box and simulated for 0.1 ns equilibration plus 0.5 ns monitored dissolution.\",\n      \"md_simulation_type\": \"All-Atomic\",\n      \"is_relevant_atomistic_md\": true,\n      \"md_software\": [\n        \"In-house MD code\",\n        \"GROMACS\"\n      ],\n      \"md_software_version\": [\n        \"5.0\"\n      ],\n      \"force_field\": [\n        \"GAFF (CNDO atomic charges)\",\n        \"SPC/E\"\n      ],\n      \"time_step_fs\": 2.0,\n      \"trajectory_recording_frequency_ps\": null,\n      \"production_ensemble\": \"NPT\",\n      \"barostat\": \"Berendsen (isotropic, relaxation time 1000 fs; set point 1 atm)\",\n      \"thermostat\": \"Langevin thermostat (relaxation time 2000 fs)\",\n      \"long_range_electrostatics\": \"PME (1×10−6 error tolerance)\",\n      \"independent_runs\": 60,\n      \"protocol_method\": [\n        \"Use GAFF (CNDO atomic charges) for glycine; SPC/E for water\",\n        \"Use periodic boundary conditions; truncate short-range nonbonded forces at 1.2 nm\",\n        \"Compute electrostatics with PME (1×10−6 error tolerance); PME grid 100×100×100\",\n        \"Prepare dissolution solvated systems by solvation of polymorph-specific spherical α-glycine seed crystals into equilibrated 9.5 nm cubic SPC/E water box using GROMACS solvate command\",\n        \"Energy minimize each solvated setup using steepest descent (tolerance 100 kJ/mol/nm)\",\n        \"Launch 10 independent dissolution trajectories per initial crystal with Maxwellian-randomized velocities\",\n        \"For each trajectory: 0.1 ns equilibration (no monitoring) followed by monitoring for 0.5 ns to generate dissolution data and estimate parameters\"\n      ],\n      \"run_simulation_length_ns\": 0.6,\n      \"max_run_simulation_length_ns\": 0.6,\n      \"total_simulation_length_ns\": 36,\n      \"simulation_length_identification_method\": \"Direct\",\n      \"simulation_length_reasoning_summary\": \"Each trajectory is explicitly described as 0.1 ns equilibration plus 0.5 ns monitored dissolution (=0.6 ns total per trajectory).\",\n      \"atom_count\": null,\n      \"atoms_identification_method\": \"Unknown\",\n      \"atoms_reasoning_summary\": \"Total atom count is not explicitly provided and the number of glycine molecules in each solvated nanocrystal (and water molecule count) is not given; thus atom counts cannot be derived reliably from text.\",\n      \"can_atoms_be_inferred\": false,\n      \"can_simulation_length_be_inferred\": true,\n      \"atom_inference_debug\": {\n        \"direct_atom_count\": null,\n        \"box_side_lengths_nm\": [\n          9.5\n        ],\n        \"box_volume_nm3\": null,\n        \"rg_candidates_nm\": [],\n        \"residue_count_from_text\": null,\n        \"residue_count_from_figures\": null,\n        \"pdb_code_candidates\": [],\n        \"residue_count_from_pdb\": null,\n        \"chemical_formula_components\": [],\n        \"method_attempts\": [\n          {\n            \"method\": \"Direct\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No explicit total atom count is reported for the solvated dissolution systems.\"\n          },\n          {\n            \"method\": \"From Chemical Formula\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"The number of glycine molecules and the number of water molecules in the solvated box are not explicitly provided.\"\n          },\n          {\n            \"method\": \"From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"A box volume in nm^3 is not explicitly provided, and no density/molecule count is given to convert volume to atom counts.\"\n          },\n          {\n            \"method\": \"Gyration Radius - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No gyration-radius (Rg) values are reported (only seed radii are listed).\"\n          },\n          {\n            \"method\": \"Globular Model - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"Residue (glycine molecule) count in the seed crystal is not provided explicitly.\"\n          },\n          {\n            \"method\": \"From PDB-Bank - Globular Model - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No PDB code for the seed crystals is provided in the extracted text.\"\n          },\n          {\n            \"method\": \"Inferenced from text\",\n            \"status\": \"rejected\",\n            \"reason\": \"Key intermediate quantities needed for atom count are not stated (e.g., number of glycine molecules and water molecules).\"\n          }\n        ],\n        \"chosen_method\": \"Unknown\",\n        \"chosen_inputs\": null,\n        \"candidate_atom_estimates\": [],\n        \"failure_reason\": \"Insufficient information to estimate atom count (no explicit molecule/atom counts; no explicit box volume/density; no residue count).\"\n      }\n    },\n    {\n      \"system_id\": \"dissolution_beta_standard_1p85_to_3p0\",\n      \"system_name\": \"Dissolution kinetics (β-glycine) trajectories for r=1.85–3.0 nm\",\n      \"system_role\": \"secondary\",\n      \"system_description\": \"Crystal dissolution kinetics trajectories (parameter estimation/data generation) for β-glycine across all 7 seed radii (1.85–3.0 nm) in the equilibrated 9.5 nm SPC/E water box. Each trajectory uses 0.1 ns equilibration then 0.5 ns monitored dissolution.\",\n      \"md_simulation_type\": \"All-Atomic\",\n      \"is_relevant_atomistic_md\": true,\n      \"md_software\": [\n        \"In-house MD code\",\n        \"GROMACS\"\n      ],\n      \"md_software_version\": [\n        \"5.0\"\n      ],\n      \"force_field\": [\n        \"GAFF (CNDO atomic charges)\",\n        \"SPC/E\"\n      ],\n      \"time_step_fs\": 2.0,\n      \"trajectory_recording_frequency_ps\": null,\n      \"production_ensemble\": \"NPT\",\n      \"barostat\": \"Berendsen (isotropic, relaxation time 1000 fs; set point 1 atm)\",\n      \"thermostat\": \"Langevin thermostat (relaxation time 2000 fs)\",\n      \"long_range_electrostatics\": \"PME (1×10−6 error tolerance)\",\n      \"independent_runs\": 70,\n      \"protocol_method\": [\n        \"Use GAFF (CNDO atomic charges) for glycine; SPC/E for water\",\n        \"Solvate polymorph-specific spherical β-glycine seed crystals of radii 1.85, 2.0, 2.15, 2.30, 2.45, 2.60, and 3.0 nm into equilibrated 9.5 nm cubic SPC/E water box using GROMACS solvate\",\n        \"Energy minimize with steepest descent in GROMACS prior to dynamics\",\n        \"Launch 10 independent dissolution trajectories per initial β-glycine seed crystal\",\n        \"For each trajectory: 0.1 ns equilibration (no monitoring) then monitor dissolution for 0.5 ns\"\n      ],\n      \"run_simulation_length_ns\": 0.6,\n      \"max_run_simulation_length_ns\": 0.6,\n      \"total_simulation_length_ns\": 42,\n      \"simulation_length_identification_method\": \"Direct\",\n      \"simulation_length_reasoning_summary\": \"Each trajectory duration is explicitly described as 0.1 ns equilibration + 0.5 ns monitored dissolution (=0.6 ns). Independent trajectories: 10 per each of 7 radii.\",\n      \"atom_count\": null,\n      \"atoms_identification_method\": \"Unknown\",\n      \"atoms_reasoning_summary\": \"Atom count cannot be computed because the text does not provide the total number of glycine molecules (and water molecules) for each solvated seed crystal system.\",\n      \"can_atoms_be_inferred\": false,\n      \"can_simulation_length_be_inferred\": true,\n      \"atom_inference_debug\": {\n        \"direct_atom_count\": null,\n        \"box_side_lengths_nm\": [\n          9.5\n        ],\n        \"box_volume_nm3\": null,\n        \"rg_candidates_nm\": [],\n        \"residue_count_from_text\": null,\n        \"residue_count_from_figures\": null,\n        \"pdb_code_candidates\": [],\n        \"residue_count_from_pdb\": null,\n        \"chemical_formula_components\": [],\n        \"method_attempts\": [\n          {\n            \"method\": \"Direct\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No explicit total atom count is reported for the solvated dissolution systems.\"\n          },\n          {\n            \"method\": \"From Chemical Formula\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"The number of glycine molecules and the number of water molecules in the solvated box are not explicitly provided.\"\n          },\n          {\n            \"method\": \"From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"A box volume in nm^3 is not explicitly provided, and no density/molecule count is given.\"\n          },\n          {\n            \"method\": \"Gyration Radius - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No gyration-radius (Rg) values are reported.\"\n          },\n          {\n            \"method\": \"Globular Model - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"Residue (glycine molecule) count is not provided explicitly.\"\n          },\n          {\n            \"method\": \"From PDB-Bank - Globular Model - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No PDB code for the seed crystals is provided in the extracted text.\"\n          },\n          {\n            \"method\": \"Inferenced from text\",\n            \"status\": \"rejected\",\n            \"reason\": \"Atom-count required intermediate quantities are not stated.\"\n          }\n        ],\n        \"chosen_method\": \"Unknown\",\n        \"chosen_inputs\": null,\n        \"candidate_atom_estimates\": [],\n        \"failure_reason\": \"Insufficient information to estimate atom count (no explicit molecule/atom counts; no explicit box volume/density; no residue count).\"\n      }\n    },\n    {\n      \"system_id\": \"dissolution_gamma_standard_1p85_to_3p0\",\n      \"system_name\": \"Dissolution kinetics (γ-glycine) trajectories for r=1.85–3.0 nm\",\n      \"system_role\": \"secondary\",\n      \"system_description\": \"Crystal dissolution kinetics trajectories (parameter estimation/data generation) for γ-glycine across all 7 seed radii (1.85–3.0 nm) in the equilibrated 9.5 nm SPC/E water box. Each trajectory uses 0.1 ns equilibration then 0.5 ns monitored dissolution.\",\n      \"md_simulation_type\": \"All-Atomic\",\n      \"is_relevant_atomistic_md\": true,\n      \"md_software\": [\n        \"In-house MD code\",\n        \"GROMACS\"\n      ],\n      \"md_software_version\": [\n        \"5.0\"\n      ],\n      \"force_field\": [\n        \"GAFF (CNDO atomic charges)\",\n        \"SPC/E\"\n      ],\n      \"time_step_fs\": 2.0,\n      \"trajectory_recording_frequency_ps\": null,\n      \"production_ensemble\": \"NPT\",\n      \"barostat\": \"Berendsen (isotropic, relaxation time 1000 fs; set point 1 atm)\",\n      \"thermostat\": \"Langevin thermostat (relaxation time 2000 fs)\",\n      \"long_range_electrostatics\": \"PME (1×10−6 error tolerance)\",\n      \"independent_runs\": 70,\n      \"protocol_method\": [\n        \"Use GAFF (CNDO atomic charges) for glycine; SPC/E for water\",\n        \"Solvate polymorph-specific spherical γ-glycine seed crystals of radii 1.85, 2.0, 2.15, 2.30, 2.45, 2.60, and 3.0 nm into equilibrated 9.5 nm cubic SPC/E water box using GROMACS solvate\",\n        \"Energy minimize with steepest descent in GROMACS prior to dynamics\",\n        \"Launch 10 independent dissolution trajectories per initial γ-glycine seed crystal\",\n        \"For each trajectory: 0.1 ns equilibration (no monitoring) then monitor dissolution for 0.5 ns\"\n      ],\n      \"run_simulation_length_ns\": 0.6,\n      \"max_run_simulation_length_ns\": 0.6,\n      \"total_simulation_length_ns\": 42,\n      \"simulation_length_identification_method\": \"Direct\",\n      \"simulation_length_reasoning_summary\": \"Each trajectory duration is explicitly described as 0.1 ns equilibration + 0.5 ns monitored dissolution (=0.6 ns). Independent trajectories: 10 per each of 7 radii.\",\n      \"atom_count\": null,\n      \"atoms_identification_method\": \"Unknown\",\n      \"atoms_reasoning_summary\": \"Atom count cannot be computed because the number of glycine molecules and the number of water molecules are not explicitly reported for these solvated dissolution setups.\",\n      \"can_atoms_be_inferred\": false,\n      \"can_simulation_length_be_inferred\": true,\n      \"atom_inference_debug\": {\n        \"direct_atom_count\": null,\n        \"box_side_lengths_nm\": [\n          9.5\n        ],\n        \"box_volume_nm3\": null,\n        \"rg_candidates_nm\": [],\n        \"residue_count_from_text\": null,\n        \"residue_count_from_figures\": null,\n        \"pdb_code_candidates\": [],\n        \"residue_count_from_pdb\": null,\n        \"chemical_formula_components\": [],\n        \"method_attempts\": [\n          {\n            \"method\": \"Direct\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No explicit total atom count is reported for the solvated dissolution systems.\"\n          },\n          {\n            \"method\": \"From Chemical Formula\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"The number of glycine molecules and the number of water molecules in the solvated box are not explicitly provided.\"\n          },\n          {\n            \"method\": \"From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"A box volume in nm^3 is not explicitly provided, and no density/molecule count is given.\"\n          },\n          {\n            \"method\": \"Gyration Radius - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No gyration-radius (Rg) values are reported.\"\n          },\n          {\n            \"method\": \"Globular Model - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"Residue (glycine molecule) count is not provided explicitly.\"\n          },\n          {\n            \"method\": \"From PDB-Bank - Globular Model - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No PDB code for the seed crystals is provided in the extracted text.\"\n          },\n          {\n            \"method\": \"Inferenced from text\",\n            \"status\": \"rejected\",\n            \"reason\": \"Atom-count required intermediate quantities are not stated.\"\n          }\n        ],\n        \"chosen_method\": \"Unknown\",\n        \"chosen_inputs\": null,\n        \"candidate_atom_estimates\": [],\n        \"failure_reason\": \"Insufficient information to estimate atom count (no explicit molecule/atom counts; no explicit box volume/density; no residue count).\"\n      }\n    },\n    {\n      \"system_id\": \"dissolution_alpha_extended_r_1p85_for_liquid_enthalpy\",\n      \"system_name\": \"α-glycine dissolution extended run for liquid glycine enthalpy (r=1.85 nm)\",\n      \"system_role\": \"comparison\",\n      \"system_description\": \"Extended dissolution trajectories for the 1.85 nm α-glycine seed used to compute liquid glycine enthalpy after (well past) complete dissolution. Ten independent trajectories were simulated for 7.5 ns each; data for liquid enthalpy recorded over the final ns.\",\n      \"md_simulation_type\": \"All-Atomic\",\n      \"is_relevant_atomistic_md\": true,\n      \"md_software\": [\n        \"In-house MD code\",\n        \"GROMACS\"\n      ],\n      \"md_software_version\": [\n        \"5.0\"\n      ],\n      \"force_field\": [\n        \"GAFF (CNDO atomic charges)\",\n        \"SPC/E\"\n      ],\n      \"time_step_fs\": 2.0,\n      \"trajectory_recording_frequency_ps\": null,\n      \"production_ensemble\": \"NPT\",\n      \"barostat\": \"Berendsen (isotropic, relaxation time 1000 fs; set point 1 atm)\",\n      \"thermostat\": \"Langevin thermostat (relaxation time 2000 fs)\",\n      \"long_range_electrostatics\": \"PME (1×10−6 error tolerance)\",\n      \"independent_runs\": 10,\n      \"protocol_method\": [\n        \"Solvate the 1.85 nm α-glycine spherical seed crystal into the equilibrated 9.5 nm SPC/E water box using GROMACS solvate\",\n        \"Minimize in GROMACS using steepest descent\",\n        \"Launch 10 independent dissolution trajectories from the minimized initial configuration\",\n        \"Run each trajectory until well past complete dissolution (7.5 ns total per trajectory)\",\n        \"Record data over the final ns for liquid glycine enthalpy calculation\"\n      ],\n      \"run_simulation_length_ns\": 7.5,\n      \"max_run_simulation_length_ns\": 7.5,\n      \"total_simulation_length_ns\": 75,\n      \"simulation_length_identification_method\": \"Direct\",\n      \"simulation_length_reasoning_summary\": \"The text explicitly states that all 10 trajectories were simulated for 7.5 ns for the 1.85 nm α-glycine case used to compute liquid glycine enthalpy.\",\n      \"atom_count\": null,\n      \"atoms_identification_method\": \"Unknown\",\n      \"atoms_reasoning_summary\": \"Atom counts are not explicitly given and the number of glycine molecules/water molecules in this solvated nanocrystal configuration is not provided in the extracted text.\",\n      \"can_atoms_be_inferred\": false,\n      \"can_simulation_length_be_inferred\": true,\n      \"atom_inference_debug\": {\n        \"direct_atom_count\": null,\n        \"box_side_lengths_nm\": [\n          9.5\n        ],\n        \"box_volume_nm3\": null,\n        \"rg_candidates_nm\": [],\n        \"residue_count_from_text\": null,\n        \"residue_count_from_figures\": null,\n        \"pdb_code_candidates\": [],\n        \"residue_count_from_pdb\": null,\n        \"chemical_formula_components\": [],\n        \"method_attempts\": [\n          {\n            \"method\": \"Direct\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No explicit total atom count is reported for the extended dissolution system.\"\n          },\n          {\n            \"method\": \"From Chemical Formula\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"The number of glycine and water molecules in the solvated box is not explicitly reported.\"\n          },\n          {\n            \"method\": \"From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No explicit nm^3 volume and no density/molecule count are provided.\"\n          },\n          {\n            \"method\": \"Gyration Radius - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No gyration radius (Rg) is reported.\"\n          },\n          {\n            \"method\": \"Globular Model - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No residue count (glycine molecules) is provided for the system.\"\n          },\n          {\n            \"method\": \"From PDB-Bank - Globular Model - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No PDB code is provided for this specific solvated configuration in the extracted text.\"\n          },\n          {\n            \"method\": \"Inferenced from text\",\n            \"status\": \"rejected\",\n            \"reason\": \"The necessary intermediate quantities to compute atom count are not stated.\"\n          }\n        ],\n        \"chosen_method\": \"Unknown\",\n        \"chosen_inputs\": null,\n        \"candidate_atom_estimates\": [],\n        \"failure_reason\": \"Insufficient information to estimate atom count (no explicit atom/molecule counts; no explicit box volume/density; no residue count).\"\n      }\n    }\n  ],\n  \"evidence\": {\n    \"field_evidence\": [\n      {\n        \"field_path\": \"paper.title\",\n        \"system_id\": null,\n        \"page\": 1,\n        \"section\": null,\n        \"snippet\": \"Nanocrystal Dissolution Kinetics and Solubility Increase Prediction from Molecular Dynamics: The Case of α‑, β‑, and γ‑Glycine\"\n      },\n      {\n        \"field_path\": \"paper.year\",\n        \"system_id\": null,\n        \"page\": 1,\n        \"section\": null,\n        \"snippet\": \"Mol. Pharmaceutics 2017, 14, 1023−1032\"\n      },\n      {\n        \"field_path\": \"paper.doi\",\n        \"system_id\": null,\n        \"page\": 1,\n        \"section\": null,\n        \"snippet\": \"DOI: 10.1021/acs.molpharmaceut.6b00882\"\n      },\n      {\n        \"field_path\": \"screening.article_type\",\n        \"system_id\": null,\n        \"page\": 1,\n        \"section\": null,\n        \"snippet\": \"Article\"\n      },\n      {\n        \"field_path\": \"screening.md_simulation_types\",\n        \"system_id\": null,\n        \"page\": 4,\n        \"section\": \"Crystal Dissolution and Water Simulations\",\n        \"snippet\": \"For the systems considered... the GAFF force field with CNDO atomic charges was used to simulate glycine. For water, the SPC/E water model was employed... The shake algorithm was employed to constrain the motion of all bonds containing hydrogen.\"\n      },\n      {\n        \"field_path\": \"summary_metrics.total_simulation_length_ns\",\n        \"system_id\": null,\n        \"page\": 4,\n        \"section\": \"Crystal Dissolution and Water Simulations\",\n        \"snippet\": \"The system was then equilibrated for an additional 6 ns in the NPT ensemble for a total of 12 ns of equilibration... For all production runs... a 2.0 fs time step.\"\n      },\n      {\n        \"field_path\": \"summary_metrics.total_simulation_length_ns\",\n        \"system_id\": null,\n        \"page\": 5,\n        \"section\": \"Crystal Dissolution and Water Simulations\",\n        \"snippet\": \"The first 0.1 ns of a crystal dissolution simulation were attributed to equilibration... After equilibration, the dissolution dynamics were monitored for 0.5 ns...\"\n      },\n      {\n        \"field_path\": \"summary_metrics.total_simulation_length_ns\",\n        \"system_id\": null,\n        \"page\": 5,\n        \"section\": \"Crystal Dissolution and Water Simulations\",\n        \"snippet\": \"The equilibrated SPC/e water box was further propagated in time using MD for an additional 2 ns.\"\n      },\n      {\n        \"field_path\": \"summary_metrics.total_simulation_length_ns\",\n        \"system_id\": null,\n        \"page\": 5,\n        \"section\": \"Crystal Dissolution and Water Simulations\",\n        \"snippet\": \"all 10 trajectories were simulated for 7.5 ns. Data was recorded over the final ns.\"\n      },\n      {\n        \"field_path\": \"systems[0].md_simulation_type\",\n        \"system_id\": \"water_spce_e_box_9p5nm\",\n        \"page\": 4,\n        \"section\": \"Crystal Dissolution and Water Simulations\",\n        \"snippet\": \"a 9.5 nm cubic box was solvated with SPC/E water molecules...\"\n      },\n      {\n        \"field_path\": \"systems[0].md_software\",\n        \"system_id\": \"water_spce_e_box_9p5nm\",\n        \"page\": 4,\n        \"section\": \"Crystal Dissolution and Water Simulations\",\n        \"snippet\": \"To prepare an initial configuration of water molecules... using the gromacs/5.0 solvate command.\"\n      },\n      {\n        \"field_path\": \"systems[0].force_field\",\n        \"system_id\": \"water_spce_e_box_9p5nm\",\n        \"page\": 4,\n        \"section\": \"Crystal Dissolution and Water Simulations\",\n        \"snippet\": \"For water, the SPC/E water model was employed.\"\n      },\n      {\n        \"field_path\": \"systems[0].atom_inference_debug.box_side_lengths_nm\",\n        \"system_id\": \"water_spce_e_box_9p5nm\",\n        \"page\": 4,\n        \"section\": \"Crystal Dissolution and Water Simulations\",\n        \"snippet\": \"a 9.5 nm cubic box was solvated with SPC/E water molecules\"\n      },\n      {\n        \"field_path\": \"systems[0].run_simulation_length_ns\",\n        \"system_id\": \"water_spce_e_box_9p5nm\",\n        \"page\": 4,\n        \"section\": \"Crystal Dissolution and Water Simulations\",\n        \"snippet\": \"equilibrated for 6 ns in the NVT ensemble... additional 6 ns in the NPT ensemble for a total of 12 ns of equilibration.\"\n      },\n      {\n        \"field_path\": \"systems[0].run_simulation_length_ns\",\n        \"system_id\": \"water_spce_e_box_9p5nm\",\n        \"page\": 5,\n        \"section\": \"Crystal Dissolution and Water Simulations\",\n        \"snippet\": \"equilibrated SPC/e water box was further propagated... for an additional 2 ns.\"\n      },\n      {\n        \"field_path\": \"systems[1].md_software\",\n        \"system_id\": \"solid_state_alpha_glycine_lattice_330K\",\n        \"page\": 5,\n        \"section\": \"Solid State Crystal Lattice Simulations\",\n        \"snippet\": \"For the triclinic box based solid-state calculations... the LAMMPS simulation package was employed.\"\n      },\n      {\n        \"field_path\": \"systems[1].force_field\",\n        \"system_id\": \"solid_state_alpha_glycine_lattice_330K\",\n        \"page\": 4,\n        \"section\": \"Crystal Dissolution and Water Simulations\",\n        \"snippet\": \"In all simulations performed, the GAFF force field with CNDO atomic charges was used to simulate glycine.\"\n      },\n      {\n        \"field_path\": \"systems[1].run_simulation_length_ns\",\n        \"system_id\": \"solid_state_alpha_glycine_lattice_330K\",\n        \"page\": 5,\n        \"section\": \"Solid State Crystal Lattice Simulations\",\n        \"snippet\": \"NVT equilibration for 2 ns; NPT equilibration for 2 ns using isotropic coupling; (4) NPT equilibration for 2 ns using anisotropic pressure coupling... production run of 2 ns was performed\"\n      },\n      {\n        \"field_path\": \"systems[2].run_simulation_length_ns\",\n        \"system_id\": \"solid_state_beta_glycine_lattice_330K\",\n        \"page\": 5,\n        \"section\": \"Solid State Crystal Lattice Simulations\",\n        \"snippet\": \"For all three polymorphs, the crystal lattice was equilibrated at 330 K using the following procedure... NVT equilibration for 2 ns; ... NPT equilibration for 2 ns... anisotropic ... (then) production run of 2 ns\"\n      },\n      {\n        \"field_path\": \"systems[3].run_simulation_length_ns\",\n        \"system_id\": \"solid_state_gamma_glycine_lattice_330K\",\n        \"page\": 5,\n        \"section\": \"Solid State Crystal Lattice Simulations\",\n        \"snippet\": \"For all three polymorphs... (1) energy minimization... (2) NVT equilibration for 2 ns; (3) NPT equilibration for 2 ns... (4) NPT equilibration for 2 ns... production run of 2 ns was performed\"\n      },\n      {\n        \"field_path\": \"systems[4].force_field\",\n        \"system_id\": \"dissolution_alpha_standard_2p0_to_3p0\",\n        \"page\": 4,\n        \"section\": \"Crystal Dissolution and Water Simulations\",\n        \"snippet\": \"GAFF force field with CNDO atomic charges was used to simulate glycine... SPC/E water model was employed.\"\n      },\n      {\n        \"field_path\": \"systems[4].time_step_fs\",\n        \"system_id\": \"dissolution_alpha_standard_2p0_to_3p0\",\n        \"page\": 4,\n        \"section\": \"Crystal Dissolution and Water Simulations\",\n        \"snippet\": \"For all production runs, the equations of motion were solved using a velocity Verlet algorithm with a 2.0 fs time step.\"\n      },\n      {\n        \"field_path\": \"systems[4].independent_runs\",\n        \"system_id\": \"dissolution_alpha_standard_2p0_to_3p0\",\n        \"page\": 5,\n        \"section\": \"Crystal Dissolution and Water Simulations\",\n        \"snippet\": \"Ten independent crystal dissolution trajectories were then launched from each initial crystal considered.\"\n      },\n      {\n        \"field_path\": \"systems[4].run_simulation_length_ns\",\n        \"system_id\": \"dissolution_alpha_standard_2p0_to_3p0\",\n        \"page\": 5,\n        \"section\": \"Crystal Dissolution and Water Simulations\",\n        \"snippet\": \"The first 0.1 ns of a crystal dissolution simulation were attributed to equilibration... dissolution dynamics were monitored for 0.5 ns...\"\n      },\n      {\n        \"field_path\": \"systems[4].atom_inference_debug.box_side_lengths_nm\",\n        \"system_id\": \"dissolution_alpha_standard_2p0_to_3p0\",\n        \"page\": 4,\n        \"section\": \"Crystal Dissolution and Water Simulations\",\n        \"snippet\": \"a 9.5 nm cubic box was solvated with SPC/E water molecules\"\n      },\n      {\n        \"field_path\": \"systems[5].independent_runs\",\n        \"system_id\": \"dissolution_beta_standard_1p85_to_3p0\",\n        \"page\": 4,\n        \"section\": \"Crystal Dissolution and Water Simulations\",\n        \"snippet\": \"Polymorph specific seed crystals were obtained by cutting 1.85, 2.0, 2.15, 2.30, 2.45, 2.60, and 3.0 nm radius α-, β-, and γ-glycine spherical crystals\"\n      },\n      {\n        \"field_path\": \"systems[5].run_simulation_length_ns\",\n        \"system_id\": \"dissolution_beta_standard_1p85_to_3p0\",\n        \"page\": 5,\n        \"section\": \"Crystal Dissolution and Water Simulations\",\n        \"snippet\": \"After equilibration, the dissolution dynamics were monitored for 0.5 ns for parameter estimation and data generation.\"\n      },\n      {\n        \"field_path\": \"systems[6].independent_runs\",\n        \"system_id\": \"dissolution_gamma_standard_1p85_to_3p0\",\n        \"page\": 5,\n        \"section\": \"Crystal Dissolution and Water Simulations\",\n        \"snippet\": \"Ten independent crystal dissolution trajectories were then launched from each initial crystal considered.\"\n      },\n      {\n        \"field_path\": \"systems[7].run_simulation_length_ns\",\n        \"system_id\": \"dissolution_alpha_extended_r_1p85_for_liquid_enthalpy\",\n        \"page\": 5,\n        \"section\": \"Crystal Dissolution and Water Simulations\",\n        \"snippet\": \"To determine the enthalpy of liquid glycine, the 1.85 nm α-glycine crystal was simulated... all 10 trajectories were simulated for 7.5 ns.\"\n      },\n      {\n        \"field_path\": \"summary_metrics.md_software\",\n        \"system_id\": null,\n        \"page\": 4,\n        \"section\": \"Crystal Dissolution and Water Simulations\",\n        \"snippet\": \"All crystal dissolution simulations were performed using an in-house MD code... Solvate... using the gromacs/5.0 solvate command... minimized in gromacs/5.0.\"\n      },\n      {\n        \"field_path\": \"summary_metrics.hpc_center\",\n        \"system_id\": null,\n        \"page\": 9,\n        \"section\": \"ACKNOWLEDGMENTS\",\n        \"snippet\": \"all simulations were performed on Stampede supercomputer at TACC and Conte supercomputer at Purdue.\"\n      },\n      {\n        \"field_path\": \"summary_metrics.access_teragrid_xsede_award_ids\",\n        \"system_id\": null,\n        \"page\": 9,\n        \"section\": \"ACKNOWLEDGMENTS\",\n        \"snippet\": \"given access to Stampede supercomputer through XSEDE grant CHE150072.\"\n      },\n      {\n        \"field_path\": \"summary_metrics.us_federal_funding_agencies\",\n        \"system_id\": null,\n        \"page\": 9,\n        \"section\": \"ACKNOWLEDGMENTS\",\n        \"snippet\": \"XSEDE, which is supported by National Science Foundation grant number ACI-1053575.\"\n      }\n    ]\n  }\n}",
+            "type": "output_text",
+            "logprobs": []
+          }
+        ],
+        "role": "assistant",
+        "status": "completed",
+        "type": "message",
+        "phase": "final_answer"
+      }
+    ],
+    "parallel_tool_calls": true,
+    "temperature": 1.0,
+    "tool_choice": "auto",
+    "tools": [],
+    "top_p": 0.98,
+    "background": false,
+    "completed_at": 1774207893.0,
+    "conversation": null,
+    "max_output_tokens": null,
+    "max_tool_calls": null,
+    "previous_response_id": null,
+    "prompt": null,
+    "prompt_cache_key": null,
+    "prompt_cache_retention": null,
+    "reasoning": {
+      "effort": "high",
+      "generate_summary": null,
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "status": "completed",
+    "text": {
+      "format": {
+        "name": "md_simulation_characteristics",
+        "schema_": {
+          "title": "md_simulation_characteristics",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "paper",
+            "screening",
+            "summary_metrics",
+            "systems",
+            "evidence"
+          ],
+          "properties": {
+            "paper": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "title",
+                "year",
+                "doi"
+              ],
+              "properties": {
+                "title": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "year": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "doi": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            },
+            "screening": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "article_type",
+                "md_simulation_types",
+                "is_original_research",
+                "has_relevant_atomistic_md",
+                "eligible_for_full_extraction",
+                "extraction_status",
+                "screening_reason"
+              ],
+              "properties": {
+                "article_type": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "Original Research",
+                      "Review",
+                      "Book"
+                    ]
+                  }
+                },
+                "md_simulation_types": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "No",
+                      "All-Atomic",
+                      "United-Atom",
+                      "CG",
+                      "QCMM"
+                    ]
+                  }
+                },
+                "is_original_research": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "has_relevant_atomistic_md": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "eligible_for_full_extraction": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "extraction_status": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "enum": [
+                    "eligible_for_full_extraction",
+                    "stop_review_article",
+                    "stop_not_original_research",
+                    "stop_no_relevant_md",
+                    "stop_only_non_atomistic_md",
+                    "stop_insufficient_evidence",
+                    null
+                  ]
+                },
+                "screening_reason": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            },
+            "summary_metrics": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "additionalProperties": false,
+              "required": [
+                "md_focus",
+                "simulation_or_experiment",
+                "area",
+                "us_federal_funding_agencies",
+                "funding_award_ids",
+                "hpc_center",
+                "access_teragrid_xsede_award_ids",
+                "access_teragrid_xsede_resources",
+                "md_software",
+                "md_software_version",
+                "force_field",
+                "time_step_fs",
+                "trajectory_recording_frequency_ps",
+                "production_ensemble",
+                "barostat",
+                "thermostat",
+                "long_range_electrostatics",
+                "number_of_simulated_systems",
+                "total_independent_runs",
+                "typical_number_of_repetitions",
+                "max_number_of_repetitions",
+                "typical_run_simulation_length_ns",
+                "max_simulation_length_ns",
+                "total_simulation_length_ns",
+                "typical_atoms_count",
+                "max_atoms_count",
+                "atoms_identification_method",
+                "protocol_method",
+                "can_atoms_be_inferred",
+                "can_simulation_length_be_inferred",
+                "atoms_reasoning_summary",
+                "simulation_length_identification_method",
+                "simulation_length_reasoning_summary",
+                "summary_derivation_note"
+              ],
+              "properties": {
+                "md_focus": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "enum": [
+                    "Phenomena study",
+                    "Methods",
+                    "Software",
+                    null
+                  ]
+                },
+                "simulation_or_experiment": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "enum": [
+                    "Simulation",
+                    "Experiment",
+                    "Both",
+                    "Unknown",
+                    null
+                  ]
+                },
+                "area": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "enum": [
+                    "Biomolecules",
+                    "Chemistry",
+                    "Materials Science",
+                    null
+                  ]
+                },
+                "us_federal_funding_agencies": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "NSF",
+                      "NIH",
+                      "DoE",
+                      "No"
+                    ]
+                  }
+                },
+                "funding_award_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "hpc_center": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "access_teragrid_xsede_award_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "access_teragrid_xsede_resources": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "md_software": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "md_software_version": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "force_field": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "time_step_fs": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  }
+                },
+                "trajectory_recording_frequency_ps": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  }
+                },
+                "production_ensemble": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "NPT",
+                      "NVT",
+                      "NVE"
+                    ]
+                  }
+                },
+                "barostat": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "thermostat": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "long_range_electrostatics": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "number_of_simulated_systems": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "total_independent_runs": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "typical_number_of_repetitions": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "max_number_of_repetitions": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "typical_run_simulation_length_ns": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "max_simulation_length_ns": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "total_simulation_length_ns": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "typical_atoms_count": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "max_atoms_count": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "atoms_identification_method": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "enum": [
+                    "Direct",
+                    "From Volume",
+                    "Gyration Radius - From Volume",
+                    "Globular Model - From Volume",
+                    "From Chemical Formula",
+                    "From PDB-Bank - Globular Model - From Volume",
+                    "Inferenced from text",
+                    "Unknown",
+                    null
+                  ]
+                },
+                "protocol_method": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "can_atoms_be_inferred": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "can_simulation_length_be_inferred": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "atoms_reasoning_summary": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "simulation_length_identification_method": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "enum": [
+                    "Direct",
+                    "From steps and timestep",
+                    "From repetitions and per-run length",
+                    "Summed over segments",
+                    "Inferenced from text",
+                    "Unknown",
+                    null
+                  ]
+                },
+                "simulation_length_reasoning_summary": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "summary_derivation_note": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            },
+            "systems": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "system_id",
+                  "system_name",
+                  "system_role",
+                  "system_description",
+                  "md_simulation_type",
+                  "is_relevant_atomistic_md",
+                  "md_software",
+                  "md_software_version",
+                  "force_field",
+                  "time_step_fs",
+                  "trajectory_recording_frequency_ps",
+                  "production_ensemble",
+                  "barostat",
+                  "thermostat",
+                  "long_range_electrostatics",
+                  "independent_runs",
+                  "protocol_method",
+                  "run_simulation_length_ns",
+                  "max_run_simulation_length_ns",
+                  "total_simulation_length_ns",
+                  "simulation_length_identification_method",
+                  "simulation_length_reasoning_summary",
+                  "atom_count",
+                  "atoms_identification_method",
+                  "atoms_reasoning_summary",
+                  "can_atoms_be_inferred",
+                  "can_simulation_length_be_inferred",
+                  "atom_inference_debug"
+                ],
+                "properties": {
+                  "system_id": {
+                    "type": "string"
+                  },
+                  "system_name": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "system_role": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "enum": [
+                      "primary",
+                      "secondary",
+                      "control",
+                      "comparison",
+                      null
+                    ]
+                  },
+                  "system_description": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "md_simulation_type": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "enum": [
+                      "All-Atomic",
+                      "United-Atom",
+                      null
+                    ]
+                  },
+                  "is_relevant_atomistic_md": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  },
+                  "md_software": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "md_software_version": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "force_field": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "time_step_fs": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "trajectory_recording_frequency_ps": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "production_ensemble": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "enum": [
+                      "NPT",
+                      "NVT",
+                      "NVE",
+                      null
+                    ]
+                  },
+                  "barostat": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "thermostat": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "long_range_electrostatics": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "independent_runs": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "protocol_method": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "run_simulation_length_ns": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "max_run_simulation_length_ns": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "total_simulation_length_ns": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "simulation_length_identification_method": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "enum": [
+                      "Direct",
+                      "From steps and timestep",
+                      "From repetitions and per-run length",
+                      "Summed over segments",
+                      "Inferenced from text",
+                      "Unknown",
+                      null
+                    ]
+                  },
+                  "simulation_length_reasoning_summary": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "atom_count": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "atoms_identification_method": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "enum": [
+                      "Direct",
+                      "From Volume",
+                      "Gyration Radius - From Volume",
+                      "Globular Model - From Volume",
+                      "From PDB-Bank - Globular Model - From Volume",
+                      "From Chemical Formula",
+                      "Inferenced from text",
+                      "Unknown",
+                      null
+                    ]
+                  },
+                  "atoms_reasoning_summary": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "can_atoms_be_inferred": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  },
+                  "can_simulation_length_be_inferred": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  },
+                  "atom_inference_debug": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "direct_atom_count",
+                      "box_side_lengths_nm",
+                      "box_volume_nm3",
+                      "rg_candidates_nm",
+                      "residue_count_from_text",
+                      "residue_count_from_figures",
+                      "pdb_code_candidates",
+                      "residue_count_from_pdb",
+                      "chemical_formula_components",
+                      "method_attempts",
+                      "chosen_method",
+                      "chosen_inputs",
+                      "candidate_atom_estimates",
+                      "failure_reason"
+                    ],
+                    "properties": {
+                      "direct_atom_count": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "box_side_lengths_nm": {
+                        "type": "array",
+                        "items": {
+                          "type": "number"
+                        }
+                      },
+                      "box_volume_nm3": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "rg_candidates_nm": {
+                        "type": "array",
+                        "items": {
+                          "type": "number"
+                        }
+                      },
+                      "residue_count_from_text": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "residue_count_from_figures": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "pdb_code_candidates": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "residue_count_from_pdb": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "chemical_formula_components": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "name",
+                            "count",
+                            "atoms_per_molecule"
+                          ],
+                          "properties": {
+                            "name": {
+                              "type": "string"
+                            },
+                            "count": {
+                              "type": [
+                                "integer",
+                                "null"
+                              ]
+                            },
+                            "atoms_per_molecule": {
+                              "type": [
+                                "integer",
+                                "null"
+                              ]
+                            }
+                          }
+                        }
+                      },
+                      "method_attempts": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "method",
+                            "status",
+                            "reason"
+                          ],
+                          "properties": {
+                            "method": {
+                              "type": "string",
+                              "enum": [
+                                "Direct",
+                                "From Chemical Formula",
+                                "From Volume",
+                                "Gyration Radius - From Volume",
+                                "Globular Model - From Volume",
+                                "From PDB-Bank - Globular Model - From Volume",
+                                "Inferenced from text"
+                              ]
+                            },
+                            "status": {
+                              "type": "string",
+                              "enum": [
+                                "usable",
+                                "missing_inputs",
+                                "rejected"
+                              ]
+                            },
+                            "reason": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            }
+                          }
+                        }
+                      },
+                      "chosen_method": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "enum": [
+                          "Direct",
+                          "From Chemical Formula",
+                          "From Volume",
+                          "Gyration Radius - From Volume",
+                          "Globular Model - From Volume",
+                          "From PDB-Bank - Globular Model - From Volume",
+                          "Inferenced from text",
+                          "Unknown",
+                          null
+                        ]
+                      },
+                      "chosen_inputs": {
+                        "type": [
+                          "object",
+                          "null"
+                        ],
+                        "additionalProperties": false,
+                        "required": [
+                          "direct_atom_count",
+                          "box_volume_nm3",
+                          "rg_nm",
+                          "residues",
+                          "chemical_formula_components_used"
+                        ],
+                        "properties": {
+                          "direct_atom_count": {
+                            "type": [
+                              "integer",
+                              "null"
+                            ]
+                          },
+                          "box_volume_nm3": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "rg_nm": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "residues": {
+                            "type": [
+                              "integer",
+                              "null"
+                            ]
+                          },
+                          "chemical_formula_components_used": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "required": [
+                                "name",
+                                "count",
+                                "atoms_per_molecule"
+                              ],
+                              "properties": {
+                                "name": {
+                                  "type": "string"
+                                },
+                                "count": {
+                                  "type": [
+                                    "integer",
+                                    "null"
+                                  ]
+                                },
+                                "atoms_per_molecule": {
+                                  "type": [
+                                    "integer",
+                                    "null"
+                                  ]
+                                }
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "candidate_atom_estimates": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "method",
+                            "estimate"
+                          ],
+                          "properties": {
+                            "method": {
+                              "type": "string"
+                            },
+                            "estimate": {
+                              "type": [
+                                "integer",
+                                "null"
+                              ]
+                            }
+                          }
+                        }
+                      },
+                      "failure_reason": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "evidence": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "field_evidence"
+              ],
+              "properties": {
+                "field_evidence": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "field_path",
+                      "system_id",
+                      "page",
+                      "section",
+                      "snippet"
+                    ],
+                    "properties": {
+                      "field_path": {
+                        "type": "string"
+                      },
+                      "system_id": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "page": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "section": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "snippet": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "type": "json_schema",
+        "description": null,
+        "strict": true
+      },
+      "verbosity": "medium"
+    },
+    "top_logprobs": 0,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 23519,
+      "input_tokens_details": {
+        "cached_tokens": 3840
+      },
+      "output_tokens": 24271,
+      "output_tokens_details": {
+        "reasoning_tokens": 11924
+      },
+      "total_tokens": 47790
+    },
+    "user": null,
+    "billing": {
+      "payer": "developer"
+    },
+    "frequency_penalty": 0.0,
+    "presence_penalty": 0.0,
+    "store": false
+  }
+}

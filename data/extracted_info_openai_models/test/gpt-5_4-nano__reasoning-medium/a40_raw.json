@@ -1,0 +1,1761 @@
+{
+  "result": {
+    "paper": {
+      "title": "Preventing lipophilic aggregation in cosolvent molecular dynamics simulations with hydrophobic probes using Plumed Automatic Restraining Tool (PART)",
+      "year": 2024,
+      "doi": "10.1186/s13321-024-00819-y"
+    },
+    "screening": {
+      "article_type": [
+        "Original Research"
+      ],
+      "md_simulation_types": [
+        "All-Atomic"
+      ],
+      "is_original_research": true,
+      "has_relevant_atomistic_md": true,
+      "eligible_for_full_extraction": true,
+      "extraction_status": "eligible_for_full_extraction",
+      "screening_reason": null
+    },
+    "summary_metrics": {
+      "md_focus": "Software",
+      "simulation_or_experiment": "Simulation",
+      "area": "Chemistry",
+      "us_federal_funding_agencies": [],
+      "funding_award_ids": [
+        "FWO-project 1S04223N"
+      ],
+      "hpc_center": [
+        "Flemish Supercomputer Center (VSC)"
+      ],
+      "access_teragrid_xsede_award_ids": [],
+      "access_teragrid_xsede_resources": [],
+      "md_software": [
+        "GROMACS",
+        "PLUMED"
+      ],
+      "md_software_version": [
+        "GROMACS 2021.3",
+        "PLUMED 2.7.2"
+      ],
+      "force_field": [
+        "CHARMM36m (July 2021 version)",
+        "CGenFF 4.6 (for cosolvent molecules)"
+      ],
+      "time_step_fs": [],
+      "trajectory_recording_frequency_ps": [],
+      "production_ensemble": [
+        "NPT"
+      ],
+      "barostat": "C-rescale (time constant 2.0 ps; reference pressure 1 bar)",
+      "thermostat": "V-rescale (time constant 0.1 ps; reference temperature 300 K)",
+      "long_range_electrostatics": "PME",
+      "number_of_simulated_systems": 5,
+      "total_independent_runs": 50,
+      "typical_number_of_repetitions": 10,
+      "max_number_of_repetitions": 10,
+      "typical_run_simulation_length_ns": 100,
+      "max_simulation_length_ns": 100,
+      "total_simulation_length_ns": 5000,
+      "typical_atoms_count": null,
+      "max_atoms_count": null,
+      "atoms_identification_method": "Unknown",
+      "protocol_method": [],
+      "can_atoms_be_inferred": null,
+      "can_simulation_length_be_inferred": true,
+      "atoms_reasoning_summary": "No explicit total atom count, box side lengths/volume, gyration radii, or residue counts are provided in the extracted text; therefore atom count cannot be computed from the available information.",
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "Production runs are stated as 100 ns per replica with ten replicas (random starting coordinates), and the paper reports a total production length of 1 µs per Factor-Xa setup; the same production protocol is stated to be used for the other benchmark proteins.",
+      "summary_derivation_note": "Systems counted: 5 eligible all-atom/UA setups (Factor Xa restrained and unrestrained, plus three additional benchmark proteins). Typical run length and repetition count come from the stated production protocol (100 ns per replica; 10 replicas). Total simulation length is computed from production only: 100 ns × 10 replicas × 5 systems = 5000 ns; equilibration segments were excluded because the paper’s explicit 'total simulation length of 1 µs' refers to production."
+    },
+    "systems": [
+      {
+        "system_id": "sys_factorxa_part_restrained",
+        "system_name": "Factor Xa (1FJS) with PART-generated hydrophobic aggregation restraints",
+        "system_role": "primary",
+        "system_description": "All-atom cosolvent MD on Factor Xa (PDB: 1FJS) using a cosolvent mixture including benzene, propane, methanol, formamide, acetaldehyde, acetate, and methylammonium. PART-generated inter-molecular distance restraints are applied to prevent lipophilic aggregation (including benzene–benzene, propane–benzene, propane–propane, and acetate–methylammonium). Ten replicas are run from random starting coordinates.",
+        "md_simulation_type": "All-Atomic",
+        "is_relevant_atomistic_md": true,
+        "md_software": [
+          "GROMACS"
+        ],
+        "md_software_version": [
+          "GROMACS 2021.3"
+        ],
+        "force_field": [
+          "CHARMM36m (July 2021 version)"
+        ],
+        "time_step_fs": null,
+        "trajectory_recording_frequency_ps": null,
+        "production_ensemble": "NPT",
+        "barostat": "C-rescale (time constant 2.0 ps; reference pressure 1 bar)",
+        "thermostat": "V-rescale (time constant 0.1 ps; reference temperature 300 K)",
+        "long_range_electrostatics": "PME",
+        "independent_runs": 10,
+        "protocol_method": [
+          "Prepare Factor Xa by removing ligands and glycerol while retaining crystal waters and ions; analyze side-chain flips with Reduce and set protonation with PROPKA; check disulfide bridges manually.",
+          "Convert PDB to GROMACS format and place in a periodic dodecahedral box with box edges at least 12 Å from any protein element.",
+          "Add cosolvent molecules and ions plus original TIP3P water at ten different randomly generated starting locations.",
+          "Use CHARMM36m for the protein; generate cosolvent parameters using CGenFF (CGenFF 4.6; program version 2.5).",
+          "Energy-minimize in two stages (steepest descent): flexible waters without H-bond constraints, then rigid waters with LINCS-constrained hydrogen bonds.",
+          "Equilibrate in three stages: NVT (0.5 ns) with positional restraints on protein heavy atoms; NPT (1 ns) with positional restraints; NPT (1 ns) without positional restraints.",
+          "For the restrained simulations, apply PART default repulsion between defined probe types during NPT equilibration and production; during NVT equilibration use a softer PART potential (k ≈ 0.02 kcal mol−1 Å−2) to reduce large forces near close probe contacts.",
+          "Run production in NPT for 100 ns per replica; constrain hydrogen bonds with LINCS; use PME for long-range electrostatics; thermostat V-rescale and barostat C-rescale."
+        ],
+        "run_simulation_length_ns": 100,
+        "max_run_simulation_length_ns": 100,
+        "total_simulation_length_ns": 1000,
+        "simulation_length_identification_method": "Direct",
+        "simulation_length_reasoning_summary": "The production protocol is stated as 100 ns per replica for ten replicas, and the paper reports a total simulation length of 1 µs (1000 ns) for that Factor-Xa setup.",
+        "atom_count": null,
+        "atoms_identification_method": "Unknown",
+        "atoms_reasoning_summary": "Atom count is not directly reported, and required inputs to compute it (box volume/side lengths, residue count, or gyration-radius candidates) are not present in the provided extracted text.",
+        "can_atoms_be_inferred": null,
+        "can_simulation_length_be_inferred": true,
+        "atom_inference_debug": {
+          "direct_atom_count": null,
+          "box_side_lengths_nm": [],
+          "box_volume_nm3": null,
+          "rg_candidates_nm": [],
+          "residue_count_from_text": null,
+          "residue_count_from_figures": null,
+          "pdb_code_candidates": [
+            "1FJS"
+          ],
+          "residue_count_from_pdb": null,
+          "chemical_formula_components": [],
+          "method_attempts": [
+            {
+              "method": "Direct",
+              "status": "missing_inputs",
+              "reason": "No explicit total atom count for the simulation system is reported in the extracted text."
+            },
+            {
+              "method": "From Chemical Formula",
+              "status": "missing_inputs",
+              "reason": "No full chemical composition (molecular formulas and counts for all components) of the simulated box is provided in the extracted text."
+            },
+            {
+              "method": "From Volume",
+              "status": "missing_inputs",
+              "reason": "The box volume (or explicit box side lengths) is not provided; only that the dodecahedral box edges are at least 12 Å away from the protein is stated."
+            },
+            {
+              "method": "Gyration Radius - From Volume",
+              "status": "missing_inputs",
+              "reason": "No gyration radius (Rg) values are reported for this system in the extracted text."
+            },
+            {
+              "method": "Globular Model - From Volume",
+              "status": "missing_inputs",
+              "reason": "No residue count for the simulated protein is provided in the extracted text; box volume is also missing."
+            },
+            {
+              "method": "From PDB-Bank - Globular Model - From Volume",
+              "status": "missing_inputs",
+              "reason": "Residue count from PDB is not stated in the article extract, and box volume is not provided."
+            },
+            {
+              "method": "Inferenced from text",
+              "status": "rejected",
+              "reason": "The extracted text does not contain enough quantitative information to infer a trustworthy atom count."
+            }
+          ],
+          "chosen_method": "Unknown",
+          "chosen_inputs": null,
+          "candidate_atom_estimates": [],
+          "failure_reason": "Insufficient quantitative inputs (atom count, box volume/side lengths, residue count, or Rg) to compute an atom count for this system."
+        }
+      },
+      {
+        "system_id": "sys_factorxa_unrestrained",
+        "system_name": "Factor Xa (1FJS) without PART-generated aggregation restraints",
+        "system_role": "control",
+        "system_description": "All-atom cosolvent MD on Factor Xa (PDB: 1FJS) using the same cosolvent mixture as the restrained case, but without applying PART-generated intermolecular distance restraints to prevent hydrophobic probe aggregation.",
+        "md_simulation_type": "All-Atomic",
+        "is_relevant_atomistic_md": true,
+        "md_software": [
+          "GROMACS"
+        ],
+        "md_software_version": [
+          "GROMACS 2021.3"
+        ],
+        "force_field": [
+          "CHARMM36m (July 2021 version)"
+        ],
+        "time_step_fs": null,
+        "trajectory_recording_frequency_ps": null,
+        "production_ensemble": "NPT",
+        "barostat": "C-rescale (time constant 2.0 ps; reference pressure 1 bar)",
+        "thermostat": "V-rescale (time constant 0.1 ps; reference temperature 300 K)",
+        "long_range_electrostatics": "PME",
+        "independent_runs": 10,
+        "protocol_method": [
+          "Prepare Factor Xa and add the same cosolvent mixture to a periodic dodecahedral box (as described for the restrained case).",
+          "Energy-minimize and equilibrate in the same two-stage minimization and three-stage equilibration protocol; hydrogen bonds constrained with LINCS.",
+          "Run production in NPT for 100 ns per replica without applying PART-generated intermolecular distance restraints."
+        ],
+        "run_simulation_length_ns": 100,
+        "max_run_simulation_length_ns": 100,
+        "total_simulation_length_ns": 1000,
+        "simulation_length_identification_method": "Direct",
+        "simulation_length_reasoning_summary": "The paper states the production protocol is applied twice to Factor Xa (with PART restraints and without) and specifies 100 ns per replica for ten replicas, yielding 1 µs (1000 ns) total production length per Factor-Xa setup.",
+        "atom_count": null,
+        "atoms_identification_method": "Unknown",
+        "atoms_reasoning_summary": "Atom count is not directly reported, and the extracted text does not provide box volume/side lengths, residue counts, or gyration radius values needed for atom-count calculation.",
+        "can_atoms_be_inferred": null,
+        "can_simulation_length_be_inferred": true,
+        "atom_inference_debug": {
+          "direct_atom_count": null,
+          "box_side_lengths_nm": [],
+          "box_volume_nm3": null,
+          "rg_candidates_nm": [],
+          "residue_count_from_text": null,
+          "residue_count_from_figures": null,
+          "pdb_code_candidates": [
+            "1FJS"
+          ],
+          "residue_count_from_pdb": null,
+          "chemical_formula_components": [],
+          "method_attempts": [
+            {
+              "method": "Direct",
+              "status": "missing_inputs",
+              "reason": "No explicit total atom count for the simulation system is reported in the extracted text."
+            },
+            {
+              "method": "From Chemical Formula",
+              "status": "missing_inputs",
+              "reason": "No full chemical composition (molecular formulas and counts for all components) of the simulated box is provided in the extracted text."
+            },
+            {
+              "method": "From Volume",
+              "status": "missing_inputs",
+              "reason": "Box volume is not provided (only that the dodecahedral box edges are at least 12 Å from protein elements)."
+            },
+            {
+              "method": "Gyration Radius - From Volume",
+              "status": "missing_inputs",
+              "reason": "No Rg values are provided."
+            },
+            {
+              "method": "Globular Model - From Volume",
+              "status": "missing_inputs",
+              "reason": "Protein residue count is not provided; box volume is also missing."
+            },
+            {
+              "method": "From PDB-Bank - Globular Model - From Volume",
+              "status": "missing_inputs",
+              "reason": "Residue count from PDB is not stated in the article extract; box volume is missing."
+            },
+            {
+              "method": "Inferenced from text",
+              "status": "rejected",
+              "reason": "Insufficient quantitative information in the extracted text to infer atom count."
+            }
+          ],
+          "chosen_method": "Unknown",
+          "chosen_inputs": null,
+          "candidate_atom_estimates": [],
+          "failure_reason": "Insufficient quantitative inputs to compute atom count for this system."
+        }
+      },
+      {
+        "system_id": "sys_hivprotease_part",
+        "system_name": "HIV protease (1G2K) with PART-generated aggregation restraints",
+        "system_role": "secondary",
+        "system_description": "All-atom cosolvent MD benchmark system for HIV protease (PDB: 1G2K) using the same cosolvent mixture and PART-generated restraints as the restrained Factor-Xa benchmark; ten replicas are used for density analysis.",
+        "md_simulation_type": "All-Atomic",
+        "is_relevant_atomistic_md": true,
+        "md_software": [
+          "GROMACS"
+        ],
+        "md_software_version": [
+          "GROMACS 2021.3"
+        ],
+        "force_field": [
+          "CHARMM36m (July 2021 version)"
+        ],
+        "time_step_fs": null,
+        "trajectory_recording_frequency_ps": null,
+        "production_ensemble": "NPT",
+        "barostat": "C-rescale (time constant 2.0 ps; reference pressure 1 bar)",
+        "thermostat": "V-rescale (time constant 0.1 ps; reference temperature 300 K)",
+        "long_range_electrostatics": "PME",
+        "independent_runs": 10,
+        "protocol_method": [
+          "Use the same cosolvent mixture as in the restrained Factor-Xa simulations.",
+          "Use the same protein preparation and simulation protocol as in the restrained Factor-Xa benchmark (two-stage minimization; three-stage equilibration with LINCS-constrained hydrogen bonds; NPT production).",
+          "Apply PART-generated restraints during equilibration and production using the PART default repulsion potential between defined hydrophobic probe molecule types (and additionally acetate–methylammonium, as in the Factor-Xa restrained setup).",
+          "Run density-related analyses averaged over the ten replicas."
+        ],
+        "run_simulation_length_ns": 100,
+        "max_run_simulation_length_ns": 100,
+        "total_simulation_length_ns": 1000,
+        "simulation_length_identification_method": "Direct",
+        "simulation_length_reasoning_summary": "The paper states that protein preparation and simulation protocols for the extra proteins are the same as for the restrained Factor Xa benchmark; the earlier benchmark specifies 100 ns production per replica with ten replicas (1 µs total production length).",
+        "atom_count": null,
+        "atoms_identification_method": "Unknown",
+        "atoms_reasoning_summary": "The extracted text does not include enough quantitative system details (atom count, box volume/side lengths, residue counts, or Rg) to compute an atom count.",
+        "can_atoms_be_inferred": null,
+        "can_simulation_length_be_inferred": true,
+        "atom_inference_debug": {
+          "direct_atom_count": null,
+          "box_side_lengths_nm": [],
+          "box_volume_nm3": null,
+          "rg_candidates_nm": [],
+          "residue_count_from_text": null,
+          "residue_count_from_figures": null,
+          "pdb_code_candidates": [
+            "1G2K"
+          ],
+          "residue_count_from_pdb": null,
+          "chemical_formula_components": [],
+          "method_attempts": [
+            {
+              "method": "Direct",
+              "status": "missing_inputs",
+              "reason": "No explicit total atom count is provided in the extracted text for this system."
+            },
+            {
+              "method": "From Chemical Formula",
+              "status": "missing_inputs",
+              "reason": "The extracted text does not provide full component counts and molecular formulas for all box contents."
+            },
+            {
+              "method": "From Volume",
+              "status": "missing_inputs",
+              "reason": "No explicit box volume or side lengths are provided."
+            },
+            {
+              "method": "Gyration Radius - From Volume",
+              "status": "missing_inputs",
+              "reason": "No Rg values are given."
+            },
+            {
+              "method": "Globular Model - From Volume",
+              "status": "missing_inputs",
+              "reason": "Protein residue count and box volume are not provided in the extracted text."
+            },
+            {
+              "method": "From PDB-Bank - Globular Model - From Volume",
+              "status": "missing_inputs",
+              "reason": "Residue count from PDB is not stated; box volume is missing."
+            },
+            {
+              "method": "Inferenced from text",
+              "status": "rejected",
+              "reason": "Not enough quantitative details to infer atom count."
+            }
+          ],
+          "chosen_method": "Unknown",
+          "chosen_inputs": null,
+          "candidate_atom_estimates": [],
+          "failure_reason": "Insufficient quantitative inputs to compute atom count."
+        }
+      },
+      {
+        "system_id": "sys_p38mapk_part",
+        "system_name": "P38 MAP kinase (1OUY) with PART-generated aggregation restraints",
+        "system_role": "secondary",
+        "system_description": "All-atom cosolvent MD benchmark system for P38 MAP kinase (PDB: 1OUY) using the same cosolvent mixture and PART-generated aggregation restraints as the restrained Factor-Xa benchmark; ten replicas are used for density analysis.",
+        "md_simulation_type": "All-Atomic",
+        "is_relevant_atomistic_md": true,
+        "md_software": [
+          "GROMACS"
+        ],
+        "md_software_version": [
+          "GROMACS 2021.3"
+        ],
+        "force_field": [
+          "CHARMM36m (July 2021 version)"
+        ],
+        "time_step_fs": null,
+        "trajectory_recording_frequency_ps": null,
+        "production_ensemble": "NPT",
+        "barostat": "C-rescale (time constant 2.0 ps; reference pressure 1 bar)",
+        "thermostat": "V-rescale (time constant 0.1 ps; reference temperature 300 K)",
+        "long_range_electrostatics": "PME",
+        "independent_runs": 10,
+        "protocol_method": [
+          "Use the same cosolvent mixture as in the restrained Factor-Xa simulations.",
+          "Use the same protein preparation and simulation protocol as in the restrained Factor Xa benchmark.",
+          "Apply PART-generated restraints during equilibration and production (default PART repulsion between defined hydrophobic probe molecule types).",
+          "Run production and use ten replicas for density analysis."
+        ],
+        "run_simulation_length_ns": 100,
+        "max_run_simulation_length_ns": 100,
+        "total_simulation_length_ns": 1000,
+        "simulation_length_identification_method": "Direct",
+        "simulation_length_reasoning_summary": "The paper says the protocols for the extra proteins are the same as the restrained Factor Xa benchmark; Factor Xa benchmark production is 100 ns per replica across ten replicas (1 µs total).",
+        "atom_count": null,
+        "atoms_identification_method": "Unknown",
+        "atoms_reasoning_summary": "No explicit atom count, box volume/side lengths, residue counts, or Rg values are provided in the extracted text.",
+        "can_atoms_be_inferred": null,
+        "can_simulation_length_be_inferred": true,
+        "atom_inference_debug": {
+          "direct_atom_count": null,
+          "box_side_lengths_nm": [],
+          "box_volume_nm3": null,
+          "rg_candidates_nm": [],
+          "residue_count_from_text": null,
+          "residue_count_from_figures": null,
+          "pdb_code_candidates": [
+            "1OUY"
+          ],
+          "residue_count_from_pdb": null,
+          "chemical_formula_components": [],
+          "method_attempts": [
+            {
+              "method": "Direct",
+              "status": "missing_inputs",
+              "reason": "No explicit total atom count is reported in the extracted text."
+            },
+            {
+              "method": "From Chemical Formula",
+              "status": "missing_inputs",
+              "reason": "No full component molecular formulas and counts are provided."
+            },
+            {
+              "method": "From Volume",
+              "status": "missing_inputs",
+              "reason": "Box volume/side lengths are not explicitly given."
+            },
+            {
+              "method": "Gyration Radius - From Volume",
+              "status": "missing_inputs",
+              "reason": "No gyration radius values are given."
+            },
+            {
+              "method": "Globular Model - From Volume",
+              "status": "missing_inputs",
+              "reason": "Residue count and box volume are not provided in the extracted text."
+            },
+            {
+              "method": "From PDB-Bank - Globular Model - From Volume",
+              "status": "missing_inputs",
+              "reason": "Residue count from PDB is not provided in the extracted text and box volume is missing."
+            },
+            {
+              "method": "Inferenced from text",
+              "status": "rejected",
+              "reason": "Insufficient quantitative information to infer atom count."
+            }
+          ],
+          "chosen_method": "Unknown",
+          "chosen_inputs": null,
+          "candidate_atom_estimates": [],
+          "failure_reason": "Insufficient quantitative inputs to compute atom count."
+        }
+      },
+      {
+        "system_id": "sys_rnaseA_part",
+        "system_name": "RNase A (1JVT) with PART-generated aggregation restraints + Cα restraint",
+        "system_role": "secondary",
+        "system_description": "All-atom cosolvent MD benchmark system for RNase A (PDB: 1JVT) using the same cosolvent mixture and PART-generated aggregation restraints as the restrained Factor-Xa benchmark, with an additional restraint on Cα carbons (force constant ~0.01 kcal mol−1 Å−2) during the second NPT equilibration and production to prevent protein unfolding. Ten replicas are used.",
+        "md_simulation_type": "All-Atomic",
+        "is_relevant_atomistic_md": true,
+        "md_software": [
+          "GROMACS"
+        ],
+        "md_software_version": [
+          "GROMACS 2021.3"
+        ],
+        "force_field": [
+          "CHARMM36m (July 2021 version)"
+        ],
+        "time_step_fs": null,
+        "trajectory_recording_frequency_ps": null,
+        "production_ensemble": "NPT",
+        "barostat": "C-rescale (time constant 2.0 ps; reference pressure 1 bar)",
+        "thermostat": "V-rescale (time constant 0.1 ps; reference temperature 300 K)",
+        "long_range_electrostatics": "PME",
+        "independent_runs": 10,
+        "protocol_method": [
+          "Use the same cosolvent mixture and PART-generated restraints as the restrained Factor Xa benchmark.",
+          "Use the same protein preparation and simulation protocol as Factor Xa, with the exception that for RNase A an additional restraint on Cα carbons is added during the second NPT equilibration and the MD production (force constant ~0.01 kcal mol−1 Å−2) to prevent protein unfolding.",
+          "Run production in NPT with ten replicas for density analysis."
+        ],
+        "run_simulation_length_ns": 100,
+        "max_run_simulation_length_ns": 100,
+        "total_simulation_length_ns": 1000,
+        "simulation_length_identification_method": "Direct",
+        "simulation_length_reasoning_summary": "The paper states the protocol for extra proteins is the same as for the restrained Factor Xa benchmark; Factor Xa production is 100 ns per replica with ten replicas (1 µs total production length).",
+        "atom_count": null,
+        "atoms_identification_method": "Unknown",
+        "atoms_reasoning_summary": "The extracted text does not include explicit atom counts, box dimensions/volume, residue counts, or Rg values needed for atom-count calculation.",
+        "can_atoms_be_inferred": null,
+        "can_simulation_length_be_inferred": true,
+        "atom_inference_debug": {
+          "direct_atom_count": null,
+          "box_side_lengths_nm": [],
+          "box_volume_nm3": null,
+          "rg_candidates_nm": [],
+          "residue_count_from_text": null,
+          "residue_count_from_figures": null,
+          "pdb_code_candidates": [
+            "1JVT"
+          ],
+          "residue_count_from_pdb": null,
+          "chemical_formula_components": [],
+          "method_attempts": [
+            {
+              "method": "Direct",
+              "status": "missing_inputs",
+              "reason": "No explicit total atom count is given for the RNase A simulation system in the extracted text."
+            },
+            {
+              "method": "From Chemical Formula",
+              "status": "missing_inputs",
+              "reason": "No complete chemical formulas and component counts for the solvated/colsolvent system are provided."
+            },
+            {
+              "method": "From Volume",
+              "status": "missing_inputs",
+              "reason": "No box volume or explicit box side lengths are provided."
+            },
+            {
+              "method": "Gyration Radius - From Volume",
+              "status": "missing_inputs",
+              "reason": "No Rg values are provided."
+            },
+            {
+              "method": "Globular Model - From Volume",
+              "status": "missing_inputs",
+              "reason": "Residue count and box volume are not given."
+            },
+            {
+              "method": "From PDB-Bank - Globular Model - From Volume",
+              "status": "missing_inputs",
+              "reason": "Residue count from PDB is not stated in the extracted text; box volume is missing."
+            },
+            {
+              "method": "Inferenced from text",
+              "status": "rejected",
+              "reason": "Insufficient information to infer atom count."
+            }
+          ],
+          "chosen_method": "Unknown",
+          "chosen_inputs": null,
+          "candidate_atom_estimates": [],
+          "failure_reason": "Insufficient quantitative inputs to compute atom count."
+        }
+      }
+    ],
+    "evidence": {
+      "field_evidence": [
+        {
+          "field_path": "paper.title",
+          "system_id": null,
+          "page": 1,
+          "section": null,
+          "snippet": "Preventing lipophilic aggregation in cosolvent molecular dynamics simulations with hydrophobic probes using Plumed Automatic Restraining Tool (PART)"
+        },
+        {
+          "field_path": "paper.year",
+          "system_id": null,
+          "page": 1,
+          "section": null,
+          "snippet": "Journal of Cheminformatics (2024) 16:23"
+        },
+        {
+          "field_path": "paper.doi",
+          "system_id": null,
+          "page": 1,
+          "section": null,
+          "snippet": "https://doi.org/10.1186/s13321-024-00819-y"
+        },
+        {
+          "field_path": "screening.md_simulation_types",
+          "system_id": null,
+          "page": 3,
+          "section": "Comparison between restrained and unrestrained cosolvent MD simulations",
+          "snippet": "Molecular dynamics engine of choice was GROMACS 2021.3 patched with PLUMED 2.7.2... chosen force field was CHARMM36m"
+        },
+        {
+          "field_path": "systems[0].md_software",
+          "system_id": "sys_factorxa_part_restrained",
+          "page": 3,
+          "section": "Comparison between restrained and unrestrained cosolvent MD simulations",
+          "snippet": "Molecular dynamics engine of choice was GROMACS 2021.3 patched with PLUMED 2.7.2"
+        },
+        {
+          "field_path": "systems[0].md_software_version",
+          "system_id": "sys_factorxa_part_restrained",
+          "page": 3,
+          "section": "Comparison between restrained and unrestrained cosolvent MD simulations",
+          "snippet": "GROMACS 2021.3 patched with PLUMED 2.7.2"
+        },
+        {
+          "field_path": "systems[0].force_field",
+          "system_id": "sys_factorxa_part_restrained",
+          "page": 3,
+          "section": "Comparison between restrained and unrestrained cosolvent MD simulations",
+          "snippet": "the chosen force field was CHARMM36m (July 2021 version)"
+        },
+        {
+          "field_path": "systems[0].independent_runs",
+          "system_id": "sys_factorxa_part_restrained",
+          "page": 3,
+          "section": "Comparison between restrained and unrestrained cosolvent MD simulations",
+          "snippet": "adding the cosolvent molecules... at ten different randomly generated starting locations"
+        },
+        {
+          "field_path": "systems[0].run_simulation_length_ns",
+          "system_id": "sys_factorxa_part_restrained",
+          "page": 3,
+          "section": "Comparison between restrained and unrestrained cosolvent MD simulations",
+          "snippet": "production runs in the NPT ensemble were simulated for 100 ns for each of the ten different randomly generated starting coordinates"
+        },
+        {
+          "field_path": "systems[0].total_simulation_length_ns",
+          "system_id": "sys_factorxa_part_restrained",
+          "page": 3,
+          "section": "Comparison between restrained and unrestrained cosolvent MD simulations",
+          "snippet": "leading to a total simulation length of 1 µs"
+        },
+        {
+          "field_path": "systems[0].pdb_code_candidates",
+          "system_id": "sys_factorxa_part_restrained",
+          "page": 3,
+          "section": "Comparison between restrained and unrestrained cosolvent MD simulations",
+          "snippet": "The Factor Xa protein (PDB: 1FJS) [24] structure was prepared..."
+        },
+        {
+          "field_path": "systems[0].protocol_method",
+          "system_id": "sys_factorxa_part_restrained",
+          "page": 3,
+          "section": "Comparison between restrained and unrestrained cosolvent MD simulations",
+          "snippet": "The actual production runs... were simulated for 100 ns... Hydrogen bonds were constrained using the LINCS algorithm"
+        },
+        {
+          "field_path": "systems[0].long_range_electrostatics",
+          "system_id": "sys_factorxa_part_restrained",
+          "page": 4,
+          "section": "Comparison between restrained and unrestrained cosolvent MD simulations",
+          "snippet": "Long range electrostatics were treated using Particle Mesh Ewald (PME) [37]"
+        },
+        {
+          "field_path": "systems[0].thermostat",
+          "system_id": "sys_factorxa_part_restrained",
+          "page": 4,
+          "section": "Comparison between restrained and unrestrained cosolvent MD simulations",
+          "snippet": "Temperature coupling... using the V-rescale thermostat with a time constant of 0.1 ps"
+        },
+        {
+          "field_path": "systems[0].barostat",
+          "system_id": "sys_factorxa_part_restrained",
+          "page": 4,
+          "section": "Comparison between restrained and unrestrained cosolvent MD simulations",
+          "snippet": "Pressure coupling... executed by the C-rescale barostat with a time constant of 2.0 ps"
+        },
+        {
+          "field_path": "systems[0].force_field",
+          "system_id": "sys_factorxa_part_restrained",
+          "page": 3,
+          "section": "Comparison between restrained and unrestrained cosolvent MD simulations",
+          "snippet": "Force field parameters for the cosolvent molecules were generated using CGenFF (CGenFF version 4.6)"
+        },
+        {
+          "field_path": "systems[0].total_simulation_length_ns",
+          "system_id": "sys_factorxa_unrestrained",
+          "page": 3,
+          "section": "Comparison between restrained and unrestrained cosolvent MD simulations",
+          "snippet": "The above simulation protocol was applied twice to Factor Xa, once with the PART generated PLUMED restraints and once without."
+        },
+        {
+          "field_path": "systems[1].pdb_code_candidates",
+          "system_id": "sys_factorxa_unrestrained",
+          "page": 3,
+          "section": "Comparison between restrained and unrestrained cosolvent MD simulations",
+          "snippet": "The Factor Xa protein (PDB: 1FJS) [24]"
+        },
+        {
+          "field_path": "systems[2].pdb_code_candidates",
+          "system_id": "sys_hivprotease_part",
+          "page": 4,
+          "section": "Ligand feature reproduction benchmarks",
+          "snippet": "four protein systems, namely Factor-Xa (PDB:1FJS)... HIV protease (PDB:1G2K)..."
+        },
+        {
+          "field_path": "systems[3].pdb_code_candidates",
+          "system_id": "sys_p38mapk_part",
+          "page": 4,
+          "section": "Ligand feature reproduction benchmarks",
+          "snippet": "P38 MAP kinase (PDB:1OUY)..."
+        },
+        {
+          "field_path": "systems[4].pdb_code_candidates",
+          "system_id": "sys_rnaseA_part",
+          "page": 4,
+          "section": "Ligand feature reproduction benchmarks",
+          "snippet": "RNase A (PDB:1JVT) [42]."
+        },
+        {
+          "field_path": "systems[4].protocol_method",
+          "system_id": "sys_rnaseA_part",
+          "page": 4,
+          "section": "Ligand feature reproduction benchmarks",
+          "snippet": "for the RNase A system, an additional restraint on the Cα carbons with a force constant of approximately 0.01 kcal mol−1 Å−2 was added during the second NPT equilibration and the MD production"
+        }
+      ]
+    }
+  },
+  "metrics": {
+    "input_tokens": 20750,
+    "cached_input_tokens": 3840,
+    "output_tokens": 13333,
+    "reasoning_tokens": 5390,
+    "total_tokens": 34083,
+    "response_id": "resp_042c6a3aa598f88b0169bfe87302d0819685dabb49aba15d59",
+    "status": "completed",
+    "model": "gpt-5.4-nano-2026-03-17",
+    "wall_seconds": 70.39401361113414
+  },
+  "uploaded_file_id": "file-UeXUXTF7xQj6mZNNd1QfRV",
+  "raw_response": {
+    "id": "resp_042c6a3aa598f88b0169bfe87302d0819685dabb49aba15d59",
+    "created_at": 1774184564.0,
+    "error": null,
+    "incomplete_details": null,
+    "instructions": null,
+    "metadata": {},
+    "model": "gpt-5.4-nano-2026-03-17",
+    "object": "response",
+    "output": [
+      {
+        "id": "rs_042c6a3aa598f88b0169bfe874c3948196b610ae3ff92276d6",
+        "summary": [],
+        "type": "reasoning",
+        "content": null,
+        "encrypted_content": null,
+        "status": null
+      },
+      {
+        "id": "msg_042c6a3aa598f88b0169bfe88fd91c8196886b2e205d66ef71",
+        "content": [
+          {
+            "annotations": [],
+            "text": "{\n  \"paper\": {\n    \"title\": \"Preventing lipophilic aggregation in cosolvent molecular dynamics simulations with hydrophobic probes using Plumed Automatic Restraining Tool (PART)\",\n    \"year\": 2024,\n    \"doi\": \"10.1186/s13321-024-00819-y\"\n  },\n  \"screening\": {\n    \"article_type\": [\n      \"Original Research\"\n    ],\n    \"md_simulation_types\": [\n      \"All-Atomic\"\n    ],\n    \"is_original_research\": true,\n    \"has_relevant_atomistic_md\": true,\n    \"eligible_for_full_extraction\": true,\n    \"extraction_status\": \"eligible_for_full_extraction\",\n    \"screening_reason\": null\n  },\n  \"summary_metrics\": {\n    \"md_focus\": \"Software\",\n    \"simulation_or_experiment\": \"Simulation\",\n    \"area\": \"Chemistry\",\n    \"us_federal_funding_agencies\": [],\n    \"funding_award_ids\": [\n      \"FWO-project 1S04223N\"\n    ],\n    \"hpc_center\": [\n      \"Flemish Supercomputer Center (VSC)\"\n    ],\n    \"access_teragrid_xsede_award_ids\": [],\n    \"access_teragrid_xsede_resources\": [],\n    \"md_software\": [\n      \"GROMACS\",\n      \"PLUMED\"\n    ],\n    \"md_software_version\": [\n      \"GROMACS 2021.3\",\n      \"PLUMED 2.7.2\"\n    ],\n    \"force_field\": [\n      \"CHARMM36m (July 2021 version)\",\n      \"CGenFF 4.6 (for cosolvent molecules)\"\n    ],\n    \"time_step_fs\": [],\n    \"trajectory_recording_frequency_ps\": [],\n    \"production_ensemble\": [\n      \"NPT\"\n    ],\n    \"barostat\": \"C-rescale (time constant 2.0 ps; reference pressure 1 bar)\",\n    \"thermostat\": \"V-rescale (time constant 0.1 ps; reference temperature 300 K)\",\n    \"long_range_electrostatics\": \"PME\",\n    \"number_of_simulated_systems\": 5,\n    \"total_independent_runs\": 50,\n    \"typical_number_of_repetitions\": 10,\n    \"max_number_of_repetitions\": 10,\n    \"typical_run_simulation_length_ns\": 100,\n    \"max_simulation_length_ns\": 100,\n    \"total_simulation_length_ns\": 5000,\n    \"typical_atoms_count\": null,\n    \"max_atoms_count\": null,\n    \"atoms_identification_method\": \"Unknown\",\n    \"protocol_method\": [],\n    \"can_atoms_be_inferred\": null,\n    \"can_simulation_length_be_inferred\": true,\n    \"atoms_reasoning_summary\": \"No explicit total atom count, box side lengths/volume, gyration radii, or residue counts are provided in the extracted text; therefore atom count cannot be computed from the available information.\",\n    \"simulation_length_identification_method\": \"Direct\",\n    \"simulation_length_reasoning_summary\": \"Production runs are stated as 100 ns per replica with ten replicas (random starting coordinates), and the paper reports a total production length of 1 µs per Factor-Xa setup; the same production protocol is stated to be used for the other benchmark proteins.\",\n    \"summary_derivation_note\": \"Systems counted: 5 eligible all-atom/UA setups (Factor Xa restrained and unrestrained, plus three additional benchmark proteins). Typical run length and repetition count come from the stated production protocol (100 ns per replica; 10 replicas). Total simulation length is computed from production only: 100 ns × 10 replicas × 5 systems = 5000 ns; equilibration segments were excluded because the paper’s explicit 'total simulation length of 1 µs' refers to production.\"\n  },\n  \"systems\": [\n    {\n      \"system_id\": \"sys_factorxa_part_restrained\",\n      \"system_name\": \"Factor Xa (1FJS) with PART-generated hydrophobic aggregation restraints\",\n      \"system_role\": \"primary\",\n      \"system_description\": \"All-atom cosolvent MD on Factor Xa (PDB: 1FJS) using a cosolvent mixture including benzene, propane, methanol, formamide, acetaldehyde, acetate, and methylammonium. PART-generated inter-molecular distance restraints are applied to prevent lipophilic aggregation (including benzene–benzene, propane–benzene, propane–propane, and acetate–methylammonium). Ten replicas are run from random starting coordinates.\",\n      \"md_simulation_type\": \"All-Atomic\",\n      \"is_relevant_atomistic_md\": true,\n      \"md_software\": [\n        \"GROMACS\"\n      ],\n      \"md_software_version\": [\n        \"GROMACS 2021.3\"\n      ],\n      \"force_field\": [\n        \"CHARMM36m (July 2021 version)\"\n      ],\n      \"time_step_fs\": null,\n      \"trajectory_recording_frequency_ps\": null,\n      \"production_ensemble\": \"NPT\",\n      \"barostat\": \"C-rescale (time constant 2.0 ps; reference pressure 1 bar)\",\n      \"thermostat\": \"V-rescale (time constant 0.1 ps; reference temperature 300 K)\",\n      \"long_range_electrostatics\": \"PME\",\n      \"independent_runs\": 10,\n      \"protocol_method\": [\n        \"Prepare Factor Xa by removing ligands and glycerol while retaining crystal waters and ions; analyze side-chain flips with Reduce and set protonation with PROPKA; check disulfide bridges manually.\",\n        \"Convert PDB to GROMACS format and place in a periodic dodecahedral box with box edges at least 12 Å from any protein element.\",\n        \"Add cosolvent molecules and ions plus original TIP3P water at ten different randomly generated starting locations.\",\n        \"Use CHARMM36m for the protein; generate cosolvent parameters using CGenFF (CGenFF 4.6; program version 2.5).\",\n        \"Energy-minimize in two stages (steepest descent): flexible waters without H-bond constraints, then rigid waters with LINCS-constrained hydrogen bonds.\",\n        \"Equilibrate in three stages: NVT (0.5 ns) with positional restraints on protein heavy atoms; NPT (1 ns) with positional restraints; NPT (1 ns) without positional restraints.\",\n        \"For the restrained simulations, apply PART default repulsion between defined probe types during NPT equilibration and production; during NVT equilibration use a softer PART potential (k ≈ 0.02 kcal mol−1 Å−2) to reduce large forces near close probe contacts.\",\n        \"Run production in NPT for 100 ns per replica; constrain hydrogen bonds with LINCS; use PME for long-range electrostatics; thermostat V-rescale and barostat C-rescale.\"\n      ],\n      \"run_simulation_length_ns\": 100,\n      \"max_run_simulation_length_ns\": 100,\n      \"total_simulation_length_ns\": 1000,\n      \"simulation_length_identification_method\": \"Direct\",\n      \"simulation_length_reasoning_summary\": \"The production protocol is stated as 100 ns per replica for ten replicas, and the paper reports a total simulation length of 1 µs (1000 ns) for that Factor-Xa setup.\",\n      \"atom_count\": null,\n      \"atoms_identification_method\": \"Unknown\",\n      \"atoms_reasoning_summary\": \"Atom count is not directly reported, and required inputs to compute it (box volume/side lengths, residue count, or gyration-radius candidates) are not present in the provided extracted text.\",\n      \"can_atoms_be_inferred\": null,\n      \"can_simulation_length_be_inferred\": true,\n      \"atom_inference_debug\": {\n        \"direct_atom_count\": null,\n        \"box_side_lengths_nm\": [],\n        \"box_volume_nm3\": null,\n        \"rg_candidates_nm\": [],\n        \"residue_count_from_text\": null,\n        \"residue_count_from_figures\": null,\n        \"pdb_code_candidates\": [\n          \"1FJS\"\n        ],\n        \"residue_count_from_pdb\": null,\n        \"chemical_formula_components\": [],\n        \"method_attempts\": [\n          {\n            \"method\": \"Direct\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No explicit total atom count for the simulation system is reported in the extracted text.\"\n          },\n          {\n            \"method\": \"From Chemical Formula\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No full chemical composition (molecular formulas and counts for all components) of the simulated box is provided in the extracted text.\"\n          },\n          {\n            \"method\": \"From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"The box volume (or explicit box side lengths) is not provided; only that the dodecahedral box edges are at least 12 Å away from the protein is stated.\"\n          },\n          {\n            \"method\": \"Gyration Radius - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No gyration radius (Rg) values are reported for this system in the extracted text.\"\n          },\n          {\n            \"method\": \"Globular Model - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No residue count for the simulated protein is provided in the extracted text; box volume is also missing.\"\n          },\n          {\n            \"method\": \"From PDB-Bank - Globular Model - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"Residue count from PDB is not stated in the article extract, and box volume is not provided.\"\n          },\n          {\n            \"method\": \"Inferenced from text\",\n            \"status\": \"rejected\",\n            \"reason\": \"The extracted text does not contain enough quantitative information to infer a trustworthy atom count.\"\n          }\n        ],\n        \"chosen_method\": \"Unknown\",\n        \"chosen_inputs\": null,\n        \"candidate_atom_estimates\": [],\n        \"failure_reason\": \"Insufficient quantitative inputs (atom count, box volume/side lengths, residue count, or Rg) to compute an atom count for this system.\"\n      }\n    },\n    {\n      \"system_id\": \"sys_factorxa_unrestrained\",\n      \"system_name\": \"Factor Xa (1FJS) without PART-generated aggregation restraints\",\n      \"system_role\": \"control\",\n      \"system_description\": \"All-atom cosolvent MD on Factor Xa (PDB: 1FJS) using the same cosolvent mixture as the restrained case, but without applying PART-generated intermolecular distance restraints to prevent hydrophobic probe aggregation.\",\n      \"md_simulation_type\": \"All-Atomic\",\n      \"is_relevant_atomistic_md\": true,\n      \"md_software\": [\n        \"GROMACS\"\n      ],\n      \"md_software_version\": [\n        \"GROMACS 2021.3\"\n      ],\n      \"force_field\": [\n        \"CHARMM36m (July 2021 version)\"\n      ],\n      \"time_step_fs\": null,\n      \"trajectory_recording_frequency_ps\": null,\n      \"production_ensemble\": \"NPT\",\n      \"barostat\": \"C-rescale (time constant 2.0 ps; reference pressure 1 bar)\",\n      \"thermostat\": \"V-rescale (time constant 0.1 ps; reference temperature 300 K)\",\n      \"long_range_electrostatics\": \"PME\",\n      \"independent_runs\": 10,\n      \"protocol_method\": [\n        \"Prepare Factor Xa and add the same cosolvent mixture to a periodic dodecahedral box (as described for the restrained case).\",\n        \"Energy-minimize and equilibrate in the same two-stage minimization and three-stage equilibration protocol; hydrogen bonds constrained with LINCS.\",\n        \"Run production in NPT for 100 ns per replica without applying PART-generated intermolecular distance restraints.\"\n      ],\n      \"run_simulation_length_ns\": 100,\n      \"max_run_simulation_length_ns\": 100,\n      \"total_simulation_length_ns\": 1000,\n      \"simulation_length_identification_method\": \"Direct\",\n      \"simulation_length_reasoning_summary\": \"The paper states the production protocol is applied twice to Factor Xa (with PART restraints and without) and specifies 100 ns per replica for ten replicas, yielding 1 µs (1000 ns) total production length per Factor-Xa setup.\",\n      \"atom_count\": null,\n      \"atoms_identification_method\": \"Unknown\",\n      \"atoms_reasoning_summary\": \"Atom count is not directly reported, and the extracted text does not provide box volume/side lengths, residue counts, or gyration radius values needed for atom-count calculation.\",\n      \"can_atoms_be_inferred\": null,\n      \"can_simulation_length_be_inferred\": true,\n      \"atom_inference_debug\": {\n        \"direct_atom_count\": null,\n        \"box_side_lengths_nm\": [],\n        \"box_volume_nm3\": null,\n        \"rg_candidates_nm\": [],\n        \"residue_count_from_text\": null,\n        \"residue_count_from_figures\": null,\n        \"pdb_code_candidates\": [\n          \"1FJS\"\n        ],\n        \"residue_count_from_pdb\": null,\n        \"chemical_formula_components\": [],\n        \"method_attempts\": [\n          {\n            \"method\": \"Direct\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No explicit total atom count for the simulation system is reported in the extracted text.\"\n          },\n          {\n            \"method\": \"From Chemical Formula\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No full chemical composition (molecular formulas and counts for all components) of the simulated box is provided in the extracted text.\"\n          },\n          {\n            \"method\": \"From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"Box volume is not provided (only that the dodecahedral box edges are at least 12 Å from protein elements).\"\n          },\n          {\n            \"method\": \"Gyration Radius - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No Rg values are provided.\"\n          },\n          {\n            \"method\": \"Globular Model - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"Protein residue count is not provided; box volume is also missing.\"\n          },\n          {\n            \"method\": \"From PDB-Bank - Globular Model - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"Residue count from PDB is not stated in the article extract; box volume is missing.\"\n          },\n          {\n            \"method\": \"Inferenced from text\",\n            \"status\": \"rejected\",\n            \"reason\": \"Insufficient quantitative information in the extracted text to infer atom count.\"\n          }\n        ],\n        \"chosen_method\": \"Unknown\",\n        \"chosen_inputs\": null,\n        \"candidate_atom_estimates\": [],\n        \"failure_reason\": \"Insufficient quantitative inputs to compute atom count for this system.\"\n      }\n    },\n    {\n      \"system_id\": \"sys_hivprotease_part\",\n      \"system_name\": \"HIV protease (1G2K) with PART-generated aggregation restraints\",\n      \"system_role\": \"secondary\",\n      \"system_description\": \"All-atom cosolvent MD benchmark system for HIV protease (PDB: 1G2K) using the same cosolvent mixture and PART-generated restraints as the restrained Factor-Xa benchmark; ten replicas are used for density analysis.\",\n      \"md_simulation_type\": \"All-Atomic\",\n      \"is_relevant_atomistic_md\": true,\n      \"md_software\": [\n        \"GROMACS\"\n      ],\n      \"md_software_version\": [\n        \"GROMACS 2021.3\"\n      ],\n      \"force_field\": [\n        \"CHARMM36m (July 2021 version)\"\n      ],\n      \"time_step_fs\": null,\n      \"trajectory_recording_frequency_ps\": null,\n      \"production_ensemble\": \"NPT\",\n      \"barostat\": \"C-rescale (time constant 2.0 ps; reference pressure 1 bar)\",\n      \"thermostat\": \"V-rescale (time constant 0.1 ps; reference temperature 300 K)\",\n      \"long_range_electrostatics\": \"PME\",\n      \"independent_runs\": 10,\n      \"protocol_method\": [\n        \"Use the same cosolvent mixture as in the restrained Factor-Xa simulations.\",\n        \"Use the same protein preparation and simulation protocol as in the restrained Factor-Xa benchmark (two-stage minimization; three-stage equilibration with LINCS-constrained hydrogen bonds; NPT production).\",\n        \"Apply PART-generated restraints during equilibration and production using the PART default repulsion potential between defined hydrophobic probe molecule types (and additionally acetate–methylammonium, as in the Factor-Xa restrained setup).\",\n        \"Run density-related analyses averaged over the ten replicas.\"\n      ],\n      \"run_simulation_length_ns\": 100,\n      \"max_run_simulation_length_ns\": 100,\n      \"total_simulation_length_ns\": 1000,\n      \"simulation_length_identification_method\": \"Direct\",\n      \"simulation_length_reasoning_summary\": \"The paper states that protein preparation and simulation protocols for the extra proteins are the same as for the restrained Factor Xa benchmark; the earlier benchmark specifies 100 ns production per replica with ten replicas (1 µs total production length).\",\n      \"atom_count\": null,\n      \"atoms_identification_method\": \"Unknown\",\n      \"atoms_reasoning_summary\": \"The extracted text does not include enough quantitative system details (atom count, box volume/side lengths, residue counts, or Rg) to compute an atom count.\",\n      \"can_atoms_be_inferred\": null,\n      \"can_simulation_length_be_inferred\": true,\n      \"atom_inference_debug\": {\n        \"direct_atom_count\": null,\n        \"box_side_lengths_nm\": [],\n        \"box_volume_nm3\": null,\n        \"rg_candidates_nm\": [],\n        \"residue_count_from_text\": null,\n        \"residue_count_from_figures\": null,\n        \"pdb_code_candidates\": [\n          \"1G2K\"\n        ],\n        \"residue_count_from_pdb\": null,\n        \"chemical_formula_components\": [],\n        \"method_attempts\": [\n          {\n            \"method\": \"Direct\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No explicit total atom count is provided in the extracted text for this system.\"\n          },\n          {\n            \"method\": \"From Chemical Formula\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"The extracted text does not provide full component counts and molecular formulas for all box contents.\"\n          },\n          {\n            \"method\": \"From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No explicit box volume or side lengths are provided.\"\n          },\n          {\n            \"method\": \"Gyration Radius - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No Rg values are given.\"\n          },\n          {\n            \"method\": \"Globular Model - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"Protein residue count and box volume are not provided in the extracted text.\"\n          },\n          {\n            \"method\": \"From PDB-Bank - Globular Model - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"Residue count from PDB is not stated; box volume is missing.\"\n          },\n          {\n            \"method\": \"Inferenced from text\",\n            \"status\": \"rejected\",\n            \"reason\": \"Not enough quantitative details to infer atom count.\"\n          }\n        ],\n        \"chosen_method\": \"Unknown\",\n        \"chosen_inputs\": null,\n        \"candidate_atom_estimates\": [],\n        \"failure_reason\": \"Insufficient quantitative inputs to compute atom count.\"\n      }\n    },\n    {\n      \"system_id\": \"sys_p38mapk_part\",\n      \"system_name\": \"P38 MAP kinase (1OUY) with PART-generated aggregation restraints\",\n      \"system_role\": \"secondary\",\n      \"system_description\": \"All-atom cosolvent MD benchmark system for P38 MAP kinase (PDB: 1OUY) using the same cosolvent mixture and PART-generated aggregation restraints as the restrained Factor-Xa benchmark; ten replicas are used for density analysis.\",\n      \"md_simulation_type\": \"All-Atomic\",\n      \"is_relevant_atomistic_md\": true,\n      \"md_software\": [\n        \"GROMACS\"\n      ],\n      \"md_software_version\": [\n        \"GROMACS 2021.3\"\n      ],\n      \"force_field\": [\n        \"CHARMM36m (July 2021 version)\"\n      ],\n      \"time_step_fs\": null,\n      \"trajectory_recording_frequency_ps\": null,\n      \"production_ensemble\": \"NPT\",\n      \"barostat\": \"C-rescale (time constant 2.0 ps; reference pressure 1 bar)\",\n      \"thermostat\": \"V-rescale (time constant 0.1 ps; reference temperature 300 K)\",\n      \"long_range_electrostatics\": \"PME\",\n      \"independent_runs\": 10,\n      \"protocol_method\": [\n        \"Use the same cosolvent mixture as in the restrained Factor-Xa simulations.\",\n        \"Use the same protein preparation and simulation protocol as in the restrained Factor Xa benchmark.\",\n        \"Apply PART-generated restraints during equilibration and production (default PART repulsion between defined hydrophobic probe molecule types).\",\n        \"Run production and use ten replicas for density analysis.\"\n      ],\n      \"run_simulation_length_ns\": 100,\n      \"max_run_simulation_length_ns\": 100,\n      \"total_simulation_length_ns\": 1000,\n      \"simulation_length_identification_method\": \"Direct\",\n      \"simulation_length_reasoning_summary\": \"The paper says the protocols for the extra proteins are the same as the restrained Factor Xa benchmark; Factor Xa benchmark production is 100 ns per replica across ten replicas (1 µs total).\",\n      \"atom_count\": null,\n      \"atoms_identification_method\": \"Unknown\",\n      \"atoms_reasoning_summary\": \"No explicit atom count, box volume/side lengths, residue counts, or Rg values are provided in the extracted text.\",\n      \"can_atoms_be_inferred\": null,\n      \"can_simulation_length_be_inferred\": true,\n      \"atom_inference_debug\": {\n        \"direct_atom_count\": null,\n        \"box_side_lengths_nm\": [],\n        \"box_volume_nm3\": null,\n        \"rg_candidates_nm\": [],\n        \"residue_count_from_text\": null,\n        \"residue_count_from_figures\": null,\n        \"pdb_code_candidates\": [\n          \"1OUY\"\n        ],\n        \"residue_count_from_pdb\": null,\n        \"chemical_formula_components\": [],\n        \"method_attempts\": [\n          {\n            \"method\": \"Direct\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No explicit total atom count is reported in the extracted text.\"\n          },\n          {\n            \"method\": \"From Chemical Formula\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No full component molecular formulas and counts are provided.\"\n          },\n          {\n            \"method\": \"From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"Box volume/side lengths are not explicitly given.\"\n          },\n          {\n            \"method\": \"Gyration Radius - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No gyration radius values are given.\"\n          },\n          {\n            \"method\": \"Globular Model - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"Residue count and box volume are not provided in the extracted text.\"\n          },\n          {\n            \"method\": \"From PDB-Bank - Globular Model - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"Residue count from PDB is not provided in the extracted text and box volume is missing.\"\n          },\n          {\n            \"method\": \"Inferenced from text\",\n            \"status\": \"rejected\",\n            \"reason\": \"Insufficient quantitative information to infer atom count.\"\n          }\n        ],\n        \"chosen_method\": \"Unknown\",\n        \"chosen_inputs\": null,\n        \"candidate_atom_estimates\": [],\n        \"failure_reason\": \"Insufficient quantitative inputs to compute atom count.\"\n      }\n    },\n    {\n      \"system_id\": \"sys_rnaseA_part\",\n      \"system_name\": \"RNase A (1JVT) with PART-generated aggregation restraints + Cα restraint\",\n      \"system_role\": \"secondary\",\n      \"system_description\": \"All-atom cosolvent MD benchmark system for RNase A (PDB: 1JVT) using the same cosolvent mixture and PART-generated aggregation restraints as the restrained Factor-Xa benchmark, with an additional restraint on Cα carbons (force constant ~0.01 kcal mol−1 Å−2) during the second NPT equilibration and production to prevent protein unfolding. Ten replicas are used.\",\n      \"md_simulation_type\": \"All-Atomic\",\n      \"is_relevant_atomistic_md\": true,\n      \"md_software\": [\n        \"GROMACS\"\n      ],\n      \"md_software_version\": [\n        \"GROMACS 2021.3\"\n      ],\n      \"force_field\": [\n        \"CHARMM36m (July 2021 version)\"\n      ],\n      \"time_step_fs\": null,\n      \"trajectory_recording_frequency_ps\": null,\n      \"production_ensemble\": \"NPT\",\n      \"barostat\": \"C-rescale (time constant 2.0 ps; reference pressure 1 bar)\",\n      \"thermostat\": \"V-rescale (time constant 0.1 ps; reference temperature 300 K)\",\n      \"long_range_electrostatics\": \"PME\",\n      \"independent_runs\": 10,\n      \"protocol_method\": [\n        \"Use the same cosolvent mixture and PART-generated restraints as the restrained Factor Xa benchmark.\",\n        \"Use the same protein preparation and simulation protocol as Factor Xa, with the exception that for RNase A an additional restraint on Cα carbons is added during the second NPT equilibration and the MD production (force constant ~0.01 kcal mol−1 Å−2) to prevent protein unfolding.\",\n        \"Run production in NPT with ten replicas for density analysis.\"\n      ],\n      \"run_simulation_length_ns\": 100,\n      \"max_run_simulation_length_ns\": 100,\n      \"total_simulation_length_ns\": 1000,\n      \"simulation_length_identification_method\": \"Direct\",\n      \"simulation_length_reasoning_summary\": \"The paper states the protocol for extra proteins is the same as for the restrained Factor Xa benchmark; Factor Xa production is 100 ns per replica with ten replicas (1 µs total production length).\",\n      \"atom_count\": null,\n      \"atoms_identification_method\": \"Unknown\",\n      \"atoms_reasoning_summary\": \"The extracted text does not include explicit atom counts, box dimensions/volume, residue counts, or Rg values needed for atom-count calculation.\",\n      \"can_atoms_be_inferred\": null,\n      \"can_simulation_length_be_inferred\": true,\n      \"atom_inference_debug\": {\n        \"direct_atom_count\": null,\n        \"box_side_lengths_nm\": [],\n        \"box_volume_nm3\": null,\n        \"rg_candidates_nm\": [],\n        \"residue_count_from_text\": null,\n        \"residue_count_from_figures\": null,\n        \"pdb_code_candidates\": [\n          \"1JVT\"\n        ],\n        \"residue_count_from_pdb\": null,\n        \"chemical_formula_components\": [],\n        \"method_attempts\": [\n          {\n            \"method\": \"Direct\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No explicit total atom count is given for the RNase A simulation system in the extracted text.\"\n          },\n          {\n            \"method\": \"From Chemical Formula\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No complete chemical formulas and component counts for the solvated/colsolvent system are provided.\"\n          },\n          {\n            \"method\": \"From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No box volume or explicit box side lengths are provided.\"\n          },\n          {\n            \"method\": \"Gyration Radius - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No Rg values are provided.\"\n          },\n          {\n            \"method\": \"Globular Model - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"Residue count and box volume are not given.\"\n          },\n          {\n            \"method\": \"From PDB-Bank - Globular Model - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"Residue count from PDB is not stated in the extracted text; box volume is missing.\"\n          },\n          {\n            \"method\": \"Inferenced from text\",\n            \"status\": \"rejected\",\n            \"reason\": \"Insufficient information to infer atom count.\"\n          }\n        ],\n        \"chosen_method\": \"Unknown\",\n        \"chosen_inputs\": null,\n        \"candidate_atom_estimates\": [],\n        \"failure_reason\": \"Insufficient quantitative inputs to compute atom count.\"\n      }\n    }\n  ],\n  \"evidence\": {\n    \"field_evidence\": [\n      {\n        \"field_path\": \"paper.title\",\n        \"system_id\": null,\n        \"page\": 1,\n        \"section\": null,\n        \"snippet\": \"Preventing lipophilic aggregation in cosolvent molecular dynamics simulations with hydrophobic probes using Plumed Automatic Restraining Tool (PART)\"\n      },\n      {\n        \"field_path\": \"paper.year\",\n        \"system_id\": null,\n        \"page\": 1,\n        \"section\": null,\n        \"snippet\": \"Journal of Cheminformatics (2024) 16:23\"\n      },\n      {\n        \"field_path\": \"paper.doi\",\n        \"system_id\": null,\n        \"page\": 1,\n        \"section\": null,\n        \"snippet\": \"https://doi.org/10.1186/s13321-024-00819-y\"\n      },\n      {\n        \"field_path\": \"screening.md_simulation_types\",\n        \"system_id\": null,\n        \"page\": 3,\n        \"section\": \"Comparison between restrained and unrestrained cosolvent MD simulations\",\n        \"snippet\": \"Molecular dynamics engine of choice was GROMACS 2021.3 patched with PLUMED 2.7.2... chosen force field was CHARMM36m\"\n      },\n      {\n        \"field_path\": \"systems[0].md_software\",\n        \"system_id\": \"sys_factorxa_part_restrained\",\n        \"page\": 3,\n        \"section\": \"Comparison between restrained and unrestrained cosolvent MD simulations\",\n        \"snippet\": \"Molecular dynamics engine of choice was GROMACS 2021.3 patched with PLUMED 2.7.2\"\n      },\n      {\n        \"field_path\": \"systems[0].md_software_version\",\n        \"system_id\": \"sys_factorxa_part_restrained\",\n        \"page\": 3,\n        \"section\": \"Comparison between restrained and unrestrained cosolvent MD simulations\",\n        \"snippet\": \"GROMACS 2021.3 patched with PLUMED 2.7.2\"\n      },\n      {\n        \"field_path\": \"systems[0].force_field\",\n        \"system_id\": \"sys_factorxa_part_restrained\",\n        \"page\": 3,\n        \"section\": \"Comparison between restrained and unrestrained cosolvent MD simulations\",\n        \"snippet\": \"the chosen force field was CHARMM36m (July 2021 version)\"\n      },\n      {\n        \"field_path\": \"systems[0].independent_runs\",\n        \"system_id\": \"sys_factorxa_part_restrained\",\n        \"page\": 3,\n        \"section\": \"Comparison between restrained and unrestrained cosolvent MD simulations\",\n        \"snippet\": \"adding the cosolvent molecules... at ten different randomly generated starting locations\"\n      },\n      {\n        \"field_path\": \"systems[0].run_simulation_length_ns\",\n        \"system_id\": \"sys_factorxa_part_restrained\",\n        \"page\": 3,\n        \"section\": \"Comparison between restrained and unrestrained cosolvent MD simulations\",\n        \"snippet\": \"production runs in the NPT ensemble were simulated for 100 ns for each of the ten different randomly generated starting coordinates\"\n      },\n      {\n        \"field_path\": \"systems[0].total_simulation_length_ns\",\n        \"system_id\": \"sys_factorxa_part_restrained\",\n        \"page\": 3,\n        \"section\": \"Comparison between restrained and unrestrained cosolvent MD simulations\",\n        \"snippet\": \"leading to a total simulation length of 1 µs\"\n      },\n      {\n        \"field_path\": \"systems[0].pdb_code_candidates\",\n        \"system_id\": \"sys_factorxa_part_restrained\",\n        \"page\": 3,\n        \"section\": \"Comparison between restrained and unrestrained cosolvent MD simulations\",\n        \"snippet\": \"The Factor Xa protein (PDB: 1FJS) [24] structure was prepared...\"\n      },\n      {\n        \"field_path\": \"systems[0].protocol_method\",\n        \"system_id\": \"sys_factorxa_part_restrained\",\n        \"page\": 3,\n        \"section\": \"Comparison between restrained and unrestrained cosolvent MD simulations\",\n        \"snippet\": \"The actual production runs... were simulated for 100 ns... Hydrogen bonds were constrained using the LINCS algorithm\"\n      },\n      {\n        \"field_path\": \"systems[0].long_range_electrostatics\",\n        \"system_id\": \"sys_factorxa_part_restrained\",\n        \"page\": 4,\n        \"section\": \"Comparison between restrained and unrestrained cosolvent MD simulations\",\n        \"snippet\": \"Long range electrostatics were treated using Particle Mesh Ewald (PME) [37]\"\n      },\n      {\n        \"field_path\": \"systems[0].thermostat\",\n        \"system_id\": \"sys_factorxa_part_restrained\",\n        \"page\": 4,\n        \"section\": \"Comparison between restrained and unrestrained cosolvent MD simulations\",\n        \"snippet\": \"Temperature coupling... using the V-rescale thermostat with a time constant of 0.1 ps\"\n      },\n      {\n        \"field_path\": \"systems[0].barostat\",\n        \"system_id\": \"sys_factorxa_part_restrained\",\n        \"page\": 4,\n        \"section\": \"Comparison between restrained and unrestrained cosolvent MD simulations\",\n        \"snippet\": \"Pressure coupling... executed by the C-rescale barostat with a time constant of 2.0 ps\"\n      },\n      {\n        \"field_path\": \"systems[0].force_field\",\n        \"system_id\": \"sys_factorxa_part_restrained\",\n        \"page\": 3,\n        \"section\": \"Comparison between restrained and unrestrained cosolvent MD simulations\",\n        \"snippet\": \"Force field parameters for the cosolvent molecules were generated using CGenFF (CGenFF version 4.6)\"\n      },\n      {\n        \"field_path\": \"systems[0].total_simulation_length_ns\",\n        \"system_id\": \"sys_factorxa_unrestrained\",\n        \"page\": 3,\n        \"section\": \"Comparison between restrained and unrestrained cosolvent MD simulations\",\n        \"snippet\": \"The above simulation protocol was applied twice to Factor Xa, once with the PART generated PLUMED restraints and once without.\"\n      },\n      {\n        \"field_path\": \"systems[1].pdb_code_candidates\",\n        \"system_id\": \"sys_factorxa_unrestrained\",\n        \"page\": 3,\n        \"section\": \"Comparison between restrained and unrestrained cosolvent MD simulations\",\n        \"snippet\": \"The Factor Xa protein (PDB: 1FJS) [24]\"\n      },\n      {\n        \"field_path\": \"systems[2].pdb_code_candidates\",\n        \"system_id\": \"sys_hivprotease_part\",\n        \"page\": 4,\n        \"section\": \"Ligand feature reproduction benchmarks\",\n        \"snippet\": \"four protein systems, namely Factor-Xa (PDB:1FJS)... HIV protease (PDB:1G2K)...\"\n      },\n      {\n        \"field_path\": \"systems[3].pdb_code_candidates\",\n        \"system_id\": \"sys_p38mapk_part\",\n        \"page\": 4,\n        \"section\": \"Ligand feature reproduction benchmarks\",\n        \"snippet\": \"P38 MAP kinase (PDB:1OUY)...\"\n      },\n      {\n        \"field_path\": \"systems[4].pdb_code_candidates\",\n        \"system_id\": \"sys_rnaseA_part\",\n        \"page\": 4,\n        \"section\": \"Ligand feature reproduction benchmarks\",\n        \"snippet\": \"RNase A (PDB:1JVT) [42].\"\n      },\n      {\n        \"field_path\": \"systems[4].protocol_method\",\n        \"system_id\": \"sys_rnaseA_part\",\n        \"page\": 4,\n        \"section\": \"Ligand feature reproduction benchmarks\",\n        \"snippet\": \"for the RNase A system, an additional restraint on the Cα carbons with a force constant of approximately 0.01 kcal mol−1 Å−2 was added during the second NPT equilibration and the MD production\"\n      }\n    ]\n  }\n}",
+            "type": "output_text",
+            "logprobs": []
+          }
+        ],
+        "role": "assistant",
+        "status": "completed",
+        "type": "message",
+        "phase": "final_answer"
+      }
+    ],
+    "parallel_tool_calls": true,
+    "temperature": 1.0,
+    "tool_choice": "auto",
+    "tools": [],
+    "top_p": 0.98,
+    "background": false,
+    "completed_at": 1774184632.0,
+    "conversation": null,
+    "max_output_tokens": null,
+    "max_tool_calls": null,
+    "previous_response_id": null,
+    "prompt": null,
+    "prompt_cache_key": null,
+    "prompt_cache_retention": null,
+    "reasoning": {
+      "effort": "medium",
+      "generate_summary": null,
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "status": "completed",
+    "text": {
+      "format": {
+        "name": "md_simulation_characteristics",
+        "schema_": {
+          "title": "md_simulation_characteristics",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "paper",
+            "screening",
+            "summary_metrics",
+            "systems",
+            "evidence"
+          ],
+          "properties": {
+            "paper": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "title",
+                "year",
+                "doi"
+              ],
+              "properties": {
+                "title": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "year": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "doi": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            },
+            "screening": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "article_type",
+                "md_simulation_types",
+                "is_original_research",
+                "has_relevant_atomistic_md",
+                "eligible_for_full_extraction",
+                "extraction_status",
+                "screening_reason"
+              ],
+              "properties": {
+                "article_type": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "Original Research",
+                      "Review",
+                      "Book"
+                    ]
+                  }
+                },
+                "md_simulation_types": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "No",
+                      "All-Atomic",
+                      "United-Atom",
+                      "CG",
+                      "QCMM"
+                    ]
+                  }
+                },
+                "is_original_research": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "has_relevant_atomistic_md": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "eligible_for_full_extraction": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "extraction_status": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "enum": [
+                    "eligible_for_full_extraction",
+                    "stop_review_article",
+                    "stop_not_original_research",
+                    "stop_no_relevant_md",
+                    "stop_only_non_atomistic_md",
+                    "stop_insufficient_evidence",
+                    null
+                  ]
+                },
+                "screening_reason": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            },
+            "summary_metrics": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "additionalProperties": false,
+              "required": [
+                "md_focus",
+                "simulation_or_experiment",
+                "area",
+                "us_federal_funding_agencies",
+                "funding_award_ids",
+                "hpc_center",
+                "access_teragrid_xsede_award_ids",
+                "access_teragrid_xsede_resources",
+                "md_software",
+                "md_software_version",
+                "force_field",
+                "time_step_fs",
+                "trajectory_recording_frequency_ps",
+                "production_ensemble",
+                "barostat",
+                "thermostat",
+                "long_range_electrostatics",
+                "number_of_simulated_systems",
+                "total_independent_runs",
+                "typical_number_of_repetitions",
+                "max_number_of_repetitions",
+                "typical_run_simulation_length_ns",
+                "max_simulation_length_ns",
+                "total_simulation_length_ns",
+                "typical_atoms_count",
+                "max_atoms_count",
+                "atoms_identification_method",
+                "protocol_method",
+                "can_atoms_be_inferred",
+                "can_simulation_length_be_inferred",
+                "atoms_reasoning_summary",
+                "simulation_length_identification_method",
+                "simulation_length_reasoning_summary",
+                "summary_derivation_note"
+              ],
+              "properties": {
+                "md_focus": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "enum": [
+                    "Phenomena study",
+                    "Methods",
+                    "Software",
+                    null
+                  ]
+                },
+                "simulation_or_experiment": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "enum": [
+                    "Simulation",
+                    "Experiment",
+                    "Both",
+                    "Unknown",
+                    null
+                  ]
+                },
+                "area": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "enum": [
+                    "Biomolecules",
+                    "Chemistry",
+                    "Materials Science",
+                    null
+                  ]
+                },
+                "us_federal_funding_agencies": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "NSF",
+                      "NIH",
+                      "DoE",
+                      "No"
+                    ]
+                  }
+                },
+                "funding_award_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "hpc_center": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "access_teragrid_xsede_award_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "access_teragrid_xsede_resources": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "md_software": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "md_software_version": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "force_field": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "time_step_fs": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  }
+                },
+                "trajectory_recording_frequency_ps": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  }
+                },
+                "production_ensemble": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "NPT",
+                      "NVT",
+                      "NVE"
+                    ]
+                  }
+                },
+                "barostat": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "thermostat": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "long_range_electrostatics": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "number_of_simulated_systems": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "total_independent_runs": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "typical_number_of_repetitions": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "max_number_of_repetitions": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "typical_run_simulation_length_ns": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "max_simulation_length_ns": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "total_simulation_length_ns": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "typical_atoms_count": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "max_atoms_count": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "atoms_identification_method": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "enum": [
+                    "Direct",
+                    "From Volume",
+                    "Gyration Radius - From Volume",
+                    "Globular Model - From Volume",
+                    "From Chemical Formula",
+                    "From PDB-Bank - Globular Model - From Volume",
+                    "Inferenced from text",
+                    "Unknown",
+                    null
+                  ]
+                },
+                "protocol_method": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "can_atoms_be_inferred": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "can_simulation_length_be_inferred": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "atoms_reasoning_summary": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "simulation_length_identification_method": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "enum": [
+                    "Direct",
+                    "From steps and timestep",
+                    "From repetitions and per-run length",
+                    "Summed over segments",
+                    "Inferenced from text",
+                    "Unknown",
+                    null
+                  ]
+                },
+                "simulation_length_reasoning_summary": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "summary_derivation_note": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            },
+            "systems": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "system_id",
+                  "system_name",
+                  "system_role",
+                  "system_description",
+                  "md_simulation_type",
+                  "is_relevant_atomistic_md",
+                  "md_software",
+                  "md_software_version",
+                  "force_field",
+                  "time_step_fs",
+                  "trajectory_recording_frequency_ps",
+                  "production_ensemble",
+                  "barostat",
+                  "thermostat",
+                  "long_range_electrostatics",
+                  "independent_runs",
+                  "protocol_method",
+                  "run_simulation_length_ns",
+                  "max_run_simulation_length_ns",
+                  "total_simulation_length_ns",
+                  "simulation_length_identification_method",
+                  "simulation_length_reasoning_summary",
+                  "atom_count",
+                  "atoms_identification_method",
+                  "atoms_reasoning_summary",
+                  "can_atoms_be_inferred",
+                  "can_simulation_length_be_inferred",
+                  "atom_inference_debug"
+                ],
+                "properties": {
+                  "system_id": {
+                    "type": "string"
+                  },
+                  "system_name": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "system_role": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "enum": [
+                      "primary",
+                      "secondary",
+                      "control",
+                      "comparison",
+                      null
+                    ]
+                  },
+                  "system_description": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "md_simulation_type": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "enum": [
+                      "All-Atomic",
+                      "United-Atom",
+                      null
+                    ]
+                  },
+                  "is_relevant_atomistic_md": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  },
+                  "md_software": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "md_software_version": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "force_field": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "time_step_fs": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "trajectory_recording_frequency_ps": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "production_ensemble": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "enum": [
+                      "NPT",
+                      "NVT",
+                      "NVE",
+                      null
+                    ]
+                  },
+                  "barostat": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "thermostat": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "long_range_electrostatics": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "independent_runs": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "protocol_method": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "run_simulation_length_ns": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "max_run_simulation_length_ns": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "total_simulation_length_ns": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "simulation_length_identification_method": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "enum": [
+                      "Direct",
+                      "From steps and timestep",
+                      "From repetitions and per-run length",
+                      "Summed over segments",
+                      "Inferenced from text",
+                      "Unknown",
+                      null
+                    ]
+                  },
+                  "simulation_length_reasoning_summary": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "atom_count": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "atoms_identification_method": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "enum": [
+                      "Direct",
+                      "From Volume",
+                      "Gyration Radius - From Volume",
+                      "Globular Model - From Volume",
+                      "From PDB-Bank - Globular Model - From Volume",
+                      "From Chemical Formula",
+                      "Inferenced from text",
+                      "Unknown",
+                      null
+                    ]
+                  },
+                  "atoms_reasoning_summary": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "can_atoms_be_inferred": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  },
+                  "can_simulation_length_be_inferred": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  },
+                  "atom_inference_debug": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "direct_atom_count",
+                      "box_side_lengths_nm",
+                      "box_volume_nm3",
+                      "rg_candidates_nm",
+                      "residue_count_from_text",
+                      "residue_count_from_figures",
+                      "pdb_code_candidates",
+                      "residue_count_from_pdb",
+                      "chemical_formula_components",
+                      "method_attempts",
+                      "chosen_method",
+                      "chosen_inputs",
+                      "candidate_atom_estimates",
+                      "failure_reason"
+                    ],
+                    "properties": {
+                      "direct_atom_count": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "box_side_lengths_nm": {
+                        "type": "array",
+                        "items": {
+                          "type": "number"
+                        }
+                      },
+                      "box_volume_nm3": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "rg_candidates_nm": {
+                        "type": "array",
+                        "items": {
+                          "type": "number"
+                        }
+                      },
+                      "residue_count_from_text": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "residue_count_from_figures": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "pdb_code_candidates": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "residue_count_from_pdb": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "chemical_formula_components": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "name",
+                            "count",
+                            "atoms_per_molecule"
+                          ],
+                          "properties": {
+                            "name": {
+                              "type": "string"
+                            },
+                            "count": {
+                              "type": [
+                                "integer",
+                                "null"
+                              ]
+                            },
+                            "atoms_per_molecule": {
+                              "type": [
+                                "integer",
+                                "null"
+                              ]
+                            }
+                          }
+                        }
+                      },
+                      "method_attempts": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "method",
+                            "status",
+                            "reason"
+                          ],
+                          "properties": {
+                            "method": {
+                              "type": "string",
+                              "enum": [
+                                "Direct",
+                                "From Chemical Formula",
+                                "From Volume",
+                                "Gyration Radius - From Volume",
+                                "Globular Model - From Volume",
+                                "From PDB-Bank - Globular Model - From Volume",
+                                "Inferenced from text"
+                              ]
+                            },
+                            "status": {
+                              "type": "string",
+                              "enum": [
+                                "usable",
+                                "missing_inputs",
+                                "rejected"
+                              ]
+                            },
+                            "reason": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            }
+                          }
+                        }
+                      },
+                      "chosen_method": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "enum": [
+                          "Direct",
+                          "From Chemical Formula",
+                          "From Volume",
+                          "Gyration Radius - From Volume",
+                          "Globular Model - From Volume",
+                          "From PDB-Bank - Globular Model - From Volume",
+                          "Inferenced from text",
+                          "Unknown",
+                          null
+                        ]
+                      },
+                      "chosen_inputs": {
+                        "type": [
+                          "object",
+                          "null"
+                        ],
+                        "additionalProperties": false,
+                        "required": [
+                          "direct_atom_count",
+                          "box_volume_nm3",
+                          "rg_nm",
+                          "residues",
+                          "chemical_formula_components_used"
+                        ],
+                        "properties": {
+                          "direct_atom_count": {
+                            "type": [
+                              "integer",
+                              "null"
+                            ]
+                          },
+                          "box_volume_nm3": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "rg_nm": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "residues": {
+                            "type": [
+                              "integer",
+                              "null"
+                            ]
+                          },
+                          "chemical_formula_components_used": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "required": [
+                                "name",
+                                "count",
+                                "atoms_per_molecule"
+                              ],
+                              "properties": {
+                                "name": {
+                                  "type": "string"
+                                },
+                                "count": {
+                                  "type": [
+                                    "integer",
+                                    "null"
+                                  ]
+                                },
+                                "atoms_per_molecule": {
+                                  "type": [
+                                    "integer",
+                                    "null"
+                                  ]
+                                }
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "candidate_atom_estimates": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "method",
+                            "estimate"
+                          ],
+                          "properties": {
+                            "method": {
+                              "type": "string"
+                            },
+                            "estimate": {
+                              "type": [
+                                "integer",
+                                "null"
+                              ]
+                            }
+                          }
+                        }
+                      },
+                      "failure_reason": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "evidence": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "field_evidence"
+              ],
+              "properties": {
+                "field_evidence": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "field_path",
+                      "system_id",
+                      "page",
+                      "section",
+                      "snippet"
+                    ],
+                    "properties": {
+                      "field_path": {
+                        "type": "string"
+                      },
+                      "system_id": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "page": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "section": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "snippet": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "type": "json_schema",
+        "description": null,
+        "strict": true
+      },
+      "verbosity": "medium"
+    },
+    "top_logprobs": 0,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 20750,
+      "input_tokens_details": {
+        "cached_tokens": 3840
+      },
+      "output_tokens": 13333,
+      "output_tokens_details": {
+        "reasoning_tokens": 5390
+      },
+      "total_tokens": 34083
+    },
+    "user": null,
+    "billing": {
+      "payer": "developer"
+    },
+    "frequency_penalty": 0.0,
+    "presence_penalty": 0.0,
+    "store": false
+  }
+}

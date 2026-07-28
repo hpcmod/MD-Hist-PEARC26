@@ -1,0 +1,420 @@
+{
+  "paper": {
+    "title": "The attack of the phytopathogens and the trumpet solo: Identification of a novel plant antifungal peptide with distinct fold and disulfide bond pattern",
+    "year": 2013,
+    "doi": "10.1016/j.biochi.2013.06.027"
+  },
+  "screening": {
+    "article_type": [
+      "Original Research"
+    ],
+    "md_simulation_types": [
+      "All-Atomic"
+    ],
+    "is_original_research": true,
+    "has_relevant_atomistic_md": true,
+    "eligible_for_full_extraction": true,
+    "extraction_status": "eligible_for_full_extraction",
+    "screening_reason": null
+  },
+  "summary_metrics": {
+    "md_focus": "Phenomena study",
+    "simulation_or_experiment": "Both",
+    "area": "Biomolecules",
+    "us_federal_funding_agencies": [
+      "No"
+    ],
+    "funding_award_ids": [],
+    "hpc_center": [],
+    "access_teragrid_xsede_award_ids": [],
+    "access_teragrid_xsede_resources": [],
+    "md_software": [
+      "GROMACS"
+    ],
+    "md_software_version": [
+      "4.5"
+    ],
+    "force_field": [],
+    "time_step_fs": [],
+    "trajectory_recording_frequency_ps": [],
+    "production_ensemble": [
+      "NPT"
+    ],
+    "barostat": "Parrinello-Rahman barostat",
+    "thermostat": "velocity rescaling thermostat",
+    "long_range_electrostatics": "Particle Mesh Ewald (PME) with 1.4 nm cutoff",
+    "number_of_simulated_systems": 2,
+    "total_independent_runs": 2,
+    "typical_number_of_repetitions": null,
+    "max_number_of_repetitions": null,
+    "typical_run_simulation_length_ns": 50,
+    "max_simulation_length_ns": 50,
+    "total_simulation_length_ns": 100.4,
+    "typical_atoms_count": 18357,
+    "max_atoms_count": 18357,
+    "atoms_identification_method": "Globular Model - From Volume",
+    "protocol_method": [],
+    "can_atoms_be_inferred": true,
+    "can_simulation_length_be_inferred": true,
+    "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted residue count using the globular-model volume estimate.",
+    "simulation_length_identification_method": "Summed over segments",
+    "simulation_length_reasoning_summary": "For each eligible system, the paper states 100 ps NVT + 100 ps NPT for temperature/pressure normalization, followed by 50 ns MD production, giving 50.2 ns total per system.",
+    "summary_derivation_note": "Eligible atomistic systems = 2 (free Ps-AFP1; Ps-AFP1-(GlcNAc)3 complex). Typical/max production run length comes from the stated 50 ns production; total length sums 50.2 ns per system."
+  },
+  "systems": [
+    {
+      "system_id": "Ps-AFP1_free_peptide",
+      "system_name": "Free Ps-AFP1 peptide in water",
+      "system_role": "secondary",
+      "system_description": "Atomistic MD of the Ps-AFP1 peptide alone in a cubic water box.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "4.5"
+      ],
+      "force_field": [],
+      "time_step_fs": null,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello-Rahman barostat",
+      "thermostat": "velocity rescaling thermostat",
+      "long_range_electrostatics": "Particle Mesh Ewald (PME) with 1.4 nm cutoff",
+      "independent_runs": 1,
+      "protocol_method": [
+        "Build cubic water box around peptide with 0.5 nm padding from the box edge",
+        "Add ions to neutralize system charge",
+        "Energy minimization: 50,000 steps of steepest descent",
+        "Equilibration/normalization: 100 ps NVT using velocity rescaling thermostat and 100 ps NPT using Parrinello-Rahman barostat",
+        "Production MD: 50 ns at 300 K and 1 bar",
+        "Water geometry constrained with SETTLE; all atom bond lengths constrained with LINCS",
+        "Electrostatics via PME; Coulomb cutoff 1.4 nm and Lennard-Jones cutoff 1.4 nm",
+        "Analyze RMSD and RMSF"
+      ],
+      "run_simulation_length_ns": 50,
+      "max_run_simulation_length_ns": 50,
+      "total_simulation_length_ns": 50.2,
+      "simulation_length_identification_method": "Summed over segments",
+      "simulation_length_reasoning_summary": "Total MD time computed as 100 ps (NVT) + 100 ps (NPT) + 50 ns (production) = 50.2 ns. The minimization steps are not converted to time because timestep is not provided.",
+      "atom_count": 18357,
+      "atoms_identification_method": "Globular Model - From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted residue count using the globular-model volume estimate.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 38,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "Paper does not report total atom count for the solvated system."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "Molecular formula/atomic composition for Ps-AFP1 is not provided in the extracted text."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Box volume (nm^3) is not provided; box side lengths are not stated."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No Rg (gyration radius) values are provided."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "usable",
+            "reason": "Peptide residue count is explicitly stated as 38 amino-acid residues, enabling the globular-model inference."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "No PDB code (and no PDB-provided residue count) is provided."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "Insufficient atomic-level composition information is available beyond the residue count."
+          }
+        ],
+        "chosen_method": "Globular Model - From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": 38,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "Globular Model - From Volume",
+            "estimate": 18357
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "Ps-AFP1_GlcNAc3_complex",
+      "system_name": "Ps-AFP1-(GlcNAc)3 complex in water",
+      "system_role": "primary",
+      "system_description": "Atomistic MD of Ps-AFP1 bound to N,N,N-triacetylchitotriose ((GlcNAc)3) in a cubic water box.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "4.5"
+      ],
+      "force_field": [],
+      "time_step_fs": null,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello-Rahman barostat",
+      "thermostat": "velocity rescaling thermostat",
+      "long_range_electrostatics": "Particle Mesh Ewald (PME) with 1.4 nm cutoff",
+      "independent_runs": 1,
+      "protocol_method": [
+        "Build cubic water box around complex with 0.5 nm padding from the box edge",
+        "Add ions to neutralize system charge",
+        "Energy minimization: 50,000 steps of steepest descent",
+        "Equilibration/normalization: 100 ps NVT using velocity rescaling thermostat and 100 ps NPT using Parrinello-Rahman barostat",
+        "Production MD: 50 ns at 300 K and 1 bar",
+        "Water geometry constrained with SETTLE; all atom bond lengths constrained with LINCS",
+        "Electrostatics via PME; Coulomb cutoff 1.4 nm and Lennard-Jones cutoff 1.4 nm",
+        "Analyze RMSD and RMSF"
+      ],
+      "run_simulation_length_ns": 50,
+      "max_run_simulation_length_ns": 50,
+      "total_simulation_length_ns": 50.2,
+      "simulation_length_identification_method": "Summed over segments",
+      "simulation_length_reasoning_summary": "Total MD time computed as 100 ps (NVT) + 100 ps (NPT) + 50 ns (production) = 50.2 ns. Minimization steps are not converted to time because timestep is not provided.",
+      "atom_count": 18357,
+      "atoms_identification_method": "Globular Model - From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted residue count using the globular-model volume estimate.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 38,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "Paper does not report total atom count for the solvated complex."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "Molecular formula/atomic composition for Ps-AFP1-(GlcNAc)3 is not provided in the extracted text."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Box volume (nm^3) is not provided; box side lengths are not stated."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No Rg (gyration radius) values are provided."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "usable",
+            "reason": "Peptide residue count is explicitly stated as 38 amino-acid residues, enabling the globular-model inference."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "No PDB code (for the full complex) and no PDB-provided residue count is provided."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "Insufficient atomic-level composition information is available beyond the residue count."
+          }
+        ],
+        "chosen_method": "Globular Model - From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": 38,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "Globular Model - From Volume",
+            "estimate": 18357
+          }
+        ],
+        "failure_reason": null
+      }
+    }
+  ],
+  "evidence": {
+    "field_evidence": [
+      {
+        "field_path": "paper.title",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "“The attack of the phytopathogens and the trumpet solo: Identification of a novel plant antifungal peptide with distinct fold and disulfide bond pattern”"
+      },
+      {
+        "field_path": "paper.year",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "Biochimie 95 (2013) 1939e1948"
+      },
+      {
+        "field_path": "paper.doi",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "http://dx.doi.org/10.1016/j.biochi.2013.06.027"
+      },
+      {
+        "field_path": "screening.article_type",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "Research paper"
+      },
+      {
+        "field_path": "screening.md_simulation_types",
+        "system_id": null,
+        "page": 8,
+        "section": "4.15. Molecular docking and dynamics",
+        "snippet": "“all atom bond lengths were linked by using the LINCS algorithm”"
+      },
+      {
+        "field_path": "summary_metrics.md_software",
+        "system_id": null,
+        "page": 8,
+        "section": "4.15. Molecular docking and dynamics",
+        "snippet": "“The GROMACS package (version 4.5) was used for performing the molecular dynamics simulations (MD).”"
+      },
+      {
+        "field_path": "summary_metrics.total_simulation_length_ns",
+        "system_id": null,
+        "page": 8,
+        "section": "4.15. Molecular docking and dynamics",
+        "snippet": "“(100 ps each) by using the velocity rescaling thermostat (NVT ensemble) and the Parrinello-Rahman barostat (NPT ensemble)... Then ... simulated for 50 ns.”"
+      },
+      {
+        "field_path": "summary_metrics.typical_run_simulation_length_ns",
+        "system_id": null,
+        "page": 8,
+        "section": "4.15. Molecular docking and dynamics",
+        "snippet": "“Then ... simulated for 50 ns.”"
+      },
+      {
+        "field_path": "systems[0].md_simulation_type",
+        "system_id": "Ps-AFP1_free_peptide",
+        "page": 8,
+        "section": "4.15. Molecular docking and dynamics",
+        "snippet": "“all atom bond lengths were linked by using the LINCS algorithm”"
+      },
+      {
+        "field_path": "systems[0].total_simulation_length_ns",
+        "system_id": "Ps-AFP1_free_peptide",
+        "page": 8,
+        "section": "4.15. Molecular docking and dynamics",
+        "snippet": "“(100 ps each)... Then ... simulated for 50 ns.”"
+      },
+      {
+        "field_path": "systems[0].atom_inference_debug.residue_count_from_text",
+        "system_id": "Ps-AFP1_free_peptide",
+        "page": 6,
+        "section": "3. Discussion",
+        "snippet": "“revealing a peptide with 38 amino acid residues”"
+      },
+      {
+        "field_path": "systems[1].md_simulation_type",
+        "system_id": "Ps-AFP1_GlcNAc3_complex",
+        "page": 8,
+        "section": "4.15. Molecular docking and dynamics",
+        "snippet": "“all atom bond lengths were linked by using the LINCS algorithm”"
+      },
+      {
+        "field_path": "systems[1].total_simulation_length_ns",
+        "system_id": "Ps-AFP1_GlcNAc3_complex",
+        "page": 8,
+        "section": "4.15. Molecular docking and dynamics",
+        "snippet": "“(100 ps each)... Then ... simulated for 50 ns.”"
+      },
+      {
+        "field_path": "systems[1].atom_inference_debug.residue_count_from_text",
+        "system_id": "Ps-AFP1_GlcNAc3_complex",
+        "page": 6,
+        "section": "3. Discussion",
+        "snippet": "“revealing a peptide with 38 amino acid residues”"
+      },
+      {
+        "field_path": "systems[0].long_range_electrostatics",
+        "system_id": "Ps-AFP1_free_peptide",
+        "page": 9,
+        "section": "4.15. Molecular docking and dynamics",
+        "snippet": "“The electrostatic corrections were made by Particle Mesh Ewald algorithm ... with a cut-off radius of 1.4 nm”"
+      },
+      {
+        "field_path": "systems[0].thermostat",
+        "system_id": "Ps-AFP1_free_peptide",
+        "page": 8,
+        "section": "4.15. Molecular docking and dynamics",
+        "snippet": "“velocity rescaling thermostat (NVT ensemble)”"
+      },
+      {
+        "field_path": "systems[0].barostat",
+        "system_id": "Ps-AFP1_free_peptide",
+        "page": 8,
+        "section": "4.15. Molecular docking and dynamics",
+        "snippet": "“Parrinello-Rahman barostat (NPT ensemble)”"
+      },
+      {
+        "field_path": "systems[0].md_software_version",
+        "system_id": "Ps-AFP1_free_peptide",
+        "page": 8,
+        "section": "4.15. Molecular docking and dynamics",
+        "snippet": "“GROMACS package (version 4.5)”"
+      },
+      {
+        "field_path": "systems[0].protocol_method",
+        "system_id": "Ps-AFP1_free_peptide",
+        "page": 8,
+        "section": "4.15. Molecular docking and dynamics",
+        "snippet": "“Fifty thousand steps of steepest descent... velocity rescaling thermostat (NVT ensemble) and the Parrinello-Rahman barostat (NPT ensemble)... simulated for 50 ns.”"
+      },
+      {
+        "field_path": "systems[0].independent_runs",
+        "system_id": "Ps-AFP1_free_peptide",
+        "page": 8,
+        "section": "4.15. Molecular docking and dynamics",
+        "snippet": "“Two distinct simulations were done, one with the free peptide and another with the peptide-(GlcNAc)3 complex.”"
+      }
+    ]
+  }
+}

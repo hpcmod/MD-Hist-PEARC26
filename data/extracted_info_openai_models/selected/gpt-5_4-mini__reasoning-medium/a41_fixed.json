@@ -1,0 +1,654 @@
+{
+  "paper": {
+    "title": "Microscopic Mechanisms for the Dynamic Wetting of a Heavy Oil Mixture on a Rough Silica Surface",
+    "year": 2018,
+    "doi": "10.1021/acs.jpcc.8b05784"
+  },
+  "screening": {
+    "article_type": [
+      "Original Research"
+    ],
+    "md_simulation_types": [
+      "All-Atomic"
+    ],
+    "is_original_research": true,
+    "has_relevant_atomistic_md": true,
+    "eligible_for_full_extraction": true,
+    "extraction_status": "eligible_for_full_extraction",
+    "screening_reason": "Original research article with explicit atomistic molecular dynamics simulations (all-atomic) of heavy oil on rough silica surfaces."
+  },
+  "summary_metrics": {
+    "md_focus": "Phenomena study",
+    "simulation_or_experiment": "Both",
+    "area": "Chemistry",
+    "us_federal_funding_agencies": [
+      "No"
+    ],
+    "funding_award_ids": [],
+    "hpc_center": [],
+    "access_teragrid_xsede_award_ids": [],
+    "access_teragrid_xsede_resources": [],
+    "md_software": [
+      "Gromacs"
+    ],
+    "md_software_version": [
+      "5.0.5"
+    ],
+    "force_field": [
+      "ClayFF",
+      "CHARMM36"
+    ],
+    "time_step_fs": [
+      1
+    ],
+    "trajectory_recording_frequency_ps": [
+      0.1,
+      0.01
+    ],
+    "production_ensemble": [
+      "NVT"
+    ],
+    "barostat": null,
+    "thermostat": "V-rescale",
+    "long_range_electrostatics": "particle mesh Ewald",
+    "number_of_simulated_systems": 3,
+    "total_independent_runs": 24,
+    "typical_number_of_repetitions": 1,
+    "max_number_of_repetitions": 1,
+    "typical_run_simulation_length_ns": 20,
+    "max_simulation_length_ns": 20,
+    "total_simulation_length_ns": 470,
+    "typical_atoms_count": 5322,
+    "max_atoms_count": 5322,
+    "atoms_identification_method": "From Chemical Formula",
+    "protocol_method": [
+      "droplet formation in bulk periodic box",
+      "rough-silica adsorption",
+      "oil/water co-adsorption on rough silica"
+    ],
+    "can_atoms_be_inferred": true,
+    "can_simulation_length_be_inferred": true,
+    "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted chemical composition.",
+    "simulation_length_identification_method": "Summed over segments",
+    "simulation_length_reasoning_summary": "Total MD time sums the 10 ns droplet-preparation run plus grouped 20 ns adsorption runs for the rough-silica oil-only and oil+water/sensitivity simulations.",
+    "summary_derivation_note": "Typical values were taken from the main 20 ns rough-silica adsorption simulations. Total duration aggregates the 10 ns droplet-preparation run and the grouped adsorption/sensitivity simulations described in the paper."
+  },
+  "systems": [
+    {
+      "system_id": "s1_bulk_oil_prep",
+      "system_name": "Oil droplet preparation in 8.0 nm periodic box",
+      "system_role": "control",
+      "system_description": "Twenty-one saturates, eighteen aromatics, twelve resins, and six asphaltenes were randomly placed in a cubic periodic box to form an oil droplet before surface adsorption simulations.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "Gromacs"
+      ],
+      "md_software_version": [
+        "5.0.5"
+      ],
+      "force_field": [
+        "CHARMM36"
+      ],
+      "time_step_fs": 1,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": null,
+      "barostat": null,
+      "thermostat": "V-rescale",
+      "long_range_electrostatics": "particle mesh Ewald",
+      "independent_runs": 1,
+      "protocol_method": [
+        "droplet formation in 3D periodic box"
+      ],
+      "run_simulation_length_ns": 10,
+      "max_run_simulation_length_ns": 10,
+      "total_simulation_length_ns": 10,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "The paper explicitly states that the oil droplet was formed after running an MD simulation for 10 ns.",
+      "atom_count": 5322,
+      "atoms_identification_method": "From Chemical Formula",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted chemical composition.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          8
+        ],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [
+          {
+            "name": "C20H42 saturate",
+            "count": 21,
+            "atoms_per_molecule": 62
+          },
+          {
+            "name": "C46H50S aromatic",
+            "count": 18,
+            "atoms_per_molecule": 97
+          },
+          {
+            "name": "C49H78S resin",
+            "count": 12,
+            "atoms_per_molecule": 128
+          },
+          {
+            "name": "C54H65NO2S asphaltene",
+            "count": 6,
+            "atoms_per_molecule": 123
+          }
+        ],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count was reported for the droplet-preparation box."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "usable",
+            "reason": "Molecular formulas and molecule counts are explicit."
+          },
+          {
+            "method": "From Volume",
+            "status": "rejected",
+            "reason": "No density-based volume-to-atom mapping is reported or appropriate for this mixed oil system."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius is reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No residue count is reported; globular protein model is not applicable."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code or residue count is reported."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "Chemical formulas already provide a direct count; no additional inference is needed."
+          }
+        ],
+        "chosen_method": "From Chemical Formula",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": [
+            {
+              "name": "C20H42 saturate",
+              "count": 21,
+              "atoms_per_molecule": 62
+            },
+            {
+              "name": "C46H50S aromatic",
+              "count": 18,
+              "atoms_per_molecule": 97
+            },
+            {
+              "name": "C49H78S resin",
+              "count": 12,
+              "atoms_per_molecule": 128
+            },
+            {
+              "name": "C54H65NO2S asphaltene",
+              "count": 6,
+              "atoms_per_molecule": 123
+            }
+          ]
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Chemical Formula",
+            "estimate": 5322
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "s2_rough_silica_oil",
+      "system_name": "Heavy-oil droplet adsorption on rough silica surfaces (15 roughness variants)",
+      "system_role": "primary",
+      "system_description": "Oil droplet adsorption on rough silica surfaces with varying groove spacing and depth; this is the main all-atom wetting study without a water droplet.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "Gromacs"
+      ],
+      "md_software_version": [
+        "5.0.5"
+      ],
+      "force_field": [
+        "ClayFF",
+        "CHARMM36"
+      ],
+      "time_step_fs": 1,
+      "trajectory_recording_frequency_ps": 0.1,
+      "production_ensemble": "NVT",
+      "barostat": null,
+      "thermostat": "V-rescale",
+      "long_range_electrostatics": "particle mesh Ewald",
+      "independent_runs": 15,
+      "protocol_method": [
+        "surface construction with rough grooves",
+        "energy minimization",
+        "NVT adsorption simulation"
+      ],
+      "run_simulation_length_ns": 20,
+      "max_run_simulation_length_ns": 20,
+      "total_simulation_length_ns": 300,
+      "simulation_length_identification_method": "From repetitions and per-run length",
+      "simulation_length_reasoning_summary": "The paper states that the adsorption simulations were run for 20 ns; this system aggregates 15 rough-surface variants, each with the same 20 ns protocol.",
+      "atom_count": 5322,
+      "atoms_identification_method": "From Chemical Formula",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted chemical composition.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [
+          {
+            "name": "C20H42 saturate",
+            "count": 21,
+            "atoms_per_molecule": 62
+          },
+          {
+            "name": "C46H50S aromatic",
+            "count": 18,
+            "atoms_per_molecule": 97
+          },
+          {
+            "name": "C49H78S resin",
+            "count": 12,
+            "atoms_per_molecule": 128
+          },
+          {
+            "name": "C54H65NO2S asphaltene",
+            "count": 6,
+            "atoms_per_molecule": 123
+          }
+        ],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count is reported for the surface adsorption systems."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "rejected",
+            "reason": "Oil composition is known, but the substrate atom count is missing."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Specific box dimensions from Table S1 are not available in the extracted text."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius is reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No residue count is reported; globular protein model is not applicable."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code or residue count is reported."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "The text does not provide a full atom count for the rough-silica adsorption systems."
+          }
+        ],
+        "chosen_method": "From Chemical Formula",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": [
+            {
+              "name": "C20H42 saturate",
+              "count": 21,
+              "atoms_per_molecule": 62
+            },
+            {
+              "name": "C46H50S aromatic",
+              "count": 18,
+              "atoms_per_molecule": 97
+            },
+            {
+              "name": "C49H78S resin",
+              "count": 12,
+              "atoms_per_molecule": 128
+            },
+            {
+              "name": "C54H65NO2S asphaltene",
+              "count": 6,
+              "atoms_per_molecule": 123
+            }
+          ]
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Chemical Formula",
+            "estimate": 5322
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "s3_rough_silica_oil_water",
+      "system_name": "Oil-and-water droplet adsorption on rough silica surfaces (deep-groove and box-height tests)",
+      "system_role": "comparison",
+      "system_description": "Oil droplet plus a water droplet on the deepest rough-silica surfaces (D1H5, D2H5, and D3H5), including the D2H5 z-axis sensitivity tests at 20, 27, 35, 40, and 100 nm.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "Gromacs"
+      ],
+      "md_software_version": [
+        "5.0.5"
+      ],
+      "force_field": [
+        "ClayFF",
+        "CHARMM36"
+      ],
+      "time_step_fs": 1,
+      "trajectory_recording_frequency_ps": 0.01,
+      "production_ensemble": "NVT",
+      "barostat": null,
+      "thermostat": "V-rescale",
+      "long_range_electrostatics": "particle mesh Ewald",
+      "independent_runs": 8,
+      "protocol_method": [
+        "oil droplet and water droplet co-adsorption on rough silica",
+        "z-axis sensitivity tests"
+      ],
+      "run_simulation_length_ns": 20,
+      "max_run_simulation_length_ns": 20,
+      "total_simulation_length_ns": 160,
+      "simulation_length_identification_method": "From repetitions and per-run length",
+      "simulation_length_reasoning_summary": "The paper states a 20 ns adsorption run for the oil+water systems; this grouped system collects the three deep-groove setups and the five z-axis sensitivity setups.",
+      "atom_count": 5322,
+      "atoms_identification_method": "From Chemical Formula",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted chemical composition.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          20,
+          27,
+          35,
+          40,
+          100
+        ],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [
+          {
+            "name": "C20H42 saturate",
+            "count": 21,
+            "atoms_per_molecule": 62
+          },
+          {
+            "name": "C46H50S aromatic",
+            "count": 18,
+            "atoms_per_molecule": 97
+          },
+          {
+            "name": "C49H78S resin",
+            "count": 12,
+            "atoms_per_molecule": 128
+          },
+          {
+            "name": "C54H65NO2S asphaltene",
+            "count": 6,
+            "atoms_per_molecule": 123
+          }
+        ],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count is reported for the oil+water surface systems."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "rejected",
+            "reason": "Oil composition is known, but the substrate atom count and water droplet count are missing."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Specific box dimensions for all grouped cases are incomplete in the extracted text."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius is reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No residue count is reported; globular protein model is not applicable."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code or residue count is reported."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "The text does not provide a full atom count for the oil+water rough-silica systems."
+          }
+        ],
+        "chosen_method": "From Chemical Formula",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": [
+            {
+              "name": "C20H42 saturate",
+              "count": 21,
+              "atoms_per_molecule": 62
+            },
+            {
+              "name": "C46H50S aromatic",
+              "count": 18,
+              "atoms_per_molecule": 97
+            },
+            {
+              "name": "C49H78S resin",
+              "count": 12,
+              "atoms_per_molecule": 128
+            },
+            {
+              "name": "C54H65NO2S asphaltene",
+              "count": 6,
+              "atoms_per_molecule": 123
+            }
+          ]
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Chemical Formula",
+            "estimate": 5322
+          }
+        ],
+        "failure_reason": null
+      }
+    }
+  ],
+  "evidence": {
+    "field_evidence": [
+      {
+        "field_path": "paper.title",
+        "system_id": null,
+        "page": 1,
+        "section": "Title",
+        "snippet": "Microscopic Mechanisms for the Dynamic Wetting of a Heavy Oil Mixture on a Rough Silica Surface"
+      },
+      {
+        "field_path": "paper.year",
+        "system_id": null,
+        "page": 1,
+        "section": "Citation",
+        "snippet": "J. Phys. Chem. C 2018, 122, 24977−24986"
+      },
+      {
+        "field_path": "paper.doi",
+        "system_id": null,
+        "page": 1,
+        "section": "Citation",
+        "snippet": "DOI: 10.1021/acs.jpcc.8b05784"
+      },
+      {
+        "field_path": "screening.article_type",
+        "system_id": null,
+        "page": 1,
+        "section": "Front matter",
+        "snippet": "Article"
+      },
+      {
+        "field_path": "screening.md_simulation_types",
+        "system_id": null,
+        "page": 1,
+        "section": "Abstract",
+        "snippet": "Molecular dynamics (MD) simulations and optical contact angle measurements were performed"
+      },
+      {
+        "field_path": "systems[0].atom_count",
+        "system_id": "s1_bulk_oil_prep",
+        "page": 2,
+        "section": "Methodology",
+        "snippet": "The oil mixture was modeled by mixing 21 saturates (C20H42), 18 aromatics (C46H50S), 12 resins (C49H78S), and 6 asphaltenes (C54H65NO2S)."
+      },
+      {
+        "field_path": "systems[0].total_simulation_length_ns",
+        "system_id": "s1_bulk_oil_prep",
+        "page": 2,
+        "section": "Methodology",
+        "snippet": "which spontaneously formed an oil droplet (diameter: ∼4.5 nm) after running a MD simulation (10 ns) at 300 K"
+      },
+      {
+        "field_path": "systems[0].atom_inference_debug.box_side_lengths_nm",
+        "system_id": "s1_bulk_oil_prep",
+        "page": 2,
+        "section": "Methodology",
+        "snippet": "simulation box (8.0 nm × 8.0 nm × 8.0 nm)"
+      },
+      {
+        "field_path": "systems[1].md_software",
+        "system_id": "s2_rough_silica_oil",
+        "page": 2,
+        "section": "Methodology",
+        "snippet": "MD simulations were performed using the Gromacs software (version 5.0.5)."
+      },
+      {
+        "field_path": "systems[1].force_field",
+        "system_id": "s2_rough_silica_oil",
+        "page": 2,
+        "section": "Methodology",
+        "snippet": "which were obtained from the ClayFF force field... adjusted according to the analogue structures in the CHARMM36 force field library"
+      },
+      {
+        "field_path": "systems[1].total_simulation_length_ns",
+        "system_id": "s2_rough_silica_oil",
+        "page": 2,
+        "section": "Methodology",
+        "snippet": "MD simulations were performed at the NVT ensemble ... for 20 ns with a time step of 1 fs."
+      },
+      {
+        "field_path": "systems[1].atom_inference_debug.chemical_formula_components",
+        "system_id": "s2_rough_silica_oil",
+        "page": 2,
+        "section": "Methodology",
+        "snippet": "The oil mixture was modeled by mixing 21 saturates (C20H42), 18 aromatics (C46H50S), 12 resins (C49H78S), and 6 asphaltenes (C54H65NO2S)."
+      },
+      {
+        "field_path": "systems[2].total_simulation_length_ns",
+        "system_id": "s3_rough_silica_oil_water",
+        "page": 6,
+        "section": "Methodology",
+        "snippet": "we repeated the simulation by setting the z-axis dimension of the simulation box ... as 20, 27, 35, and 40 nm, respectively"
+      },
+      {
+        "field_path": "systems[2].md_software",
+        "system_id": "s3_rough_silica_oil_water",
+        "page": 2,
+        "section": "Methodology",
+        "snippet": "MD simulations were performed using the Gromacs software (version 5.0.5)."
+      },
+      {
+        "field_path": "systems[2].force_field",
+        "system_id": "s3_rough_silica_oil_water",
+        "page": 2,
+        "section": "Methodology",
+        "snippet": "which were obtained from the ClayFF force field... adjusted according to the analogue structures in the CHARMM36 force field library"
+      },
+      {
+        "field_path": "systems[2].trajectory_recording_frequency_ps",
+        "system_id": "s3_rough_silica_oil_water",
+        "page": 2,
+        "section": "Methodology",
+        "snippet": "Trajectories were saved ... at 0.1 ns and 0.01 ns intervals, respectively, for the system with oil droplet and the system with both oil and water droplets."
+      },
+      {
+        "field_path": "summary_metrics.total_simulation_length_ns",
+        "system_id": null,
+        "page": 2,
+        "section": "Methodology",
+        "snippet": "after running a MD simulation (10 ns) ... MD simulations were performed ... for 20 ns"
+      },
+      {
+        "field_path": "summary_metrics.total_simulation_length_ns",
+        "system_id": null,
+        "page": 6,
+        "section": "Methodology",
+        "snippet": "we repeated the simulation by setting the z-axis dimension ... as 20, 27, 35, 40, and 100 nm"
+      },
+      {
+        "field_path": "summary_metrics.simulation_length_identification_method",
+        "system_id": null,
+        "page": 2,
+        "section": "Methodology",
+        "snippet": "after running a MD simulation (10 ns) ... for 20 ns with a time step of 1 fs"
+      }
+    ]
+  }
+}

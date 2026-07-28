@@ -1,0 +1,445 @@
+{
+  "paper": {
+    "title": "Interactions of Benzo[a]pyrene and Diesel Exhaust Particulate Matter with the Lung Surfactant System",
+    "year": 2011,
+    "doi": "10.1093/annhyg/mer007"
+  },
+  "screening": {
+    "article_type": [
+      "Original Research"
+    ],
+    "md_simulation_types": [
+      "All-Atomic"
+    ],
+    "is_original_research": true,
+    "has_relevant_atomistic_md": true,
+    "eligible_for_full_extraction": true,
+    "extraction_status": "eligible_for_full_extraction",
+    "screening_reason": null
+  },
+  "summary_metrics": {
+    "md_focus": "Phenomena study",
+    "simulation_or_experiment": "Both",
+    "area": "Biomolecules",
+    "us_federal_funding_agencies": [
+      "No"
+    ],
+    "funding_award_ids": [],
+    "hpc_center": [],
+    "access_teragrid_xsede_award_ids": [],
+    "access_teragrid_xsede_resources": [],
+    "md_software": [
+      "GROMACS",
+      "VMD"
+    ],
+    "md_software_version": [
+      "3.3",
+      "1.8.6"
+    ],
+    "force_field": [
+      "GROMOS force field (lipid parameters from Berger et al., 1997)",
+      "SPC water model"
+    ],
+    "time_step_fs": [
+      1
+    ],
+    "trajectory_recording_frequency_ps": [],
+    "production_ensemble": [
+      "NPT"
+    ],
+    "barostat": "Parrinello–Rahman",
+    "thermostat": null,
+    "long_range_electrostatics": "PME Ewald summation",
+    "number_of_simulated_systems": 2,
+    "total_independent_runs": null,
+    "typical_number_of_repetitions": null,
+    "max_number_of_repetitions": null,
+    "typical_run_simulation_length_ns": null,
+    "max_simulation_length_ns": 39.2,
+    "total_simulation_length_ns": 20,
+    "typical_atoms_count": 300,
+    "max_atoms_count": 37233,
+    "atoms_identification_method": "From Chemical Formula",
+    "protocol_method": [],
+    "can_atoms_be_inferred": true,
+    "can_simulation_length_be_inferred": null,
+    "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted chemical composition.",
+    "simulation_length_identification_method": null,
+    "simulation_length_reasoning_summary": "The DPPC bilayer was stated to be equilibrated during 20 ns of MD. For BaP-insertion runs, total simulation duration was given only as 1–2 weeks of wall time with an approximate conversion to 2.8 ns of model time per day; this yields an inferred maximum of about 39.2 ns, but exact per-system lengths and totals across all BaP concentrations were not specified precisely.",
+    "summary_derivation_note": "Typical values were not filled when the primary BaP-insertion system lacked explicit atom counts and exact durations. Max simulation length uses the inferred upper bound from the BaP-insertion wall-time description; total simulation length sums only the explicitly stated 20 ns DPPC equilibration."
+  },
+  "systems": [
+    {
+      "system_id": "S1",
+      "system_name": "Equilibrated DPPC bilayer (0 BaP) in periodic box",
+      "system_role": "secondary",
+      "system_description": "DPPC bilayer (two monolayers, 64 lipids per layer; 128 total) surrounded by water; used for equilibration prior to BaP insertion.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS",
+        "VMD"
+      ],
+      "md_software_version": [
+        "3.3",
+        "1.8.6"
+      ],
+      "force_field": [
+        "GROMOS force field (as implemented in GROMACS)",
+        "Berger et al. lipid parameters",
+        "SPC water model"
+      ],
+      "time_step_fs": 1,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello–Rahman",
+      "thermostat": null,
+      "long_range_electrostatics": "PME Ewald summation",
+      "independent_runs": null,
+      "protocol_method": [
+        "Build DPPC bilayer (128 phospholipids total; two monolayers of 64 each).",
+        "Initial system surrounded by water in a periodic box (6.4×6.4×9.0 nm).",
+        "Energy minimization: 1000 steps Steepest Descent followed by 1000 steps L-BFGS.",
+        "First stage (MD minimization) with restraints: 500 ps with restraints imposed on all phosphorus atoms; box dimensions frozen.",
+        "Second stage (equilibration): 20 ns with no restraints; temperature 310 K; pressure 1013 hPa.",
+        "Time step: 1 fs; LINCS used to preserve hydrogen bond lengths.",
+        "Long-range electrostatics via PME Ewald."
+      ],
+      "run_simulation_length_ns": 20,
+      "max_run_simulation_length_ns": 20,
+      "total_simulation_length_ns": 20,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "The paper states the membrane was properly equilibrated during 20 ns of MD simulation.",
+      "atom_count": 37233,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          6.4,
+          6.4,
+          9
+        ],
+        "box_volume_nm3": 368.64,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "Paper reports counts of phospholipids and water molecules but does not provide total atom count."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "DPPC and water molecular formulas (atom counts per molecule) are not explicitly provided in the paper text."
+          },
+          {
+            "method": "From Volume",
+            "status": "usable",
+            "reason": "Periodic box side lengths are explicitly given, allowing computation of box volume for the provided volume-based atom-count estimate."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius values are reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "Globular-model atom-count method requires amino-acid residue count, which is not applicable/available here."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "No PDB codes or residue counts from PDB are provided."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "No explicit total atom count or complete atom-composition information is provided."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 368.64,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 37233
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "S2",
+      "system_name": "DPPC bilayer with BaP insertion (BaP molecules inserted: 1–20; example shown for 10)",
+      "system_role": "primary",
+      "system_description": "Equilibrated DPPC membrane-water system with randomly inserted BaP molecules (varied 1–20). BaP insertion into the membrane was analyzed; a snapshot illustration is provided for 10 BaP molecules.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS",
+        "VMD"
+      ],
+      "md_software_version": [
+        "3.3",
+        "1.8.6"
+      ],
+      "force_field": [
+        "GROMOS force field (as implemented in GROMACS)",
+        "Berger et al. lipid parameters",
+        "SPC water model"
+      ],
+      "time_step_fs": 1,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello–Rahman",
+      "thermostat": null,
+      "long_range_electrostatics": "PME Ewald summation",
+      "independent_runs": null,
+      "protocol_method": [
+        "Create BaP molecule structure (BaP: C20H10) and derive charges using PRODRG and RED/RESP workflow (including quantum-chemistry for MEP).",
+        "Randomly insert BaP into an equilibrated DPPC membrane-water system (with constraint that BaP is not <5 Å from the membrane surface).",
+        "Increase the periodic box Z-dimension appropriately to maintain system density after BaP insertion.",
+        "Energy minimization of resulting systems: 2000 steps Steepest Descent followed by 1000 steps L-BFGS.",
+        "Run MD simulations with GROMACS using simulation parameters identical to those applied during DPPC equilibration.",
+        "Visualize and analyze trajectories using VMD."
+      ],
+      "run_simulation_length_ns": null,
+      "max_run_simulation_length_ns": 39.2,
+      "total_simulation_length_ns": null,
+      "simulation_length_identification_method": "Inferenced from text",
+      "simulation_length_reasoning_summary": "The paper states that each BaP insertion simulation lasted 1–2 weeks on an eight-processor Linux unit and that this corresponds to 2.8 ns of model time per day. This implies an inferred maximum model-time duration of 14 days × 2.8 ns/day = 39.2 ns; an exact run time is not specified.",
+      "atom_count": 300,
+      "atoms_identification_method": "From Chemical Formula",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted chemical composition.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [
+          {
+            "name": "Benzo[a]pyrene (BaP)",
+            "count": 10,
+            "atoms_per_molecule": 30
+          }
+        ],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "The paper does not provide total atom count for the BaP-insertion systems."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "Only BaP molecular composition (C20H10) is explicitly given; DPPC and water molecular formulas/atom counts per molecule are not explicitly provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Although the initial DPPC box dimensions are given, the BaP insertion protocol states that the Z-dimension is increased; the final box dimensions/volume for this system are not explicitly provided."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius values are reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "Globular-model atom-count method requires amino-acid residue count, which is not applicable/available here."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "No PDB codes or residue counts from PDB are provided."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "No explicit total atom-composition or atom count is stated; only qualitative statements about inserting 1–20 BaP molecules are given."
+          }
+        ],
+        "chosen_method": "From Chemical Formula",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": [
+            {
+              "name": "Benzo[a]pyrene (BaP)",
+              "count": 10,
+              "atoms_per_molecule": 30
+            }
+          ]
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Chemical Formula",
+            "estimate": 300
+          }
+        ],
+        "failure_reason": null
+      }
+    }
+  ],
+  "evidence": {
+    "field_evidence": [
+      {
+        "field_path": "paper.title",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "Interactions of Benzo[a]pyrene and Diesel Exhaust Particulate Matter with the Lung Surfactant System"
+      },
+      {
+        "field_path": "paper.year",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "Ann. Occup. Hyg., Vol. 55, No. 3 ... 2011"
+      },
+      {
+        "field_path": "paper.doi",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "doi:10.1093/annhyg/mer007"
+      },
+      {
+        "field_path": "systems[0].md_software",
+        "system_id": "S1",
+        "page": 5,
+        "section": "Molecular modeling of BaP insertion into a lipid bilayer",
+        "snippet": "Optimization of the system ... standard Gromos force field, implemented in Gromacs (v. 3.3)"
+      },
+      {
+        "field_path": "systems[0].force_field",
+        "system_id": "S1",
+        "page": 5,
+        "section": "Molecular modeling of BaP insertion into a lipid bilayer",
+        "snippet": "standard Gromos force field ... additional parameters for lipids (Berger et al., 1997) and SPC model of water molecules"
+      },
+      {
+        "field_path": "systems[0].time_step_fs",
+        "system_id": "S1",
+        "page": 5,
+        "section": "Molecular modeling of BaP insertion into a lipid bilayer",
+        "snippet": "The equilibration ... simulation time step was 1 fs."
+      },
+      {
+        "field_path": "systems[0].long_range_electrostatics",
+        "system_id": "S1",
+        "page": 5,
+        "section": "Molecular modeling of BaP insertion into a lipid bilayer",
+        "snippet": "The PME Ewald summation ... used to estimate long-range electrostatic interactions."
+      },
+      {
+        "field_path": "systems[0].barostat",
+        "system_id": "S1",
+        "page": 5,
+        "section": "Molecular modeling of BaP insertion into a lipid bilayer",
+        "snippet": "The system pressure was semi-isotropically coupled using the Parrinello–Rahman barostat."
+      },
+      {
+        "field_path": "systems[0].box_side_lengths_nm",
+        "system_id": "S1",
+        "page": 5,
+        "section": "Modeling of a membrane",
+        "snippet": "water molecules in a periodic box (6.4 × 6.4 × 9.0 nm, Fig. 4)."
+      },
+      {
+        "field_path": "systems[0].atom_inference_debug.box_volume_nm3",
+        "system_id": "S1",
+        "page": 5,
+        "section": "Modeling of a membrane",
+        "snippet": "periodic box (6.4 × 6.4 × 9.0 nm)"
+      },
+      {
+        "field_path": "systems[0].run_simulation_length_ns",
+        "system_id": "S1",
+        "page": 6,
+        "section": "MD simulations",
+        "snippet": "The DPPC membrane was properly equilibrated during 20 ns of MD simulation in a periodic box."
+      },
+      {
+        "field_path": "systems[1].force_field",
+        "system_id": "S2",
+        "page": 5,
+        "section": "MD protocol",
+        "snippet": "Simulation parameters were identical to these applied during the equilibration of a DPPC membrane model."
+      },
+      {
+        "field_path": "systems[1].protocol_method",
+        "system_id": "S2",
+        "page": 5,
+        "section": "MD protocol",
+        "snippet": "BaP molecules were randomly inserted into an equilibrated DPPC membrane–water system ... In order to maintain system density, the insertion of BaP molecules increased appropriately the Z-dimension of the periodic MD box."
+      },
+      {
+        "field_path": "systems[1].protocol_method",
+        "system_id": "S2",
+        "page": 5,
+        "section": "Modeling BaP structure",
+        "snippet": "The structure of a single BaP molecule (BAP: C20H10) was created"
+      },
+      {
+        "field_path": "systems[1].max_run_simulation_length_ns",
+        "system_id": "S2",
+        "page": 7,
+        "section": "Molecular mechanisms of BaP insertion into a membrane",
+        "snippet": "each simulation lasted 1–2 weeks ... corresponds to 2.8 ns of the model time per day"
+      },
+      {
+        "field_path": "summary_metrics.max_atoms_count",
+        "system_id": null,
+        "page": 5,
+        "section": "Modeling of a membrane",
+        "snippet": "periodic box (6.4 × 6.4 × 9.0 nm, Fig. 4)"
+      },
+      {
+        "field_path": "summary_metrics.total_simulation_length_ns",
+        "system_id": null,
+        "page": 6,
+        "section": "MD simulations",
+        "snippet": "equilibrated during 20 ns of MD simulation"
+      },
+      {
+        "field_path": "systems[1].atom_inference_debug.chemical_formula_components",
+        "system_id": "S2",
+        "page": 7,
+        "section": "Molecular mechanisms of BaP insertion into a membrane",
+        "snippet": "a typical snapshot from ... the 10-molecule simulations, Fig. 5"
+      },
+      {
+        "field_path": "screening.md_simulation_types",
+        "system_id": null,
+        "page": 5,
+        "section": "Modeling of a membrane",
+        "snippet": "standard Gromos force field, implemented in Gromacs (v. 3.3) ... SPC model of water molecules"
+      }
+    ]
+  }
+}

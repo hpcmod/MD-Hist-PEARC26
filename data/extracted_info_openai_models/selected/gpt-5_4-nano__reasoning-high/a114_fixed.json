@@ -1,0 +1,289 @@
+{
+  "paper": {
+    "title": "Combined x-ray crystallography and computational modeling approach to investigate the Hsp90 C-terminal peptide binding to FKBP51",
+    "year": 2017,
+    "doi": "10.1038/s41598-017-14731-z"
+  },
+  "screening": {
+    "article_type": [
+      "Original Research"
+    ],
+    "md_simulation_types": [
+      "United-Atom"
+    ],
+    "is_original_research": true,
+    "has_relevant_atomistic_md": true,
+    "eligible_for_full_extraction": true,
+    "extraction_status": "eligible_for_full_extraction",
+    "screening_reason": null
+  },
+  "summary_metrics": {
+    "md_focus": "Phenomena study",
+    "simulation_or_experiment": "Both",
+    "area": "Biomolecules",
+    "us_federal_funding_agencies": [],
+    "funding_award_ids": [],
+    "hpc_center": [],
+    "access_teragrid_xsede_award_ids": [],
+    "access_teragrid_xsede_resources": [],
+    "md_software": [
+      "GROMACS"
+    ],
+    "md_software_version": [
+      "5.1.4"
+    ],
+    "force_field": [
+      "Gromos54a7"
+    ],
+    "time_step_fs": [
+      2
+    ],
+    "trajectory_recording_frequency_ps": [],
+    "production_ensemble": [],
+    "barostat": "Parrinello–Rahman",
+    "thermostat": "V-rescale",
+    "long_range_electrostatics": "PME",
+    "number_of_simulated_systems": 1,
+    "total_independent_runs": 1,
+    "typical_number_of_repetitions": null,
+    "max_number_of_repetitions": null,
+    "typical_run_simulation_length_ns": 100,
+    "max_simulation_length_ns": 100,
+    "total_simulation_length_ns": 101,
+    "typical_atoms_count": 98071,
+    "max_atoms_count": 98071,
+    "atoms_identification_method": "From Volume",
+    "protocol_method": [],
+    "can_atoms_be_inferred": true,
+    "can_simulation_length_be_inferred": true,
+    "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+    "simulation_length_identification_method": "Direct",
+    "simulation_length_reasoning_summary": "The paper reports 1 ns restrained NVT/NPT equilibration plus a 100 ns production simulation for the complex, totaling 101 ns of atomistic MD per (single) system.",
+    "summary_derivation_note": "Only one eligible atomistic system (FKBP51–C90 complex) is present. Typical run length is taken from the reported 100 ns production; total MD time additionally includes the 1 ns equilibration."
+  },
+  "systems": [
+    {
+      "system_id": "sys1",
+      "system_name": "FKBP51–C90 complex (TPR Met259–Asp405 + peptide Asp724–Asp732) solvated and ionized",
+      "system_role": "primary",
+      "system_description": "MD of the experimentally determined FKBP51 C-terminal peptide binding complex (TPR residues Met259–Asp405 with C90 peptide residues Asp724–Asp732), solvated in SPC/E water and ionized (Na+/Cl−) in a cubic periodic box.",
+      "md_simulation_type": "United-Atom",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "5.1.4"
+      ],
+      "force_field": [
+        "Gromos54a7"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": null,
+      "barostat": "Parrinello–Rahman",
+      "thermostat": "V-rescale",
+      "long_range_electrostatics": "PME",
+      "independent_runs": 1,
+      "protocol_method": [
+        "Energy minimization using steepest descent until max force < 500 kJ/mol/nm",
+        "Position-restrained equilibration for 1 ns using NVT and NPT ensembles (solvent box kept at 300 K and 1 bar)",
+        "Production MD: 100 ns production simulation for the complex",
+        "Electrostatics via PME; short-range van der Waals cutoff 1 nm",
+        "All bonds constrained using LINCS",
+        "Thermostat: V-rescale with coupling constant 0.1 ps; barostat: Parrinello–Rahman with coupling constant 2 ps"
+      ],
+      "run_simulation_length_ns": 100,
+      "max_run_simulation_length_ns": 100,
+      "total_simulation_length_ns": 101,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "Directly stated: 1 ns restrained equilibration (NVT/NPT) plus 100 ns production simulation for the complex => 101 ns total.",
+      "atom_count": 98071,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": 971,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 156,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "5NJX"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "rejected",
+            "reason": "No total atom count for the solvated system is explicitly reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "rejected",
+            "reason": "No complete molecular composition/formula for the entire solvated/ionized system is provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "usable",
+            "reason": "A cubic box volume is explicitly provided (971 nm^3)."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "rejected",
+            "reason": "No numeric gyration-radius candidate (Rg) values are explicitly reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "usable",
+            "reason": "Residue ranges are explicitly provided; residue count can be computed (Met259–Asp405 and Asp724–Asp732)."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "PDB residue count is not explicitly stated in the article."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "While water and ion counts are given, atom counts for the macromolecule are not explicitly provided, preventing a direct summation."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 971.0,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 98071
+          }
+        ],
+        "failure_reason": null
+      }
+    }
+  ],
+  "evidence": {
+    "field_evidence": [
+      {
+        "field_path": "paper.title",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "Combined x-ray crystallography and computational modeling approach to investigate the Hsp90 C-terminal peptide binding to FKBP51"
+      },
+      {
+        "field_path": "paper.doi",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "DOI:10.1038/s41598-017-14731-z"
+      },
+      {
+        "field_path": "paper.year",
+        "system_id": null,
+        "page": 17,
+        "section": null,
+        "snippet": "© The Author(s) 2017"
+      },
+      {
+        "field_path": "screening.article_type",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "SCIentific Reports"
+      },
+      {
+        "field_path": "screening.md_simulation_types",
+        "system_id": null,
+        "page": 15,
+        "section": "Molecular dynamics simulations",
+        "snippet": "MD simulation was performed using GROMACS 5.1.4 code using Gromos54a7 force field"
+      },
+      {
+        "field_path": "systems[0].md_software",
+        "system_id": "sys1",
+        "page": 15,
+        "section": "Molecular dynamics simulations",
+        "snippet": "MD simulation was performed using GROMACS 5.1.4 code"
+      },
+      {
+        "field_path": "systems[0].md_software_version",
+        "system_id": "sys1",
+        "page": 15,
+        "section": "Molecular dynamics simulations",
+        "snippet": "GROMACS 5.1.4"
+      },
+      {
+        "field_path": "systems[0].force_field",
+        "system_id": "sys1",
+        "page": 15,
+        "section": "Molecular dynamics simulations",
+        "snippet": "using Gromos54a7 force field"
+      },
+      {
+        "field_path": "systems[0].time_step_fs",
+        "system_id": "sys1",
+        "page": 15,
+        "section": "Molecular dynamics simulations",
+        "snippet": "the time step of the simulation was set to 0.002ps."
+      },
+      {
+        "field_path": "systems[0].long_range_electrostatics",
+        "system_id": "sys1",
+        "page": 15,
+        "section": "Molecular dynamics simulations",
+        "snippet": "Long-range electrostatic interactions ... were calculated using the Particle mesh Ewald (PME) method"
+      },
+      {
+        "field_path": "systems[0].atom_inference_debug.box_volume_nm3",
+        "system_id": "sys1",
+        "page": 15,
+        "section": "Molecular dynamics simulations",
+        "snippet": "solvated in a cubic box of 971 nm3"
+      },
+      {
+        "field_path": "systems[0].atom_inference_debug.residue_count_from_text",
+        "system_id": "sys1",
+        "page": 15,
+        "section": "Molecular dynamics simulations",
+        "snippet": "containing TPR residues from Met259 to Asp405 with the peptide residues from Asp724 to Asp732"
+      },
+      {
+        "field_path": "systems[0].atom_inference_debug.pdb_code_candidates",
+        "system_id": "sys1",
+        "page": 3,
+        "section": "Crystal structure of FKBP51 in complex with C90 peptide",
+        "snippet": "FKBP51 in complex with the C90 peptide (PDB ID: 5NJX)"
+      },
+      {
+        "field_path": "systems[0].total_simulation_length_ns",
+        "system_id": "sys1",
+        "page": 15,
+        "section": "Molecular dynamics simulations",
+        "snippet": "position restrained equilibration run ... for 1ns ... Finally, a 100ns productions simulation was performed."
+      },
+      {
+        "field_path": "summary_metrics.total_simulation_length_ns",
+        "system_id": null,
+        "page": 15,
+        "section": "Molecular dynamics simulations",
+        "snippet": "for 1ns ... Finally, a 100ns productions simulation was performed."
+      },
+      {
+        "field_path": "systems[0].simulation_length_identification_method",
+        "system_id": "sys1",
+        "page": 15,
+        "section": "Molecular dynamics simulations",
+        "snippet": "for 1ns ... Finally, a 100ns productions simulation was performed."
+      }
+    ]
+  }
+}

@@ -1,0 +1,466 @@
+{
+  "paper": {
+    "title": "The role of structural dynamics in the thermal adaptation of hyperthermophilic enzymes",
+    "year": 2022,
+    "doi": "10.3389/fmolb.2022.981312"
+  },
+  "screening": {
+    "article_type": [
+      "Original Research"
+    ],
+    "md_simulation_types": [
+      "All-Atomic"
+    ],
+    "is_original_research": true,
+    "has_relevant_atomistic_md": true,
+    "eligible_for_full_extraction": true,
+    "extraction_status": "eligible_for_full_extraction",
+    "screening_reason": null
+  },
+  "summary_metrics": {
+    "md_focus": "Phenomena study",
+    "simulation_or_experiment": "Both",
+    "area": "Biomolecules",
+    "us_federal_funding_agencies": [],
+    "funding_award_ids": [
+      "ERC Consolidator Grant (CoG) 'BioDisOrder' (819644)"
+    ],
+    "hpc_center": [],
+    "access_teragrid_xsede_award_ids": [],
+    "access_teragrid_xsede_resources": [],
+    "md_software": [
+      "GROMACS"
+    ],
+    "md_software_version": [],
+    "force_field": [
+      "AMBER99SB-ILDN (with side-chain and backbone dihedral corrections)"
+    ],
+    "time_step_fs": [
+      2
+    ],
+    "trajectory_recording_frequency_ps": [],
+    "production_ensemble": [
+      "NPT"
+    ],
+    "barostat": "Berendsen",
+    "thermostat": "v-rescale",
+    "long_range_electrostatics": "PME",
+    "number_of_simulated_systems": 2,
+    "total_independent_runs": 32,
+    "typical_number_of_repetitions": 50,
+    "max_number_of_repetitions": 50,
+    "typical_run_simulation_length_ns": 400,
+    "max_simulation_length_ns": 6400,
+    "total_simulation_length_ns": 12800,
+    "typical_atoms_count": 27636,
+    "max_atoms_count": 27636,
+    "atoms_identification_method": "Globular Model - From Volume",
+    "protocol_method": [
+      "RDC-restrained replica-averaged MD using a pseudoenergy term added to an all-atom force field",
+      "Explicit water (TIP4P-EW) and NPT ensemble (v-rescale thermostat; Berendsen barostat; PME electrostatics)",
+      "Simulated annealing cycles with integration step 2 fs; last ns of each converged cycle extracted to build the ensemble"
+    ],
+    "can_atoms_be_inferred": true,
+    "can_simulation_length_be_inferred": true,
+    "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted residue count using the globular-model volume estimate.",
+    "simulation_length_identification_method": "Summed over segments",
+    "simulation_length_reasoning_summary": "For each eligible system: 50 simulated-annealing cycles × 8 ns per cycle = 400 ns per replica; M = 16 replicas were used for replica averaging, giving 16 × 400 ns = 6400 ns per system. Total across the two eligible systems = 2 × 6400 ns.",
+    "summary_derivation_note": "Typical values were taken from the primary eligible system (mt AcP at 37°C); totals were computed by summing the total simulated MD time across both eligible AA systems, using the reported cycle count, per-cycle length, and replica number."
+  },
+  "systems": [
+    {
+      "system_id": "mtAcP_37C",
+      "system_name": "Human muscle acylphosphatase (mt AcP) at 37°C (310 K), RDC-restrained ensemble-averaged MD",
+      "system_role": "primary",
+      "system_description": "RDC-restrained replica-averaged simulated annealing MD starting from NMR structures of mt AcP; explicit TIP4P-EW water; AMBER99SB-ILDN force field; RDC pseudoenergy term (ERDC) applied as ensemble-averaged restraints across M replicas; NPT ensemble.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [],
+      "force_field": [
+        "AMBER99SB-ILDN (with side-chain corrections and backbone dihedral angle corrections)"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Berendsen",
+      "thermostat": "v-rescale",
+      "long_range_electrostatics": "PME",
+      "independent_runs": 16,
+      "protocol_method": [
+        "Solvate protein in explicit water TIP4P-EW (Horn et al., 2004).",
+        "Apply RDC restraints via a pseudoenergy term ERDC added to the standard force field (ETotal = EFF + ERDC), where ERDC measures the deviation between calculated and experimental alignment tensors/RDCs.",
+        "Use AMBER99SB-ILDN with additional corrections for side chains and backbone dihedral angles.",
+        "Simulated annealing: 50 cycles between 310 K and 500 K.",
+        "Each cycle run for 8 ns with integration step 2 fs; NPT ensemble using v-rescale thermostat (coupling constant 0.1 ps) and Berendsen barostat (coupling constant 1.0 ps, reference pressure 1 bar).",
+        "Electrostatics via particle mesh Ewald (PME).",
+        "Ensemble built by extracting conformations in the last ns of each cycle after equilibration at 310 K; first 20 cycles excluded from analysis."
+      ],
+      "run_simulation_length_ns": 400,
+      "max_run_simulation_length_ns": 400,
+      "total_simulation_length_ns": 6400,
+      "simulation_length_identification_method": "Summed over segments",
+      "simulation_length_reasoning_summary": "Reported: 50 simulated-annealing cycles; each cycle 8 ns; replica averaging uses M = 16 replicas. Total MD per replica = 50×8 = 400 ns; total per system including all replicas = 16×400 = 6400 ns (the first 20 cycles were excluded only from analysis, not from performed simulation).",
+      "atom_count": 27636,
+      "atoms_identification_method": "Globular Model - From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted residue count using the globular-model volume estimate.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 97,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No total atom count for the simulated system is explicitly reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No chemical formula or counts for all molecular components (protein, water, ions) are provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit simulation box volume (or box side lengths) is reported."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No numeric gyration radius values (Rg) in nm are provided for the simulated system."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Globular-model requires total amino-acid residue count; only '97 non-proline residues' is stated, not the full residue count."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code is provided for the simulated structure/domain."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "missing_inputs",
+            "reason": "Insufficient numeric structural/compositional information to infer total atom count confidently."
+          }
+        ],
+        "chosen_method": "Globular Model - From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": 97,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "Globular Model - From Volume",
+            "estimate": 27636
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "SsoAcP_80C",
+      "system_name": "Acylphosphatase from Sulfolobus solfataricus (Sso AcP, ΔN11) at 80°C (353 K), RDC-restrained ensemble-averaged MD",
+      "system_role": "secondary",
+      "system_description": "RDC-restrained replica-averaged simulated annealing MD starting from NMR structures of truncated Sso AcP (ΔN11) representing the ferrodoxin-like domain; explicit TIP4P-EW water; AMBER99SB-ILDN force field; RDC pseudoenergy term (ERDC) as ensemble-averaged restraints across M replicas; NPT ensemble.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [],
+      "force_field": [
+        "AMBER99SB-ILDN (with side-chain corrections and backbone dihedral angle corrections)"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Berendsen",
+      "thermostat": "v-rescale",
+      "long_range_electrostatics": "PME",
+      "independent_runs": 16,
+      "protocol_method": [
+        "Solvate protein in explicit water TIP4P-EW (Horn et al., 2004).",
+        "Apply RDC restraints via a pseudoenergy term ERDC added to the standard force field (ETotal = EFF + ERDC), where ERDC measures the deviation between calculated and experimental RDC-related alignment quantities.",
+        "Use AMBER99SB-ILDN with additional corrections for side chains and backbone dihedral angles.",
+        "Simulated annealing: 50 cycles between 353 K and 500 K.",
+        "Each cycle run for 8 ns with integration step 2 fs; NPT ensemble using v-rescale thermostat (coupling constant 0.1 ps) and Berendsen barostat (coupling constant 1.0 ps, reference pressure 1 bar).",
+        "Electrostatics via particle mesh Ewald (PME).",
+        "Ensemble built by extracting conformations in the last ns of each cycle after equilibration at 353 K; first 20 cycles excluded from analysis."
+      ],
+      "run_simulation_length_ns": 400,
+      "max_run_simulation_length_ns": 400,
+      "total_simulation_length_ns": 6400,
+      "simulation_length_identification_method": "Summed over segments",
+      "simulation_length_reasoning_summary": "Reported: 50 simulated-annealing cycles; each cycle 8 ns; replica averaging uses M = 16 replicas. Total MD per replica = 50×8 = 400 ns; total per system including all replicas = 16×400 = 6400 ns (the first 20 cycles were excluded only from analysis, not from performed simulation).",
+      "atom_count": 26511,
+      "atoms_identification_method": "Globular Model - From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted residue count using the globular-model volume estimate.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 89,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No total atom count for the simulated system is explicitly reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No chemical formula or counts for all molecular components (protein, water, ions) are provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit simulation box volume (or box side lengths) is reported."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No numeric gyration radius values (Rg) in nm are provided for the simulated system."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Globular-model requires total amino-acid residue count; only '89 non-proline residues' is stated, not the full residue count for the simulated construct."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code is provided for the simulated structure/domain."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "missing_inputs",
+            "reason": "Insufficient numeric structural/compositional information to infer total atom count confidently."
+          }
+        ],
+        "chosen_method": "Globular Model - From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": 89,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "Globular Model - From Volume",
+            "estimate": 26511
+          }
+        ],
+        "failure_reason": null
+      }
+    }
+  ],
+  "evidence": {
+    "field_evidence": [
+      {
+        "field_path": "paper.title",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "The role of structural dynamics in the thermal adaptation of hyperthermophilic enzymes"
+      },
+      {
+        "field_path": "paper.year",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "PUBLISHED 07 September 2022"
+      },
+      {
+        "field_path": "paper.doi",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "doi: 10.3389/fmolb.2022.981312"
+      },
+      {
+        "field_path": "screening.article_type",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "TYPE Original Research"
+      },
+      {
+        "field_path": "screening.md_simulation_types",
+        "system_id": null,
+        "page": 5,
+        "section": "Ensemble-averaged MD simulations restrained with RDCs",
+        "snippet": "This method ... implemented as a restraint in the GROMACS package for MD simulatons ... EFF the AMBER99SB-ILDN ... solvating the proteins in explicit water models of Tip4pEW"
+      },
+      {
+        "field_path": "systems[0].md_software",
+        "system_id": "mtAcP_37C",
+        "page": 5,
+        "section": "Ensemble-averaged MD simulations restrained with RDCs",
+        "snippet": "implemented as a restraint in the GROMACS package for MD simulatons"
+      },
+      {
+        "field_path": "systems[0].force_field",
+        "system_id": "mtAcP_37C",
+        "page": 5,
+        "section": "Ensemble-averaged MD simulations restrained with RDCs",
+        "snippet": "We employed as EFF the AMBER99SB-ILDN, with additional corrections for improving sidechains ... and backbone dihedral angles."
+      },
+      {
+        "field_path": "systems[0].time_step_fs",
+        "system_id": "mtAcP_37C",
+        "page": 5,
+        "section": "Ensemble-averaged MD simulations restrained with RDCs",
+        "snippet": "Each cycle was carried out for a total of 8 ns by using an integration step of 2 fs."
+      },
+      {
+        "field_path": "systems[0].independent_runs",
+        "system_id": "mtAcP_37C",
+        "page": 5,
+        "section": "Ensemble-averaged MD simulations restrained with RDCs",
+        "snippet": "we employed in this work M = 16"
+      },
+      {
+        "field_path": "systems[0].run_simulation_length_ns",
+        "system_id": "mtAcP_37C",
+        "page": 5,
+        "section": "Ensemble-averaged MD simulations restrained with RDCs",
+        "snippet": "a series of 50 cycles ... Each cycle ... total of 8 ns"
+      },
+      {
+        "field_path": "systems[0].production_ensemble",
+        "system_id": "mtAcP_37C",
+        "page": 5,
+        "section": "Ensemble-averaged MD simulations restrained with RDCs",
+        "snippet": "The simulations were performed in the NPT ensemble"
+      },
+      {
+        "field_path": "systems[0].thermostat",
+        "system_id": "mtAcP_37C",
+        "page": 5,
+        "section": "Ensemble-averaged MD simulations restrained with RDCs",
+        "snippet": "Temperature coupling was performed with the v-rescale method"
+      },
+      {
+        "field_path": "systems[0].barostat",
+        "system_id": "mtAcP_37C",
+        "page": 5,
+        "section": "Ensemble-averaged MD simulations restrained with RDCs",
+        "snippet": "The pressure was kept constant with the Berendsen method"
+      },
+      {
+        "field_path": "systems[0].long_range_electrostatics",
+        "system_id": "mtAcP_37C",
+        "page": 5,
+        "section": "Ensemble-averaged MD simulations restrained with RDCs",
+        "snippet": "Electrostatic interactions were treated by using the particle mesh Ewald method."
+      },
+      {
+        "field_path": "atom_inference_debug.residue_count_from_text",
+        "system_id": "mtAcP_37C",
+        "page": 3,
+        "section": "NMR samples and spectra assignment of mt AcP at 37°C",
+        "snippet": "In the original assignment ... the resonances of all 97 non-proline residues were present in the 1H-15N HSQC spectra."
+      },
+      {
+        "field_path": "systems[1].md_software",
+        "system_id": "SsoAcP_80C",
+        "page": 5,
+        "section": "Ensemble-averaged MD simulations restrained with RDCs",
+        "snippet": "implemented as a restraint in the GROMACS package for MD simulatons"
+      },
+      {
+        "field_path": "systems[1].force_field",
+        "system_id": "SsoAcP_80C",
+        "page": 5,
+        "section": "Ensemble-averaged MD simulations restrained with RDCs",
+        "snippet": "We employed as EFF the AMBER99SB-ILDN"
+      },
+      {
+        "field_path": "systems[1].time_step_fs",
+        "system_id": "SsoAcP_80C",
+        "page": 5,
+        "section": "Ensemble-averaged MD simulations restrained with RDCs",
+        "snippet": "Each cycle ... integration step of 2 fs."
+      },
+      {
+        "field_path": "systems[1].independent_runs",
+        "system_id": "SsoAcP_80C",
+        "page": 5,
+        "section": "Ensemble-averaged MD simulations restrained with RDCs",
+        "snippet": "we employed in this work M = 16"
+      },
+      {
+        "field_path": "systems[1].run_simulation_length_ns",
+        "system_id": "SsoAcP_80C",
+        "page": 5,
+        "section": "Ensemble-averaged MD simulations restrained with RDCs",
+        "snippet": "a series of 50 cycles ... Each cycle ... total of 8 ns"
+      },
+      {
+        "field_path": "systems[1].production_ensemble",
+        "system_id": "SsoAcP_80C",
+        "page": 5,
+        "section": "Ensemble-averaged MD simulations restrained with RDCs",
+        "snippet": "The simulations were performed in the NPT ensemble"
+      },
+      {
+        "field_path": "systems[1].thermostat",
+        "system_id": "SsoAcP_80C",
+        "page": 5,
+        "section": "Ensemble-averaged MD simulations restrained with RDCs",
+        "snippet": "Temperature coupling was performed with the v-rescale method"
+      },
+      {
+        "field_path": "systems[1].barostat",
+        "system_id": "SsoAcP_80C",
+        "page": 5,
+        "section": "Ensemble-averaged MD simulations restrained with RDCs",
+        "snippet": "The pressure was kept constant with the Berendsen method"
+      },
+      {
+        "field_path": "systems[1].long_range_electrostatics",
+        "system_id": "SsoAcP_80C",
+        "page": 5,
+        "section": "Ensemble-averaged MD simulations restrained with RDCs",
+        "snippet": "Electrostatic interactions were treated by using the particle mesh Ewald method."
+      },
+      {
+        "field_path": "atom_inference_debug.residue_count_from_text",
+        "system_id": "SsoAcP_80C",
+        "page": 3,
+        "section": "NMR samples and spectra assignment of Sso AcP at 80°C",
+        "snippet": "the ligand-free Sso AcP at 80°C showed the resonances of 74 out of 89 non-proline residues."
+      },
+      {
+        "field_path": "summary_metrics.total_simulation_length_ns",
+        "system_id": null,
+        "page": 5,
+        "section": "Ensemble-averaged MD simulations restrained with RDCs",
+        "snippet": "a series of 50 cycles ... Each cycle ... total of 8 ns ... integration step of 2 fs ... we employed in this work M = 16"
+      }
+    ]
+  }
+}

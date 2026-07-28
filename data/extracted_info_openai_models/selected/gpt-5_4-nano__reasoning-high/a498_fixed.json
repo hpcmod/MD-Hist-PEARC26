@@ -1,0 +1,2718 @@
+{
+  "paper": {
+    "title": "Models of Ion Solvation Thermodynamics in Ethylene Carbonate and Propylene Carbonate",
+    "year": 2016,
+    "doi": "10.1021/acs.jpcb.5b06891"
+  },
+  "screening": {
+    "article_type": [
+      "Original Research"
+    ],
+    "md_simulation_types": [
+      "All-Atomic"
+    ],
+    "is_original_research": true,
+    "has_relevant_atomistic_md": true,
+    "eligible_for_full_extraction": true,
+    "extraction_status": "eligible_for_full_extraction",
+    "screening_reason": null
+  },
+  "summary_metrics": {
+    "md_focus": "Phenomena study",
+    "simulation_or_experiment": "Both",
+    "area": "Chemistry",
+    "us_federal_funding_agencies": [
+      "NSF"
+    ],
+    "funding_award_ids": [
+      "CHE-1011746",
+      "CHE-1266105",
+      "CHE-1301072"
+    ],
+    "hpc_center": [
+      "Ohio Supercomputer Center"
+    ],
+    "access_teragrid_xsede_award_ids": [],
+    "access_teragrid_xsede_resources": [],
+    "md_software": [
+      "GROMACS"
+    ],
+    "md_software_version": [],
+    "force_field": [
+      "AMBER (GAFF)",
+      "ion-solvent Lennard-Jones (water-optimized parameters)",
+      "modified exp-6 Buckingham (fit to MP2/SAPT ion–EC/PC dimer binding curves)"
+    ],
+    "time_step_fs": [
+      1
+    ],
+    "trajectory_recording_frequency_ps": [],
+    "production_ensemble": [
+      "NVT"
+    ],
+    "barostat": null,
+    "thermostat": "V-rescale",
+    "long_range_electrostatics": "PME (Ewald electrostatics; real-space damping η−1=4 Å for cations, 5.5 Å for anions)",
+    "number_of_simulated_systems": 20,
+    "total_independent_runs": null,
+    "typical_number_of_repetitions": null,
+    "max_number_of_repetitions": null,
+    "typical_run_simulation_length_ns": 2,
+    "max_simulation_length_ns": null,
+    "total_simulation_length_ns": null,
+    "typical_atoms_count": 2151,
+    "max_atoms_count": 2796,
+    "atoms_identification_method": "From Chemical Formula",
+    "protocol_method": [],
+    "can_atoms_be_inferred": true,
+    "can_simulation_length_be_inferred": true,
+    "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted chemical composition.",
+    "simulation_length_identification_method": "Inferenced from text",
+    "simulation_length_reasoning_summary": "For each system, the paper states equilibration for at least 500 ps followed by production runs of 2 ns or longer; the per-run production length uses the stated 2 ns minimum.",
+    "summary_derivation_note": "Eligible systems were counted as EC/PC × (Li+, K+, F−, Cl−, Br−) × (Lennard-Jones vs modified exp-6 Buckingham) = 20. Typical atoms/max atoms are taken from primary (EC) vs PC system atom counts. Total simulation length and run counts are left null because the number of temperatures/replicates per system and exact production lengths are not specified."
+  },
+  "systems": [
+    {
+      "system_id": "EC_Li_Buckingham",
+      "system_name": "EC solvent (215 molecules) + Li+ (GAFF solvent; ion vdW via modified exp-6 Buckingham)",
+      "system_role": "primary",
+      "system_description": "Single-ion solvation thermodynamics model in ethylene carbonate using AMBER (GAFF) for solvent and modified Buckingham exp-6 for ion–solvent vdW interactions; point-charge electrostatics.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [],
+      "force_field": [
+        "AMBER (GAFF)",
+        "modified exp-6 Buckingham (ion vdW for ion–EC/PC interactions; fit to MP2/SAPT dimer binding curves)"
+      ],
+      "time_step_fs": 1,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NVT",
+      "barostat": null,
+      "thermostat": "V-rescale",
+      "long_range_electrostatics": "PME (Ewald electrostatics; real-space damping η−1=4 Å for cations)",
+      "independent_runs": null,
+      "protocol_method": [
+        "Cubic periodic boundary conditions",
+        "215 solvent molecules (EC) + 1 monatomic solute ion",
+        "Temperature maintained with V-rescale thermostat",
+        "Time step: 1 fs",
+        "Electrostatics via PME/Ewald (real-space damping length η−1=4 Å for cations)",
+        "Solvent bonded/nonbonded described by GAFF; ion-solvent vdW via modified exp-6 Buckingham; electrostatics from partial charges",
+        "Equilibrate >=500 ps before production runs"
+      ],
+      "run_simulation_length_ns": 2,
+      "max_run_simulation_length_ns": null,
+      "total_simulation_length_ns": null,
+      "simulation_length_identification_method": "Inferenced from text",
+      "simulation_length_reasoning_summary": "Production runs are described as 2 ns or longer after at least 500 ps equilibration; 2 ns used as the stated minimum production length.",
+      "atom_count": 2151,
+      "atoms_identification_method": "From Chemical Formula",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted chemical composition.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [
+          {
+            "name": "Ethylene carbonate (EC) molecules",
+            "count": 215,
+            "atoms_per_molecule": 10
+          },
+          {
+            "name": "Li+",
+            "count": 1,
+            "atoms_per_molecule": 1
+          }
+        ],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count for the MD box is reported in the provided text."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "usable",
+            "reason": "Atom count can be derived from standard EC and Li+ compositions combined with the stated numbers of molecules/ions."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No box volume or box side length is provided in the provided text."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius is provided."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Not applicable (no residue/biomolecular globular model described)."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code is provided."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "While the solvent and ion counts are given, standard molecular formulas are needed to convert counts to atoms."
+          }
+        ],
+        "chosen_method": "From Chemical Formula",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": [
+            {
+              "name": "Ethylene carbonate (EC) molecules",
+              "count": 215,
+              "atoms_per_molecule": 10
+            },
+            {
+              "name": "Li+",
+              "count": 1,
+              "atoms_per_molecule": 1
+            }
+          ]
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Chemical Formula",
+            "estimate": 2151
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "EC_Li_LJ",
+      "system_name": "EC solvent (215 molecules) + Li+ (GAFF solvent; ion vdW via Lennard-Jones)",
+      "system_role": "control",
+      "system_description": "Single-ion solvation using AMBER (GAFF) solvent with Lennard-Jones ion vdW interactions (water-optimized parameter set) and point-charge electrostatics.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [],
+      "force_field": [
+        "AMBER (GAFF)",
+        "ion-solvent Lennard-Jones (water-optimized parameters)"
+      ],
+      "time_step_fs": 1,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NVT",
+      "barostat": null,
+      "thermostat": "V-rescale",
+      "long_range_electrostatics": "PME (Ewald electrostatics; real-space damping η−1=4 Å for cations)",
+      "independent_runs": null,
+      "protocol_method": [
+        "Cubic periodic boundary conditions",
+        "215 solvent molecules (EC) + 1 monatomic solute ion",
+        "Temperature maintained with V-rescale thermostat",
+        "Time step: 1 fs",
+        "Electrostatics via PME/Ewald (real-space damping length η−1=4 Å for cations)",
+        "Solvent bonded/nonbonded described by GAFF; ion-solvent vdW via Lennard-Jones; electrostatics from partial charges",
+        "Equilibrate >=500 ps before production runs"
+      ],
+      "run_simulation_length_ns": 2,
+      "max_run_simulation_length_ns": null,
+      "total_simulation_length_ns": null,
+      "simulation_length_identification_method": "Inferenced from text",
+      "simulation_length_reasoning_summary": "Production runs are described as 2 ns or longer after at least 500 ps equilibration; 2 ns used as the stated minimum production length.",
+      "atom_count": 2151,
+      "atoms_identification_method": "From Chemical Formula",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted chemical composition.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [
+          {
+            "name": "Ethylene carbonate (EC) molecules",
+            "count": 215,
+            "atoms_per_molecule": 10
+          },
+          {
+            "name": "Li+",
+            "count": 1,
+            "atoms_per_molecule": 1
+          }
+        ],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count for the MD box is reported in the provided text."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "usable",
+            "reason": "Atom count can be derived from standard EC and Li+ compositions combined with the stated numbers of molecules/ions."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No box volume or box side length is provided in the provided text."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius is provided."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Not applicable (no residue/biomolecular globular model described)."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code is provided."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "While the solvent and ion counts are given, standard molecular formulas are needed to convert counts to atoms."
+          }
+        ],
+        "chosen_method": "From Chemical Formula",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": [
+            {
+              "name": "Ethylene carbonate (EC) molecules",
+              "count": 215,
+              "atoms_per_molecule": 10
+            },
+            {
+              "name": "Li+",
+              "count": 1,
+              "atoms_per_molecule": 1
+            }
+          ]
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Chemical Formula",
+            "estimate": 2151
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "EC_K_Buckingham",
+      "system_name": "EC solvent (215 molecules) + K+ (GAFF solvent; ion vdW via modified exp-6 Buckingham)",
+      "system_role": null,
+      "system_description": "Single-ion solvation thermodynamics model in ethylene carbonate using AMBER (GAFF) for solvent and modified Buckingham exp-6 for ion–solvent vdW interactions.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [],
+      "force_field": [
+        "AMBER (GAFF)",
+        "modified exp-6 Buckingham (ion vdW for ion–EC/PC interactions; fit to MP2/SAPT dimer binding curves)"
+      ],
+      "time_step_fs": 1,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NVT",
+      "barostat": null,
+      "thermostat": "V-rescale",
+      "long_range_electrostatics": "PME (Ewald electrostatics; real-space damping η−1=4 Å for cations)",
+      "independent_runs": null,
+      "protocol_method": [
+        "Cubic periodic boundary conditions",
+        "215 solvent molecules (EC) + 1 monatomic solute ion",
+        "Temperature maintained with V-rescale thermostat",
+        "Time step: 1 fs",
+        "Electrostatics via PME/Ewald (real-space damping length η−1=4 Å for cations)",
+        "Solvent bonded/nonbonded described by GAFF; ion-solvent vdW via modified exp-6 Buckingham; electrostatics from partial charges",
+        "Equilibrate >=500 ps before production runs"
+      ],
+      "run_simulation_length_ns": 2,
+      "max_run_simulation_length_ns": null,
+      "total_simulation_length_ns": null,
+      "simulation_length_identification_method": "Inferenced from text",
+      "simulation_length_reasoning_summary": "Production runs are described as 2 ns or longer after at least 500 ps equilibration; 2 ns used as the stated minimum production length.",
+      "atom_count": 2151,
+      "atoms_identification_method": "From Chemical Formula",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted chemical composition.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [
+          {
+            "name": "Ethylene carbonate (EC) molecules",
+            "count": 215,
+            "atoms_per_molecule": 10
+          },
+          {
+            "name": "K+",
+            "count": 1,
+            "atoms_per_molecule": 1
+          }
+        ],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count for the MD box is reported in the provided text."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "usable",
+            "reason": "Atom count can be derived from standard EC and K+ compositions combined with the stated numbers of molecules/ions."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No box volume or box side length is provided in the provided text."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius is provided."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Not applicable (no residue/biomolecular globular model described)."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code is provided."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "While the solvent and ion counts are given, standard molecular formulas are needed to convert counts to atoms."
+          }
+        ],
+        "chosen_method": "From Chemical Formula",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": [
+            {
+              "name": "Ethylene carbonate (EC) molecules",
+              "count": 215,
+              "atoms_per_molecule": 10
+            },
+            {
+              "name": "K+",
+              "count": 1,
+              "atoms_per_molecule": 1
+            }
+          ]
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Chemical Formula",
+            "estimate": 2151
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "EC_K_LJ",
+      "system_name": "EC solvent (215 molecules) + K+ (GAFF solvent; ion vdW via Lennard-Jones)",
+      "system_role": null,
+      "system_description": "Single-ion solvation thermodynamics in ethylene carbonate using AMBER (GAFF) solvent and Lennard-Jones ion–solvent vdW interactions.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [],
+      "force_field": [
+        "AMBER (GAFF)",
+        "ion-solvent Lennard-Jones (water-optimized parameters)"
+      ],
+      "time_step_fs": 1,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NVT",
+      "barostat": null,
+      "thermostat": "V-rescale",
+      "long_range_electrostatics": "PME (Ewald electrostatics; real-space damping η−1=4 Å for cations)",
+      "independent_runs": null,
+      "protocol_method": [
+        "Cubic periodic boundary conditions",
+        "215 solvent molecules (EC) + 1 monatomic solute ion",
+        "Temperature maintained with V-rescale thermostat",
+        "Time step: 1 fs",
+        "Electrostatics via PME/Ewald (real-space damping length η−1=4 Å for cations)",
+        "Solvent bonded/nonbonded described by GAFF; ion-solvent vdW via Lennard-Jones; electrostatics from partial charges",
+        "Equilibrate >=500 ps before production runs"
+      ],
+      "run_simulation_length_ns": 2,
+      "max_run_simulation_length_ns": null,
+      "total_simulation_length_ns": null,
+      "simulation_length_identification_method": "Inferenced from text",
+      "simulation_length_reasoning_summary": "Production runs are described as 2 ns or longer after at least 500 ps equilibration; 2 ns used as the stated minimum production length.",
+      "atom_count": 2151,
+      "atoms_identification_method": "From Chemical Formula",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted chemical composition.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [
+          {
+            "name": "Ethylene carbonate (EC) molecules",
+            "count": 215,
+            "atoms_per_molecule": 10
+          },
+          {
+            "name": "K+",
+            "count": 1,
+            "atoms_per_molecule": 1
+          }
+        ],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count for the MD box is reported in the provided text."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "usable",
+            "reason": "Atom count can be derived from standard EC and K+ compositions combined with the stated numbers of molecules/ions."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No box volume or box side length is provided in the provided text."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius is provided."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Not applicable (no residue/biomolecular globular model described)."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code is provided."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "While the solvent and ion counts are given, standard molecular formulas are needed to convert counts to atoms."
+          }
+        ],
+        "chosen_method": "From Chemical Formula",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": [
+            {
+              "name": "Ethylene carbonate (EC) molecules",
+              "count": 215,
+              "atoms_per_molecule": 10
+            },
+            {
+              "name": "K+",
+              "count": 1,
+              "atoms_per_molecule": 1
+            }
+          ]
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Chemical Formula",
+            "estimate": 2151
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "EC_F_Buckingham",
+      "system_name": "EC solvent (215 molecules) + F− (GAFF solvent; ion vdW via modified exp-6 Buckingham)",
+      "system_role": null,
+      "system_description": "Single-ion solvation in ethylene carbonate for fluoride using AMBER (GAFF) solvent and modified Buckingham exp-6 ion–solvent vdW interactions.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [],
+      "force_field": [
+        "AMBER (GAFF)",
+        "modified exp-6 Buckingham (ion vdW for ion–EC/PC interactions)"
+      ],
+      "time_step_fs": 1,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NVT",
+      "barostat": null,
+      "thermostat": "V-rescale",
+      "long_range_electrostatics": "PME (Ewald electrostatics; real-space damping η−1=5.5 Å for anions)",
+      "independent_runs": null,
+      "protocol_method": [
+        "Cubic periodic boundary conditions",
+        "215 solvent molecules (EC) + 1 monatomic solute ion",
+        "Temperature maintained with V-rescale thermostat",
+        "Time step: 1 fs",
+        "Electrostatics via PME/Ewald (real-space damping length η−1=5.5 Å for anions)",
+        "Solvent bonded/nonbonded described by GAFF; ion-solvent vdW via modified exp-6 Buckingham; electrostatics from partial charges",
+        "Equilibrate >=500 ps before production runs"
+      ],
+      "run_simulation_length_ns": 2,
+      "max_run_simulation_length_ns": null,
+      "total_simulation_length_ns": null,
+      "simulation_length_identification_method": "Inferenced from text",
+      "simulation_length_reasoning_summary": "Production runs are described as 2 ns or longer after at least 500 ps equilibration; 2 ns used as the stated minimum production length.",
+      "atom_count": 2151,
+      "atoms_identification_method": "From Chemical Formula",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted chemical composition.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [
+          {
+            "name": "Ethylene carbonate (EC) molecules",
+            "count": 215,
+            "atoms_per_molecule": 10
+          },
+          {
+            "name": "F−",
+            "count": 1,
+            "atoms_per_molecule": 1
+          }
+        ],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count for the MD box is reported in the provided text."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "usable",
+            "reason": "Atom count can be derived from standard EC and F− compositions combined with the stated numbers of molecules/ions."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No box volume or box side length is provided in the provided text."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius is provided."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Not applicable (no residue/biomolecular globular model described)."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code is provided."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "While the solvent and ion counts are given, standard molecular formulas are needed to convert counts to atoms."
+          }
+        ],
+        "chosen_method": "From Chemical Formula",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": [
+            {
+              "name": "Ethylene carbonate (EC) molecules",
+              "count": 215,
+              "atoms_per_molecule": 10
+            },
+            {
+              "name": "F−",
+              "count": 1,
+              "atoms_per_molecule": 1
+            }
+          ]
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Chemical Formula",
+            "estimate": 2151
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "EC_F_LJ",
+      "system_name": "EC solvent (215 molecules) + F− (GAFF solvent; ion vdW via Lennard-Jones)",
+      "system_role": null,
+      "system_description": "Single-ion solvation in ethylene carbonate for fluoride using AMBER (GAFF) solvent and Lennard-Jones ion–solvent vdW interactions.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [],
+      "force_field": [
+        "AMBER (GAFF)",
+        "ion-solvent Lennard-Jones (water-optimized parameters)"
+      ],
+      "time_step_fs": 1,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NVT",
+      "barostat": null,
+      "thermostat": "V-rescale",
+      "long_range_electrostatics": "PME (Ewald electrostatics; real-space damping η−1=5.5 Å for anions)",
+      "independent_runs": null,
+      "protocol_method": [
+        "Cubic periodic boundary conditions",
+        "215 solvent molecules (EC) + 1 monatomic solute ion",
+        "Temperature maintained with V-rescale thermostat",
+        "Time step: 1 fs",
+        "Electrostatics via PME/Ewald (real-space damping length η−1=5.5 Å for anions)",
+        "Solvent bonded/nonbonded described by GAFF; ion-solvent vdW via Lennard-Jones; electrostatics from partial charges",
+        "Equilibrate >=500 ps before production runs"
+      ],
+      "run_simulation_length_ns": 2,
+      "max_run_simulation_length_ns": null,
+      "total_simulation_length_ns": null,
+      "simulation_length_identification_method": "Inferenced from text",
+      "simulation_length_reasoning_summary": "Production runs are described as 2 ns or longer after at least 500 ps equilibration; 2 ns used as the stated minimum production length.",
+      "atom_count": 2151,
+      "atoms_identification_method": "From Chemical Formula",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted chemical composition.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [
+          {
+            "name": "Ethylene carbonate (EC) molecules",
+            "count": 215,
+            "atoms_per_molecule": 10
+          },
+          {
+            "name": "F−",
+            "count": 1,
+            "atoms_per_molecule": 1
+          }
+        ],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count for the MD box is reported in the provided text."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "usable",
+            "reason": "Atom count can be derived from standard EC and F− compositions combined with the stated numbers of molecules/ions."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No box volume or box side length is provided in the provided text."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius is provided."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Not applicable (no residue/biomolecular globular model described)."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code is provided."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "While the solvent and ion counts are given, standard molecular formulas are needed to convert counts to atoms."
+          }
+        ],
+        "chosen_method": "From Chemical Formula",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": [
+            {
+              "name": "Ethylene carbonate (EC) molecules",
+              "count": 215,
+              "atoms_per_molecule": 10
+            },
+            {
+              "name": "F−",
+              "count": 1,
+              "atoms_per_molecule": 1
+            }
+          ]
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Chemical Formula",
+            "estimate": 2151
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "EC_Cl_Buckingham",
+      "system_name": "EC solvent (215 molecules) + Cl− (GAFF solvent; ion vdW via modified exp-6 Buckingham)",
+      "system_role": null,
+      "system_description": "Single-ion solvation in ethylene carbonate for chloride using AMBER (GAFF) solvent and modified exp-6 Buckingham ion–solvent vdW.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [],
+      "force_field": [
+        "AMBER (GAFF)",
+        "modified exp-6 Buckingham (ion vdW for ion–EC/PC interactions)"
+      ],
+      "time_step_fs": 1,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NVT",
+      "barostat": null,
+      "thermostat": "V-rescale",
+      "long_range_electrostatics": "PME (Ewald electrostatics; real-space damping η−1=5.5 Å for anions)",
+      "independent_runs": null,
+      "protocol_method": [
+        "Cubic periodic boundary conditions",
+        "215 solvent molecules (EC) + 1 monatomic solute ion",
+        "Temperature maintained with V-rescale thermostat",
+        "Time step: 1 fs",
+        "Electrostatics via PME/Ewald (real-space damping length η−1=5.5 Å for anions)",
+        "Solvent bonded/nonbonded described by GAFF; ion-solvent vdW via modified exp-6 Buckingham; electrostatics from partial charges",
+        "Equilibrate >=500 ps before production runs"
+      ],
+      "run_simulation_length_ns": 2,
+      "max_run_simulation_length_ns": null,
+      "total_simulation_length_ns": null,
+      "simulation_length_identification_method": "Inferenced from text",
+      "simulation_length_reasoning_summary": "Production runs are described as 2 ns or longer after at least 500 ps equilibration; 2 ns used as the stated minimum production length.",
+      "atom_count": 2151,
+      "atoms_identification_method": "From Chemical Formula",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted chemical composition.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [
+          {
+            "name": "Ethylene carbonate (EC) molecules",
+            "count": 215,
+            "atoms_per_molecule": 10
+          },
+          {
+            "name": "Cl−",
+            "count": 1,
+            "atoms_per_molecule": 1
+          }
+        ],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count for the MD box is reported in the provided text."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "usable",
+            "reason": "Atom count can be derived from standard EC and Cl− compositions combined with the stated numbers of molecules/ions."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No box volume or box side length is provided in the provided text."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius is provided."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Not applicable (no residue/biomolecular globular model described)."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code is provided."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "While the solvent and ion counts are given, standard molecular formulas are needed to convert counts to atoms."
+          }
+        ],
+        "chosen_method": "From Chemical Formula",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": [
+            {
+              "name": "Ethylene carbonate (EC) molecules",
+              "count": 215,
+              "atoms_per_molecule": 10
+            },
+            {
+              "name": "Cl−",
+              "count": 1,
+              "atoms_per_molecule": 1
+            }
+          ]
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Chemical Formula",
+            "estimate": 2151
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "EC_Cl_LJ",
+      "system_name": "EC solvent (215 molecules) + Cl− (GAFF solvent; ion vdW via Lennard-Jones)",
+      "system_role": null,
+      "system_description": "Single-ion solvation in ethylene carbonate for chloride using AMBER (GAFF) solvent and Lennard-Jones ion–solvent vdW interactions.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [],
+      "force_field": [
+        "AMBER (GAFF)",
+        "ion-solvent Lennard-Jones (water-optimized parameters)"
+      ],
+      "time_step_fs": 1,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NVT",
+      "barostat": null,
+      "thermostat": "V-rescale",
+      "long_range_electrostatics": "PME (Ewald electrostatics; real-space damping η−1=5.5 Å for anions)",
+      "independent_runs": null,
+      "protocol_method": [
+        "Cubic periodic boundary conditions",
+        "215 solvent molecules (EC) + 1 monatomic solute ion",
+        "Temperature maintained with V-rescale thermostat",
+        "Time step: 1 fs",
+        "Electrostatics via PME/Ewald (real-space damping length η−1=5.5 Å for anions)",
+        "Solvent bonded/nonbonded described by GAFF; ion-solvent vdW via Lennard-Jones; electrostatics from partial charges",
+        "Equilibrate >=500 ps before production runs"
+      ],
+      "run_simulation_length_ns": 2,
+      "max_run_simulation_length_ns": null,
+      "total_simulation_length_ns": null,
+      "simulation_length_identification_method": "Inferenced from text",
+      "simulation_length_reasoning_summary": "Production runs are described as 2 ns or longer after at least 500 ps equilibration; 2 ns used as the stated minimum production length.",
+      "atom_count": 2151,
+      "atoms_identification_method": "From Chemical Formula",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted chemical composition.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [
+          {
+            "name": "Ethylene carbonate (EC) molecules",
+            "count": 215,
+            "atoms_per_molecule": 10
+          },
+          {
+            "name": "Cl−",
+            "count": 1,
+            "atoms_per_molecule": 1
+          }
+        ],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count for the MD box is reported in the provided text."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "usable",
+            "reason": "Atom count can be derived from standard EC and Cl− compositions combined with the stated numbers of molecules/ions."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No box volume or box side length is provided in the provided text."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius is provided."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Not applicable (no residue/biomolecular globular model described)."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code is provided."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "While the solvent and ion counts are given, standard molecular formulas are needed to convert counts to atoms."
+          }
+        ],
+        "chosen_method": "From Chemical Formula",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": [
+            {
+              "name": "Ethylene carbonate (EC) molecules",
+              "count": 215,
+              "atoms_per_molecule": 10
+            },
+            {
+              "name": "Cl−",
+              "count": 1,
+              "atoms_per_molecule": 1
+            }
+          ]
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Chemical Formula",
+            "estimate": 2151
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "EC_Br_Buckingham",
+      "system_name": "EC solvent (215 molecules) + Br− (GAFF solvent; ion vdW via modified exp-6 Buckingham)",
+      "system_role": null,
+      "system_description": "Single-ion solvation in ethylene carbonate for bromide using AMBER (GAFF) solvent and modified exp-6 Buckingham ion–solvent vdW interactions.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [],
+      "force_field": [
+        "AMBER (GAFF)",
+        "modified exp-6 Buckingham (ion vdW for ion–EC/PC interactions)"
+      ],
+      "time_step_fs": 1,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NVT",
+      "barostat": null,
+      "thermostat": "V-rescale",
+      "long_range_electrostatics": "PME (Ewald electrostatics; real-space damping η−1=5.5 Å for anions)",
+      "independent_runs": null,
+      "protocol_method": [
+        "Cubic periodic boundary conditions",
+        "215 solvent molecules (EC) + 1 monatomic solute ion",
+        "Temperature maintained with V-rescale thermostat",
+        "Time step: 1 fs",
+        "Electrostatics via PME/Ewald (real-space damping length η−1=5.5 Å for anions)",
+        "Solvent bonded/nonbonded described by GAFF; ion-solvent vdW via modified exp-6 Buckingham; electrostatics from partial charges",
+        "Equilibrate >=500 ps before production runs"
+      ],
+      "run_simulation_length_ns": 2,
+      "max_run_simulation_length_ns": null,
+      "total_simulation_length_ns": null,
+      "simulation_length_identification_method": "Inferenced from text",
+      "simulation_length_reasoning_summary": "Production runs are described as 2 ns or longer after at least 500 ps equilibration; 2 ns used as the stated minimum production length.",
+      "atom_count": 2151,
+      "atoms_identification_method": "From Chemical Formula",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted chemical composition.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [
+          {
+            "name": "Ethylene carbonate (EC) molecules",
+            "count": 215,
+            "atoms_per_molecule": 10
+          },
+          {
+            "name": "Br−",
+            "count": 1,
+            "atoms_per_molecule": 1
+          }
+        ],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count for the MD box is reported in the provided text."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "usable",
+            "reason": "Atom count can be derived from standard EC and Br− compositions combined with the stated numbers of molecules/ions."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No box volume or box side length is provided in the provided text."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius is provided."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Not applicable (no residue/biomolecular globular model described)."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code is provided."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "While the solvent and ion counts are given, standard molecular formulas are needed to convert counts to atoms."
+          }
+        ],
+        "chosen_method": "From Chemical Formula",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": [
+            {
+              "name": "Ethylene carbonate (EC) molecules",
+              "count": 215,
+              "atoms_per_molecule": 10
+            },
+            {
+              "name": "Br−",
+              "count": 1,
+              "atoms_per_molecule": 1
+            }
+          ]
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Chemical Formula",
+            "estimate": 2151
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "EC_Br_LJ",
+      "system_name": "EC solvent (215 molecules) + Br− (GAFF solvent; ion vdW via Lennard-Jones)",
+      "system_role": null,
+      "system_description": "Single-ion solvation in ethylene carbonate for bromide using AMBER (GAFF) solvent and Lennard-Jones ion–solvent vdW interactions.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [],
+      "force_field": [
+        "AMBER (GAFF)",
+        "ion-solvent Lennard-Jones (water-optimized parameters)"
+      ],
+      "time_step_fs": 1,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NVT",
+      "barostat": null,
+      "thermostat": "V-rescale",
+      "long_range_electrostatics": "PME (Ewald electrostatics; real-space damping η−1=5.5 Å for anions)",
+      "independent_runs": null,
+      "protocol_method": [
+        "Cubic periodic boundary conditions",
+        "215 solvent molecules (EC) + 1 monatomic solute ion",
+        "Temperature maintained with V-rescale thermostat",
+        "Time step: 1 fs",
+        "Electrostatics via PME/Ewald (real-space damping length η−1=5.5 Å for anions)",
+        "Solvent bonded/nonbonded described by GAFF; ion-solvent vdW via Lennard-Jones; electrostatics from partial charges",
+        "Equilibrate >=500 ps before production runs"
+      ],
+      "run_simulation_length_ns": 2,
+      "max_run_simulation_length_ns": null,
+      "total_simulation_length_ns": null,
+      "simulation_length_identification_method": "Inferenced from text",
+      "simulation_length_reasoning_summary": "Production runs are described as 2 ns or longer after at least 500 ps equilibration; 2 ns used as the stated minimum production length.",
+      "atom_count": 2151,
+      "atoms_identification_method": "From Chemical Formula",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted chemical composition.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [
+          {
+            "name": "Ethylene carbonate (EC) molecules",
+            "count": 215,
+            "atoms_per_molecule": 10
+          },
+          {
+            "name": "Br−",
+            "count": 1,
+            "atoms_per_molecule": 1
+          }
+        ],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count for the MD box is reported in the provided text."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "usable",
+            "reason": "Atom count can be derived from standard EC and Br− compositions combined with the stated numbers of molecules/ions."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No box volume or box side length is provided in the provided text."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius is provided."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Not applicable (no residue/biomolecular globular model described)."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code is provided."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "While the solvent and ion counts are given, standard molecular formulas are needed to convert counts to atoms."
+          }
+        ],
+        "chosen_method": "From Chemical Formula",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": [
+            {
+              "name": "Ethylene carbonate (EC) molecules",
+              "count": 215,
+              "atoms_per_molecule": 10
+            },
+            {
+              "name": "Br−",
+              "count": 1,
+              "atoms_per_molecule": 1
+            }
+          ]
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Chemical Formula",
+            "estimate": 2151
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "PC_Li_Buckingham",
+      "system_name": "PC solvent (215 molecules) + Li+ (GAFF solvent; ion vdW via modified exp-6 Buckingham)",
+      "system_role": "secondary",
+      "system_description": "Single-ion solvation thermodynamics model in propylene carbonate using AMBER (GAFF) solvent and modified Buckingham exp-6 for ion–solvent vdW interactions.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [],
+      "force_field": [
+        "AMBER (GAFF)",
+        "modified exp-6 Buckingham (ion vdW for ion–EC/PC interactions; fit to MP2/SAPT dimer binding curves)"
+      ],
+      "time_step_fs": 1,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NVT",
+      "barostat": null,
+      "thermostat": "V-rescale",
+      "long_range_electrostatics": "PME (Ewald electrostatics; real-space damping η−1=4 Å for cations)",
+      "independent_runs": null,
+      "protocol_method": [
+        "Cubic periodic boundary conditions",
+        "215 solvent molecules (PC) + 1 monatomic solute ion",
+        "Temperature maintained with V-rescale thermostat",
+        "Time step: 1 fs",
+        "Electrostatics via PME/Ewald (real-space damping length η−1=4 Å for cations)",
+        "Solvent bonded/nonbonded described by GAFF; ion-solvent vdW via modified exp-6 Buckingham; electrostatics from partial charges",
+        "Equilibrate >=500 ps before production runs"
+      ],
+      "run_simulation_length_ns": 2,
+      "max_run_simulation_length_ns": null,
+      "total_simulation_length_ns": null,
+      "simulation_length_identification_method": "Inferenced from text",
+      "simulation_length_reasoning_summary": "Production runs are described as 2 ns or longer after at least 500 ps equilibration; 2 ns used as the stated minimum production length.",
+      "atom_count": 2796,
+      "atoms_identification_method": "From Chemical Formula",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted chemical composition.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [
+          {
+            "name": "Propylene carbonate (PC) molecules",
+            "count": 215,
+            "atoms_per_molecule": 13
+          },
+          {
+            "name": "Li+",
+            "count": 1,
+            "atoms_per_molecule": 1
+          }
+        ],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count for the MD box is reported in the provided text."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "usable",
+            "reason": "Atom count can be derived from standard PC and Li+ compositions combined with the stated numbers of molecules/ions."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No box volume or box side length is provided in the provided text."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius is provided."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Not applicable (no residue/biomolecular globular model described)."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code is provided."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "While the solvent and ion counts are given, standard molecular formulas are needed to convert counts to atoms."
+          }
+        ],
+        "chosen_method": "From Chemical Formula",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": [
+            {
+              "name": "Propylene carbonate (PC) molecules",
+              "count": 215,
+              "atoms_per_molecule": 13
+            },
+            {
+              "name": "Li+",
+              "count": 1,
+              "atoms_per_molecule": 1
+            }
+          ]
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Chemical Formula",
+            "estimate": 2796
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "PC_Li_LJ",
+      "system_name": "PC solvent (215 molecules) + Li+ (GAFF solvent; ion vdW via Lennard-Jones)",
+      "system_role": null,
+      "system_description": "Single-ion solvation in propylene carbonate using AMBER (GAFF) solvent and Lennard-Jones ion–solvent vdW interactions.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [],
+      "force_field": [
+        "AMBER (GAFF)",
+        "ion-solvent Lennard-Jones (water-optimized parameters)"
+      ],
+      "time_step_fs": 1,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NVT",
+      "barostat": null,
+      "thermostat": "V-rescale",
+      "long_range_electrostatics": "PME (Ewald electrostatics; real-space damping η−1=4 Å for cations)",
+      "independent_runs": null,
+      "protocol_method": [
+        "Cubic periodic boundary conditions",
+        "215 solvent molecules (PC) + 1 monatomic solute ion",
+        "Temperature maintained with V-rescale thermostat",
+        "Time step: 1 fs",
+        "Electrostatics via PME/Ewald (real-space damping length η−1=4 Å for cations)",
+        "Solvent bonded/nonbonded described by GAFF; ion-solvent vdW via Lennard-Jones; electrostatics from partial charges",
+        "Equilibrate >=500 ps before production runs"
+      ],
+      "run_simulation_length_ns": 2,
+      "max_run_simulation_length_ns": null,
+      "total_simulation_length_ns": null,
+      "simulation_length_identification_method": "Inferenced from text",
+      "simulation_length_reasoning_summary": "Production runs are described as 2 ns or longer after at least 500 ps equilibration; 2 ns used as the stated minimum production length.",
+      "atom_count": 2796,
+      "atoms_identification_method": "From Chemical Formula",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted chemical composition.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [
+          {
+            "name": "Propylene carbonate (PC) molecules",
+            "count": 215,
+            "atoms_per_molecule": 13
+          },
+          {
+            "name": "Li+",
+            "count": 1,
+            "atoms_per_molecule": 1
+          }
+        ],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count for the MD box is reported in the provided text."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "usable",
+            "reason": "Atom count can be derived from standard PC and Li+ compositions combined with the stated numbers of molecules/ions."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No box volume or box side length is provided in the provided text."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius is provided."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Not applicable (no residue/biomolecular globular model described)."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code is provided."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "While the solvent and ion counts are given, standard molecular formulas are needed to convert counts to atoms."
+          }
+        ],
+        "chosen_method": "From Chemical Formula",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": [
+            {
+              "name": "Propylene carbonate (PC) molecules",
+              "count": 215,
+              "atoms_per_molecule": 13
+            },
+            {
+              "name": "Li+",
+              "count": 1,
+              "atoms_per_molecule": 1
+            }
+          ]
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Chemical Formula",
+            "estimate": 2796
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "PC_K_Buckingham",
+      "system_name": "PC solvent (215 molecules) + K+ (GAFF solvent; ion vdW via modified exp-6 Buckingham)",
+      "system_role": null,
+      "system_description": "Single-ion solvation thermodynamics in propylene carbonate for potassium using AMBER (GAFF) solvent and modified Buckingham exp-6 for ion–solvent vdW interactions.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [],
+      "force_field": [
+        "AMBER (GAFF)",
+        "modified exp-6 Buckingham (ion vdW for ion–EC/PC interactions)"
+      ],
+      "time_step_fs": 1,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NVT",
+      "barostat": null,
+      "thermostat": "V-rescale",
+      "long_range_electrostatics": "PME (Ewald electrostatics; real-space damping η−1=4 Å for cations)",
+      "independent_runs": null,
+      "protocol_method": [
+        "Cubic periodic boundary conditions",
+        "215 solvent molecules (PC) + 1 monatomic solute ion",
+        "Temperature maintained with V-rescale thermostat",
+        "Time step: 1 fs",
+        "Electrostatics via PME/Ewald (real-space damping length η−1=4 Å for cations)",
+        "Solvent bonded/nonbonded described by GAFF; ion-solvent vdW via modified exp-6 Buckingham; electrostatics from partial charges",
+        "Equilibrate >=500 ps before production runs"
+      ],
+      "run_simulation_length_ns": 2,
+      "max_run_simulation_length_ns": null,
+      "total_simulation_length_ns": null,
+      "simulation_length_identification_method": "Inferenced from text",
+      "simulation_length_reasoning_summary": "Production runs are described as 2 ns or longer after at least 500 ps equilibration; 2 ns used as the stated minimum production length.",
+      "atom_count": 2796,
+      "atoms_identification_method": "From Chemical Formula",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted chemical composition.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [
+          {
+            "name": "Propylene carbonate (PC) molecules",
+            "count": 215,
+            "atoms_per_molecule": 13
+          },
+          {
+            "name": "K+",
+            "count": 1,
+            "atoms_per_molecule": 1
+          }
+        ],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count for the MD box is reported in the provided text."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "usable",
+            "reason": "Atom count can be derived from standard PC and K+ compositions combined with the stated numbers of molecules/ions."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No box volume or box side length is provided in the provided text."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius is provided."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Not applicable (no residue/biomolecular globular model described)."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code is provided."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "While the solvent and ion counts are given, standard molecular formulas are needed to convert counts to atoms."
+          }
+        ],
+        "chosen_method": "From Chemical Formula",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": [
+            {
+              "name": "Propylene carbonate (PC) molecules",
+              "count": 215,
+              "atoms_per_molecule": 13
+            },
+            {
+              "name": "K+",
+              "count": 1,
+              "atoms_per_molecule": 1
+            }
+          ]
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Chemical Formula",
+            "estimate": 2796
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "PC_K_LJ",
+      "system_name": "PC solvent (215 molecules) + K+ (GAFF solvent; ion vdW via Lennard-Jones)",
+      "system_role": null,
+      "system_description": "Single-ion solvation in propylene carbonate for potassium using AMBER (GAFF) solvent and Lennard-Jones ion–solvent vdW interactions.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [],
+      "force_field": [
+        "AMBER (GAFF)",
+        "ion-solvent Lennard-Jones (water-optimized parameters)"
+      ],
+      "time_step_fs": 1,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NVT",
+      "barostat": null,
+      "thermostat": "V-rescale",
+      "long_range_electrostatics": "PME (Ewald electrostatics; real-space damping η−1=4 Å for cations)",
+      "independent_runs": null,
+      "protocol_method": [
+        "Cubic periodic boundary conditions",
+        "215 solvent molecules (PC) + 1 monatomic solute ion",
+        "Temperature maintained with V-rescale thermostat",
+        "Time step: 1 fs",
+        "Electrostatics via PME/Ewald (real-space damping length η−1=4 Å for cations)",
+        "Solvent bonded/nonbonded described by GAFF; ion-solvent vdW via Lennard-Jones; electrostatics from partial charges",
+        "Equilibrate >=500 ps before production runs"
+      ],
+      "run_simulation_length_ns": 2,
+      "max_run_simulation_length_ns": null,
+      "total_simulation_length_ns": null,
+      "simulation_length_identification_method": "Inferenced from text",
+      "simulation_length_reasoning_summary": "Production runs are described as 2 ns or longer after at least 500 ps equilibration; 2 ns used as the stated minimum production length.",
+      "atom_count": 2796,
+      "atoms_identification_method": "From Chemical Formula",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted chemical composition.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [
+          {
+            "name": "Propylene carbonate (PC) molecules",
+            "count": 215,
+            "atoms_per_molecule": 13
+          },
+          {
+            "name": "K+",
+            "count": 1,
+            "atoms_per_molecule": 1
+          }
+        ],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count for the MD box is reported in the provided text."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "usable",
+            "reason": "Atom count can be derived from standard PC and K+ compositions combined with the stated numbers of molecules/ions."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No box volume or box side length is provided in the provided text."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius is provided."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Not applicable (no residue/biomolecular globular model described)."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code is provided."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "While the solvent and ion counts are given, standard molecular formulas are needed to convert counts to atoms."
+          }
+        ],
+        "chosen_method": "From Chemical Formula",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": [
+            {
+              "name": "Propylene carbonate (PC) molecules",
+              "count": 215,
+              "atoms_per_molecule": 13
+            },
+            {
+              "name": "K+",
+              "count": 1,
+              "atoms_per_molecule": 1
+            }
+          ]
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Chemical Formula",
+            "estimate": 2796
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "PC_F_Buckingham",
+      "system_name": "PC solvent (215 molecules) + F− (GAFF solvent; ion vdW via modified exp-6 Buckingham)",
+      "system_role": null,
+      "system_description": "Single-ion solvation in propylene carbonate for fluoride using AMBER (GAFF) solvent and modified exp-6 Buckingham ion–solvent vdW interactions.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [],
+      "force_field": [
+        "AMBER (GAFF)",
+        "modified exp-6 Buckingham (ion vdW for ion–EC/PC interactions)"
+      ],
+      "time_step_fs": 1,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NVT",
+      "barostat": null,
+      "thermostat": "V-rescale",
+      "long_range_electrostatics": "PME (Ewald electrostatics; real-space damping η−1=5.5 Å for anions)",
+      "independent_runs": null,
+      "protocol_method": [
+        "Cubic periodic boundary conditions",
+        "215 solvent molecules (PC) + 1 monatomic solute ion",
+        "Temperature maintained with V-rescale thermostat",
+        "Time step: 1 fs",
+        "Electrostatics via PME/Ewald (real-space damping length η−1=5.5 Å for anions)",
+        "Solvent bonded/nonbonded described by GAFF; ion-solvent vdW via modified exp-6 Buckingham; electrostatics from partial charges",
+        "Equilibrate >=500 ps before production runs"
+      ],
+      "run_simulation_length_ns": 2,
+      "max_run_simulation_length_ns": null,
+      "total_simulation_length_ns": null,
+      "simulation_length_identification_method": "Inferenced from text",
+      "simulation_length_reasoning_summary": "Production runs are described as 2 ns or longer after at least 500 ps equilibration; 2 ns used as the stated minimum production length.",
+      "atom_count": 2796,
+      "atoms_identification_method": "From Chemical Formula",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted chemical composition.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [
+          {
+            "name": "Propylene carbonate (PC) molecules",
+            "count": 215,
+            "atoms_per_molecule": 13
+          },
+          {
+            "name": "F−",
+            "count": 1,
+            "atoms_per_molecule": 1
+          }
+        ],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count for the MD box is reported in the provided text."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "usable",
+            "reason": "Atom count can be derived from standard PC and F− compositions combined with the stated numbers of molecules/ions."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No box volume or box side length is provided in the provided text."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius is provided."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Not applicable (no residue/biomolecular globular model described)."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code is provided."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "While the solvent and ion counts are given, standard molecular formulas are needed to convert counts to atoms."
+          }
+        ],
+        "chosen_method": "From Chemical Formula",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": [
+            {
+              "name": "Propylene carbonate (PC) molecules",
+              "count": 215,
+              "atoms_per_molecule": 13
+            },
+            {
+              "name": "F−",
+              "count": 1,
+              "atoms_per_molecule": 1
+            }
+          ]
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Chemical Formula",
+            "estimate": 2796
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "PC_F_LJ",
+      "system_name": "PC solvent (215 molecules) + F− (GAFF solvent; ion vdW via Lennard-Jones)",
+      "system_role": null,
+      "system_description": "Single-ion solvation in propylene carbonate for fluoride using AMBER (GAFF) solvent and Lennard-Jones ion–solvent vdW interactions.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [],
+      "force_field": [
+        "AMBER (GAFF)",
+        "ion-solvent Lennard-Jones (water-optimized parameters)"
+      ],
+      "time_step_fs": 1,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NVT",
+      "barostat": null,
+      "thermostat": "V-rescale",
+      "long_range_electrostatics": "PME (Ewald electrostatics; real-space damping η−1=5.5 Å for anions)",
+      "independent_runs": null,
+      "protocol_method": [
+        "Cubic periodic boundary conditions",
+        "215 solvent molecules (PC) + 1 monatomic solute ion",
+        "Temperature maintained with V-rescale thermostat",
+        "Time step: 1 fs",
+        "Electrostatics via PME/Ewald (real-space damping length η−1=5.5 Å for anions)",
+        "Solvent bonded/nonbonded described by GAFF; ion-solvent vdW via Lennard-Jones; electrostatics from partial charges",
+        "Equilibrate >=500 ps before production runs"
+      ],
+      "run_simulation_length_ns": 2,
+      "max_run_simulation_length_ns": null,
+      "total_simulation_length_ns": null,
+      "simulation_length_identification_method": "Inferenced from text",
+      "simulation_length_reasoning_summary": "Production runs are described as 2 ns or longer after at least 500 ps equilibration; 2 ns used as the stated minimum production length.",
+      "atom_count": 2796,
+      "atoms_identification_method": "From Chemical Formula",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted chemical composition.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [
+          {
+            "name": "Propylene carbonate (PC) molecules",
+            "count": 215,
+            "atoms_per_molecule": 13
+          },
+          {
+            "name": "F−",
+            "count": 1,
+            "atoms_per_molecule": 1
+          }
+        ],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count for the MD box is reported in the provided text."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "usable",
+            "reason": "Atom count can be derived from standard PC and F− compositions combined with the stated numbers of molecules/ions."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No box volume or box side length is provided in the provided text."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius is provided."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Not applicable (no residue/biomolecular globular model described)."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code is provided."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "While the solvent and ion counts are given, standard molecular formulas are needed to convert counts to atoms."
+          }
+        ],
+        "chosen_method": "From Chemical Formula",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": [
+            {
+              "name": "Propylene carbonate (PC) molecules",
+              "count": 215,
+              "atoms_per_molecule": 13
+            },
+            {
+              "name": "F−",
+              "count": 1,
+              "atoms_per_molecule": 1
+            }
+          ]
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Chemical Formula",
+            "estimate": 2796
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "PC_Cl_Buckingham",
+      "system_name": "PC solvent (215 molecules) + Cl− (GAFF solvent; ion vdW via modified exp-6 Buckingham)",
+      "system_role": null,
+      "system_description": "Single-ion solvation in propylene carbonate for chloride using AMBER (GAFF) solvent and modified exp-6 Buckingham ion–solvent vdW interactions.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [],
+      "force_field": [
+        "AMBER (GAFF)",
+        "modified exp-6 Buckingham (ion vdW for ion–EC/PC interactions)"
+      ],
+      "time_step_fs": 1,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NVT",
+      "barostat": null,
+      "thermostat": "V-rescale",
+      "long_range_electrostatics": "PME (Ewald electrostatics; real-space damping η−1=5.5 Å for anions)",
+      "independent_runs": null,
+      "protocol_method": [
+        "Cubic periodic boundary conditions",
+        "215 solvent molecules (PC) + 1 monatomic solute ion",
+        "Temperature maintained with V-rescale thermostat",
+        "Time step: 1 fs",
+        "Electrostatics via PME/Ewald (real-space damping length η−1=5.5 Å for anions)",
+        "Solvent bonded/nonbonded described by GAFF; ion-solvent vdW via modified exp-6 Buckingham; electrostatics from partial charges",
+        "Equilibrate >=500 ps before production runs"
+      ],
+      "run_simulation_length_ns": 2,
+      "max_run_simulation_length_ns": null,
+      "total_simulation_length_ns": null,
+      "simulation_length_identification_method": "Inferenced from text",
+      "simulation_length_reasoning_summary": "Production runs are described as 2 ns or longer after at least 500 ps equilibration; 2 ns used as the stated minimum production length.",
+      "atom_count": 2796,
+      "atoms_identification_method": "From Chemical Formula",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted chemical composition.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [
+          {
+            "name": "Propylene carbonate (PC) molecules",
+            "count": 215,
+            "atoms_per_molecule": 13
+          },
+          {
+            "name": "Cl−",
+            "count": 1,
+            "atoms_per_molecule": 1
+          }
+        ],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count for the MD box is reported in the provided text."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "usable",
+            "reason": "Atom count can be derived from standard PC and Cl− compositions combined with the stated numbers of molecules/ions."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No box volume or box side length is provided in the provided text."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius is provided."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Not applicable (no residue/biomolecular globular model described)."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code is provided."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "While the solvent and ion counts are given, standard molecular formulas are needed to convert counts to atoms."
+          }
+        ],
+        "chosen_method": "From Chemical Formula",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": [
+            {
+              "name": "Propylene carbonate (PC) molecules",
+              "count": 215,
+              "atoms_per_molecule": 13
+            },
+            {
+              "name": "Cl−",
+              "count": 1,
+              "atoms_per_molecule": 1
+            }
+          ]
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Chemical Formula",
+            "estimate": 2796
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "PC_Cl_LJ",
+      "system_name": "PC solvent (215 molecules) + Cl− (GAFF solvent; ion vdW via Lennard-Jones)",
+      "system_role": null,
+      "system_description": "Single-ion solvation in propylene carbonate for chloride using AMBER (GAFF) solvent and Lennard-Jones ion–solvent vdW interactions.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [],
+      "force_field": [
+        "AMBER (GAFF)",
+        "ion-solvent Lennard-Jones (water-optimized parameters)"
+      ],
+      "time_step_fs": 1,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NVT",
+      "barostat": null,
+      "thermostat": "V-rescale",
+      "long_range_electrostatics": "PME (Ewald electrostatics; real-space damping η−1=5.5 Å for anions)",
+      "independent_runs": null,
+      "protocol_method": [
+        "Cubic periodic boundary conditions",
+        "215 solvent molecules (PC) + 1 monatomic solute ion",
+        "Temperature maintained with V-rescale thermostat",
+        "Time step: 1 fs",
+        "Electrostatics via PME/Ewald (real-space damping length η−1=5.5 Å for anions)",
+        "Solvent bonded/nonbonded described by GAFF; ion-solvent vdW via Lennard-Jones; electrostatics from partial charges",
+        "Equilibrate >=500 ps before production runs"
+      ],
+      "run_simulation_length_ns": 2,
+      "max_run_simulation_length_ns": null,
+      "total_simulation_length_ns": null,
+      "simulation_length_identification_method": "Inferenced from text",
+      "simulation_length_reasoning_summary": "Production runs are described as 2 ns or longer after at least 500 ps equilibration; 2 ns used as the stated minimum production length.",
+      "atom_count": 2796,
+      "atoms_identification_method": "From Chemical Formula",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted chemical composition.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [
+          {
+            "name": "Propylene carbonate (PC) molecules",
+            "count": 215,
+            "atoms_per_molecule": 13
+          },
+          {
+            "name": "Cl−",
+            "count": 1,
+            "atoms_per_molecule": 1
+          }
+        ],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count for the MD box is reported in the provided text."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "usable",
+            "reason": "Atom count can be derived from standard PC and Cl− compositions combined with the stated numbers of molecules/ions."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No box volume or box side length is provided in the provided text."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius is provided."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Not applicable (no residue/biomolecular globular model described)."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code is provided."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "While the solvent and ion counts are given, standard molecular formulas are needed to convert counts to atoms."
+          }
+        ],
+        "chosen_method": "From Chemical Formula",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": [
+            {
+              "name": "Propylene carbonate (PC) molecules",
+              "count": 215,
+              "atoms_per_molecule": 13
+            },
+            {
+              "name": "Cl−",
+              "count": 1,
+              "atoms_per_molecule": 1
+            }
+          ]
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Chemical Formula",
+            "estimate": 2796
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "PC_Br_Buckingham",
+      "system_name": "PC solvent (215 molecules) + Br− (GAFF solvent; ion vdW via modified exp-6 Buckingham)",
+      "system_role": null,
+      "system_description": "Single-ion solvation in propylene carbonate for bromide using AMBER (GAFF) solvent and modified exp-6 Buckingham ion–solvent vdW interactions.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [],
+      "force_field": [
+        "AMBER (GAFF)",
+        "modified exp-6 Buckingham (ion vdW for ion–EC/PC interactions)"
+      ],
+      "time_step_fs": 1,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NVT",
+      "barostat": null,
+      "thermostat": "V-rescale",
+      "long_range_electrostatics": "PME (Ewald electrostatics; real-space damping η−1=5.5 Å for anions)",
+      "independent_runs": null,
+      "protocol_method": [
+        "Cubic periodic boundary conditions",
+        "215 solvent molecules (PC) + 1 monatomic solute ion",
+        "Temperature maintained with V-rescale thermostat",
+        "Time step: 1 fs",
+        "Electrostatics via PME/Ewald (real-space damping length η−1=5.5 Å for anions)",
+        "Solvent bonded/nonbonded described by GAFF; ion-solvent vdW via modified exp-6 Buckingham; electrostatics from partial charges",
+        "Equilibrate >=500 ps before production runs"
+      ],
+      "run_simulation_length_ns": 2,
+      "max_run_simulation_length_ns": null,
+      "total_simulation_length_ns": null,
+      "simulation_length_identification_method": "Inferenced from text",
+      "simulation_length_reasoning_summary": "Production runs are described as 2 ns or longer after at least 500 ps equilibration; 2 ns used as the stated minimum production length.",
+      "atom_count": 2796,
+      "atoms_identification_method": "From Chemical Formula",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted chemical composition.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [
+          {
+            "name": "Propylene carbonate (PC) molecules",
+            "count": 215,
+            "atoms_per_molecule": 13
+          },
+          {
+            "name": "Br−",
+            "count": 1,
+            "atoms_per_molecule": 1
+          }
+        ],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count for the MD box is reported in the provided text."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "usable",
+            "reason": "Atom count can be derived from standard PC and Br− compositions combined with the stated numbers of molecules/ions."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No box volume or box side length is provided in the provided text."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius is provided."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Not applicable (no residue/biomolecular globular model described)."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code is provided."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "While the solvent and ion counts are given, standard molecular formulas are needed to convert counts to atoms."
+          }
+        ],
+        "chosen_method": "From Chemical Formula",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": [
+            {
+              "name": "Propylene carbonate (PC) molecules",
+              "count": 215,
+              "atoms_per_molecule": 13
+            },
+            {
+              "name": "Br−",
+              "count": 1,
+              "atoms_per_molecule": 1
+            }
+          ]
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Chemical Formula",
+            "estimate": 2796
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "PC_Br_LJ",
+      "system_name": "PC solvent (215 molecules) + Br− (GAFF solvent; ion vdW via Lennard-Jones)",
+      "system_role": null,
+      "system_description": "Single-ion solvation in propylene carbonate for bromide using AMBER (GAFF) solvent and Lennard-Jones ion–solvent vdW interactions.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [],
+      "force_field": [
+        "AMBER (GAFF)",
+        "ion-solvent Lennard-Jones (water-optimized parameters)"
+      ],
+      "time_step_fs": 1,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NVT",
+      "barostat": null,
+      "thermostat": "V-rescale",
+      "long_range_electrostatics": "PME (Ewald electrostatics; real-space damping η−1=5.5 Å for anions)",
+      "independent_runs": null,
+      "protocol_method": [
+        "Cubic periodic boundary conditions",
+        "215 solvent molecules (PC) + 1 monatomic solute ion",
+        "Temperature maintained with V-rescale thermostat",
+        "Time step: 1 fs",
+        "Electrostatics via PME/Ewald (real-space damping length η−1=5.5 Å for anions)",
+        "Solvent bonded/nonbonded described by GAFF; ion-solvent vdW via Lennard-Jones; electrostatics from partial charges",
+        "Equilibrate >=500 ps before production runs"
+      ],
+      "run_simulation_length_ns": 2,
+      "max_run_simulation_length_ns": null,
+      "total_simulation_length_ns": null,
+      "simulation_length_identification_method": "Inferenced from text",
+      "simulation_length_reasoning_summary": "Production runs are described as 2 ns or longer after at least 500 ps equilibration; 2 ns used as the stated minimum production length.",
+      "atom_count": 2796,
+      "atoms_identification_method": "From Chemical Formula",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted chemical composition.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [
+          {
+            "name": "Propylene carbonate (PC) molecules",
+            "count": 215,
+            "atoms_per_molecule": 13
+          },
+          {
+            "name": "Br−",
+            "count": 1,
+            "atoms_per_molecule": 1
+          }
+        ],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count for the MD box is reported in the provided text."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "usable",
+            "reason": "Atom count can be derived from standard PC and Br− compositions combined with the stated numbers of molecules/ions."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No box volume or box side length is provided in the provided text."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius is provided."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Not applicable (no residue/biomolecular globular model described)."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code is provided."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "While the solvent and ion counts are given, standard molecular formulas are needed to convert counts to atoms."
+          }
+        ],
+        "chosen_method": "From Chemical Formula",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": [
+            {
+              "name": "Propylene carbonate (PC) molecules",
+              "count": 215,
+              "atoms_per_molecule": 13
+            },
+            {
+              "name": "Br−",
+              "count": 1,
+              "atoms_per_molecule": 1
+            }
+          ]
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Chemical Formula",
+            "estimate": 2796
+          }
+        ],
+        "failure_reason": null
+      }
+    }
+  ],
+  "evidence": {
+    "field_evidence": [
+      {
+        "field_path": "paper.title",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "Models of Ion Solvation Thermodynamics in Ethylene Carbonate and Propylene Carbonate"
+      },
+      {
+        "field_path": "paper.doi",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "DOI: 10.1021/acs.jpcb.5b06891"
+      },
+      {
+        "field_path": "screening.article_type",
+        "system_id": null,
+        "page": null,
+        "section": null,
+        "snippet": "Article"
+      },
+      {
+        "field_path": "systems[0].md_software",
+        "system_id": "EC_Li_Buckingham",
+        "page": 3,
+        "section": "Molecular Dynamics Simulations",
+        "snippet": "All of the simulations were performed with the GROMACS molecular dynamics package."
+      },
+      {
+        "field_path": "systems[0].force_field",
+        "system_id": "EC_Li_Buckingham",
+        "page": 3,
+        "section": "Molecular Dynamics Simulations",
+        "snippet": "The Generalized AMBER force field (GAFF) is employed to describe bonded and nonbonded interactions excluding the ion−solvent vdW interactions."
+      },
+      {
+        "field_path": "systems[0].time_step_fs",
+        "system_id": "EC_Li_Buckingham",
+        "page": 3,
+        "section": "Molecular Dynamics Simulations",
+        "snippet": "A time step of 1 fs was used."
+      },
+      {
+        "field_path": "systems[0].protocol_method",
+        "system_id": "EC_Li_Buckingham",
+        "page": 3,
+        "section": "Molecular Dynamics Simulations",
+        "snippet": "215 solvent molecules (EC or PC) and 1 solute (ion) ... Each system was equilibrated for at least 500 ps before production runs of 2 ns or longer."
+      },
+      {
+        "field_path": "systems[0].thermostat",
+        "system_id": "EC_Li_Buckingham",
+        "page": 3,
+        "section": "Molecular Dynamics Simulations",
+        "snippet": "The temperature was maintained constant using the V-rescale thermostat."
+      },
+      {
+        "field_path": "systems[0].long_range_electrostatics",
+        "system_id": "EC_Li_Buckingham",
+        "page": 3,
+        "section": "Molecular Dynamics Simulations",
+        "snippet": "The particle-mesh Ewald method was used for the electrostatic interactions with a real-space damping length η−1 of 4 Å for cations and 5.5 Å for anions."
+      },
+      {
+        "field_path": "summary_metrics.hpc_center",
+        "system_id": null,
+        "page": 10,
+        "section": "Acknowledgments",
+        "snippet": "a large grant of computing time at the Ohio Supercomputer Center where most of these calculations were performed."
+      },
+      {
+        "field_path": "summary_metrics.us_federal_funding_agencies",
+        "system_id": null,
+        "page": 10,
+        "section": "Acknowledgments",
+        "snippet": "We gratefully acknowledge financial support of this research by the National Science Foundation (T.L.B., CHE-1011746 and CHE-1266105; S.W.R., CHE-1301072)."
+      },
+      {
+        "field_path": "systems[0].atom_count",
+        "system_id": "EC_Li_Buckingham",
+        "page": 3,
+        "section": "Molecular Dynamics Simulations",
+        "snippet": "simulations were conducted for 215 solvent molecules (EC or PC) and 1 solute (ion)"
+      },
+      {
+        "field_path": "summary_metrics.number_of_simulated_systems",
+        "system_id": null,
+        "page": null,
+        "section": null,
+        "snippet": "Simulations used EC/PC solvents, ions (Li+, K+, F−, Cl−, Br−), and two vdW models (Lennard-Jones vs modified Buckingham)."
+      },
+      {
+        "field_path": "systems[0].simulation_length_identification_method",
+        "system_id": "EC_Li_Buckingham",
+        "page": 3,
+        "section": "Molecular Dynamics Simulations",
+        "snippet": "production runs of 2 ns or longer"
+      }
+    ]
+  }
+}

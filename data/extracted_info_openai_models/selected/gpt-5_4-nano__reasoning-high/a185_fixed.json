@@ -1,0 +1,890 @@
+{
+  "paper": {
+    "title": "Synergistic Computational and Experimental Investigation of Covalent Organic Frameworks for Efficient Alcohol Dehydration",
+    "year": 2025,
+    "doi": "10.1021/acsami.5c01219"
+  },
+  "screening": {
+    "article_type": [
+      "Original Research"
+    ],
+    "md_simulation_types": [
+      "All-Atomic"
+    ],
+    "is_original_research": true,
+    "has_relevant_atomistic_md": true,
+    "eligible_for_full_extraction": true,
+    "extraction_status": "eligible_for_full_extraction",
+    "screening_reason": null
+  },
+  "summary_metrics": {
+    "md_focus": "Phenomena study",
+    "simulation_or_experiment": "Both",
+    "area": "Materials Science",
+    "us_federal_funding_agencies": [],
+    "funding_award_ids": [
+      "A*STAR Career Development Fund (C210812028)"
+    ],
+    "hpc_center": [
+      "A*STAR Computational Resource Centre",
+      "National Supercomputing Centre of Singapore"
+    ],
+    "access_teragrid_xsede_award_ids": [],
+    "access_teragrid_xsede_resources": [],
+    "md_software": [
+      "GROMACS"
+    ],
+    "md_software_version": [
+      "v2016.3"
+    ],
+    "force_field": [
+      "UFF (COF LJ parameters)",
+      "OPLS-AA (alcohols)",
+      "TIP3P (water)"
+    ],
+    "time_step_fs": [
+      1
+    ],
+    "trajectory_recording_frequency_ps": [],
+    "production_ensemble": [
+      "NVT"
+    ],
+    "barostat": null,
+    "thermostat": "velocity rescaling thermostat (relaxation time 0.1 ps) at 353 K",
+    "long_range_electrostatics": "particle-mesh Ewald (grid spacing 1.2 Å, real-space cutoff 14 Å)",
+    "number_of_simulated_systems": 6,
+    "total_independent_runs": null,
+    "typical_number_of_repetitions": null,
+    "max_number_of_repetitions": null,
+    "typical_run_simulation_length_ns": 50,
+    "max_simulation_length_ns": 50,
+    "total_simulation_length_ns": 750,
+    "typical_atoms_count": null,
+    "max_atoms_count": null,
+    "atoms_identification_method": "Unknown",
+    "protocol_method": [],
+    "can_atoms_be_inferred": false,
+    "can_simulation_length_be_inferred": true,
+    "atoms_reasoning_summary": "While the synthesis section reports an elemental formula (C60O18N6H72) for the COF, the article does not provide the number of COF unit cells in the PV supercell replicated into the simulation box, nor the total number of water/alcohol molecules; thus total atom count cannot be computed reliably.",
+    "simulation_length_identification_method": "Summed over segments",
+    "simulation_length_reasoning_summary": "Run durations are given directly by COF aperture-size groups (5 ns for TpPa-1 and TpPa-1-C5H8; 20 ns for TpPa-1-COOC2H5 and TpPa-1-OC3H6OH; 50 ns for TpPa-1-C2Ph and TpPa-1-OC3H6OCH3), and the feed includes three alcohols (IPA, n-butanol, t-butanol). For TpPa-1-OC3H6OCH3, additional 50 ns simulations at 320 K and 340 K were performed for all three mixtures, so total duration per system is obtained by summing across mixtures and temperatures.",
+    "summary_derivation_note": "Total and run simulation lengths were summed from the explicitly stated per-COF durations for the three alcohol mixtures, plus the extra temperature sweeps (320 K and 340 K) for the top membrane TpPa-1-OC3H6OCH3; typical/max run length were taken from the primary membrane (50 ns)."
+  },
+  "systems": [
+    {
+      "system_id": "TpPa-1",
+      "system_name": "TpPa-1 (parent COF)",
+      "system_role": "comparison",
+      "system_description": "Rigid TpPa-1 COF membrane in PV simulations separating water/alcohol mixtures (10 wt% water, 90 wt% IPA or n-butanol or t-butanol) using the PV protocol with periodic removal of permeated molecules.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "v2016.3"
+      ],
+      "force_field": [
+        "UFF (COF LJ parameters)",
+        "OPLS-AA (alcohols)",
+        "TIP3P (water)"
+      ],
+      "time_step_fs": 1,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NVT",
+      "barostat": null,
+      "thermostat": "velocity rescaling thermostat (relaxation time 0.1 ps) at 353 K",
+      "long_range_electrostatics": "particle-mesh Ewald (grid spacing 1.2 Å, real-space cutoff 14 Å)",
+      "independent_runs": null,
+      "protocol_method": [
+        "Construct COF sheet using a 2×3 supercell; replicate to form a 6-layer membrane; keep COF rigid.",
+        "Estimate atomic charges with DDEC (performed with VASP).",
+        "Use LJ parameters from UFF for COF; model alcohols with OPLS-AA; model water with TIP3P; graphene plates as reflective boundaries via reduced LJ parameters.",
+        "Energy minimization using steepest descent (max step size 0.1 Å; force tolerance 1 kJ·mol−1·Å−1).",
+        "Assign velocities and run MD in NVT at 353 K using velocity rescaling (relaxation time 0.1 ps).",
+        "Compute LJ with 14 Å cutoff; compute electrostatics with PME (grid spacing 1.2 Å, real-space cutoff 14 Å).",
+        "Integrate with leapfrog algorithm using 1 fs timestep.",
+        "PV setup: feed chamber contains 10 wt% water + 90 wt% alcohol and vacuum; permeate chamber is vacuum; permeated molecules are periodically extracted to maintain driving-force pressure difference."
+      ],
+      "run_simulation_length_ns": 5,
+      "max_run_simulation_length_ns": 5,
+      "total_simulation_length_ns": 15,
+      "simulation_length_identification_method": "Summed over segments",
+      "simulation_length_reasoning_summary": "Text states that for TpPa-1 the simulation duration is 5 ns with a 1 ps removal interval. The feed includes three alcohols (IPA, n-butanol, t-butanol), so total duration across the alcohol-mixture cases is 3×5 ns = 15 ns.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "No explicit total atom count is provided for the PV simulation box. Only partial structural dimensions for the COF supercell are stated; the numbers of molecules (water/alcohol) and full simulation box volume are not reported, preventing atom-count computation.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          0.77,
+          0.67
+        ],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "Total atom count for the complete PV simulation (COF + solvents + graphene/other components) is not explicitly reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "A full chemical formula for TpPa-1 is not provided for the simulated supercell; and the number of COF unit cells and solvent molecule counts in the PV box are not given."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Simulation box volume (nm^3) is not explicitly provided; only partial COF supercell dimensions (~7.7 Å × 6.7 Å) are mentioned."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "rejected",
+            "reason": "No radius of gyration (Rg) candidates are reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "No residue count or amino-acid residue information is applicable/reported for the atomistic PV system."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "No PDB code/residue count is provided in the article text (PDB coordinates are only said to be in Supporting Information)."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "Insufficient explicit information to infer total atoms in the PV MD setup."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    },
+    {
+      "system_id": "TpPa-1-C5H8",
+      "system_name": "TpPa-1-C5H8",
+      "system_role": "secondary",
+      "system_description": "Rigid TpPa-1-C5H8 COF membrane in PV simulations with 10 wt% water and 90 wt% IPA/n-butanol/t-butanol; COF/aperture yields short 5 ns runs with 1 ps permeate extraction interval.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "v2016.3"
+      ],
+      "force_field": [
+        "UFF (COF LJ parameters)",
+        "OPLS-AA (alcohols)",
+        "TIP3P (water)"
+      ],
+      "time_step_fs": 1,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NVT",
+      "barostat": null,
+      "thermostat": "velocity rescaling thermostat (relaxation time 0.1 ps) at 353 K",
+      "long_range_electrostatics": "particle-mesh Ewald (grid spacing 1.2 Å, real-space cutoff 14 Å)",
+      "independent_runs": null,
+      "protocol_method": [
+        "Construct COF sheet using a 2×3 supercell; replicate to form a 6-layer membrane; keep COF rigid.",
+        "Estimate atomic charges with DDEC (performed with VASP).",
+        "Use LJ parameters from UFF for COF; model alcohols with OPLS-AA; model water with TIP3P; graphene plates as reflective boundaries via reduced LJ parameters.",
+        "Energy minimization using steepest descent (max step size 0.1 Å; force tolerance 1 kJ·mol−1·Å−1).",
+        "Run MD in NVT at 353 K using velocity rescaling (relaxation time 0.1 ps).",
+        "Compute LJ with 14 Å cutoff; compute electrostatics with PME (grid spacing 1.2 Å, real-space cutoff 14 Å).",
+        "Integrate with leapfrog algorithm using 1 fs timestep.",
+        "PV setup: periodically extract permeated molecules every 1 ps; feed chamber contains 10 wt% water + 90 wt% alcohol and vacuum."
+      ],
+      "run_simulation_length_ns": 5,
+      "max_run_simulation_length_ns": 5,
+      "total_simulation_length_ns": 15,
+      "simulation_length_identification_method": "Summed over segments",
+      "simulation_length_reasoning_summary": "Text states that for TpPa-1-C5H8 the simulation duration is 5 ns with a 1 ps removal interval. The feed includes three alcohols (IPA, n-butanol, t-butanol), so total duration across alcohol-mixture cases is 3×5 ns = 15 ns.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "No explicit total atom count is provided. Partial COF supercell dimensions are reported, but solvent molecule counts and full PV box volume are not, preventing a reliable atom-count calculation.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          0.77,
+          0.67
+        ],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "Total atom count for the complete PV simulation is not explicitly reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "Chemical composition for TpPa-1-C5H8 is not provided as a full molecular formula for the simulated unit/supercell; and solvent/replica counts are not given."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No simulation box volume (nm^3) is reported (only partial COF supercell dimensions are mentioned)."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "rejected",
+            "reason": "No radius of gyration values are reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "No residue count for a globular model is provided."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "No PDB code/residue count is stated in the article text."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "Insufficient information to infer total atom counts."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    },
+    {
+      "system_id": "TpPa-1-COOC2H5",
+      "system_name": "TpPa-1-COOC2H5",
+      "system_role": "secondary",
+      "system_description": "Rigid TpPa-1-COOC2H5 COF membrane in PV simulations; moderate aperture leads to 20 ns runs with 10 ps permeate extraction interval.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "v2016.3"
+      ],
+      "force_field": [
+        "UFF (COF LJ parameters)",
+        "OPLS-AA (alcohols)",
+        "TIP3P (water)"
+      ],
+      "time_step_fs": 1,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NVT",
+      "barostat": null,
+      "thermostat": "velocity rescaling thermostat (relaxation time 0.1 ps) at 353 K",
+      "long_range_electrostatics": "particle-mesh Ewald (grid spacing 1.2 Å, real-space cutoff 14 Å)",
+      "independent_runs": null,
+      "protocol_method": [
+        "Construct COF sheet using a 2×3 supercell; replicate to form a 6-layer membrane; keep COF rigid.",
+        "Estimate atomic charges with DDEC (performed with VASP).",
+        "Use LJ parameters from UFF for COF; model alcohols with OPLS-AA; model water with TIP3P; graphene plates as reflective boundaries via reduced LJ parameters.",
+        "Energy minimization using steepest descent (max step size 0.1 Å; force tolerance 1 kJ·mol−1·Å−1).",
+        "Run MD in NVT at 353 K using velocity rescaling (relaxation time 0.1 ps).",
+        "Compute LJ with 14 Å cutoff; compute electrostatics with PME (grid spacing 1.2 Å, real-space cutoff 14 Å).",
+        "Integrate with leapfrog algorithm using 1 fs timestep.",
+        "PV setup: periodically extract permeated molecules every 10 ps; feed chamber contains 10 wt% water + 90 wt% alcohol and vacuum."
+      ],
+      "run_simulation_length_ns": 20,
+      "max_run_simulation_length_ns": 20,
+      "total_simulation_length_ns": 60,
+      "simulation_length_identification_method": "Summed over segments",
+      "simulation_length_reasoning_summary": "Text states that for TpPa-1-COOC2H5 the simulation duration is 20 ns with a 10 ps removal interval. The feed includes three alcohols (IPA, n-butanol, t-butanol), so total duration across alcohol-mixture cases is 3×20 ns = 60 ns.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "No explicit total atom count is provided, and solvent/replication counts needed for atom estimation are not fully reported.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          0.77,
+          0.67
+        ],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "Total atom count for the PV simulation setup is not provided."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No explicit molecular formula is provided for TpPa-1-COOC2H5 for the simulated supercell/box; solvent molecule counts are also missing."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Simulation box volume is not given; only partial COF supercell dimensions are stated."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "rejected",
+            "reason": "Rg values are not reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "No residue count information suitable for a globular model is available."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "No PDB code/residue count is stated for this system."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "Insufficient information to infer total atoms."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    },
+    {
+      "system_id": "TpPa-1-OC3H6OH",
+      "system_name": "TpPa-1-OC3H6OH",
+      "system_role": "secondary",
+      "system_description": "Rigid TpPa-1-OC3H6OH COF membrane in PV simulations; moderate aperture yields 20 ns runs with 10 ps permeate extraction interval.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "v2016.3"
+      ],
+      "force_field": [
+        "UFF (COF LJ parameters)",
+        "OPLS-AA (alcohols)",
+        "TIP3P (water)"
+      ],
+      "time_step_fs": 1,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NVT",
+      "barostat": null,
+      "thermostat": "velocity rescaling thermostat (relaxation time 0.1 ps) at 353 K",
+      "long_range_electrostatics": "particle-mesh Ewald (grid spacing 1.2 Å, real-space cutoff 14 Å)",
+      "independent_runs": null,
+      "protocol_method": [
+        "Construct COF sheet using a 2×3 supercell; replicate to form a 6-layer membrane; keep COF rigid.",
+        "Estimate atomic charges with DDEC (performed with VASP).",
+        "Use LJ parameters from UFF for COF; model alcohols with OPLS-AA; model water with TIP3P; graphene plates as reflective boundaries via reduced LJ parameters.",
+        "Energy minimization using steepest descent (max step size 0.1 Å; force tolerance 1 kJ·mol−1·Å−1).",
+        "Run MD in NVT at 353 K using velocity rescaling (relaxation time 0.1 ps).",
+        "Compute LJ with 14 Å cutoff; compute electrostatics with PME (grid spacing 1.2 Å, real-space cutoff 14 Å).",
+        "Integrate with leapfrog algorithm using 1 fs timestep.",
+        "PV setup: periodically extract permeated molecules every 10 ps; feed chamber contains 10 wt% water + 90 wt% alcohol and vacuum."
+      ],
+      "run_simulation_length_ns": 20,
+      "max_run_simulation_length_ns": 20,
+      "total_simulation_length_ns": 60,
+      "simulation_length_identification_method": "Summed over segments",
+      "simulation_length_reasoning_summary": "Text states that for TpPa-1-OC3H6OH the simulation duration is 20 ns with a 10 ps removal interval. The feed includes three alcohols (IPA, n-butanol, t-butanol), so total duration across alcohol-mixture cases is 3×20 ns = 60 ns.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "No explicit total atom count and insufficient PV simulation composition/box details are provided for atom estimation.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          0.77,
+          0.67
+        ],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "Total atom count in the PV MD box is not reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No complete chemical formula and/or COF supercell replication count is provided for total-atom calculation."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No simulation box volume is provided."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "rejected",
+            "reason": "No radius of gyration values are provided."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "No residue count appropriate for globular model estimation is provided."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "No PDB code/residue count is stated."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "Not enough details to infer total atoms."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    },
+    {
+      "system_id": "TpPa-1-C2Ph",
+      "system_name": "TpPa-1-C2Ph",
+      "system_role": "secondary",
+      "system_description": "Rigid TpPa-1-C2Ph COF membrane in PV simulations; smaller aperture yields 50 ns runs with 10 ps permeate extraction interval.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "v2016.3"
+      ],
+      "force_field": [
+        "UFF (COF LJ parameters)",
+        "OPLS-AA (alcohols)",
+        "TIP3P (water)"
+      ],
+      "time_step_fs": 1,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NVT",
+      "barostat": null,
+      "thermostat": "velocity rescaling thermostat (relaxation time 0.1 ps) at 353 K",
+      "long_range_electrostatics": "particle-mesh Ewald (grid spacing 1.2 Å, real-space cutoff 14 Å)",
+      "independent_runs": null,
+      "protocol_method": [
+        "Construct COF sheet using a 2×3 supercell; replicate to form a 6-layer membrane; keep COF rigid.",
+        "Estimate atomic charges with DDEC (performed with VASP).",
+        "Use LJ parameters from UFF for COF; model alcohols with OPLS-AA; model water with TIP3P; graphene plates as reflective boundaries via reduced LJ parameters.",
+        "Energy minimization using steepest descent (max step size 0.1 Å; force tolerance 1 kJ·mol−1·Å−1).",
+        "Run MD in NVT at 353 K using velocity rescaling (relaxation time 0.1 ps).",
+        "Compute LJ with 14 Å cutoff; compute electrostatics with PME (grid spacing 1.2 Å, real-space cutoff 14 Å).",
+        "Integrate with leapfrog algorithm using 1 fs timestep.",
+        "PV setup: periodically extract permeated molecules every 10 ps; feed chamber contains 10 wt% water + 90 wt% alcohol and vacuum."
+      ],
+      "run_simulation_length_ns": 50,
+      "max_run_simulation_length_ns": 50,
+      "total_simulation_length_ns": 150,
+      "simulation_length_identification_method": "Summed over segments",
+      "simulation_length_reasoning_summary": "Text states that for TpPa-1-C2Ph the simulation duration is 50 ns with a 10 ps removal interval. The feed includes three alcohols (IPA, n-butanol, t-butanol), so total duration across alcohol-mixture cases is 3×50 ns = 150 ns.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "The article does not report the full atom count or the required PV-box molecule/volume details for TpPa-1-C2Ph.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          0.77,
+          0.67
+        ],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "Total atom count is not provided."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No full molecular formula for TpPa-1-C2Ph is given in the article text and the simulation supercell replication count is not sufficient for total-atom calculation."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No simulation box volume is reported."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "rejected",
+            "reason": "No Rg values are reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "No residue count is available."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "No PDB code/residue count is stated."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "Insufficient atom-count information."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    },
+    {
+      "system_id": "TpPa-1-OC3H6OCH3",
+      "system_name": "TpPa-1-OC3H6OCH3 (top-performing COF)",
+      "system_role": "primary",
+      "system_description": "Rigid TpPa-1-OC3H6OCH3 COF membrane in PV simulations of water/IPA, water/n-butanol, and water/t-butanol at 353 K, plus additional PV simulations at 320 K and 340 K to estimate activation energy (Ea).",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "v2016.3"
+      ],
+      "force_field": [
+        "UFF (COF LJ parameters)",
+        "OPLS-AA (alcohols)",
+        "TIP3P (water)"
+      ],
+      "time_step_fs": 1,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NVT",
+      "barostat": null,
+      "thermostat": "velocity rescaling thermostat (relaxation time 0.1 ps) at 353 K (and stated additional runs at 320/340 K)",
+      "long_range_electrostatics": "particle-mesh Ewald (grid spacing 1.2 Å, real-space cutoff 14 Å)",
+      "independent_runs": null,
+      "protocol_method": [
+        "Construct COF sheet using a 2×3 supercell; replicate to form a 6-layer membrane; keep COF rigid.",
+        "Estimate atomic charges with DDEC (performed with VASP).",
+        "Use LJ parameters from UFF for COF; model alcohols with OPLS-AA; model water with TIP3P; graphene plates as reflective boundaries via reduced LJ parameters.",
+        "Energy minimization using steepest descent (max step size 0.1 Å; force tolerance 1 kJ·mol−1·Å−1).",
+        "Run MD in NVT using velocity rescaling thermostat (relaxation time 0.1 ps).",
+        "Compute LJ with 14 Å cutoff; compute electrostatics with PME (grid spacing 1.2 Å, real-space cutoff 14 Å).",
+        "Integrate with leapfrog algorithm using 1 fs timestep.",
+        "PV setup: periodically extract permeated molecules every 10 ps; feed chamber contains 10 wt% water + 90 wt% alcohol (IPA/n-butanol/t-butanol) and vacuum.",
+        "Baseline PV simulations at 353 K use simulation duration 50 ns; additional Ea simulations at 320 K and 340 K each use simulation duration 50 ns for all three alcohol mixtures."
+      ],
+      "run_simulation_length_ns": 50,
+      "max_run_simulation_length_ns": 50,
+      "total_simulation_length_ns": 450,
+      "simulation_length_identification_method": "Summed over segments",
+      "simulation_length_reasoning_summary": "At baseline conditions, the paper states TpPa-1-OC3H6OCH3 simulations use 50 ns (with 10 ps removal interval) for each alcohol mixture (IPA, n-butanol, t-butanol), giving 3×50 ns = 150 ns at 353 K. For Ea estimation, additional 50 ns simulations at 320 K and 340 K are performed for all three mixtures, adding 2×150 ns = 300 ns, for a total of 450 ns.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "While the synthesis section reports an elemental formula (C60O18N6H72) for the COF, the article does not provide the number of COF unit cells in the PV supercell replicated into the simulation box, nor the total number of water/alcohol molecules; thus total atom count cannot be computed reliably.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          0.77,
+          0.67
+        ],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [
+          {
+            "name": "C",
+            "count": 60,
+            "atoms_per_molecule": null
+          },
+          {
+            "name": "O",
+            "count": 18,
+            "atoms_per_molecule": null
+          },
+          {
+            "name": "N",
+            "count": 6,
+            "atoms_per_molecule": null
+          },
+          {
+            "name": "H",
+            "count": 72,
+            "atoms_per_molecule": null
+          }
+        ],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "Total atom count for the complete PV simulation setup (COF supercell + graphene plates + water + alcohols) is not reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "An elemental formula (C60O18N6H72) is provided for TpPa-1-OC3H6OCH3, but the number of COF formula units/replicas present in the PV membrane model and the counts of solvent molecules are not given."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit simulation box volume (nm^3) is given."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "rejected",
+            "reason": "No Rg values are reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "No residue count information suitable for a globular model is provided."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "No PDB code and residue count are stated in the article text."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "Atom-count inference is not possible with the provided information."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    }
+  ],
+  "evidence": {
+    "field_evidence": [
+      {
+        "field_path": "paper.title",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "Synergistic Computational and Experimental Investigation of Covalent Organic Frameworks for Efficient Alcohol Dehydration"
+      },
+      {
+        "field_path": "paper.year",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "ACS Appl. Mater. Interfaces 2025, 17, 26551−26564"
+      },
+      {
+        "field_path": "paper.doi",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "https://doi.org/10.1021/acsami.5c01219"
+      },
+      {
+        "field_path": "screening.article_type",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "Published ... Research Article"
+      },
+      {
+        "field_path": "screening.md_simulation_types",
+        "system_id": null,
+        "page": 3,
+        "section": "2.1. Computational Methodology",
+        "snippet": "The parameters for alcohols ... were defined using the Optimized Potentials for Liquid Simulations all-atom (OPLS-AA) force field"
+      },
+      {
+        "field_path": "summary_metrics.total_simulation_length_ns",
+        "system_id": null,
+        "page": 3,
+        "section": "2.1. Computational Methodology",
+        "snippet": "in all feed mixtures, simulation duration and removal interval were 5 ns and 1 ps ... With moderate da ... 20 ns and 10 ps ... With smaller da, simulation duration and removal interval were 50 ns and 10 ps"
+      },
+      {
+        "field_path": "summary_metrics.total_simulation_length_ns",
+        "system_id": null,
+        "page": 4,
+        "section": "2.1. Computational Methodology",
+        "snippet": "additional simulations were conducted at 320 and 340 K with a simulation duration of 50 ns, corresponding to all three mixtures"
+      },
+      {
+        "field_path": "systems[0].run_simulation_length_ns",
+        "system_id": "TpPa-1",
+        "page": 3,
+        "section": "2.1. Computational Methodology",
+        "snippet": "in all feed mixtures, simulation duration and removal interval were 5 ns and 1 ps, respectively, for TpPa-1 and TpPa-1-C5H8"
+      },
+      {
+        "field_path": "systems[1].run_simulation_length_ns",
+        "system_id": "TpPa-1-C5H8",
+        "page": 3,
+        "section": "2.1. Computational Methodology",
+        "snippet": "simulation duration and removal interval were 5 ns and 1 ps, respectively, for TpPa-1 and TpPa-1-C5H8"
+      },
+      {
+        "field_path": "systems[2].run_simulation_length_ns",
+        "system_id": "TpPa-1-COOC2H5",
+        "page": 3,
+        "section": "2.1. Computational Methodology",
+        "snippet": "With moderate da values of TpPa-1-COOC2H5 and TpPa-1-OC3H6OH, simulation duration and removal interval were 20 ns and 10 ps"
+      },
+      {
+        "field_path": "systems[3].run_simulation_length_ns",
+        "system_id": "TpPa-1-OC3H6OH",
+        "page": 3,
+        "section": "2.1. Computational Methodology",
+        "snippet": "With moderate da values of TpPa-1-COOC2H5 and TpPa-1-OC3H6OH, simulation duration and removal interval were 20 ns and 10 ps"
+      },
+      {
+        "field_path": "systems[4].run_simulation_length_ns",
+        "system_id": "TpPa-1-C2Ph",
+        "page": 3,
+        "section": "2.1. Computational Methodology",
+        "snippet": "With smaller da, simulation duration and removal interval were 50 ns and 10 ps, respectively, for TpPa-1-C2Ph and TpPa-1-OC3H6OCH3"
+      },
+      {
+        "field_path": "systems[5].run_simulation_length_ns",
+        "system_id": "TpPa-1-OC3H6OCH3",
+        "page": 3,
+        "section": "2.1. Computational Methodology",
+        "snippet": "simulation duration and removal interval were 50 ns and 10 ps, respectively, for TpPa-1-C2Ph and TpPa-1-OC3H6OCH3"
+      },
+      {
+        "field_path": "systems[5].total_simulation_length_ns",
+        "system_id": "TpPa-1-OC3H6OCH3",
+        "page": 4,
+        "section": "2.1. Computational Methodology",
+        "snippet": "additional simulations were conducted at 320 and 340 K with a simulation duration of 50 ns, corresponding to all three mixtures"
+      },
+      {
+        "field_path": "systems[].time_step_fs",
+        "system_id": "TpPa-1-OC3H6OCH3",
+        "page": 3,
+        "section": "2.1. Computational Methodology",
+        "snippet": "The equations of motion were solved using the leapfrog algorithm with a time step of 1 fs."
+      },
+      {
+        "field_path": "systems[].md_software",
+        "system_id": "TpPa-1-OC3H6OCH3",
+        "page": 4,
+        "section": "2.1. Computational Methodology",
+        "snippet": "Simulations were conducted using the GROMACS v2016.3 package."
+      },
+      {
+        "field_path": "systems[].force_field",
+        "system_id": "TpPa-1-OC3H6OCH3",
+        "page": 3,
+        "section": "2.1. Computational Methodology",
+        "snippet": "LJ parameters were taken from the Universal Force Field (UFF) ... parameters for alcohols ... OPLS-AA ... The water was modeled by the TIP3P"
+      },
+      {
+        "field_path": "systems[].long_range_electrostatics",
+        "system_id": "TpPa-1-OC3H6OCH3",
+        "page": 3,
+        "section": "2.1. Computational Methodology",
+        "snippet": "electrostatic interactions were evaluated employing the particle-mesh Ewald method with a grid spacing of 1.2 Å and a real-space cutoff of 14 Å."
+      },
+      {
+        "field_path": "systems[].barostat",
+        "system_id": "TpPa-1-OC3H6OCH3",
+        "page": 3,
+        "section": "2.1. Computational Methodology",
+        "snippet": "MD simulations were conducted in the canonical ensemble."
+      },
+      {
+        "field_path": "systems[5].atom_inference_debug.box_side_lengths_nm",
+        "system_id": "TpPa-1-OC3H6OCH3",
+        "page": 3,
+        "section": "2.1. Computational Methodology",
+        "snippet": "a 2 × 3 supercell ... results in a dimension of ∼7.7 Å × 6.7 Å in the x and y directions."
+      },
+      {
+        "field_path": "systems[5].atom_inference_debug.chemical_formula_components",
+        "system_id": "TpPa-1-OC3H6OCH3",
+        "page": 5,
+        "section": "2.2.2.3–2.2.2.6 (TpPa-1-OC3H6OCH3 synthesis)",
+        "snippet": "Anal. Calcd. For C60O18N6H72: C, 61.8; H, 6.2; N, 7.2"
+      }
+    ]
+  }
+}

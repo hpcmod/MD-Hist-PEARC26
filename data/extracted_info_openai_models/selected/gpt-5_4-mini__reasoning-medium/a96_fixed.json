@@ -1,0 +1,733 @@
+{
+  "paper": {
+    "title": "Protein–protein structure prediction by scoring molecular dynamics trajectories of putative poses",
+    "year": 2016,
+    "doi": "10.1002/prot.25079"
+  },
+  "screening": {
+    "article_type": [
+      "Original Research"
+    ],
+    "md_simulation_types": [
+      "All-Atomic"
+    ],
+    "is_original_research": true,
+    "has_relevant_atomistic_md": true,
+    "eligible_for_full_extraction": true,
+    "extraction_status": "eligible_for_full_extraction",
+    "screening_reason": "Original research article with atomistic MD in vacuum and explicit solvent."
+  },
+  "summary_metrics": {
+    "md_focus": "Phenomena study",
+    "simulation_or_experiment": "Simulation",
+    "area": "Biomolecules",
+    "us_federal_funding_agencies": [
+      "No"
+    ],
+    "funding_award_ids": [],
+    "hpc_center": [],
+    "access_teragrid_xsede_award_ids": [],
+    "access_teragrid_xsede_resources": [],
+    "md_software": [
+      "GROMACS"
+    ],
+    "md_software_version": [
+      "4.6.7"
+    ],
+    "force_field": [
+      "AMBER99SB-ILDN"
+    ],
+    "time_step_fs": [
+      0.1,
+      2.0
+    ],
+    "trajectory_recording_frequency_ps": [],
+    "production_ensemble": [
+      "NVT",
+      "NPT"
+    ],
+    "barostat": null,
+    "thermostat": "velocity rescale thermostat",
+    "long_range_electrostatics": "particle-mesh Ewald",
+    "number_of_simulated_systems": 4,
+    "total_independent_runs": 60000,
+    "typical_number_of_repetitions": 2000,
+    "max_number_of_repetitions": 54000,
+    "typical_run_simulation_length_ns": 1.3,
+    "max_simulation_length_ns": 1.3,
+    "total_simulation_length_ns": 9960,
+    "typical_atoms_count": 39587,
+    "max_atoms_count": 39587,
+    "atoms_identification_method": "Globular Model - From Volume",
+    "protocol_method": [
+      "rigid docking (ZDOCK 3.0)",
+      "40 ps vacuum MD relaxation",
+      "100 ps temperature equilibration",
+      "200 ps pressure equilibration",
+      "1.0 ns NPT production"
+    ],
+    "can_atoms_be_inferred": true,
+    "can_simulation_length_be_inferred": true,
+    "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted residue count using the globular-model volume estimate.",
+    "simulation_length_identification_method": "From repetitions and per-run length",
+    "simulation_length_reasoning_summary": "The paper reports 54,000 vacuum runs of 40 ps each and three explicit-solvent ensembles of 2000 trajectories each; the explicit trajectories include 100 ps temperature equilibration + 200 ps pressure equilibration + 1.0 ns production (1.3 ns per run).",
+    "summary_derivation_note": "Typical values were taken from the primary explicit-solvent ensemble; totals sum the 54,000 vacuum relaxations and the three 2000-member explicit-solvent ensembles, with explicit-solvent run lengths including equilibration plus production."
+  },
+  "systems": [
+    {
+      "system_id": "s1",
+      "system_name": "BACH-SixthSense top-2000 explicit-solvent ensemble",
+      "system_role": "primary",
+      "system_description": "Top-ranked 2000 structures selected by BACH-SixthSense and simulated in explicit water after the vacuum relaxation step.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "4.6.7"
+      ],
+      "force_field": [
+        "AMBER99SB-ILDN"
+      ],
+      "time_step_fs": 2.0,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Berendsen barostat for equilibration; Parrinello-Rahman barostat for production",
+      "thermostat": "velocity rescale thermostat",
+      "long_range_electrostatics": "particle-mesh Ewald",
+      "independent_runs": 2000,
+      "protocol_method": [
+        "top-ranked structures selected by BACH-SixthSense",
+        "100 ps temperature equilibration",
+        "200 ps pressure equilibration",
+        "1.0 ns NPT production"
+      ],
+      "run_simulation_length_ns": 1.3,
+      "max_run_simulation_length_ns": 1.3,
+      "total_simulation_length_ns": 2600,
+      "simulation_length_identification_method": "From repetitions and per-run length",
+      "simulation_length_reasoning_summary": "2000 trajectories were run; each had 100 ps temperature equilibration, 200 ps pressure equilibration, and 1.0 ns production, totaling 1.3 ns per trajectory.",
+      "atom_count": 39587,
+      "atoms_identification_method": "Globular Model - From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted residue count using the globular-model volume estimate.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 192,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "1syx",
+          "1qgv",
+          "1gyf"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No total atom count is reported for the solvated system."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular composition breakdown is reported."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit box volume or box side lengths are reported."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius is reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "usable",
+            "reason": "The dimer residue count is reported as 130 + 62 residues, allowing the globular-model proxy."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No residue count from PDB was extracted in the article."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "Residue count is available, so the globular-model proxy is preferred over a looser text inference."
+          }
+        ],
+        "chosen_method": "Globular Model - From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": 192,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "Globular Model - From Volume",
+            "estimate": 39587
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "s2",
+      "system_name": "PIE/PISA top-2000 explicit-solvent ensemble",
+      "system_role": "comparison",
+      "system_description": "Top-ranked 2000 structures selected by PIE/PISA and simulated in explicit water after the vacuum relaxation step.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "4.6.7"
+      ],
+      "force_field": [
+        "AMBER99SB-ILDN"
+      ],
+      "time_step_fs": 2.0,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Berendsen barostat for equilibration; Parrinello-Rahman barostat for production",
+      "thermostat": "velocity rescale thermostat",
+      "long_range_electrostatics": "particle-mesh Ewald",
+      "independent_runs": 2000,
+      "protocol_method": [
+        "top-ranked structures selected by PIE/PISA",
+        "100 ps temperature equilibration",
+        "200 ps pressure equilibration",
+        "1.0 ns NPT production"
+      ],
+      "run_simulation_length_ns": 1.3,
+      "max_run_simulation_length_ns": 1.3,
+      "total_simulation_length_ns": 2600,
+      "simulation_length_identification_method": "From repetitions and per-run length",
+      "simulation_length_reasoning_summary": "2000 trajectories were run; each had 100 ps temperature equilibration, 200 ps pressure equilibration, and 1.0 ns production, totaling 1.3 ns per trajectory.",
+      "atom_count": 39587,
+      "atoms_identification_method": "Globular Model - From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted residue count using the globular-model volume estimate.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 192,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "1syx",
+          "1qgv",
+          "1gyf"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No total atom count is reported for the solvated system."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular composition breakdown is reported."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit box volume or box side lengths are reported."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius is reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "usable",
+            "reason": "The dimer residue count is reported as 130 + 62 residues, allowing the globular-model proxy."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No residue count from PDB was extracted in the article."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "Residue count is available, so the globular-model proxy is preferred over a looser text inference."
+          }
+        ],
+        "chosen_method": "Globular Model - From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": 192,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "Globular Model - From Volume",
+            "estimate": 39587
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "s3",
+      "system_name": "Rosetta top-2000 explicit-solvent ensemble",
+      "system_role": "secondary",
+      "system_description": "Top-ranked 2000 structures selected by Rosetta and simulated in explicit water after the vacuum relaxation step.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "4.6.7"
+      ],
+      "force_field": [
+        "AMBER99SB-ILDN"
+      ],
+      "time_step_fs": 2.0,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Berendsen barostat for equilibration; Parrinello-Rahman barostat for production",
+      "thermostat": "velocity rescale thermostat",
+      "long_range_electrostatics": "particle-mesh Ewald",
+      "independent_runs": 2000,
+      "protocol_method": [
+        "top-ranked structures selected by Rosetta",
+        "100 ps temperature equilibration",
+        "200 ps pressure equilibration",
+        "1.0 ns NPT production"
+      ],
+      "run_simulation_length_ns": 1.3,
+      "max_run_simulation_length_ns": 1.3,
+      "total_simulation_length_ns": 2600,
+      "simulation_length_identification_method": "From repetitions and per-run length",
+      "simulation_length_reasoning_summary": "2000 trajectories were run; each had 100 ps temperature equilibration, 200 ps pressure equilibration, and 1.0 ns production, totaling 1.3 ns per trajectory.",
+      "atom_count": 39587,
+      "atoms_identification_method": "Globular Model - From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted residue count using the globular-model volume estimate.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 192,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "1syx",
+          "1qgv",
+          "1gyf"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No total atom count is reported for the solvated system."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular composition breakdown is reported."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit box volume or box side lengths are reported."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius is reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "usable",
+            "reason": "The dimer residue count is reported as 130 + 62 residues, allowing the globular-model proxy."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No residue count from PDB was extracted in the article."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "Residue count is available, so the globular-model proxy is preferred over a looser text inference."
+          }
+        ],
+        "chosen_method": "Globular Model - From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": 192,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "Globular Model - From Volume",
+            "estimate": 39587
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "s4",
+      "system_name": "Rigid-docking poses relaxed by 40 ps vacuum MD",
+      "system_role": "control",
+      "system_description": "54,000 rigid-docking decoys of CAPRI target 22 were relaxed by plain 40 ps MD in vacuum; 39,286 completed the simulation.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "4.6.7"
+      ],
+      "force_field": [
+        "AMBER99SB-ILDN"
+      ],
+      "time_step_fs": 0.1,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NVT",
+      "barostat": null,
+      "thermostat": "velocity rescale thermostat",
+      "long_range_electrostatics": "particle-mesh Ewald",
+      "independent_runs": 54000,
+      "protocol_method": [
+        "rigid docking decoys from ZDOCK 3.0",
+        "40 ps plain MD in vacuum",
+        "atom masses rescaled to 2 Da"
+      ],
+      "run_simulation_length_ns": 0.04,
+      "max_run_simulation_length_ns": 0.04,
+      "total_simulation_length_ns": 2160,
+      "simulation_length_identification_method": "From repetitions and per-run length",
+      "simulation_length_reasoning_summary": "54,000 docked poses were each subjected to 40 ps vacuum MD; 39,286 completed, but the reported run length is 40 ps per trajectory.",
+      "atom_count": 39587,
+      "atoms_identification_method": "Globular Model - From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted residue count using the globular-model volume estimate.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 192,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "1syx",
+          "1qgv",
+          "1gyf"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No total atom count is reported for the vacuum trajectories."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular composition breakdown is reported."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No vacuum box volume is reported."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius is reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "A globular-box estimate is not reliable for the vacuum setup because no solvent box is described."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No residue count from PDB was extracted in the article."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "The text gives residue counts, not a direct atom count."
+          }
+        ],
+        "chosen_method": "Globular Model - From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": 192,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "Globular Model - From Volume",
+            "estimate": 39587
+          }
+        ],
+        "failure_reason": null
+      }
+    }
+  ],
+  "evidence": {
+    "field_evidence": [
+      {
+        "field_path": "paper.title",
+        "system_id": null,
+        "page": 1,
+        "section": "Title",
+        "snippet": "Protein–protein structure prediction by scoring molecular dynamics trajectories of putative poses"
+      },
+      {
+        "field_path": "paper.year",
+        "system_id": null,
+        "page": 1,
+        "section": "Header",
+        "snippet": "Proteins 2016; 84:1312–1320."
+      },
+      {
+        "field_path": "paper.doi",
+        "system_id": null,
+        "page": 1,
+        "section": "Header",
+        "snippet": "DOI: 10.1002/prot.25079"
+      },
+      {
+        "field_path": "screening.article_type",
+        "system_id": null,
+        "page": 1,
+        "section": "Abstract/Article",
+        "snippet": "We produce the ensembles by running thousands of molecular dynamics simulations in explicit solvent..."
+      },
+      {
+        "field_path": "screening.md_simulation_types",
+        "system_id": null,
+        "page": 3,
+        "section": "Methods",
+        "snippet": "The MD runs were carried out with a 0.1 fs time step... plain MD in vacuum."
+      },
+      {
+        "field_path": "screening.md_simulation_types",
+        "system_id": null,
+        "page": 4,
+        "section": "Methods",
+        "snippet": "Each structure was solvated in a box containing on average 10,400 water molecules... We then performed an NPT production run of 1.0 ns for each conformation."
+      },
+      {
+        "field_path": "systems[0].md_simulation_type",
+        "system_id": "s1",
+        "page": 4,
+        "section": "Methods",
+        "snippet": "Each structure was solvated in a box containing on average 10,400 water molecules and equilibrated at room temperature and pressure before the production run."
+      },
+      {
+        "field_path": "systems[0].md_software",
+        "system_id": "s1",
+        "page": 3,
+        "section": "Methods",
+        "snippet": "We used GROMACS 4.6.7 with GPU card support."
+      },
+      {
+        "field_path": "systems[0].force_field",
+        "system_id": "s1",
+        "page": 3,
+        "section": "Methods",
+        "snippet": "The interactions are described according to the AMBER99SB-ILDN force field."
+      },
+      {
+        "field_path": "systems[0].total_simulation_length_ns",
+        "system_id": "s1",
+        "page": 4,
+        "section": "Methods",
+        "snippet": "Each conformation underwent temperature and pressure equilibration phases of 100 ps and 200 ps, respectively. We then performed an NPT production run of 1.0 ns for each conformation."
+      },
+      {
+        "field_path": "systems[0].atom_count",
+        "system_id": "s1",
+        "page": 8,
+        "section": "Discussion",
+        "snippet": "the size of its monomers is not too small and not too large (130 and 62 residues)."
+      },
+      {
+        "field_path": "systems[0].atom_inference_debug.residue_count_from_text",
+        "system_id": "s1",
+        "page": 8,
+        "section": "Discussion",
+        "snippet": "the size of its monomers is not too small and not too large (130 and 62 residues)."
+      },
+      {
+        "field_path": "systems[0].atom_inference_debug.pdb_code_candidates",
+        "system_id": "s1",
+        "page": 3,
+        "section": "Materials and Methods",
+        "snippet": "we chose the dimer (PDB code: 1syx) composed by the spliceosomal U5 snRNP-specific 15 kDa protein (PDB code: 1qgv) and the CD2 antigen cytoplasmic tail-binding protein 2 (PDB code: 1gyf)."
+      },
+      {
+        "field_path": "systems[0].atom_inference_debug.rg_candidates_nm",
+        "system_id": "s1",
+        "page": null,
+        "section": null,
+        "snippet": "No gyration radius is reported for the system."
+      },
+      {
+        "field_path": "systems[1].md_simulation_type",
+        "system_id": "s2",
+        "page": 4,
+        "section": "Methods",
+        "snippet": "For each one of the three scoring functions, we took the top-ranked 2000 structures."
+      },
+      {
+        "field_path": "systems[1].md_software",
+        "system_id": "s2",
+        "page": 3,
+        "section": "Methods",
+        "snippet": "We used GROMACS 4.6.7 with GPU card support."
+      },
+      {
+        "field_path": "systems[1].force_field",
+        "system_id": "s2",
+        "page": 3,
+        "section": "Methods",
+        "snippet": "The interactions are described according to the AMBER99SB-ILDN force field."
+      },
+      {
+        "field_path": "systems[1].total_simulation_length_ns",
+        "system_id": "s2",
+        "page": 4,
+        "section": "Methods",
+        "snippet": "Each conformation underwent temperature and pressure equilibration phases of 100 ps and 200 ps, respectively. We then performed an NPT production run of 1.0 ns for each conformation."
+      },
+      {
+        "field_path": "systems[1].atom_count",
+        "system_id": "s2",
+        "page": 8,
+        "section": "Discussion",
+        "snippet": "the size of its monomers is not too small and not too large (130 and 62 residues)."
+      },
+      {
+        "field_path": "systems[2].md_simulation_type",
+        "system_id": "s3",
+        "page": 4,
+        "section": "Methods",
+        "snippet": "For each one of the three scoring functions, we took the top-ranked 2000 structures."
+      },
+      {
+        "field_path": "systems[2].md_software",
+        "system_id": "s3",
+        "page": 3,
+        "section": "Methods",
+        "snippet": "We used GROMACS 4.6.7 with GPU card support."
+      },
+      {
+        "field_path": "systems[2].force_field",
+        "system_id": "s3",
+        "page": 3,
+        "section": "Methods",
+        "snippet": "The interactions are described according to the AMBER99SB-ILDN force field."
+      },
+      {
+        "field_path": "systems[2].total_simulation_length_ns",
+        "system_id": "s3",
+        "page": 4,
+        "section": "Methods",
+        "snippet": "Each conformation underwent temperature and pressure equilibration phases of 100 ps and 200 ps, respectively. We then performed an NPT production run of 1.0 ns for each conformation."
+      },
+      {
+        "field_path": "systems[2].atom_count",
+        "system_id": "s3",
+        "page": 8,
+        "section": "Discussion",
+        "snippet": "the size of its monomers is not too small and not too large (130 and 62 residues)."
+      },
+      {
+        "field_path": "systems[3].md_simulation_type",
+        "system_id": "s4",
+        "page": 3,
+        "section": "Methods",
+        "snippet": "The MD runs were carried out with a 0.1 fs time step."
+      },
+      {
+        "field_path": "systems[3].md_software",
+        "system_id": "s4",
+        "page": 3,
+        "section": "Methods",
+        "snippet": "We used GROMACS 4.6.7 with GPU card support."
+      },
+      {
+        "field_path": "systems[3].force_field",
+        "system_id": "s4",
+        "page": 3,
+        "section": "Methods",
+        "snippet": "The interactions are described according to the AMBER99SB-ILDN force field."
+      },
+      {
+        "field_path": "systems[3].total_simulation_length_ns",
+        "system_id": "s4",
+        "page": 3,
+        "section": "Methods",
+        "snippet": "The ZDOCK structures were then equilibrated by performing 40 ps of plain MD in vacuum."
+      },
+      {
+        "field_path": "summary_metrics.total_simulation_length_ns",
+        "system_id": null,
+        "page": 7,
+        "section": "Results/Discussion",
+        "snippet": "The 39,286 successful 40 ps trajectories in vacuum and the 3 × 2000 1 ns trajectories in explicit water are given in .xtc format."
+      },
+      {
+        "field_path": "summary_metrics.total_simulation_length_ns",
+        "system_id": null,
+        "page": 4,
+        "section": "Methods",
+        "snippet": "Each conformation underwent temperature and pressure equilibration phases of 100 ps and 200 ps, respectively. We then performed an NPT production run of 1.0 ns for each conformation."
+      },
+      {
+        "field_path": "summary_metrics.typical_atoms_count",
+        "system_id": "s1",
+        "page": 8,
+        "section": "Discussion",
+        "snippet": "the size of its monomers is not too small and not too large (130 and 62 residues)."
+      },
+      {
+        "field_path": "summary_metrics.max_atoms_count",
+        "system_id": "s1",
+        "page": 8,
+        "section": "Discussion",
+        "snippet": "the size of its monomers is not too small and not too large (130 and 62 residues)."
+      }
+    ]
+  }
+}

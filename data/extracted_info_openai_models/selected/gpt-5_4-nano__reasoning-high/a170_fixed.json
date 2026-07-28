@@ -1,0 +1,1023 @@
+{
+  "paper": {
+    "title": "Role of Crosslinking and Backbone Segmental Dynamics on Ion Transport in Hydrated Anion-Conducting Polyelectrolytes",
+    "year": 2025,
+    "doi": "10.1002/adfm.202514589"
+  },
+  "screening": {
+    "article_type": [
+      "Original Research"
+    ],
+    "md_simulation_types": [
+      "All-Atomic"
+    ],
+    "is_original_research": true,
+    "has_relevant_atomistic_md": true,
+    "eligible_for_full_extraction": true,
+    "extraction_status": "eligible_for_full_extraction",
+    "screening_reason": null
+  },
+  "summary_metrics": {
+    "md_focus": "Phenomena study",
+    "simulation_or_experiment": "Both",
+    "area": "Materials Science",
+    "us_federal_funding_agencies": [
+      "DoE",
+      "NSF"
+    ],
+    "funding_award_ids": [],
+    "hpc_center": [],
+    "access_teragrid_xsede_award_ids": [],
+    "access_teragrid_xsede_resources": [],
+    "md_software": [
+      "LAMMPS",
+      "GROMACS"
+    ],
+    "md_software_version": [
+      "GROMACS 2020.4"
+    ],
+    "force_field": [
+      "OPLS-AA"
+    ],
+    "time_step_fs": [
+      1
+    ],
+    "trajectory_recording_frequency_ps": [
+      10
+    ],
+    "production_ensemble": [
+      "NVT"
+    ],
+    "barostat": "Berendsen barostat (used in equilibration); production runs are NVT with fixed x/y box lengths",
+    "thermostat": "Nose–Hoover (production); Nose–Hoover (800 K NPT stage); velocity rescaling (equilibration)",
+    "long_range_electrostatics": "Particle-mesh Ewald (PME)",
+    "number_of_simulated_systems": 8,
+    "total_independent_runs": null,
+    "typical_number_of_repetitions": null,
+    "max_number_of_repetitions": null,
+    "typical_run_simulation_length_ns": 200,
+    "max_simulation_length_ns": 392,
+    "total_simulation_length_ns": 3136,
+    "typical_atoms_count": null,
+    "max_atoms_count": null,
+    "atoms_identification_method": "Unknown",
+    "protocol_method": [],
+    "can_atoms_be_inferred": false,
+    "can_simulation_length_be_inferred": true,
+    "atoms_reasoning_summary": "No explicit total atom count, simulation box volume, radius of gyration, or full chemical formula is provided for the simulated system. Chain/monomer and pendant fractions are given but are insufficient to compute a total atom count without additional structural quantities (box dimensions/volume and exact pendant composition used in MD).",
+    "simulation_length_identification_method": "Summed over segments",
+    "simulation_length_reasoning_summary": "Per-system total simulation length was computed by summing explicitly stated MD durations: 10 ns (800 K NPT equilibration) + 12 ns (800 K NVT crosslinking reaction) + 10 ns (600 K NPT equilibration) + 80 ns (300 K NPT dry equilibration) + 80 ns (300 K NPT hydrated equilibration) + 200 ns (300 K NVT production). Total across eligible systems uses 8 eligible setups.",
+    "summary_derivation_note": "Typical production length (200 ns) and timestep/recording interval are taken from the MD methods. Typical/maximum total simulation length per system uses the summed MD durations (392 ns). Total simulation length sums that per-system total over the 8 eligible AA systems (4 crosslinking degrees under each of two hydration-control conditions)."
+  },
+  "systems": [
+    {
+      "system_id": "sys_xP2VP-2_waterconc0p176",
+      "system_name": "xP2VP-2 (2% BCB pendants), equal water concentration condition",
+      "system_role": "secondary",
+      "system_description": "Atomistic OPLS-AA simulation of a crosslinked P2VP-based polyelectrolyte with 6 polymer chains; each chain has 238 monomers, with 2% of monomers designated as BCB pendants for crosslinking. I− ions inserted; water added to achieve an equal water concentration condition used in diffusion/percolation analysis.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "LAMMPS",
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "GROMACS 2020.4"
+      ],
+      "force_field": [
+        "OPLS-AA"
+      ],
+      "time_step_fs": 1,
+      "trajectory_recording_frequency_ps": 10,
+      "production_ensemble": "NVT",
+      "barostat": null,
+      "thermostat": "Nose–Hoover",
+      "long_range_electrostatics": "Particle-mesh Ewald (PME)",
+      "independent_runs": null,
+      "protocol_method": [
+        "Energy minimization (LAMMPS; details/time not specified)",
+        "Relaxation using NVE ensemble with soft potentials (details/time not specified)",
+        "Equilibrate using NPT at 800 K, 1 atm for 10 ns (Nose–Hoover thermostat/barostat; damping parameter 100 fs)",
+        "Simulate crosslinking reaction using REACTOR distance-based cutoff approach in NVT at 800 K for 12 ns",
+        "Transfer to GROMACS 2020.4 as initial configuration",
+        "Energy minimization using steepest descent (max force threshold 10.0 kJ·mol−1·nm−1)",
+        "Equilibrate in NPT at 600 K, 1 bar for 10 ns",
+        "Equilibrate in NPT at 300 K, 1 bar for 80 ns",
+        "Add water and equilibrate hydrated system in NPT at 300 K, 1 bar for 80 ns",
+        "Production in NVT at 300 K for 200 ns with fixed x and y box lengths; trajectory stored every 10 ps"
+      ],
+      "run_simulation_length_ns": 200,
+      "max_run_simulation_length_ns": 200,
+      "total_simulation_length_ns": 392,
+      "simulation_length_identification_method": "Summed over segments",
+      "simulation_length_reasoning_summary": "Production run is explicitly 200 ns in the NVT ensemble. Total was summed over explicitly stated MD durations: 10 ns (800 K NPT), 12 ns (800 K NVT crosslinking), 10 ns (600 K NPT), 80 ns (300 K NPT dry), 80 ns (300 K NPT hydrated), plus 200 ns (production) = 392 ns.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "No explicit total atom count, simulation box volume, radius of gyration, or chemical formula is provided for the simulated system. While chain/monomer and pendant fractions are given, there is insufficient information to compute the total number of atoms without additional structural quantities (e.g., box dimensions and the exact methylation/pendant composition used in MD).",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "Total atom count for this system is not explicitly reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular formula (for the full simulated system) is reported."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No simulation box dimensions or volume are reported."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No Rg (radius of gyration) values for the system are reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No residue count is provided for using the globular-model estimator."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code or PDB-derived residue count is provided."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "missing_inputs",
+            "reason": "Text provides monomer/chain counts but not enough per-monomer atomic composition (including the exact pendant compositions/charge-state for MD) to compute total atoms."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    },
+    {
+      "system_id": "sys_xP2VP-4_waterconc0p176",
+      "system_name": "xP2VP-4 (4% BCB pendants), equal water concentration condition",
+      "system_role": "primary",
+      "system_description": "Atomistic OPLS-AA simulation of a crosslinked P2VP-based polyelectrolyte with 6 polymer chains; each chain has 238 monomers, with 4% of monomers designated as BCB pendants for crosslinking. I− ions inserted; water added to achieve an equal water concentration condition used in diffusion/percolation analysis.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "LAMMPS",
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "GROMACS 2020.4"
+      ],
+      "force_field": [
+        "OPLS-AA"
+      ],
+      "time_step_fs": 1,
+      "trajectory_recording_frequency_ps": 10,
+      "production_ensemble": "NVT",
+      "barostat": null,
+      "thermostat": "Nose–Hoover",
+      "long_range_electrostatics": "Particle-mesh Ewald (PME)",
+      "independent_runs": null,
+      "protocol_method": [
+        "Energy minimization (LAMMPS; details/time not specified)",
+        "Relaxation using NVE ensemble with soft potentials (details/time not specified)",
+        "Equilibrate using NPT at 800 K, 1 atm for 10 ns (Nose–Hoover thermostat/barostat; damping parameter 100 fs)",
+        "Simulate crosslinking reaction using REACTOR distance-based cutoff approach in NVT at 800 K for 12 ns",
+        "Transfer to GROMACS 2020.4 as initial configuration",
+        "Energy minimization using steepest descent (max force threshold 10.0 kJ·mol−1·nm−1)",
+        "Equilibrate in NPT at 600 K, 1 bar for 10 ns",
+        "Equilibrate in NPT at 300 K, 1 bar for 80 ns",
+        "Add water and equilibrate hydrated system in NPT at 300 K, 1 bar for 80 ns",
+        "Production in NVT at 300 K for 200 ns with fixed x and y box lengths; trajectory stored every 10 ps"
+      ],
+      "run_simulation_length_ns": 200,
+      "max_run_simulation_length_ns": 200,
+      "total_simulation_length_ns": 392,
+      "simulation_length_identification_method": "Summed over segments",
+      "simulation_length_reasoning_summary": "Production run is explicitly 200 ns in the NVT ensemble. Total was summed over explicitly stated MD durations: 10 ns (800 K NPT), 12 ns (800 K NVT crosslinking), 10 ns (600 K NPT), 80 ns (300 K NPT dry), 80 ns (300 K NPT hydrated), plus 200 ns (production) = 392 ns.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "No explicit total atom count, simulation box volume, radius of gyration, or full chemical formula is provided for the simulated system. Chain/monomer and pendant fractions are given but are insufficient to compute a total atom count without additional structural quantities (box dimensions/volume and exact pendant composition used in MD).",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "Total atom count for this system is not explicitly reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular formula (for the full simulated system) is reported."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No simulation box dimensions or volume are reported."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No Rg (radius of gyration) values for the system are reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No residue count is provided for using the globular-model estimator."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code or PDB-derived residue count is provided."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "missing_inputs",
+            "reason": "Text provides monomer/chain counts but not enough per-monomer atomic composition (including exact pendant composition/charge state used in MD) to compute total atoms."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    },
+    {
+      "system_id": "sys_xP2VP-6_waterconc0p176",
+      "system_name": "xP2VP-6 (6% BCB pendants), equal water concentration condition",
+      "system_role": "secondary",
+      "system_description": "Atomistic OPLS-AA simulation of a crosslinked P2VP-based polyelectrolyte with 6 polymer chains; each chain has 238 monomers, with 6% of monomers designated as BCB pendants for crosslinking. I− ions inserted; water added to achieve an equal water concentration condition used in diffusion/percolation analysis.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "LAMMPS",
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "GROMACS 2020.4"
+      ],
+      "force_field": [
+        "OPLS-AA"
+      ],
+      "time_step_fs": 1,
+      "trajectory_recording_frequency_ps": 10,
+      "production_ensemble": "NVT",
+      "barostat": null,
+      "thermostat": "Nose–Hoover",
+      "long_range_electrostatics": "Particle-mesh Ewald (PME)",
+      "independent_runs": null,
+      "protocol_method": [
+        "Energy minimization (LAMMPS; details/time not specified)",
+        "Relaxation using NVE ensemble with soft potentials (details/time not specified)",
+        "Equilibrate using NPT at 800 K, 1 atm for 10 ns (Nose–Hoover thermostat/barostat; damping parameter 100 fs)",
+        "Simulate crosslinking reaction using REACTOR distance-based cutoff approach in NVT at 800 K for 12 ns",
+        "Transfer to GROMACS 2020.4 as initial configuration",
+        "Energy minimization using steepest descent (max force threshold 10.0 kJ·mol−1·nm−1)",
+        "Equilibrate in NPT at 600 K, 1 bar for 10 ns",
+        "Equilibrate in NPT at 300 K, 1 bar for 80 ns",
+        "Add water and equilibrate hydrated system in NPT at 300 K, 1 bar for 80 ns",
+        "Production in NVT at 300 K for 200 ns with fixed x and y box lengths; trajectory stored every 10 ps"
+      ],
+      "run_simulation_length_ns": 200,
+      "max_run_simulation_length_ns": 200,
+      "total_simulation_length_ns": 392,
+      "simulation_length_identification_method": "Summed over segments",
+      "simulation_length_reasoning_summary": "Production run is explicitly 200 ns in the NVT ensemble. Total was summed over explicitly stated MD durations: 10 ns (800 K NPT), 12 ns (800 K NVT crosslinking), 10 ns (600 K NPT), 80 ns (300 K NPT dry), 80 ns (300 K NPT hydrated), plus 200 ns (production) = 392 ns.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "No explicit total atom count, simulation box volume, radius of gyration, or full chemical formula is provided. Given only chain/monomer and pendant fractions, total atom count cannot be computed reliably without additional structural quantities (e.g., box dimensions/volume and exact pendant composition used in MD).",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "Total atom count for this system is not explicitly reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular formula (for the full simulated system) is reported."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No simulation box dimensions or volume are reported."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No Rg (radius of gyration) values for the system are reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No residue count is provided for using the globular-model estimator."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code or PDB-derived residue count is provided."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "missing_inputs",
+            "reason": "Text provides monomer/chain counts but not enough per-monomer atomic composition (including exact pendant composition/charge state used in MD) to compute total atoms."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    },
+    {
+      "system_id": "sys_xP2VP-8_waterconc0p176",
+      "system_name": "xP2VP-8 (8% BCB pendants), equal water concentration condition",
+      "system_role": "secondary",
+      "system_description": "Atomistic OPLS-AA simulation of a crosslinked P2VP-based polyelectrolyte with 6 polymer chains; each chain has 238 monomers, with 8% of monomers designated as BCB pendants for crosslinking. I− ions inserted; water added to achieve an equal water concentration condition used in diffusion/percolation analysis.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "LAMMPS",
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "GROMACS 2020.4"
+      ],
+      "force_field": [
+        "OPLS-AA"
+      ],
+      "time_step_fs": 1,
+      "trajectory_recording_frequency_ps": 10,
+      "production_ensemble": "NVT",
+      "barostat": null,
+      "thermostat": "Nose–Hoover",
+      "long_range_electrostatics": "Particle-mesh Ewald (PME)",
+      "independent_runs": null,
+      "protocol_method": [
+        "Energy minimization (LAMMPS; details/time not specified)",
+        "Relaxation using NVE ensemble with soft potentials (details/time not specified)",
+        "Equilibrate using NPT at 800 K, 1 atm for 10 ns (Nose–Hoover thermostat/barostat; damping parameter 100 fs)",
+        "Simulate crosslinking reaction using REACTOR distance-based cutoff approach in NVT at 800 K for 12 ns",
+        "Transfer to GROMACS 2020.4 as initial configuration",
+        "Energy minimization using steepest descent (max force threshold 10.0 kJ·mol−1·nm−1)",
+        "Equilibrate in NPT at 600 K, 1 bar for 10 ns",
+        "Equilibrate in NPT at 300 K, 1 bar for 80 ns",
+        "Add water and equilibrate hydrated system in NPT at 300 K, 1 bar for 80 ns",
+        "Production in NVT at 300 K for 200 ns with fixed x and y box lengths; trajectory stored every 10 ps"
+      ],
+      "run_simulation_length_ns": 200,
+      "max_run_simulation_length_ns": 200,
+      "total_simulation_length_ns": 392,
+      "simulation_length_identification_method": "Summed over segments",
+      "simulation_length_reasoning_summary": "Production run is explicitly 200 ns in the NVT ensemble. Total was summed over explicitly stated MD durations: 10 ns (800 K NPT), 12 ns (800 K NVT crosslinking), 10 ns (600 K NPT), 80 ns (300 K NPT dry), 80 ns (300 K NPT hydrated), plus 200 ns (production) = 392 ns.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "No explicit total atom count, simulation box volume, radius of gyration, or full chemical formula is provided. Given only chain/monomer and pendant fractions, total atom count cannot be computed reliably without additional structural quantities (e.g., box dimensions/volume and exact pendant composition used in MD).",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "Total atom count for this system is not explicitly reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular formula (for the full simulated system) is reported."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No simulation box dimensions or volume are reported."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No Rg (radius of gyration) values for the system are reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No residue count is provided for using the globular-model estimator."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code or PDB-derived residue count is provided."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "missing_inputs",
+            "reason": "Text provides monomer/chain counts but not enough per-monomer atomic composition (including exact pendant composition/charge state used in MD) to compute total atoms."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    },
+    {
+      "system_id": "sys_xP2VP-2_RH70",
+      "system_name": "xP2VP-2 (2% BCB pendants), fixed RH 70% condition",
+      "system_role": "secondary",
+      "system_description": "Atomistic OPLS-AA simulation of a crosslinked P2VP-based polyelectrolyte with 6 polymer chains; each chain has 238 monomers, with 2% of monomers designated as BCB pendants for crosslinking. I− ions inserted; water added and equilibrated such that the system corresponds to a fixed relative humidity (70%) condition used in diffusion/percolation analysis.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "LAMMPS",
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "GROMACS 2020.4"
+      ],
+      "force_field": [
+        "OPLS-AA"
+      ],
+      "time_step_fs": 1,
+      "trajectory_recording_frequency_ps": 10,
+      "production_ensemble": "NVT",
+      "barostat": null,
+      "thermostat": "Nose–Hoover",
+      "long_range_electrostatics": "Particle-mesh Ewald (PME)",
+      "independent_runs": null,
+      "protocol_method": [
+        "Energy minimization (LAMMPS; details/time not specified)",
+        "Relaxation using NVE ensemble with soft potentials (details/time not specified)",
+        "Equilibrate using NPT at 800 K, 1 atm for 10 ns (Nose–Hoover thermostat/barostat; damping parameter 100 fs)",
+        "Simulate crosslinking reaction using REACTOR distance-based cutoff approach in NVT at 800 K for 12 ns",
+        "Transfer to GROMACS 2020.4 as initial configuration",
+        "Energy minimization using steepest descent (max force threshold 10.0 kJ·mol−1·nm−1)",
+        "Equilibrate in NPT at 600 K, 1 bar for 10 ns",
+        "Equilibrate in NPT at 300 K, 1 bar for 80 ns",
+        "Add water and equilibrate hydrated system in NPT at 300 K, 1 bar for 80 ns",
+        "Production in NVT at 300 K for 200 ns with fixed x and y box lengths; trajectory stored every 10 ps"
+      ],
+      "run_simulation_length_ns": 200,
+      "max_run_simulation_length_ns": 200,
+      "total_simulation_length_ns": 392,
+      "simulation_length_identification_method": "Summed over segments",
+      "simulation_length_reasoning_summary": "Production run is explicitly 200 ns in the NVT ensemble. Total was summed over explicitly stated MD durations: 10 ns (800 K NPT), 12 ns (800 K NVT crosslinking), 10 ns (600 K NPT), 80 ns (300 K NPT dry), 80 ns (300 K NPT hydrated), plus 200 ns (production) = 392 ns.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "No explicit total atom count, simulation box volume, radius of gyration, or full chemical formula is provided. Given only chain/monomer and pendant fractions, total atom count cannot be computed reliably without additional structural quantities (e.g., box dimensions/volume and exact pendant composition used in MD).",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "Total atom count for this system is not explicitly reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular formula (for the full simulated system) is reported."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No simulation box dimensions or volume are reported."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No Rg (radius of gyration) values for the system are reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No residue count is provided for using the globular-model estimator."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code or PDB-derived residue count is provided."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "missing_inputs",
+            "reason": "Text provides monomer/chain counts but not enough per-monomer atomic composition (including exact pendant composition/charge state used in MD) to compute total atoms."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    },
+    {
+      "system_id": "sys_xP2VP-4_RH70",
+      "system_name": "xP2VP-4 (4% BCB pendants), fixed RH 70% condition",
+      "system_role": "comparison",
+      "system_description": "Atomistic OPLS-AA simulation of a crosslinked P2VP-based polyelectrolyte with 6 polymer chains; each chain has 238 monomers, with 4% of monomers designated as BCB pendants for crosslinking. I− ions inserted; water added and equilibrated such that the system corresponds to a fixed relative humidity (70%) condition used in diffusion/percolation analysis.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "LAMMPS",
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "GROMACS 2020.4"
+      ],
+      "force_field": [
+        "OPLS-AA"
+      ],
+      "time_step_fs": 1,
+      "trajectory_recording_frequency_ps": 10,
+      "production_ensemble": "NVT",
+      "barostat": null,
+      "thermostat": "Nose–Hoover",
+      "long_range_electrostatics": "Particle-mesh Ewald (PME)",
+      "independent_runs": null,
+      "protocol_method": [
+        "Energy minimization (LAMMPS; details/time not specified)",
+        "Relaxation using NVE ensemble with soft potentials (details/time not specified)",
+        "Equilibrate using NPT at 800 K, 1 atm for 10 ns (Nose–Hoover thermostat/barostat; damping parameter 100 fs)",
+        "Simulate crosslinking reaction using REACTOR distance-based cutoff approach in NVT at 800 K for 12 ns",
+        "Transfer to GROMACS 2020.4 as initial configuration",
+        "Energy minimization using steepest descent (max force threshold 10.0 kJ·mol−1·nm−1)",
+        "Equilibrate in NPT at 600 K, 1 bar for 10 ns",
+        "Equilibrate in NPT at 300 K, 1 bar for 80 ns",
+        "Add water and equilibrate hydrated system in NPT at 300 K, 1 bar for 80 ns",
+        "Production in NVT at 300 K for 200 ns with fixed x and y box lengths; trajectory stored every 10 ps"
+      ],
+      "run_simulation_length_ns": 200,
+      "max_run_simulation_length_ns": 200,
+      "total_simulation_length_ns": 392,
+      "simulation_length_identification_method": "Summed over segments",
+      "simulation_length_reasoning_summary": "Production run is explicitly 200 ns in the NVT ensemble. Total was summed over explicitly stated MD durations: 10 ns (800 K NPT), 12 ns (800 K NVT crosslinking), 10 ns (600 K NPT), 80 ns (300 K NPT dry), 80 ns (300 K NPT hydrated), plus 200 ns (production) = 392 ns.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "No explicit total atom count, simulation box volume, radius of gyration, or full chemical formula is provided. Given only chain/monomer and pendant fractions, total atom count cannot be computed reliably without additional structural quantities (e.g., box dimensions/volume and exact pendant composition used in MD).",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "Total atom count for this system is not explicitly reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular formula (for the full simulated system) is reported."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No simulation box dimensions or volume are reported."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No Rg (radius of gyration) values for the system are reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No residue count is provided for using the globular-model estimator."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code or PDB-derived residue count is provided."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "missing_inputs",
+            "reason": "Text provides monomer/chain counts but not enough per-monomer atomic composition (including exact pendant composition/charge state used in MD) to compute total atoms."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    },
+    {
+      "system_id": "sys_xP2VP-6_RH70",
+      "system_name": "xP2VP-6 (6% BCB pendants), fixed RH 70% condition",
+      "system_role": "secondary",
+      "system_description": "Atomistic OPLS-AA simulation of a crosslinked P2VP-based polyelectrolyte with 6 polymer chains; each chain has 238 monomers, with 6% of monomers designated as BCB pendants for crosslinking. I− ions inserted; water added and equilibrated such that the system corresponds to a fixed relative humidity (70%) condition used in diffusion/percolation analysis.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "LAMMPS",
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "GROMACS 2020.4"
+      ],
+      "force_field": [
+        "OPLS-AA"
+      ],
+      "time_step_fs": 1,
+      "trajectory_recording_frequency_ps": 10,
+      "production_ensemble": "NVT",
+      "barostat": null,
+      "thermostat": "Nose–Hoover",
+      "long_range_electrostatics": "Particle-mesh Ewald (PME)",
+      "independent_runs": null,
+      "protocol_method": [
+        "Energy minimization (LAMMPS; details/time not specified)",
+        "Relaxation using NVE ensemble with soft potentials (details/time not specified)",
+        "Equilibrate using NPT at 800 K, 1 atm for 10 ns (Nose–Hoover thermostat/barostat; damping parameter 100 fs)",
+        "Simulate crosslinking reaction using REACTOR distance-based cutoff approach in NVT at 800 K for 12 ns",
+        "Transfer to GROMACS 2020.4 as initial configuration",
+        "Energy minimization using steepest descent (max force threshold 10.0 kJ·mol−1·nm−1)",
+        "Equilibrate in NPT at 600 K, 1 bar for 10 ns",
+        "Equilibrate in NPT at 300 K, 1 bar for 80 ns",
+        "Add water and equilibrate hydrated system in NPT at 300 K, 1 bar for 80 ns",
+        "Production in NVT at 300 K for 200 ns with fixed x and y box lengths; trajectory stored every 10 ps"
+      ],
+      "run_simulation_length_ns": 200,
+      "max_run_simulation_length_ns": 200,
+      "total_simulation_length_ns": 392,
+      "simulation_length_identification_method": "Summed over segments",
+      "simulation_length_reasoning_summary": "Production run is explicitly 200 ns in the NVT ensemble. Total was summed over explicitly stated MD durations: 10 ns (800 K NPT), 12 ns (800 K NVT crosslinking), 10 ns (600 K NPT), 80 ns (300 K NPT dry), 80 ns (300 K NPT hydrated), plus 200 ns (production) = 392 ns.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "No explicit total atom count, simulation box volume, radius of gyration, or full chemical formula is provided. Given only chain/monomer and pendant fractions, total atom count cannot be computed reliably without additional structural quantities (e.g., box dimensions/volume and exact pendant composition used in MD).",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "Total atom count for this system is not explicitly reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular formula (for the full simulated system) is reported."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No simulation box dimensions or volume are reported."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No Rg (radius of gyration) values for the system are reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No residue count is provided for using the globular-model estimator."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code or PDB-derived residue count is provided."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "missing_inputs",
+            "reason": "Text provides monomer/chain counts but not enough per-monomer atomic composition (including exact pendant composition/charge state used in MD) to compute total atoms."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    },
+    {
+      "system_id": "sys_xP2VP-8_RH70",
+      "system_name": "xP2VP-8 (8% BCB pendants), fixed RH 70% condition",
+      "system_role": "secondary",
+      "system_description": "Atomistic OPLS-AA simulation of a crosslinked P2VP-based polyelectrolyte with 6 polymer chains; each chain has 238 monomers, with 8% of monomers designated as BCB pendants for crosslinking. I− ions inserted; water added and equilibrated such that the system corresponds to a fixed relative humidity (70%) condition used in diffusion/percolation analysis.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "LAMMPS",
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "GROMACS 2020.4"
+      ],
+      "force_field": [
+        "OPLS-AA"
+      ],
+      "time_step_fs": 1,
+      "trajectory_recording_frequency_ps": 10,
+      "production_ensemble": "NVT",
+      "barostat": null,
+      "thermostat": "Nose–Hoover",
+      "long_range_electrostatics": "Particle-mesh Ewald (PME)",
+      "independent_runs": null,
+      "protocol_method": [
+        "Energy minimization (LAMMPS; details/time not specified)",
+        "Relaxation using NVE ensemble with soft potentials (details/time not specified)",
+        "Equilibrate using NPT at 800 K, 1 atm for 10 ns (Nose–Hoover thermostat/barostat; damping parameter 100 fs)",
+        "Simulate crosslinking reaction using REACTOR distance-based cutoff approach in NVT at 800 K for 12 ns",
+        "Transfer to GROMACS 2020.4 as initial configuration",
+        "Energy minimization using steepest descent (max force threshold 10.0 kJ·mol−1·nm−1)",
+        "Equilibrate in NPT at 600 K, 1 bar for 10 ns",
+        "Equilibrate in NPT at 300 K, 1 bar for 80 ns",
+        "Add water and equilibrate hydrated system in NPT at 300 K, 1 bar for 80 ns",
+        "Production in NVT at 300 K for 200 ns with fixed x and y box lengths; trajectory stored every 10 ps"
+      ],
+      "run_simulation_length_ns": 200,
+      "max_run_simulation_length_ns": 200,
+      "total_simulation_length_ns": 392,
+      "simulation_length_identification_method": "Summed over segments",
+      "simulation_length_reasoning_summary": "Production run is explicitly 200 ns in the NVT ensemble. Total was summed over explicitly stated MD durations: 10 ns (800 K NPT), 12 ns (800 K NVT crosslinking), 10 ns (600 K NPT), 80 ns (300 K NPT dry), 80 ns (300 K NPT hydrated), plus 200 ns (production) = 392 ns.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "No explicit total atom count, simulation box volume, radius of gyration, or full chemical formula is provided. Given only chain/monomer and pendant fractions, total atom count cannot be computed reliably without additional structural quantities (e.g., box dimensions/volume and exact pendant composition used in MD).",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "Total atom count for this system is not explicitly reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular formula (for the full simulated system) is reported."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No simulation box dimensions or volume are reported."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No Rg (radius of gyration) values for the system are reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No residue count is provided for using the globular-model estimator."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code or PDB-derived residue count is provided."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "missing_inputs",
+            "reason": "Text provides monomer/chain counts but not enough per-monomer atomic composition (including exact pendant composition/charge state used in MD) to compute total atoms."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    }
+  ],
+  "evidence": {
+    "field_evidence": [
+      {
+        "field_path": "paper.title",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "Role of Crosslinking and Backbone Segmental Dynamics on Ion Transport in Hydrated Anion-Conducting Polyelectrolytes"
+      },
+      {
+        "field_path": "paper.doi",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "DOI: 10.1002/adfm.202514589"
+      },
+      {
+        "field_path": "paper.year",
+        "system_id": null,
+        "page": 11,
+        "section": null,
+        "snippet": "Published online: August 29, 2025"
+      },
+      {
+        "field_path": "screening.article_type",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "RESEARCH ARTICLE"
+      },
+      {
+        "field_path": "screening.md_simulation_types",
+        "system_id": null,
+        "page": 10,
+        "section": "Molecular Dynamics",
+        "snippet": "All crosslinking P2VP systems were modeled us ing OPLS-AA."
+      },
+      {
+        "field_path": "systems[0].system_description",
+        "system_id": "sys_xP2VP-2_waterconc0p176",
+        "page": 10,
+        "section": "Molecular Dynamics",
+        "snippet": "Each crosslinking system contains 6 P2VP/NMP+/BCB chains. Each chain contains 238 monomers. Within these monomers, 2%, 4%, 6%, and 8% were designated as BCB pendants for crosslinking purposes."
+      },
+      {
+        "field_path": "systems[0].md_software",
+        "system_id": "sys_xP2VP-2_waterconc0p176",
+        "page": 10,
+        "section": "Molecular Dynamics",
+        "snippet": "The energy of this resulting system was then minimized using LAMMPS... transferred to the GROMACS 2020.4 simulation package"
+      },
+      {
+        "field_path": "systems[0].md_software_version",
+        "system_id": "sys_xP2VP-2_waterconc0p176",
+        "page": 10,
+        "section": "Molecular Dynamics",
+        "snippet": "transferred to the GROMACS 2020.4 simulation package"
+      },
+      {
+        "field_path": "systems[0].force_field",
+        "system_id": "sys_xP2VP-2_waterconc0p176",
+        "page": 10,
+        "section": "Molecular Dynamics",
+        "snippet": "All crosslinking P2VP systems were modeled us ing OPLS-AA."
+      },
+      {
+        "field_path": "systems[0].time_step_fs",
+        "system_id": "sys_xP2VP-2_waterconc0p176",
+        "page": 10,
+        "section": "Molecular Dynamics",
+        "snippet": "A time step of 1 fs was used in all simulation runs."
+      },
+      {
+        "field_path": "systems[0].trajectory_recording_frequency_ps",
+        "system_id": "sys_xP2VP-2_waterconc0p176",
+        "page": 10,
+        "section": "Molecular Dynamics",
+        "snippet": "MD trajectory data were stored every 10 ps."
+      },
+      {
+        "field_path": "systems[0].run_simulation_length_ns",
+        "system_id": "sys_xP2VP-2_waterconc0p176",
+        "page": 10,
+        "section": "Molecular Dynamics",
+        "snippet": "Production runs were then carried out in the NVT ensemble at 300 K for 200 ns"
+      },
+      {
+        "field_path": "systems[0].total_simulation_length_ns",
+        "system_id": "sys_xP2VP-2_waterconc0p176",
+        "page": 10,
+        "section": "Molecular Dynamics",
+        "snippet": "Equilibrated using the NPT ensemble at 800 K... for 10 ns... reaction... in the NVT ensemble at 800 K for 12 ns... equilibrated in the NPT ensemble at 600 K... for 10 ns, and then at 300 K... for 80 ns... hydrated systems... equilibrated ... for 80 ns... Production runs ... for 200 ns."
+      },
+      {
+        "field_path": "systems[0].long_range_electrostatics",
+        "system_id": "sys_xP2VP-2_waterconc0p176",
+        "page": 10,
+        "section": "Molecular Dynamics",
+        "snippet": "The particle-mesh Ewald summation method was used to compute the electrostatic interactions."
+      },
+      {
+        "field_path": "systems[0].thermostat",
+        "system_id": "sys_xP2VP-2_waterconc0p176",
+        "page": 10,
+        "section": "Molecular Dynamics",
+        "snippet": "All equilibration runs used the Berendsen barostat and the velocity rescaling thermostat. Production runs... with the Nose–Hoover thermostat."
+      }
+    ]
+  }
+}

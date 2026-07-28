@@ -1,0 +1,900 @@
+{
+  "paper": {
+    "title": "Computing Relative Binding Affinity of Ligands to Receptor: An Effective Hybrid Single-Dual Topology Free Energy Perturbation Approach in NAMD",
+    "year": null,
+    "doi": null
+  },
+  "screening": {
+    "article_type": [
+      "Original Research"
+    ],
+    "md_simulation_types": [
+      "All-Atomic"
+    ],
+    "is_original_research": true,
+    "has_relevant_atomistic_md": true,
+    "eligible_for_full_extraction": true,
+    "extraction_status": "eligible_for_full_extraction",
+    "screening_reason": null
+  },
+  "summary_metrics": {
+    "md_focus": "Methods",
+    "simulation_or_experiment": "Simulation",
+    "area": "Chemistry",
+    "us_federal_funding_agencies": [
+      "NIH",
+      "DoE",
+      "NSF"
+    ],
+    "funding_award_ids": [
+      "P41-GM104601",
+      "MCB-517221"
+    ],
+    "hpc_center": [
+      "ALCF (Argonne National Laboratory) - Mira (IBM Blue Gene/Q)"
+    ],
+    "access_teragrid_xsede_award_ids": [],
+    "access_teragrid_xsede_resources": [],
+    "md_software": [
+      "NAMD"
+    ],
+    "md_software_version": [
+      "2.10"
+    ],
+    "force_field": [
+      "CGenFF",
+      "CHARMM36",
+      "TIP3P"
+    ],
+    "time_step_fs": [
+      2
+    ],
+    "trajectory_recording_frequency_ps": [],
+    "production_ensemble": [
+      "NPT"
+    ],
+    "barostat": "Langevin piston (1 atm)",
+    "thermostat": "Langevin dynamics (300 K)",
+    "long_range_electrostatics": "Particle Mesh Ewald (PME)",
+    "number_of_simulated_systems": 7,
+    "total_independent_runs": 112,
+    "typical_number_of_repetitions": 150,
+    "max_number_of_repetitions": 150,
+    "typical_run_simulation_length_ns": 0.1,
+    "max_simulation_length_ns": 0.1,
+    "total_simulation_length_ns": 1200,
+    "typical_atoms_count": null,
+    "max_atoms_count": null,
+    "atoms_identification_method": "Unknown",
+    "protocol_method": [
+      "Hybrid single-dual topology alchemical FEP in NAMD",
+      "Replica-exchange FEP (FEP/λ-REMD) with λ-swap moves",
+      "Multiple-copy algorithm (multiple partitions) for concurrent FEP windows"
+    ],
+    "can_atoms_be_inferred": false,
+    "can_simulation_length_be_inferred": true,
+    "atoms_reasoning_summary": "Atom count is not explicitly reported; extracted text lacks box dimensions, gyration radii, and residue counts needed to compute atom count.",
+    "simulation_length_identification_method": "From repetitions and per-run length",
+    "simulation_length_reasoning_summary": "For binding-site systems, the paper reports 150 consecutive FEP calculations of 100 ps each (150×100 ps) and uses 16 λ-windows (replicas) per FEP/λ-REMD simulation; total per binding system is 16×150×0.1 ns = 240 ns. Total across 5 binding-site transformations is 5×240 ns = 1200 ns.",
+    "summary_derivation_note": "Typical and max run lengths/repetitions were taken from the binding-site convergence protocol (150×100 ps). Total simulation length was summed only for binding-site systems where the run count and per-run duration were explicitly stated; solvation systems are included as eligible atomistic MD systems but lack explicit total duration in the extracted text."
+  },
+  "systems": [
+    {
+      "system_id": "solvation_sodium_to_potassium",
+      "system_name": "Relative solvation free energy: sodium -> potassium ion",
+      "system_role": "secondary",
+      "system_description": "Alchemical transformation of Na+ to K+ in aqueous solvent, using NAMD hybrid single-dual topology FEP/λ-REMD methodology (details of total run duration not stated in extracted text).",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "NAMD"
+      ],
+      "md_software_version": [
+        "2.10"
+      ],
+      "force_field": [
+        "CHARMM36 (protein/aqueous environment)",
+        "TIP3P (water)",
+        "CGenFF (small molecules/ligands)"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Langevin piston (1 atm)",
+      "thermostat": "Langevin dynamics (300 K)",
+      "long_range_electrostatics": "Particle Mesh Ewald (PME)",
+      "independent_runs": 16,
+      "protocol_method": [
+        "FEP/λ-REMD (replica-exchange along λ with λ-swap moves)",
+        "16 λ-windows (replicas)",
+        "Hybrid single-dual topology framework"
+      ],
+      "run_simulation_length_ns": null,
+      "max_run_simulation_length_ns": null,
+      "total_simulation_length_ns": null,
+      "simulation_length_identification_method": "Unknown",
+      "simulation_length_reasoning_summary": null,
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "Atom count is not explicitly reported; extracted text also lacks box dimensions, gyration radii, residue counts, or chemical formulas needed to compute atom count.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": false,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "Explicit total atom count is not provided in the extracted text."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No chemical formula components for the simulated system are provided in the extracted text."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No simulation box dimensions or volume are provided in the extracted text."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius values are provided in the extracted text."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No residue count is provided for a globular-model atom estimate."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code/residue count information is provided for computing the globular-model atom estimate."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "The extracted text does not contain sufficient numeric details to infer atom count reliably."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    },
+    {
+      "system_id": "solvation_benzene_to_phenol",
+      "system_name": "Relative solvation free energy: benzene -> phenol (hybrid single-dual topology example)",
+      "system_role": "secondary",
+      "system_description": "Alchemical transformation benzene to phenol in solvated environment; multiple topology setups are discussed, but explicit total simulation duration is not stated in extracted text.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "NAMD"
+      ],
+      "md_software_version": [
+        "2.10"
+      ],
+      "force_field": [
+        "CHARMM36 (protein/aqueous environment)",
+        "TIP3P (water)",
+        "CGenFF (small molecules/ligands)"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Langevin piston (1 atm)",
+      "thermostat": "Langevin dynamics (300 K)",
+      "long_range_electrostatics": "Particle Mesh Ewald (PME)",
+      "independent_runs": 16,
+      "protocol_method": [
+        "FEP/λ-REMD (replica-exchange along λ with λ-swap moves)",
+        "16 λ-windows (replicas)",
+        "Hybrid single-dual topology framework"
+      ],
+      "run_simulation_length_ns": null,
+      "max_run_simulation_length_ns": null,
+      "total_simulation_length_ns": null,
+      "simulation_length_identification_method": "Unknown",
+      "simulation_length_reasoning_summary": null,
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "Atom count is not explicitly reported; extracted text also lacks box dimensions, gyration radii, residue counts, or chemical formulas needed to compute atom count.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": false,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "Explicit total atom count is not provided in the extracted text."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No chemical formula components for the simulated system are provided in the extracted text."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No simulation box dimensions or volume are provided in the extracted text."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius values are provided in the extracted text."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No residue count is provided for a globular-model atom estimate."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code/residue count information is provided for computing the globular-model atom estimate."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "The extracted text does not contain sufficient numeric details to infer atom count reliably."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    },
+    {
+      "system_id": "binding_T4L_L99A_BNZ_to_PXY",
+      "system_name": "Relative binding: T4 Lysozyme/L99A benzene -> o-xylene (BNZ -> PXY)",
+      "system_role": "primary",
+      "system_description": "Relative binding free energy calculation at T4 Lysozyme/L99A binding site. MCS defines the single-topology region (per protocol); remaining atoms are treated as dual topology.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "NAMD"
+      ],
+      "md_software_version": [
+        "2.10"
+      ],
+      "force_field": [
+        "CHARMM36 (protein/aqueous environment)",
+        "TIP3P (water)",
+        "CGenFF (small molecules/ligands)"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Langevin piston (1 atm)",
+      "thermostat": "Langevin dynamics (300 K)",
+      "long_range_electrostatics": "Particle Mesh Ewald (PME)",
+      "independent_runs": 16,
+      "protocol_method": [
+        "FEP/λ-REMD (replica-exchange along λ with λ-swap moves)",
+        "16 λ-windows (replicas)",
+        "150 consecutive FEP calculations for binding-site convergence monitoring",
+        "Hybrid single-dual topology with holonomic constraints on MCS region"
+      ],
+      "run_simulation_length_ns": 0.1,
+      "max_run_simulation_length_ns": 0.1,
+      "total_simulation_length_ns": 240,
+      "simulation_length_identification_method": "From repetitions and per-run length",
+      "simulation_length_reasoning_summary": "Reported binding-site convergence uses 150 consecutive FEP calculations of 100 ps each (150×100 ps). The FEP/λ-REMD uses 16 λ-windows (replicas), so total atomistic MD duration across replicas is 16×150×0.1 ns = 240 ns.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "Atom count is not explicitly reported; extracted text lacks box dimensions, gyration radii, and residue counts needed to compute atom count.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "181L"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "Explicit total atom count is not provided in the extracted text."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No chemical formula components for the simulated system are provided in the extracted text."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No simulation box dimensions or volume are provided in the extracted text."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius values are provided in the extracted text."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No residue count is provided for a globular-model atom estimate."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "PDB code is mentioned, but no explicit residue count from PDB is provided in the extracted text."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "The extracted text does not include sufficient numeric details to infer atom count reliably."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    },
+    {
+      "system_id": "binding_MCL1_65_to_60",
+      "system_name": "Relative binding: MCL1 65 -> 60",
+      "system_role": "comparison",
+      "system_description": "Relative binding free energy calculation for MCL1 binding site transformation 65 -> 60 (as numbered in prior reports).",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "NAMD"
+      ],
+      "md_software_version": [
+        "2.10"
+      ],
+      "force_field": [
+        "CHARMM36 (protein/aqueous environment)",
+        "TIP3P (water)",
+        "CGenFF (small molecules/ligands)"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Langevin piston (1 atm)",
+      "thermostat": "Langevin dynamics (300 K)",
+      "long_range_electrostatics": "Particle Mesh Ewald (PME)",
+      "independent_runs": 16,
+      "protocol_method": [
+        "FEP/λ-REMD (replica-exchange along λ with λ-swap moves)",
+        "16 λ-windows (replicas)",
+        "150 consecutive FEP calculations for binding-site convergence monitoring",
+        "Hybrid single-dual topology with holonomic constraints on MCS region"
+      ],
+      "run_simulation_length_ns": 0.1,
+      "max_run_simulation_length_ns": 0.1,
+      "total_simulation_length_ns": 240,
+      "simulation_length_identification_method": "From repetitions and per-run length",
+      "simulation_length_reasoning_summary": "Reported binding-site convergence uses 150 consecutive FEP calculations of 100 ps each (150×100 ps). The FEP/λ-REMD uses 16 λ-windows (replicas), so total atomistic MD duration across replicas is 16×150×0.1 ns = 240 ns.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "Atom count is not explicitly reported; extracted text lacks box dimensions, gyration radii, and residue counts needed to compute atom count.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "4HW3"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "Explicit total atom count is not provided in the extracted text."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No chemical formula components for the simulated system are provided in the extracted text."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No simulation box dimensions or volume are provided in the extracted text."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius values are provided in the extracted text."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No residue count is provided for a globular-model atom estimate."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "PDB code is mentioned, but no explicit residue count from PDB is provided in the extracted text."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "The extracted text does not include sufficient numeric details to infer atom count reliably."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    },
+    {
+      "system_id": "binding_MCL1_57_to_42",
+      "system_name": "Relative binding: MCL1 57 -> 42",
+      "system_role": "comparison",
+      "system_description": "Relative binding free energy calculation for MCL1 binding site transformation 57 -> 42.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "NAMD"
+      ],
+      "md_software_version": [
+        "2.10"
+      ],
+      "force_field": [
+        "CHARMM36 (protein/aqueous environment)",
+        "TIP3P (water)",
+        "CGenFF (small molecules/ligands)"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Langevin piston (1 atm)",
+      "thermostat": "Langevin dynamics (300 K)",
+      "long_range_electrostatics": "Particle Mesh Ewald (PME)",
+      "independent_runs": 16,
+      "protocol_method": [
+        "FEP/λ-REMD (replica-exchange along λ with λ-swap moves)",
+        "16 λ-windows (replicas)",
+        "150 consecutive FEP calculations for binding-site convergence monitoring",
+        "Hybrid single-dual topology with holonomic constraints on MCS region"
+      ],
+      "run_simulation_length_ns": 0.1,
+      "max_run_simulation_length_ns": 0.1,
+      "total_simulation_length_ns": 240,
+      "simulation_length_identification_method": "From repetitions and per-run length",
+      "simulation_length_reasoning_summary": "Reported binding-site convergence uses 150 consecutive FEP calculations of 100 ps each (150×100 ps). The FEP/λ-REMD uses 16 λ-windows (replicas), so total atomistic MD duration across replicas is 16×150×0.1 ns = 240 ns.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "Atom count is not explicitly reported; extracted text lacks box dimensions, gyration radii, and residue counts needed to compute atom count.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "4HW3"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "Explicit total atom count is not provided in the extracted text."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No chemical formula components for the simulated system are provided in the extracted text."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No simulation box dimensions or volume are provided in the extracted text."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius values are provided in the extracted text."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No residue count is provided for a globular-model atom estimate."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "PDB code is mentioned, but no explicit residue count from PDB is provided in the extracted text."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "The extracted text does not include sufficient numeric details to infer atom count reliably."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    },
+    {
+      "system_id": "binding_MCL1_49_to_56",
+      "system_name": "Relative binding: MCL1 49 -> 56",
+      "system_role": "comparison",
+      "system_description": "Relative binding free energy calculation for MCL1 binding site transformation 49 -> 56.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "NAMD"
+      ],
+      "md_software_version": [
+        "2.10"
+      ],
+      "force_field": [
+        "CHARMM36 (protein/aqueous environment)",
+        "TIP3P (water)",
+        "CGenFF (small molecules/ligands)"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Langevin piston (1 atm)",
+      "thermostat": "Langevin dynamics (300 K)",
+      "long_range_electrostatics": "Particle Mesh Ewald (PME)",
+      "independent_runs": 16,
+      "protocol_method": [
+        "FEP/λ-REMD (replica-exchange along λ with λ-swap moves)",
+        "16 λ-windows (replicas)",
+        "150 consecutive FEP calculations for binding-site convergence monitoring",
+        "Hybrid single-dual topology with holonomic constraints on MCS region"
+      ],
+      "run_simulation_length_ns": 0.1,
+      "max_run_simulation_length_ns": 0.1,
+      "total_simulation_length_ns": 240,
+      "simulation_length_identification_method": "From repetitions and per-run length",
+      "simulation_length_reasoning_summary": "Reported binding-site convergence uses 150 consecutive FEP calculations of 100 ps each (150×100 ps). The FEP/λ-REMD uses 16 λ-windows (replicas), so total atomistic MD duration across replicas is 16×150×0.1 ns = 240 ns.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "Atom count is not explicitly reported; extracted text lacks box dimensions, gyration radii, and residue counts needed to compute atom count.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "4HW3"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "Explicit total atom count is not provided in the extracted text."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No chemical formula components for the simulated system are provided in the extracted text."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No simulation box dimensions or volume are provided in the extracted text."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius values are provided in the extracted text."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No residue count is provided for a globular-model atom estimate."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "PDB code is mentioned, but no explicit residue count from PDB is provided in the extracted text."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "The extracted text does not include sufficient numeric details to infer atom count reliably."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    },
+    {
+      "system_id": "binding_MCL1_33_to_44",
+      "system_name": "Relative binding: MCL1 33 -> 44",
+      "system_role": "comparison",
+      "system_description": "Relative binding free energy calculation for MCL1 binding site transformation 33 -> 44 (ring topology change).",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "NAMD"
+      ],
+      "md_software_version": [
+        "2.10"
+      ],
+      "force_field": [
+        "CHARMM36 (protein/aqueous environment)",
+        "TIP3P (water)",
+        "CGenFF (small molecules/ligands)"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Langevin piston (1 atm)",
+      "thermostat": "Langevin dynamics (300 K)",
+      "long_range_electrostatics": "Particle Mesh Ewald (PME)",
+      "independent_runs": 16,
+      "protocol_method": [
+        "FEP/λ-REMD (replica-exchange along λ with λ-swap moves)",
+        "16 λ-windows (replicas)",
+        "150 consecutive FEP calculations for binding-site convergence monitoring",
+        "Hybrid single-dual topology with holonomic constraints on MCS region"
+      ],
+      "run_simulation_length_ns": 0.1,
+      "max_run_simulation_length_ns": 0.1,
+      "total_simulation_length_ns": 240,
+      "simulation_length_identification_method": "From repetitions and per-run length",
+      "simulation_length_reasoning_summary": "Reported binding-site convergence uses 150 consecutive FEP calculations of 100 ps each (150×100 ps). The FEP/λ-REMD uses 16 λ-windows (replicas), so total atomistic MD duration across replicas is 16×150×0.1 ns = 240 ns.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "Atom count is not explicitly reported; extracted text lacks box dimensions, gyration radii, and residue counts needed to compute atom count.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "4HW3"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "Explicit total atom count is not provided in the extracted text."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No chemical formula components for the simulated system are provided in the extracted text."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No simulation box dimensions or volume are provided in the extracted text."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius values are provided in the extracted text."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No residue count is provided for a globular-model atom estimate."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "PDB code is mentioned, but no explicit residue count from PDB is provided in the extracted text."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "The extracted text does not include sufficient numeric details to infer atom count reliably."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    }
+  ],
+  "evidence": {
+    "field_evidence": [
+      {
+        "field_path": "paper.title",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "Computing Relative Binding Affinity of Ligands to Receptor: An Effective Hybrid Single-Dual Topology Free Energy Perturbation Approach in NAMD"
+      },
+      {
+        "field_path": "screening.article_type",
+        "system_id": null,
+        "page": null,
+        "section": null,
+        "snippet": "Abstract and sections describe implementation details and illustrative calculations with results compared to experiments/benchmarks (not a review)."
+      },
+      {
+        "field_path": "screening.md_simulation_types",
+        "system_id": null,
+        "page": 13,
+        "section": "3.1 Simulation Methodology",
+        "snippet": "The generalized CHARMM force field parameters (CGenFF) ... The protein and its aqueous environment were described by the CHARMM36 force field and the TIP3P water model."
+      },
+      {
+        "field_path": "systems[0].md_software_version",
+        "system_id": "solvation_sodium_to_potassium",
+        "page": 12,
+        "section": "3.1 Simulation Methodology",
+        "snippet": "The simulations were carried out in a high performance mode with version 2.10 of the NAMD program"
+      },
+      {
+        "field_path": "systems[2].time_step_fs",
+        "system_id": "binding_T4L_L99A_BNZ_to_PXY",
+        "page": 12,
+        "section": "3.1 Simulation Methodology",
+        "snippet": "The equations of motion were integrated with a 2 fs time step, using Langevin dynamics at a temperature of 300K."
+      },
+      {
+        "field_path": "systems[2].barostat",
+        "system_id": "binding_T4L_L99A_BNZ_to_PXY",
+        "page": 12,
+        "section": "3.1 Simulation Methodology",
+        "snippet": "The pressure was maintained at a constant value of 1 atm with the Langevin piston pressure control."
+      },
+      {
+        "field_path": "summary_metrics.long_range_electrostatics",
+        "system_id": null,
+        "page": 8,
+        "section": "2.1 Hybrid Single-Dual Topology",
+        "snippet": "The extended multiple-partition data structure does not complicate the existing Particle Mesh Ewald (PME) implementation for long-range electrostatics"
+      },
+      {
+        "field_path": "systems[2].independent_runs",
+        "system_id": "binding_T4L_L99A_BNZ_to_PXY",
+        "page": 13,
+        "section": "3.1 Simulation Methodology",
+        "snippet": "In the FEP/λ-REMD simulation, 16 λ-windows were employed"
+      },
+      {
+        "field_path": "systems[2].run_simulation_length_ns",
+        "system_id": "binding_T4L_L99A_BNZ_to_PXY",
+        "page": 13,
+        "section": "3.1 Simulation Methodology",
+        "snippet": "150 consecutive FEP calculations (150×100 ps) were performed for each system"
+      },
+      {
+        "field_path": "systems[2].total_simulation_length_ns",
+        "system_id": "binding_T4L_L99A_BNZ_to_PXY",
+        "page": 16,
+        "section": "3.3 Relative Binding Free Energy",
+        "snippet": "after 15 ns FEP/λ-REMD simulation"
+      },
+      {
+        "field_path": "systems[2].atom_inference_debug.pdb_code_candidates",
+        "system_id": "binding_T4L_L99A_BNZ_to_PXY",
+        "page": 12,
+        "section": "3.1 Simulation Methodology",
+        "snippet": "initial binding structures of T4 Lysozyme/L99A... constructed from... (PDB 181L"
+      },
+      {
+        "field_path": "systems[3].atom_inference_debug.pdb_code_candidates",
+        "system_id": "binding_MCL1_65_to_60",
+        "page": 12,
+        "section": "3.1 Simulation Methodology",
+        "snippet": "and Myeloid Cell Leukemia 1 (MCL1)... (PDB ... 4HW3)"
+      },
+      {
+        "field_path": "summary_metrics.us_federal_funding_agencies",
+        "system_id": null,
+        "page": 17,
+        "section": "Acknowledgment",
+        "snippet": "This research is funded by NIH grant P41-GM104601 ... Additional support was provided by the National Science Foundation (NSF) through grant MCB-517221 ... Office of Science of the U.S. Department of Energy"
+      },
+      {
+        "field_path": "summary_metrics.hpc_center",
+        "system_id": null,
+        "page": 12,
+        "section": "3.1 Simulation Methodology",
+        "snippet": "All the FEP calculations at the binding site were performed on the IBM Blue Gene/Q cluster Mira"
+      },
+      {
+        "field_path": "summary_metrics.total_simulation_length_ns",
+        "system_id": null,
+        "page": 13,
+        "section": "3.1 Simulation Methodology",
+        "snippet": "150 consecutive FEP calculations (150×100 ps) were performed for each system"
+      }
+    ]
+  }
+}

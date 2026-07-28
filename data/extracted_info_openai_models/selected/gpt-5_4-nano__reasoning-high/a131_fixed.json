@@ -1,0 +1,338 @@
+{
+  "paper": {
+    "title": "Characterization of H/D exchange in type 1 pili by proton-detected solid-state NMR and molecular dynamics simulations",
+    "year": 2019,
+    "doi": "10.1007/s10858-019-00247-3"
+  },
+  "screening": {
+    "article_type": [
+      "Original Research"
+    ],
+    "md_simulation_types": [
+      "All-Atomic"
+    ],
+    "is_original_research": true,
+    "has_relevant_atomistic_md": true,
+    "eligible_for_full_extraction": true,
+    "extraction_status": "eligible_for_full_extraction",
+    "screening_reason": "The article reports molecular dynamics simulations with explicit all-atom representation (“All‑atom molecular dynamics simulations”) in an original research paper."
+  },
+  "summary_metrics": {
+    "md_focus": "Phenomena study",
+    "simulation_or_experiment": "Both",
+    "area": "Biomolecules",
+    "us_federal_funding_agencies": [
+      "No"
+    ],
+    "funding_award_ids": [],
+    "hpc_center": [],
+    "access_teragrid_xsede_award_ids": [],
+    "access_teragrid_xsede_resources": [],
+    "md_software": [
+      "GROMACS"
+    ],
+    "md_software_version": [
+      "4.6.7"
+    ],
+    "force_field": [
+      "Amber99SB*-ILDN"
+    ],
+    "time_step_fs": [
+      4
+    ],
+    "trajectory_recording_frequency_ps": [
+      10
+    ],
+    "production_ensemble": [
+      "NPT"
+    ],
+    "barostat": "Parrinello-Rahman (isotropic)",
+    "thermostat": "velocity-rescaling",
+    "long_range_electrostatics": "PME",
+    "number_of_simulated_systems": 1,
+    "total_independent_runs": 10,
+    "typical_number_of_repetitions": 10,
+    "max_number_of_repetitions": 10,
+    "typical_run_simulation_length_ns": 200,
+    "max_simulation_length_ns": 200,
+    "total_simulation_length_ns": 2000,
+    "typical_atoms_count": 113470,
+    "max_atoms_count": 113470,
+    "atoms_identification_method": "Globular Model - From Volume",
+    "protocol_method": [
+      "Start from cryo-EM type 1 pilus rod structure with six FimA subunits (PDB 5OH0); add missing N- and C-terminal residues; assign protonation at pH 7.0; solvate in SPC/E water and add 30 Na+ and 150 mM NaCl; energy minimization (steepest descent, 50,000 steps); NVT equilibration (500 ps, 300 K) with heavy-atom restraints; NPT equilibration (5 ns with backbone restraints at 1 atm, 300 K); additional NPT equilibration (5 ns without restraints); production run (200 ns, NPT); repeat the full protocol 10 times with randomized initial velocities."
+    ],
+    "can_atoms_be_inferred": true,
+    "can_simulation_length_be_inferred": true,
+    "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted residue count using the globular-model volume estimate.",
+    "simulation_length_identification_method": "Direct",
+    "simulation_length_reasoning_summary": "The production length is explicitly stated as 200 ns per MD run and explicitly repeated 10 times; the paper also states total trajectory length of 2 µs, consistent with 200 ns × 10 = 2000 ns.",
+    "summary_derivation_note": "Typical and max values were taken from the primary eligible system (only one eligible system). Total and per-run simulation durations were taken from the explicitly stated 10×200 ns production simulations (2 µs total)."
+  },
+  "systems": [
+    {
+      "system_id": "sys_0_type1_pilus_rod_hexamer_all_atom",
+      "system_name": "Type 1 pilus rod (6×FimA subunits) in explicit solvent (all-atom MD)",
+      "system_role": "primary",
+      "system_description": "All-atom MD of the type 1 pilus rod starting from a cryo-EM structure containing six FimA subunits (PDB 5OH0). Missing terminal residues (Ala1 and Gln159) were added; protonation states assigned at pH 7.0; solvated in SPC/E water with ions (30 Na+ and 150 mM NaCl).",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "4.6.7"
+      ],
+      "force_field": [
+        "Amber99SB*-ILDN"
+      ],
+      "time_step_fs": 4,
+      "trajectory_recording_frequency_ps": 10,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello-Rahman (isotropic, coupling time constant 2 ps)",
+      "thermostat": "velocity-rescaling (temperature coupling time constant 0.1 ps)",
+      "long_range_electrostatics": "PME",
+      "independent_runs": 10,
+      "protocol_method": [
+        "Starting structure: cryo-EM type 1 pilus rod with six FimA subunits (PDB 5OH0, 4.2-Å resolution).",
+        "Model completion: add missing amino- and carboxyl-terminal residues (Ala1 and Gln159) with PyMOL.",
+        "Protonation: assign dominant protonation states for titratable residues at pH 7.0.",
+        "Solvation/ions: immerse protein in SPC/E water (23054 water molecules) in a box with at least 1 nm from protein to each box edge; replace 30 water molecules with 30 sodium ions to neutralize charge; add additional NaCl to 150 mM salt concentration.",
+        "Energy minimization: steepest descent (force constant 1000 kJ/mol/nm, max step size 0.1 Å, 50,000 steps).",
+        "Equilibration 1 (NVT, 300 K): 500 ps; velocity-rescaling thermostat (coupling time constant 0.1 ps); heavy atoms position-restrained (force constant 1000 kJ/mol/nm).",
+        "Equilibration 2 (NPT, 300 K, 1 atm): 5 ns with isotropic Parrinello-Rahman barostat (coupling time constant 2 ps); temperature coupling time constant 0.1 ps; backbone heavy atoms position-restrained (force constant 1000 kJ/mol/nm).",
+        "Equilibration 3 (NPT, 300 K, 1 atm): 5 ns without position restraints.",
+        "Production: 200 ns NPT without position restraints.",
+        "Repetitions: repeat all minimization/equilibration/production steps 10 times with randomized initial velocities (Maxwell-Boltzmann distribution at 300 K).",
+        "Nonbonded/constraints: neighbor search interval 20 fs; cut-off radius 1 nm for non-bonded pair forces; PBCs; PME for electrostatics; Lennard-Jones and short-range Coulomb cut-off 1 nm; constrain covalent hydrogen bonds with P-LINCS; use virtual site approach allowing 4 fs integration time step.",
+        "Trajectory output: coordinates saved every 10 ps."
+      ],
+      "run_simulation_length_ns": 200,
+      "max_run_simulation_length_ns": 200,
+      "total_simulation_length_ns": 2000,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "The paper explicitly states the production run length (200 ns) and the number of repetitions (10), and also reports total trajectory length of 2 µs, giving 2000 ns in total.",
+      "atom_count": 113470,
+      "atoms_identification_method": "Globular Model - From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted residue count using the globular-model volume estimate.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 954,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "5OH0"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "The paper excerpt does not explicitly report the total number of atoms in the MD system."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No full molecular formula for the complete solvated/ionized system is provided in the extracted text."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Box side lengths or box volume are not explicitly reported (only a minimum spacing from the protein is stated)."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius (Rg) candidates are reported for this system."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "usable",
+            "reason": "Protein residue count can be inferred from the described system composition (6×FimA subunits, 159 aa each)."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Although a PDB code is given (5OH0), the excerpt does not provide a residue count from the PDB to apply the PDB-Bank-based globular model formula."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "The excerpt does not include enough explicit quantitative detail to infer total atoms (including solvent and ions) directly."
+          }
+        ],
+        "chosen_method": "Globular Model - From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": 954,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "Globular Model - From Volume",
+            "estimate": 113470
+          }
+        ],
+        "failure_reason": null
+      }
+    }
+  ],
+  "evidence": {
+    "field_evidence": [
+      {
+        "field_path": "paper.title",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "Characterization of H/D exchange in type 1 pili by proton-detected solid-state NMR and molecular dynamics simulations"
+      },
+      {
+        "field_path": "paper.doi",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "https://doi.org/10.1007/s10858-019-00247-3"
+      },
+      {
+        "field_path": "paper.year",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "Journal of Biomolecular NMR (2019) 73:281–291"
+      },
+      {
+        "field_path": "screening.article_type",
+        "system_id": null,
+        "page": 1,
+        "section": "ARTICLE",
+        "snippet": "ARTICLE"
+      },
+      {
+        "field_path": "screening.md_simulation_types",
+        "system_id": null,
+        "page": 4,
+        "section": "All‑atom molecular dynamics simulations",
+        "snippet": "All‑atom molecular dynamics simulations"
+      },
+      {
+        "field_path": "systems[0].md_simulation_type",
+        "system_id": "sys_0_type1_pilus_rod_hexamer_all_atom",
+        "page": 4,
+        "section": "All‑atom molecular dynamics simulations",
+        "snippet": "All simula­tions were performed using the Amber99SB*-ILDN force field"
+      },
+      {
+        "field_path": "systems[0].md_software",
+        "system_id": "sys_0_type1_pilus_rod_hexamer_all_atom",
+        "page": 4,
+        "section": "All‑atom molecular dynamics simulations",
+        "snippet": "All simulations were performed using the Gromacs 4.6.7 software package (Pronk et al. 2013)."
+      },
+      {
+        "field_path": "systems[0].md_software_version",
+        "system_id": "sys_0_type1_pilus_rod_hexamer_all_atom",
+        "page": 4,
+        "section": "All‑atom molecular dynamics simulations",
+        "snippet": "Gromacs 4.6.7"
+      },
+      {
+        "field_path": "systems[0].force_field",
+        "system_id": "sys_0_type1_pilus_rod_hexamer_all_atom",
+        "page": 4,
+        "section": "All‑atom molecular dynamics simulations",
+        "snippet": "All simulations were performed using the Amber99SB*-ILDN force field"
+      },
+      {
+        "field_path": "systems[0].time_step_fs",
+        "system_id": "sys_0_type1_pilus_rod_hexamer_all_atom",
+        "page": 4,
+        "section": "All‑atom molecular dynamics simulations",
+        "snippet": "An integration time step of 4 fs, instead of 2 fs, was allowed by an application of the virtual site approach"
+      },
+      {
+        "field_path": "systems[0].trajectory_recording_frequency_ps",
+        "system_id": "sys_0_type1_pilus_rod_hexamer_all_atom",
+        "page": 4,
+        "section": "All‑atom molecular dynamics simulations",
+        "snippet": "Coordinates were saved every 10 ps."
+      },
+      {
+        "field_path": "systems[0].protocol_method",
+        "system_id": "sys_0_type1_pilus_rod_hexamer_all_atom",
+        "page": 4,
+        "section": "All‑atom molecular dynamics simulations",
+        "snippet": "A production run of 200 ns (NPT ensemble) ... repeated ten times with an assignment of random initial velocities"
+      },
+      {
+        "field_path": "systems[0].independent_runs",
+        "system_id": "sys_0_type1_pilus_rod_hexamer_all_atom",
+        "page": 4,
+        "section": "All‑atom molecular dynamics simulations",
+        "snippet": "all steps ... were repeated ten times with an assignment of random initial velocities"
+      },
+      {
+        "field_path": "systems[0].run_simulation_length_ns",
+        "system_id": "sys_0_type1_pilus_rod_hexamer_all_atom",
+        "page": 4,
+        "section": "All‑atom molecular dynamics simulations",
+        "snippet": "production run of 200 ns (NPT ensemble)"
+      },
+      {
+        "field_path": "summary_metrics.total_simulation_length_ns",
+        "system_id": null,
+        "page": 7,
+        "section": "Results",
+        "snippet": "Ten 200 ns MD simulations were carried out, resulting in total in a 2 µs trajectory."
+      },
+      {
+        "field_path": "systems[0].total_simulation_length_ns",
+        "system_id": "sys_0_type1_pilus_rod_hexamer_all_atom",
+        "page": 7,
+        "section": "Results",
+        "snippet": "Ten 200 ns MD simulations were carried out, resulting in total in a 2 µs trajectory."
+      },
+      {
+        "field_path": "systems[0].atom_inference_debug.residue_count_from_text",
+        "system_id": "sys_0_type1_pilus_rod_hexamer_all_atom",
+        "page": 1,
+        "section": "Introduction",
+        "snippet": "the monomeric FimA is a 159 amino acid protein"
+      },
+      {
+        "field_path": "systems[0].atom_inference_debug.residue_count_from_text",
+        "system_id": "sys_0_type1_pilus_rod_hexamer_all_atom",
+        "page": 4,
+        "section": "All‑atom molecular dynamics simulations",
+        "snippet": "cryo-EM structure of the type 1 pilus rod containing six FimA subunits (PDB entry 5OH0)"
+      },
+      {
+        "field_path": "systems[0].atom_inference_debug.pdb_code_candidates",
+        "system_id": "sys_0_type1_pilus_rod_hexamer_all_atom",
+        "page": 4,
+        "section": "All‑atom molecular dynamics simulations",
+        "snippet": "cryo-EM structure of the type 1 pilus rod containing six FimA subunits (PDB entry 5OH0, 4.2-Å resolution)"
+      },
+      {
+        "field_path": "systems[0].protocol_method",
+        "system_id": "sys_0_type1_pilus_rod_hexamer_all_atom",
+        "page": 4,
+        "section": "All‑atom molecular dynamics simulations",
+        "snippet": "The protein was immersed in 23054 extended simple point charge (SPC/E) water models ... 30 sodium ions and 150 mM sodium chloride replaced randomly"
+      },
+      {
+        "field_path": "systems[0].long_range_electrostatics",
+        "system_id": "sys_0_type1_pilus_rod_hexamer_all_atom",
+        "page": 4,
+        "section": "All‑atom molecular dynamics simulations",
+        "snippet": "Long-range electrostatic interactions were treated by the particle mesh Ewald (PME) method"
+      }
+    ]
+  }
+}

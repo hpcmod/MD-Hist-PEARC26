@@ -1,0 +1,784 @@
+{
+  "paper": {
+    "title": "The importance of intramolecular hydrogen bonds on the translocation of the small drug piracetam through a lipid bilayer",
+    "year": 2021,
+    "doi": "10.1039/d0ra09995c"
+  },
+  "screening": {
+    "article_type": [
+      "Original Research"
+    ],
+    "md_simulation_types": [
+      "All-Atomic",
+      "CG"
+    ],
+    "is_original_research": true,
+    "has_relevant_atomistic_md": true,
+    "eligible_for_full_extraction": true,
+    "extraction_status": "eligible_for_full_extraction",
+    "screening_reason": "Original research article with explicit all-atom MD simulations; CG simulations are also present but out of scope for extraction-only summaries."
+  },
+  "summary_metrics": {
+    "md_focus": "Phenomena study",
+    "simulation_or_experiment": "Simulation",
+    "area": "Biomolecules",
+    "us_federal_funding_agencies": [
+      "No"
+    ],
+    "funding_award_ids": [],
+    "hpc_center": [
+      "MareNostrum",
+      "Barcelona Supercomputing Center"
+    ],
+    "access_teragrid_xsede_award_ids": [],
+    "access_teragrid_xsede_resources": [],
+    "md_software": [
+      "GROMACS",
+      "VMD"
+    ],
+    "md_software_version": [
+      "2018",
+      "1.9.3"
+    ],
+    "force_field": [
+      "SLipids",
+      "TIP3P",
+      "ff99SBildn",
+      "GAFF"
+    ],
+    "time_step_fs": [
+      2
+    ],
+    "trajectory_recording_frequency_ps": [],
+    "production_ensemble": [
+      "NPT"
+    ],
+    "barostat": "Parrinello-Rahman; Berendsen during NPT equilibration",
+    "thermostat": "Nose-Hoover; Berendsen during NPT equilibration",
+    "long_range_electrostatics": "PME",
+    "number_of_simulated_systems": 4,
+    "total_independent_runs": 7,
+    "typical_number_of_repetitions": 2,
+    "max_number_of_repetitions": 2,
+    "typical_run_simulation_length_ns": 160,
+    "max_simulation_length_ns": 300,
+    "total_simulation_length_ns": 59790,
+    "typical_atoms_count": null,
+    "max_atoms_count": null,
+    "atoms_identification_method": "Unknown",
+    "protocol_method": [
+      "CHARMM-GUI assembly",
+      "NVT equilibration",
+      "NPT equilibration",
+      "umbrella sampling",
+      "constant pulling",
+      "switch-on restraint stage",
+      "flat-bottom restraint (PCT*)"
+    ],
+    "can_atoms_be_inferred": false,
+    "can_simulation_length_be_inferred": true,
+    "atoms_reasoning_summary": "The solute and bilayer composition are described, but the article does not provide a complete explicit atom count or exact ion count needed for a confident total.",
+    "simulation_length_identification_method": "From repetitions and per-run length",
+    "simulation_length_reasoning_summary": "The article gives a 300 ns bilayer run, then 20 ns switching-on, 50 ns pulling, and 160 ns production per umbrella window; PCT and PCM also include three additional 180 ns-per-window temperature sets for entropy/enthalpy profiles.",
+    "summary_derivation_note": "Counts and durations were taken from the four eligible all-atom systems: a control bilayer run, PCT, PCM, and the restrained PCT variant. Typical run length is taken from the primary PCT umbrella-production window length, total length sums all explicit all-atom MD segments reported, and atom counts remain unavailable because exact atom totals are not explicitly reported."
+  },
+  "systems": [
+    {
+      "system_id": "sys_control_bilayer",
+      "system_name": "Hydrated DOPC bilayer control",
+      "system_role": "control",
+      "system_description": "All-atom hydrated DOPC bilayer model used to generate density profiles and define regions before solute insertion.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "2018"
+      ],
+      "force_field": [
+        "SLipids",
+        "TIP3P",
+        "ff99SBildn"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello-Rahman; Berendsen during NPT equilibration",
+      "thermostat": "Nose-Hoover; Berendsen during NPT equilibration",
+      "long_range_electrostatics": "PME",
+      "independent_runs": 1,
+      "protocol_method": [
+        "CHARMM-GUI assembly",
+        "NVT equilibration",
+        "NPT equilibration",
+        "300 ns conventional NPT MD"
+      ],
+      "run_simulation_length_ns": 300,
+      "max_run_simulation_length_ns": 300,
+      "total_simulation_length_ns": 300,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "A 300 ns NPT conventional MD simulation was explicitly reported for the hydrated bilayer prior to compound insertion.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "The bilayer composition is reported, but an exact atom count cannot be computed confidently because the exact ion count and full molecular atom totals are not explicitly given.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [
+          {
+            "name": "DOPC lipids",
+            "count": 64,
+            "atoms_per_molecule": null
+          },
+          {
+            "name": "water molecules",
+            "count": 4480,
+            "atoms_per_molecule": 3
+          },
+          {
+            "name": "NaCl ions",
+            "count": null,
+            "atoms_per_molecule": null
+          }
+        ],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count is stated."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "rejected",
+            "reason": "Component counts are incomplete for a reliable total because the exact ion count and lipid atom totals are not explicitly provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No box dimensions or explicit volume are reported."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius is reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "Not a globular protein-like system; residue-based model not applicable."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "No PDB code or residue count is reported."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "The text does not explicitly give a total atom count."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    },
+    {
+      "system_id": "sys_pct",
+      "system_name": "PCT (piracetam) all-atom translocation system",
+      "system_role": "primary",
+      "system_description": "All-atom PCT translocation through the hydrated DOPC bilayer, including umbrella sampling and entropy/enthalpy calculations.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "2018"
+      ],
+      "force_field": [
+        "SLipids",
+        "TIP3P",
+        "ff99SBildn",
+        "GAFF"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello-Rahman; Berendsen during NPT equilibration",
+      "thermostat": "Nose-Hoover; Berendsen during NPT equilibration",
+      "long_range_electrostatics": "PME",
+      "independent_runs": 2,
+      "protocol_method": [
+        "CHARMM-GUI assembly",
+        "NVT equilibration",
+        "NPT equilibration",
+        "two starting replicas at different bilayer depths",
+        "20 ns switch-on stage",
+        "50 ns pulling stage",
+        "38 umbrella sampling windows",
+        "160 ns production per window",
+        "three additional temperatures for entropy/enthalpy profiles"
+      ],
+      "run_simulation_length_ns": 160,
+      "max_run_simulation_length_ns": 180,
+      "total_simulation_length_ns": 26670,
+      "simulation_length_identification_method": "From repetitions and per-run length",
+      "simulation_length_reasoning_summary": "For PCT, the paper reports 38 umbrella windows at 160 ns each, plus three additional temperature sets at 180 ns per window, after 20 ns switch-on and 50 ns pulling stages.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "The solute and bilayer composition are described, but the article does not provide a complete explicit atom count or exact ion count needed for a confident total.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [
+          {
+            "name": "PCT (piracetam)",
+            "count": 1,
+            "atoms_per_molecule": null
+          },
+          {
+            "name": "DOPC lipids",
+            "count": 64,
+            "atoms_per_molecule": null
+          },
+          {
+            "name": "water molecules",
+            "count": 4480,
+            "atoms_per_molecule": 3
+          },
+          {
+            "name": "NaCl ions",
+            "count": null,
+            "atoms_per_molecule": null
+          }
+        ],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count is stated."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "rejected",
+            "reason": "A complete atom tally is not available because the solute atom count and exact ion count are not explicitly provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No box dimensions or explicit volume are reported."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius is reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "Not applicable; this is not a globular residue-based macromolecule."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "No PDB code or residue count is reported."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "The text does not explicitly provide a total atom count."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    },
+    {
+      "system_id": "sys_pcm",
+      "system_name": "PCM all-atom comparison system",
+      "system_role": "comparison",
+      "system_description": "All-atom translocation system for the isomer PCM, which cannot form the intramolecular hydrogen bond.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "2018"
+      ],
+      "force_field": [
+        "SLipids",
+        "TIP3P",
+        "ff99SBildn",
+        "GAFF"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello-Rahman; Berendsen during NPT equilibration",
+      "thermostat": "Nose-Hoover; Berendsen during NPT equilibration",
+      "long_range_electrostatics": "PME",
+      "independent_runs": 2,
+      "protocol_method": [
+        "CHARMM-GUI assembly",
+        "NVT equilibration",
+        "NPT equilibration",
+        "two starting replicas at different bilayer depths",
+        "20 ns switch-on stage",
+        "50 ns pulling stage",
+        "38 umbrella sampling windows",
+        "160 ns production per window",
+        "three additional temperatures for entropy/enthalpy profiles"
+      ],
+      "run_simulation_length_ns": 160,
+      "max_run_simulation_length_ns": 180,
+      "total_simulation_length_ns": 26670,
+      "simulation_length_identification_method": "From repetitions and per-run length",
+      "simulation_length_reasoning_summary": "For PCM, the paper reports 38 umbrella windows at 160 ns each, plus three additional temperature sets at 180 ns per window, after 20 ns switch-on and 50 ns pulling stages.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "The article does not provide a complete explicit atom count for the PCM system, and the exact ion count is not stated.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [
+          {
+            "name": "PCM",
+            "count": 1,
+            "atoms_per_molecule": null
+          },
+          {
+            "name": "DOPC lipids",
+            "count": 64,
+            "atoms_per_molecule": null
+          },
+          {
+            "name": "water molecules",
+            "count": 4480,
+            "atoms_per_molecule": 3
+          },
+          {
+            "name": "NaCl ions",
+            "count": null,
+            "atoms_per_molecule": null
+          }
+        ],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count is stated."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "rejected",
+            "reason": "A complete atom tally is not available because the solute atom count and exact ion count are not explicitly provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No box dimensions or explicit volume are reported."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius is reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "Not applicable; this is not a globular residue-based macromolecule."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "No PDB code or residue count is reported."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "The text does not explicitly provide a total atom count."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    },
+    {
+      "system_id": "sys_pct_flatbottom",
+      "system_name": "PCT restrained with flat-bottom potential",
+      "system_role": "secondary",
+      "system_description": "All-atom PCT translocation system with a flat-bottom restraint preventing intramolecular hydrogen-bond formation.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "2018"
+      ],
+      "force_field": [
+        "SLipids",
+        "TIP3P",
+        "ff99SBildn",
+        "GAFF"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello-Rahman; Berendsen during NPT equilibration",
+      "thermostat": "Nose-Hoover; Berendsen during NPT equilibration",
+      "long_range_electrostatics": "PME",
+      "independent_runs": 2,
+      "protocol_method": [
+        "CHARMM-GUI assembly",
+        "NVT equilibration",
+        "NPT equilibration",
+        "two starting replicas at different bilayer depths",
+        "20 ns switch-on stage",
+        "50 ns pulling stage",
+        "38 umbrella sampling windows",
+        "160 ns production per window",
+        "flat-bottom potential to prevent IMHB"
+      ],
+      "run_simulation_length_ns": 160,
+      "max_run_simulation_length_ns": 160,
+      "total_simulation_length_ns": 6150,
+      "simulation_length_identification_method": "From repetitions and per-run length",
+      "simulation_length_reasoning_summary": "The restrained PCT protocol uses the same 20 ns switch-on stage, 50 ns pulling stage, and 38 umbrella windows at 160 ns each; no extra temperature sets are described for this variant.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "The article does not state an explicit atom count for the restrained PCT system, and the exact ion count/box information is absent.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [
+          {
+            "name": "PCT (restrained)",
+            "count": 1,
+            "atoms_per_molecule": null
+          },
+          {
+            "name": "DOPC lipids",
+            "count": 64,
+            "atoms_per_molecule": null
+          },
+          {
+            "name": "water molecules",
+            "count": 4480,
+            "atoms_per_molecule": 3
+          },
+          {
+            "name": "NaCl ions",
+            "count": null,
+            "atoms_per_molecule": null
+          }
+        ],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count is stated."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "rejected",
+            "reason": "A complete atom tally is not available because the solute atom count and exact ion count are not explicitly provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No box dimensions or explicit volume are reported."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius is reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "Not applicable; this is not a globular residue-based macromolecule."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "No PDB code or residue count is reported."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "The text does not explicitly provide a total atom count."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    }
+  ],
+  "evidence": {
+    "field_evidence": [
+      {
+        "field_path": "paper.title",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "The importance of intramolecular hydrogen bonds on the translocation of the small drug piracetam through a lipid bilayer"
+      },
+      {
+        "field_path": "paper.year",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "RSC Adv., 2021, 11, 899–908"
+      },
+      {
+        "field_path": "paper.doi",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "DOI: 10.1039/d0ra09995c"
+      },
+      {
+        "field_path": "screening.article_type",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "RSC Adv., 2021, 11, 899–908 | 899 ... PAPER"
+      },
+      {
+        "field_path": "screening.md_simulation_types",
+        "system_id": null,
+        "page": 2,
+        "section": "Introduction",
+        "snippet": "we have employed all-atom MD simulations"
+      },
+      {
+        "field_path": "screening.md_simulation_types",
+        "system_id": null,
+        "page": 3,
+        "section": "Methodology",
+        "snippet": "Coarse-grained (CG) hydrated bilayer systems were also generated with the CHARMM-GUI interface"
+      },
+      {
+        "field_path": "systems[0].md_simulation_type",
+        "system_id": "sys_control_bilayer",
+        "page": 2,
+        "section": "System modeling",
+        "snippet": "Our all-atom hydrated bilayer model system was composed of 64 1,2-dioleoyl-sn-glycero-3-phosphocholine (DOPC) lipids ..."
+      },
+      {
+        "field_path": "systems[1].md_simulation_type",
+        "system_id": "sys_pct",
+        "page": 2,
+        "section": "Introduction",
+        "snippet": "we have employed all-atom MD simulations to quantify the impact of the IMHB"
+      },
+      {
+        "field_path": "systems[2].md_simulation_type",
+        "system_id": "sys_pcm",
+        "page": 2,
+        "section": "Introduction",
+        "snippet": "The two studied molecules are isomers ... PCM cannot form an IMHB"
+      },
+      {
+        "field_path": "systems[3].md_simulation_type",
+        "system_id": "sys_pct_flatbottom",
+        "page": 5,
+        "section": "Results and discussion",
+        "snippet": "we have also restrained PCT and prevented the formation of the IMHB"
+      },
+      {
+        "field_path": "systems[0].force_field",
+        "system_id": "sys_control_bilayer",
+        "page": 2,
+        "section": "System modeling",
+        "snippet": "we have used the SLipids force field ... We employed the TIP3P water model ... ff99SBildn ion parameters ... GAFF"
+      },
+      {
+        "field_path": "systems[1].force_field",
+        "system_id": "sys_pct",
+        "page": 2,
+        "section": "System modeling",
+        "snippet": "we have used the SLipids force field ... We employed the TIP3P water model ... the compounds were parameterized with the general AMBER force field (GAFF)"
+      },
+      {
+        "field_path": "systems[0].md_software",
+        "system_id": "sys_control_bilayer",
+        "page": 3,
+        "section": "Molecular dynamics simulations parameters",
+        "snippet": "The all-atom simulations were performed with the GROMACS 2018 software"
+      },
+      {
+        "field_path": "systems[1].md_software",
+        "system_id": "sys_pct",
+        "page": 3,
+        "section": "Molecular dynamics simulations parameters",
+        "snippet": "The all-atom simulations were performed with the GROMACS 2018 software"
+      },
+      {
+        "field_path": "systems[0].total_simulation_length_ns",
+        "system_id": "sys_control_bilayer",
+        "page": 3,
+        "section": "Umbrella sampling simulations and analysis",
+        "snippet": "an NPT conventional MD simulation of 300 ns was run"
+      },
+      {
+        "field_path": "systems[1].total_simulation_length_ns",
+        "system_id": "sys_pct",
+        "page": 3,
+        "section": "Umbrella sampling simulations and analysis",
+        "snippet": "the interactions with the hydrated bilayer system were then gradually switched on during 20 ns ... Aftwards, a constant pulling simulation of 50 ns was performed ... Then production runs were performed for 160 ns"
+      },
+      {
+        "field_path": "systems[1].total_simulation_length_ns",
+        "system_id": "sys_pct",
+        "page": 4,
+        "section": "Umbrella sampling simulations and analysis",
+        "snippet": "A total of 180 ns per window were run for each of the mentioned temperatures"
+      },
+      {
+        "field_path": "systems[2].total_simulation_length_ns",
+        "system_id": "sys_pcm",
+        "page": 3,
+        "section": "Umbrella sampling simulations and analysis",
+        "snippet": "the interactions with the hydrated bilayer system were then gradually switched on during 20 ns ... Aftwards, a constant pulling simulation of 50 ns was performed ... Then production runs were performed for 160 ns"
+      },
+      {
+        "field_path": "systems[2].total_simulation_length_ns",
+        "system_id": "sys_pcm",
+        "page": 4,
+        "section": "Umbrella sampling simulations and analysis",
+        "snippet": "A total of 180 ns per window were run for each of the mentioned temperatures"
+      },
+      {
+        "field_path": "systems[3].total_simulation_length_ns",
+        "system_id": "sys_pct_flatbottom",
+        "page": 5,
+        "section": "Results and discussion",
+        "snippet": "Using flat-bottom potentials, we have also restrained PCT and prevented the formation of the IMHB ..."
+      },
+      {
+        "field_path": "summary_metrics.total_simulation_length_ns",
+        "system_id": null,
+        "page": 3,
+        "section": "Umbrella sampling simulations and analysis",
+        "snippet": "300 ns conventional MD ... 20 ns ... 50 ns ... production runs were performed for 160 ns ... three additional temperatures ... 180 ns per window"
+      },
+      {
+        "field_path": "systems[0].atom_inference_debug.chemical_formula_components",
+        "system_id": "sys_control_bilayer",
+        "page": 2,
+        "section": "System modeling",
+        "snippet": "64 DOPC lipids (32 lipids per leaflet), a hydration level of 70 water molecules per lipid, and NaCl ions (ca. 0.15 M)"
+      },
+      {
+        "field_path": "systems[1].atom_inference_debug.chemical_formula_components",
+        "system_id": "sys_pct",
+        "page": 2,
+        "section": "System modeling",
+        "snippet": "64 DOPC lipids ... a hydration level of 70 water molecules per lipid, and NaCl ions (ca. 0.15 M)"
+      },
+      {
+        "field_path": "systems[2].atom_inference_debug.chemical_formula_components",
+        "system_id": "sys_pcm",
+        "page": 2,
+        "section": "System modeling",
+        "snippet": "64 DOPC lipids ... a hydration level of 70 water molecules per lipid, and NaCl ions (ca. 0.15 M)"
+      },
+      {
+        "field_path": "systems[3].atom_inference_debug.chemical_formula_components",
+        "system_id": "sys_pct_flatbottom",
+        "page": 2,
+        "section": "System modeling",
+        "snippet": "64 DOPC lipids ... a hydration level of 70 water molecules per lipid, and NaCl ions (ca. 0.15 M)"
+      },
+      {
+        "field_path": "systems[1].atoms_identification_method",
+        "system_id": "sys_pct",
+        "page": 2,
+        "section": "System modeling",
+        "snippet": "64 DOPC lipids ... 70 water molecules per lipid ... NaCl ions (ca. 0.15 M)"
+      },
+      {
+        "field_path": "systems[2].atoms_identification_method",
+        "system_id": "sys_pcm",
+        "page": 2,
+        "section": "System modeling",
+        "snippet": "64 DOPC lipids ... 70 water molecules per lipid ... NaCl ions (ca. 0.15 M)"
+      },
+      {
+        "field_path": "systems[3].atoms_identification_method",
+        "system_id": "sys_pct_flatbottom",
+        "page": 5,
+        "section": "Results and discussion",
+        "snippet": "restrained PCT and prevented the formation of the IMHB"
+      }
+    ]
+  }
+}

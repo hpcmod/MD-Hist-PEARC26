@@ -1,0 +1,879 @@
+{
+  "paper": {
+    "title": "Does glycation really distort the peptide α-helicity?",
+    "year": 2019,
+    "doi": "https://doi.org/10.1016/j.ijbiomac.2019.01.213"
+  },
+  "screening": {
+    "article_type": [
+      "Original Research"
+    ],
+    "md_simulation_types": [
+      "All-Atomic"
+    ],
+    "is_original_research": true,
+    "has_relevant_atomistic_md": true,
+    "eligible_for_full_extraction": true,
+    "extraction_status": "eligible_for_full_extraction",
+    "screening_reason": null
+  },
+  "summary_metrics": {
+    "md_focus": "Phenomena study",
+    "simulation_or_experiment": "Both",
+    "area": "Biomolecules",
+    "us_federal_funding_agencies": [
+      "No"
+    ],
+    "funding_award_ids": [],
+    "hpc_center": [
+      "CESGA",
+      "CSUC",
+      "CTI (UIB)"
+    ],
+    "access_teragrid_xsede_award_ids": [],
+    "access_teragrid_xsede_resources": [],
+    "md_software": [
+      "Gromacs"
+    ],
+    "md_software_version": [
+      "2016.4"
+    ],
+    "force_field": [
+      "Amber ff03",
+      "TIP3P",
+      "GAFF (missing bonded parameters)"
+    ],
+    "time_step_fs": [
+      2.0
+    ],
+    "trajectory_recording_frequency_ps": [
+      100,
+      1000
+    ],
+    "production_ensemble": [
+      "NPT"
+    ],
+    "barostat": "Parrinello-Rahman (τP = 0.5 ps)",
+    "thermostat": "velocity rescaling (τT = 0.1 ps)",
+    "long_range_electrostatics": "PME",
+    "number_of_simulated_systems": 6,
+    "total_independent_runs": 6,
+    "typical_number_of_repetitions": null,
+    "max_number_of_repetitions": null,
+    "typical_run_simulation_length_ns": 5141,
+    "max_simulation_length_ns": 5141,
+    "total_simulation_length_ns": 30846,
+    "typical_atoms_count": 13359,
+    "max_atoms_count": 16799,
+    "atoms_identification_method": "Globular Model - From Volume",
+    "protocol_method": [
+      "Built initial α-helical structures for EKE and glycation products; protonation/tautomer states set for pH ~3.0",
+      "Energy minimization",
+      "Equilibration: 1 ns NVT + 40 ns NPT",
+      "Additional NPT: 100 ns after releasing heavy-atom restraints and before production",
+      "Production: 5 μs NPT",
+      "LINCS constraints on bonds to H; 1.0 nm cutoffs; PME electrostatics",
+      "Thermostat: velocity-rescaling at 300 K (τT = 0.1 ps); barostat: Parrinello-Rahman at 1 bar (τP = 0.5 ps)",
+      "Coordinate saving: protein every 0.1 ns; solvent every 1.0 ns"
+    ],
+    "can_atoms_be_inferred": true,
+    "can_simulation_length_be_inferred": true,
+    "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted residue count using the globular-model volume estimate.",
+    "simulation_length_identification_method": "Summed over segments",
+    "simulation_length_reasoning_summary": "Per system, total MD length was taken as 1 ns (NVT) + 40 ns (NPT equilibration) + 100 ns (additional NPT after releasing restraints) + 5 μs (production), giving 5141 ns.",
+    "summary_derivation_note": "Systems[] contains 6 eligible all-atom MD systems. Total simulation time sums the per-system total MD length (5141 ns) across all systems, assuming one production trajectory per system as described."
+  },
+  "systems": [
+    {
+      "system_id": "EKE_native",
+      "system_name": "EKE peptide (native)",
+      "system_role": "primary",
+      "system_description": "15-residue Ac-A(E)6K(E)6A peptide modeled in an α-helical conformation; protonation/tautomeric states set for pH ~3.0.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "Gromacs"
+      ],
+      "md_software_version": [
+        "2016.4"
+      ],
+      "force_field": [
+        "Amber ff03",
+        "TIP3P",
+        "GAFF (missing bonded parameters)"
+      ],
+      "time_step_fs": 2.0,
+      "trajectory_recording_frequency_ps": 100,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello-Rahman (τP = 0.5 ps)",
+      "thermostat": "velocity rescaling (τT = 0.1 ps)",
+      "long_range_electrostatics": "PME",
+      "independent_runs": 1,
+      "protocol_method": [
+        "Built α-helix initial conformation (GaussView/build_seq.py in PyMol)",
+        "Set pH~3.0 protonation states (Lys ε-NH3+, Glu/Glu sidechain carboxylates protonated; protonated C-terminus Ala carboxylate)",
+        "Placed system in rhombic dodecahedral box with ≥1.0 nm minimum distance to peptide and solvated with explicit water",
+        "Added Na+/Cl− for electroneutrality and ionic strength matching CD experiments",
+        "Energy minimization (steepest descent to max force < 1000 kJ·mol−1·nm−1)",
+        "Equilibrations with heavy-atom restraints: 1 ns NVT + 40 ns NPT",
+        "Additional 100 ns NPT after releasing restraints",
+        "5 μs NPT production run"
+      ],
+      "run_simulation_length_ns": 5141,
+      "max_run_simulation_length_ns": 5141,
+      "total_simulation_length_ns": 5141,
+      "simulation_length_identification_method": "Summed over segments",
+      "simulation_length_reasoning_summary": "Total length summed from explicit MD segments: 1 ns NVT + 40 ns NPT + 100 ns additional NPT + 5 μs production = 5141 ns.",
+      "atom_count": 13359,
+      "atoms_identification_method": "Globular Model - From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted residue count using the globular-model volume estimate.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 15,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "Explicit total atom count for the solvated system is not reported in the provided text."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No explicit molecular/chemical formula or atom composition of the full simulated system (including solvent/ions) is provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit simulation box volume (nm^3) or all box side lengths are provided."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius value candidates are provided."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "usable",
+            "reason": "Residue count is explicitly stated (15-residue peptide), enabling the provided globular-model atom estimation formula."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "No PDB code(s) are given for this peptide system."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "No other direct atom-count hints (e.g., water/ion counts, atom totals) are present."
+          }
+        ],
+        "chosen_method": "Globular Model - From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": 15,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "Globular Model - From Volume",
+            "estimate": 13359
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "EKE_SB",
+      "system_name": "EKE-SB (ribose-derived Schiff base)",
+      "system_role": "secondary",
+      "system_description": "15-residue α-helical peptide modified at the central Lys (K8) with the ribose-derived Schiff base (EKE-SB); protonation/tautomeric states set for pH ~3.0.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "Gromacs"
+      ],
+      "md_software_version": [
+        "2016.4"
+      ],
+      "force_field": [
+        "Amber ff03",
+        "TIP3P",
+        "GAFF (missing bonded parameters)"
+      ],
+      "time_step_fs": 2.0,
+      "trajectory_recording_frequency_ps": 100,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello-Rahman (τP = 0.5 ps)",
+      "thermostat": "velocity rescaling (τT = 0.1 ps)",
+      "long_range_electrostatics": "PME",
+      "independent_runs": 1,
+      "protocol_method": [
+        "Built α-helix initial conformation (GaussView/build_seq.py in PyMol) for EKE-SB",
+        "Set pH~3.0 protonation/tautomeric state for SB (protonated SB at the N side chain as described)",
+        "Rhombic dodecahedral solvated setup with ≥1.0 nm minimum distance to peptide",
+        "Added Na+/Cl− for electroneutrality and ionic strength matching CD experiments",
+        "Energy minimization",
+        "Equilibrations: 1 ns NVT + 40 ns NPT (with heavy-atom restraints during equilibration stages)",
+        "Additional 100 ns NPT after releasing restraints",
+        "5 μs NPT production run"
+      ],
+      "run_simulation_length_ns": 5141,
+      "max_run_simulation_length_ns": 5141,
+      "total_simulation_length_ns": 5141,
+      "simulation_length_identification_method": "Summed over segments",
+      "simulation_length_reasoning_summary": "Total length summed from explicit MD segments: 1 ns NVT + 40 ns NPT + 100 ns additional NPT + 5 μs production = 5141 ns.",
+      "atom_count": 13359,
+      "atoms_identification_method": "Globular Model - From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted residue count using the globular-model volume estimate.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 15,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "Explicit total atom count for the solvated system is not reported in the provided text."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No explicit molecular/chemical formula or atom composition of the full simulated system (including solvent/ions) is provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit simulation box volume (nm^3) or all box side lengths are provided."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius value candidates are provided."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "usable",
+            "reason": "Residue count is explicitly stated (15-residue peptide), enabling the provided globular-model atom estimation formula."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "No PDB code(s) are given for this peptide system."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "No other direct atom-count hints (e.g., water/ion counts, atom totals) are present."
+          }
+        ],
+        "chosen_method": "Globular Model - From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": 15,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "Globular Model - From Volume",
+            "estimate": 13359
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "EKE_AMD",
+      "system_name": "EKE-AMD (ribose-derived Amadori compound)",
+      "system_role": "secondary",
+      "system_description": "15-residue α-helical peptide modified at the central Lys (K8) with the ribose-derived Amadori compound (EKE-AMD); protonation/tautomeric states set for pH ~3.0.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "Gromacs"
+      ],
+      "md_software_version": [
+        "2016.4"
+      ],
+      "force_field": [
+        "Amber ff03",
+        "TIP3P",
+        "GAFF (missing bonded parameters)"
+      ],
+      "time_step_fs": 2.0,
+      "trajectory_recording_frequency_ps": 100,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello-Rahman (τP = 0.5 ps)",
+      "thermostat": "velocity rescaling (τT = 0.1 ps)",
+      "long_range_electrostatics": "PME",
+      "independent_runs": 1,
+      "protocol_method": [
+        "Built α-helix initial conformation (GaussView/build_seq.py in PyMol) for EKE-AMD",
+        "Set pH~3.0 protonation/tautomeric state for AMD (protonated AMD at the N side chain as described)",
+        "Rhombic dodecahedral solvated setup with ≥1.0 nm minimum distance to peptide",
+        "Added Na+/Cl− for electroneutrality and ionic strength matching CD experiments",
+        "Energy minimization",
+        "Equilibrations: 1 ns NVT + 40 ns NPT (with heavy-atom restraints during equilibration stages)",
+        "Additional 100 ns NPT after releasing restraints",
+        "5 μs NPT production run"
+      ],
+      "run_simulation_length_ns": 5141,
+      "max_run_simulation_length_ns": 5141,
+      "total_simulation_length_ns": 5141,
+      "simulation_length_identification_method": "Summed over segments",
+      "simulation_length_reasoning_summary": "Total length summed from explicit MD segments: 1 ns NVT + 40 ns NPT + 100 ns additional NPT + 5 μs production = 5141 ns.",
+      "atom_count": 13359,
+      "atoms_identification_method": "Globular Model - From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted residue count using the globular-model volume estimate.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 15,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "Explicit total atom count for the solvated system is not reported in the provided text."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No explicit molecular/chemical formula or atom composition of the full simulated system (including solvent/ions) is provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit simulation box volume (nm^3) or all box side lengths are provided."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius value candidates are provided."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "usable",
+            "reason": "Residue count is explicitly stated (15-residue peptide), enabling the provided globular-model atom estimation formula."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "No PDB code(s) are given for this peptide system."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "No other direct atom-count hints (e.g., water/ion counts, atom totals) are present."
+          }
+        ],
+        "chosen_method": "Globular Model - From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": 15,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "Globular Model - From Volume",
+            "estimate": 13359
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "EKE_CEL",
+      "system_name": "EKE-CEL (Nε-(carboxyethyl)lysine)",
+      "system_role": "secondary",
+      "system_description": "15-residue α-helical peptide chemically modified with CEL at the central Lys (K8); protonation/tautomeric states set for pH ~3.0.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "Gromacs"
+      ],
+      "md_software_version": [
+        "2016.4"
+      ],
+      "force_field": [
+        "Amber ff03",
+        "TIP3P",
+        "GAFF (missing bonded parameters)"
+      ],
+      "time_step_fs": 2.0,
+      "trajectory_recording_frequency_ps": 100,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello-Rahman (τP = 0.5 ps)",
+      "thermostat": "velocity rescaling (τT = 0.1 ps)",
+      "long_range_electrostatics": "PME",
+      "independent_runs": 1,
+      "protocol_method": [
+        "Built α-helix initial conformation (GaussView/build_seq.py in PyMol) for EKE-CEL",
+        "Set pH~3.0 protonation state for CEL (protonated at the N side chain and deprotonated at the side chain carboxylate group as described)",
+        "Rhombic dodecahedral solvated setup with ≥1.0 nm minimum distance to peptide",
+        "Added Na+/Cl− for electroneutrality and ionic strength matching CD experiments",
+        "Energy minimization",
+        "Equilibrations: 1 ns NVT + 40 ns NPT (with heavy-atom restraints during equilibration stages)",
+        "Additional 100 ns NPT after releasing restraints",
+        "5 μs NPT production run"
+      ],
+      "run_simulation_length_ns": 5141,
+      "max_run_simulation_length_ns": 5141,
+      "total_simulation_length_ns": 5141,
+      "simulation_length_identification_method": "Summed over segments",
+      "simulation_length_reasoning_summary": "Total length summed from explicit MD segments: 1 ns NVT + 40 ns NPT + 100 ns additional NPT + 5 μs production = 5141 ns.",
+      "atom_count": 13359,
+      "atoms_identification_method": "Globular Model - From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted residue count using the globular-model volume estimate.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 15,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "Explicit total atom count for the solvated system is not reported in the provided text."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No explicit molecular/chemical formula or atom composition of the full simulated system (including solvent/ions) is provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit simulation box volume (nm^3) or all box side lengths are provided."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius value candidates are provided."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "usable",
+            "reason": "Residue count is explicitly stated (15-residue peptide), enabling the provided globular-model atom estimation formula."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "No PDB code(s) are given for this peptide system."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "No other direct atom-count hints (e.g., water/ion counts, atom totals) are present."
+          }
+        ],
+        "chosen_method": "Globular Model - From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": 15,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "Globular Model - From Volume",
+            "estimate": 13359
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "EKE_CML",
+      "system_name": "EKE-CML (Nε-(carboxymethyl)lysine)",
+      "system_role": "secondary",
+      "system_description": "15-residue α-helical peptide chemically modified with CML at the central Lys (K8); protonation/tautomeric states set for pH ~3.0.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "Gromacs"
+      ],
+      "md_software_version": [
+        "2016.4"
+      ],
+      "force_field": [
+        "Amber ff03",
+        "TIP3P",
+        "GAFF (missing bonded parameters)"
+      ],
+      "time_step_fs": 2.0,
+      "trajectory_recording_frequency_ps": 100,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello-Rahman (τP = 0.5 ps)",
+      "thermostat": "velocity rescaling (τT = 0.1 ps)",
+      "long_range_electrostatics": "PME",
+      "independent_runs": 1,
+      "protocol_method": [
+        "Built α-helix initial conformation (GaussView/build_seq.py in PyMol) for EKE-CML",
+        "Set pH~3.0 protonation state for CML (protonated at the N side chain and deprotonated at the side chain carboxylate group as described)",
+        "Rhombic dodecahedral solvated setup with ≥1.0 nm minimum distance to peptide",
+        "Added Na+/Cl− for electroneutrality and ionic strength matching CD experiments",
+        "Energy minimization",
+        "Equilibrations: 1 ns NVT + 40 ns NPT (with heavy-atom restraints during equilibration stages)",
+        "Additional 100 ns NPT after releasing restraints",
+        "5 μs NPT production run"
+      ],
+      "run_simulation_length_ns": 5141,
+      "max_run_simulation_length_ns": 5141,
+      "total_simulation_length_ns": 5141,
+      "simulation_length_identification_method": "Summed over segments",
+      "simulation_length_reasoning_summary": "Total length summed from explicit MD segments: 1 ns NVT + 40 ns NPT + 100 ns additional NPT + 5 μs production = 5141 ns.",
+      "atom_count": 13359,
+      "atoms_identification_method": "Globular Model - From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted residue count using the globular-model volume estimate.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 15,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "Explicit total atom count for the solvated system is not reported in the provided text."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No explicit molecular/chemical formula or atom composition of the full simulated system (including solvent/ions) is provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit simulation box volume (nm^3) or all box side lengths are provided."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius value candidates are provided."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "usable",
+            "reason": "Residue count is explicitly stated (15-residue peptide), enabling the provided globular-model atom estimation formula."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "No PDB code(s) are given for this peptide system."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "No other direct atom-count hints (e.g., water/ion counts, atom totals) are present."
+          }
+        ],
+        "chosen_method": "Globular Model - From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": 15,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "Globular Model - From Volume",
+            "estimate": 13359
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "EKE_MOLD",
+      "system_name": "EKE-MOLD (dimer cross-linked via MOLD)",
+      "system_role": "secondary",
+      "system_description": "Two 15-residue EKE peptide molecules forming a dimer cross-linked through the formation of MOLD (EKE-MOLD); modeled as an all-atom system with protonation states for pH ~3.0.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "Gromacs"
+      ],
+      "md_software_version": [
+        "2016.4"
+      ],
+      "force_field": [
+        "Amber ff03",
+        "TIP3P",
+        "GAFF (missing bonded parameters)"
+      ],
+      "time_step_fs": 2.0,
+      "trajectory_recording_frequency_ps": 100,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello-Rahman (τP = 0.5 ps)",
+      "thermostat": "velocity rescaling (τT = 0.1 ps)",
+      "long_range_electrostatics": "PME",
+      "independent_runs": 1,
+      "protocol_method": [
+        "Built α-helix initial conformations for the two peptides in the dimer (GaussView/build_seq.py in PyMol) used as MD inputs",
+        "Set pH~3.0 protonation state for MOLD-containing modified residues (as described for lysine-derived groups)",
+        "Rhombic dodecahedral solvated setup with ≥1.0 nm minimum distance to peptide(s)",
+        "Added Na+/Cl− for electroneutrality and ionic strength matching CD experiments",
+        "Energy minimization",
+        "Equilibrations: 1 ns NVT + 40 ns NPT (with heavy-atom restraints during equilibration stages)",
+        "Additional 100 ns NPT after releasing restraints",
+        "5 μs NPT production run"
+      ],
+      "run_simulation_length_ns": 5141,
+      "max_run_simulation_length_ns": 5141,
+      "total_simulation_length_ns": 5141,
+      "simulation_length_identification_method": "Summed over segments",
+      "simulation_length_reasoning_summary": "Total length summed from explicit MD segments: 1 ns NVT + 40 ns NPT + 100 ns additional NPT + 5 μs production = 5141 ns.",
+      "atom_count": 16799,
+      "atoms_identification_method": "Globular Model - From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted residue count using the globular-model volume estimate.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 30,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "Explicit total atom count for the solvated system is not reported in the provided text."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No explicit molecular/chemical formula or atom composition of the full simulated system (including solvent/ions) is provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit simulation box volume (nm^3) or all box side lengths are provided."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius value candidates are provided."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "usable",
+            "reason": "Residue count is inferable from the dimer description (two 15-residue peptides => 30 residues), enabling the provided globular-model atom estimation formula."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "No PDB code(s) are given for this peptide system."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "No other direct atom-count hints (e.g., water/ion counts, atom totals) are present."
+          }
+        ],
+        "chosen_method": "Globular Model - From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": 30,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "Globular Model - From Volume",
+            "estimate": 16799
+          }
+        ],
+        "failure_reason": null
+      }
+    }
+  ],
+  "evidence": {
+    "field_evidence": [
+      {
+        "field_path": "paper.title",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "“Does glycation really distort the peptide α-helicity?”"
+      },
+      {
+        "field_path": "paper.year",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "“© 2019 Elsevier B.V. All rights reserved.”"
+      },
+      {
+        "field_path": "paper.doi",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "https://doi.org/10.1016/j.ijbiomac.2019.01.213"
+      },
+      {
+        "field_path": "screening.article_type",
+        "system_id": null,
+        "page": 4,
+        "section": "Materials and methods / All-atom MD simulation of the different EKE peptides",
+        "snippet": "“...was subjected to all-atom MD simulations with the Gromacs 2016.4 software”"
+      },
+      {
+        "field_path": "screening.md_simulation_types",
+        "system_id": null,
+        "page": 4,
+        "section": "All-atom molecular dynamics (MD) simulation of the different EKE peptides",
+        "snippet": "“all-atom molecular dynamics (MD) simulations with the Gromacs 2016.4 software”"
+      },
+      {
+        "field_path": "systems[0].system_description",
+        "system_id": "EKE_native",
+        "page": 4,
+        "section": "Designing an α-helical model peptide holding a putative glycation hot-spot",
+        "snippet": "“we built a 15-residue peptide (Ac-A(E)6K(E)6A; EKE peptide...)”"
+      },
+      {
+        "field_path": "systems[5].system_description",
+        "system_id": "EKE_MOLD",
+        "page": 4,
+        "section": "All-atom molecular dynamics (MD) simulation of the different EKE peptides",
+        "snippet": "“...EKE peptide dimer cross-linked through the formation of MOLD (EKE-MOLD)”"
+      },
+      {
+        "field_path": "systems[0].md_software",
+        "system_id": "EKE_native",
+        "page": 4,
+        "section": "All-atom molecular dynamics (MD) simulation of the different EKE peptides",
+        "snippet": "“...with the Gromacs 2016.4 software”"
+      },
+      {
+        "field_path": "systems[0].md_software_version",
+        "system_id": "EKE_native",
+        "page": 4,
+        "section": "All-atom molecular dynamics (MD) simulation of the different EKE peptides",
+        "snippet": "“Gromacs 2016.4”"
+      },
+      {
+        "field_path": "systems[0].force_field",
+        "system_id": "EKE_native",
+        "page": 4,
+        "section": "All-atom molecular dynamics (MD) simulation of the different EKE peptides",
+        "snippet": "“The Amber ff03 and the TIP3P force fields were applied ... respectively.”"
+      },
+      {
+        "field_path": "systems[0].time_step_fs",
+        "system_id": "EKE_native",
+        "page": 4,
+        "section": "All-atom molecular dynamics (MD) simulation of the different EKE peptides",
+        "snippet": "“Bonds to hydrogen atoms were constrained with LINCS, allowing the use of a 2.0 fs time step.”"
+      },
+      {
+        "field_path": "systems[0].trajectory_recording_frequency_ps",
+        "system_id": "EKE_native",
+        "page": 4,
+        "section": "All-atom molecular dynamics (MD) simulation of the different EKE peptides",
+        "snippet": "“Protein coordinates were saved every 0.1 ns and solvent coordinates, every 1.0 ns.”"
+      },
+      {
+        "field_path": "systems[0].barostat",
+        "system_id": "EKE_native",
+        "page": 4,
+        "section": "All-atom molecular dynamics (MD) simulation of the different EKE peptides",
+        "snippet": "“...Parrinello-Rahman barostat [67] using a τP of 0.5 ps.”"
+      },
+      {
+        "field_path": "systems[0].thermostat",
+        "system_id": "EKE_native",
+        "page": 4,
+        "section": "All-atom molecular dynamics (MD) simulation of the different EKE peptides",
+        "snippet": "“...velocity rescaling thermostat [66] using a τT of 0.1 ps.”"
+      },
+      {
+        "field_path": "systems[0].long_range_electrostatics",
+        "system_id": "EKE_native",
+        "page": 4,
+        "section": "All-atom molecular dynamics (MD) simulation of the different EKE peptides",
+        "snippet": "“Long-range electrostatics was treated with the Particle Mesh Ewald (PME) method”"
+      },
+      {
+        "field_path": "systems[0].run_simulation_length_ns",
+        "system_id": "EKE_native",
+        "page": 4,
+        "section": "All-atom molecular dynamics (MD) simulation of the different EKE peptides",
+        "snippet": "“...a 1-ns NVT equilibration, a 40-ns NPT equilibration and a 5 μs NPT production run. ... 100 ns additional ... before the production stage.”"
+      },
+      {
+        "field_path": "systems[0].atom_inference_debug.residue_count_from_text",
+        "system_id": "EKE_native",
+        "page": 4,
+        "section": "Designing an α-helical model peptide holding a putative glycation hot-spot",
+        "snippet": "“we built a 15-residue peptide (Ac-A(E)6K(E)6A; EKE peptide...)”"
+      },
+      {
+        "field_path": "systems[0].atom_inference_debug.box_volume_nm3",
+        "system_id": "EKE_native",
+        "page": 4,
+        "section": "All-atom molecular dynamics (MD) simulation of the different EKE peptides",
+        "snippet": "“Each system was placed in a rhombic dodecahedral simulation box, with its limits at a minimum distance to the peptide of 1.0 nm”"
+      },
+      {
+        "field_path": "summary_metrics.total_simulation_length_ns",
+        "system_id": null,
+        "page": 4,
+        "section": "All-atom molecular dynamics (MD) simulation of the different EKE peptides",
+        "snippet": "“...1-ns NVT equilibration, a 40-ns NPT equilibration... 100 ns additional... 5 μs NPT production run.”"
+      }
+    ]
+  }
+}

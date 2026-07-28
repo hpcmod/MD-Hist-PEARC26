@@ -1,0 +1,1996 @@
+{
+  "paper": {
+    "title": "Molecular Mechanism for the Preferential Exclusion of TMAO from Protein Surfaces",
+    "year": 2012,
+    "doi": "10.1021/jp304298c"
+  },
+  "screening": {
+    "article_type": [
+      "Original Research"
+    ],
+    "md_simulation_types": [
+      "All-Atomic"
+    ],
+    "is_original_research": true,
+    "has_relevant_atomistic_md": true,
+    "eligible_for_full_extraction": true,
+    "extraction_status": "eligible_for_full_extraction",
+    "screening_reason": null
+  },
+  "summary_metrics": {
+    "md_focus": "Phenomena study",
+    "simulation_or_experiment": "Both",
+    "area": "Biomolecules",
+    "us_federal_funding_agencies": [
+      "NSF",
+      "NIH"
+    ],
+    "funding_award_ids": [
+      "MCB-1050966",
+      "MCB-0110396",
+      "GM086801"
+    ],
+    "hpc_center": [],
+    "access_teragrid_xsede_award_ids": [],
+    "access_teragrid_xsede_resources": [],
+    "md_software": [
+      "GROMACS",
+      "NAMD"
+    ],
+    "md_software_version": [
+      "4.0"
+    ],
+    "force_field": [
+      "TIP3P (water)",
+      "Amber99sb",
+      "Kast model (TMAO)",
+      "Osmotic model (TMAO)"
+    ],
+    "time_step_fs": [
+      2
+    ],
+    "trajectory_recording_frequency_ps": [],
+    "production_ensemble": [
+      "NPT",
+      "NVT"
+    ],
+    "barostat": null,
+    "thermostat": "Nose-Hoover",
+    "long_range_electrostatics": "PME",
+    "number_of_simulated_systems": 16,
+    "total_independent_runs": 16,
+    "typical_number_of_repetitions": null,
+    "max_number_of_repetitions": null,
+    "typical_run_simulation_length_ns": 80,
+    "max_simulation_length_ns": 80,
+    "total_simulation_length_ns": 575,
+    "typical_atoms_count": 6134,
+    "max_atoms_count": 29109,
+    "atoms_identification_method": "From Volume",
+    "protocol_method": [],
+    "can_atoms_be_inferred": true,
+    "can_simulation_length_be_inferred": true,
+    "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+    "simulation_length_identification_method": "Direct",
+    "simulation_length_reasoning_summary": "Simulation lengths were taken directly from Methods: osmotic-pressure simulations ran 15 ns (last 10 ns analyzed), preferential-interaction polypeptides ran 50 ns (last 40 ns analyzed), and proteins ran 80 ns (last 60 ns analyzed).",
+    "summary_derivation_note": "Primary system chosen as Trp-cage preferential-interaction simulation (80 ns, estimated atom count 6134). Total simulation length sums the stated run lengths across all 16 eligible AA systems (assuming one trajectory per system as implied by block-based force/statistics)."
+  },
+  "systems": [
+    {
+      "system_id": "osmotic_TMAO_0p5m",
+      "system_name": "TMAO aqueous solution (0.5 m) - osmotic pressure",
+      "system_role": "secondary",
+      "system_description": "Cubic TMAO-water system used for osmotic pressure calculation; TMAO is constrained via a half-harmonic confining potential and pressure is computed from average wall force.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS",
+        "NAMD"
+      ],
+      "md_software_version": [
+        "4.0"
+      ],
+      "force_field": [
+        "TIP3P (water)",
+        "Kast model (TMAO)",
+        "Osmotic model (TMAO)"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Langevin Piston barostat",
+      "thermostat": "Langevin thermostat",
+      "long_range_electrostatics": "PME",
+      "independent_runs": 1,
+      "protocol_method": [
+        "Build TMAO-water solution at specified molality in a cubic box using GROMACS 4.0; equilibrate volume using Berendsen pressure coupling.",
+        "Create an extended box by adding water regions in z, minimize, then run at constant volume for 1 ns with position restraints on TMAO.",
+        "Use final configuration as starting point for NAMD; constrain TMAO volume using half-harmonic confining potential applied to TMAO nitrogen center-of-mass position in z (tclBC).",
+        "Integrate with 2 fs time step; Langevin thermostat at 300 K; cross-sectional area fixed while allowing z fluctuations with Langevin piston barostat.",
+        "Run 15 ns with confining potential; use last 10 ns to analyze average wall force and compute Π = <F>/A."
+      ],
+      "run_simulation_length_ns": 15,
+      "max_run_simulation_length_ns": 15,
+      "total_simulation_length_ns": 15,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "Methods state each osmotic-pressure system was simulated for 15 ns with the confining potential, with the last 10 ns used for analysis.",
+      "atom_count": 5973,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          3.89607
+        ],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "rejected",
+            "reason": "Total atom count is not explicitly reported for this system."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "Chemical formula/atom counts for solute molecules used in the MD model are not provided in the text."
+          },
+          {
+            "method": "From Volume",
+            "status": "usable",
+            "reason": "Box side length is provided, allowing volume computation."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius (Rg) candidates are reported for this system."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Number of amino-acid residues is not provided for this non-protein system."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code with residue count is reported for this system."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "No explicit atom-count details are provided beyond solute/water counts."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 59.13985474463154,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 5973
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "osmotic_TMAO_1p0m",
+      "system_name": "TMAO aqueous solution (1.0 m) - osmotic pressure",
+      "system_role": "secondary",
+      "system_description": "Cubic TMAO-water system used for osmotic pressure calculation with confining potential on TMAO in z.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS",
+        "NAMD"
+      ],
+      "md_software_version": [
+        "4.0"
+      ],
+      "force_field": [
+        "TIP3P (water)",
+        "Kast model (TMAO)",
+        "Osmotic model (TMAO)"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Langevin Piston barostat",
+      "thermostat": "Langevin thermostat",
+      "long_range_electrostatics": "PME",
+      "independent_runs": 1,
+      "protocol_method": [
+        "Build TMAO-water solution at specified molality in a cubic box using GROMACS 4.0; equilibrate volume using Berendsen pressure coupling.",
+        "Create an extended box by adding water regions in z, minimize, then run at constant volume for 1 ns with position restraints on TMAO.",
+        "Use final configuration as starting point for NAMD; constrain TMAO volume using half-harmonic confining potential applied to TMAO nitrogen center-of-mass position in z (tclBC).",
+        "Integrate with 2 fs time step; Langevin thermostat at 300 K; cross-sectional area fixed while allowing z fluctuations with Langevin piston barostat.",
+        "Run 15 ns with confining potential; use last 10 ns to analyze average wall force and compute Π = <F>/A."
+      ],
+      "run_simulation_length_ns": 15,
+      "max_run_simulation_length_ns": 15,
+      "total_simulation_length_ns": 15,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "Methods state each osmotic-pressure system was simulated for 15 ns with the confining potential, with the last 10 ns used for analysis.",
+      "atom_count": 6361,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          3.97873
+        ],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "rejected",
+            "reason": "Total atom count is not explicitly reported for this system."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "Chemical formula/atom counts for solute molecules used in the MD model are not provided in the text."
+          },
+          {
+            "method": "From Volume",
+            "status": "usable",
+            "reason": "Box side length is provided, allowing volume computation."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius (Rg) candidates are reported for this system."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Number of amino-acid residues is not provided for this non-protein system."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code with residue count is reported for this system."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "No explicit atom-count details are provided beyond solute/water counts."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 62.984459331977625,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 6361
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "osmotic_TMAO_1p5m",
+      "system_name": "TMAO aqueous solution (1.5 m) - osmotic pressure",
+      "system_role": "secondary",
+      "system_description": "Cubic TMAO-water osmotic pressure system for intermediate molality.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS",
+        "NAMD"
+      ],
+      "md_software_version": [
+        "4.0"
+      ],
+      "force_field": [
+        "TIP3P (water)",
+        "Kast model (TMAO)",
+        "Osmotic model (TMAO)"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Langevin Piston barostat",
+      "thermostat": "Langevin thermostat",
+      "long_range_electrostatics": "PME",
+      "independent_runs": 1,
+      "protocol_method": [
+        "Build TMAO-water solution at specified molality in a cubic box using GROMACS 4.0; equilibrate volume using Berendsen pressure coupling.",
+        "Create an extended box by adding water regions in z, minimize, then run at constant volume for 1 ns with position restraints on TMAO.",
+        "Use final configuration as starting point for NAMD; constrain TMAO volume using half-harmonic confining potential applied to TMAO nitrogen center-of-mass position in z (tclBC).",
+        "Integrate with 2 fs time step; Langevin thermostat at 300 K; cross-sectional area fixed while allowing z fluctuations with Langevin piston barostat.",
+        "Run 15 ns with confining potential; use last 10 ns to analyze average wall force and compute Π = <F>/A."
+      ],
+      "run_simulation_length_ns": 15,
+      "max_run_simulation_length_ns": 15,
+      "total_simulation_length_ns": 15,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "Methods state each osmotic-pressure system was simulated for 15 ns with the confining potential, with the last 10 ns used for analysis.",
+      "atom_count": 6221,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          3.94926
+        ],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "rejected",
+            "reason": "Total atom count is not explicitly reported for this system."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "Chemical formula/atom counts for solute molecules used in the MD model are not provided in the text."
+          },
+          {
+            "method": "From Volume",
+            "status": "usable",
+            "reason": "Box side length is provided, allowing volume computation."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius (Rg) candidates are reported for this system."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Number of amino-acid residues is not provided for this non-protein system."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code with residue count is reported for this system."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "No explicit atom-count details are provided beyond solute/water counts."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 61.59524393865479,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 6221
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "osmotic_TMAO_2p0m",
+      "system_name": "TMAO aqueous solution (2.0 m) - osmotic pressure",
+      "system_role": "secondary",
+      "system_description": "Cubic TMAO-water osmotic pressure system at 2.0 m.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS",
+        "NAMD"
+      ],
+      "md_software_version": [
+        "4.0"
+      ],
+      "force_field": [
+        "TIP3P (water)",
+        "Kast model (TMAO)",
+        "Osmotic model (TMAO)"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Langevin Piston barostat",
+      "thermostat": "Langevin thermostat",
+      "long_range_electrostatics": "PME",
+      "independent_runs": 1,
+      "protocol_method": [
+        "Build TMAO-water solution at specified molality in a cubic box using GROMACS 4.0; equilibrate volume using Berendsen pressure coupling.",
+        "Create an extended box by adding water regions in z, minimize, then run at constant volume for 1 ns with position restraints on TMAO.",
+        "Use final configuration as starting point for NAMD; constrain TMAO volume using half-harmonic confining potential applied to TMAO nitrogen center-of-mass position in z (tclBC).",
+        "Integrate with 2 fs time step; Langevin thermostat at 300 K; cross-sectional area fixed while allowing z fluctuations with Langevin piston barostat.",
+        "Run 15 ns with confining potential; use last 10 ns to analyze average wall force and compute Π = <F>/A."
+      ],
+      "run_simulation_length_ns": 15,
+      "max_run_simulation_length_ns": 15,
+      "total_simulation_length_ns": 15,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "Methods state each osmotic-pressure system was simulated for 15 ns with the confining potential, with the last 10 ns used for analysis.",
+      "atom_count": 6179,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          3.94028
+        ],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "rejected",
+            "reason": "Total atom count is not explicitly reported for this system."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "Chemical formula/atom counts for solute molecules used in the MD model are not provided in the text."
+          },
+          {
+            "method": "From Volume",
+            "status": "usable",
+            "reason": "Box side length is provided, allowing volume computation."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius (Rg) candidates are reported for this system."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Number of amino-acid residues is not provided for this non-protein system."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code with residue count is reported for this system."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "No explicit atom-count details are provided beyond solute/water counts."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 61.17602475070995,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 6179
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "osmotic_TMAO_2p5m",
+      "system_name": "TMAO aqueous solution (2.5 m) - osmotic pressure",
+      "system_role": "secondary",
+      "system_description": "Cubic TMAO-water osmotic pressure system at 2.5 m.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS",
+        "NAMD"
+      ],
+      "md_software_version": [
+        "4.0"
+      ],
+      "force_field": [
+        "TIP3P (water)",
+        "Kast model (TMAO)",
+        "Osmotic model (TMAO)"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Langevin Piston barostat",
+      "thermostat": "Langevin thermostat",
+      "long_range_electrostatics": "PME",
+      "independent_runs": 1,
+      "protocol_method": [
+        "Build TMAO-water solution at specified molality in a cubic box using GROMACS 4.0; equilibrate volume using Berendsen pressure coupling.",
+        "Create an extended box by adding water regions in z, minimize, then run at constant volume for 1 ns with position restraints on TMAO.",
+        "Use final configuration as starting point for NAMD; constrain TMAO volume using half-harmonic confining potential applied to TMAO nitrogen center-of-mass position in z (tclBC).",
+        "Integrate with 2 fs time step; Langevin thermostat at 300 K; cross-sectional area fixed while allowing z fluctuations with Langevin piston barostat.",
+        "Run 15 ns with confining potential; use last 10 ns to analyze average wall force and compute Π = <F>/A."
+      ],
+      "run_simulation_length_ns": 15,
+      "max_run_simulation_length_ns": 15,
+      "total_simulation_length_ns": 15,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "Methods state each osmotic-pressure system was simulated for 15 ns with the confining potential, with the last 10 ns used for analysis.",
+      "atom_count": 6098,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          3.92311
+        ],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "rejected",
+            "reason": "Total atom count is not explicitly reported for this system."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "Chemical formula/atom counts for solute molecules used in the MD model are not provided in the text."
+          },
+          {
+            "method": "From Volume",
+            "status": "usable",
+            "reason": "Box side length is provided, allowing volume computation."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius (Rg) candidates are reported for this system."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Number of amino-acid residues is not provided for this non-protein system."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code with residue count is reported for this system."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "No explicit atom-count details are provided beyond solute/water counts."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 60.37977028597623,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 6098
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "osmotic_urea_1p0m",
+      "system_name": "Urea aqueous solution (1.0 m) - osmotic pressure",
+      "system_role": "secondary",
+      "system_description": "Urea-water cubic box used for osmotic pressure calculations (same protocol as TMAO osmotic pressure).",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS",
+        "NAMD"
+      ],
+      "md_software_version": [
+        "4.0"
+      ],
+      "force_field": [
+        "TIP3P (water)"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Langevin Piston barostat",
+      "thermostat": "Langevin thermostat",
+      "long_range_electrostatics": "PME",
+      "independent_runs": 1,
+      "protocol_method": [
+        "Construct urea-water solution in a cubic box consistent with the osmotic-pressure protocol (same confining-potential strategy).",
+        "Equilibrate volume and minimize; run at constant volume briefly with solute position restraints.",
+        "Use NAMD with half-harmonic confining potential applied to the solute along z to calculate osmotic pressure from wall forces.",
+        "Integrate with 2 fs time step; Langevin thermostat at 300 K; z fluctuations allowed using Langevin piston barostat.",
+        "Run 15 ns total with confining potential; use last 10 ns for analysis."
+      ],
+      "run_simulation_length_ns": 15,
+      "max_run_simulation_length_ns": 15,
+      "total_simulation_length_ns": 15,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "The osmotic-pressure protocol is described with a fixed 15 ns confining-potential simulation length, and is stated to be used for urea solutions as well.",
+      "atom_count": 6446,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          3.99634
+        ],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "rejected",
+            "reason": "Total atom count is not explicitly reported for this system."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "Chemical formula/atom counts for urea model molecules are not provided in the text."
+          },
+          {
+            "method": "From Volume",
+            "status": "usable",
+            "reason": "Box side length is provided, allowing volume computation."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius (Rg) candidates are reported for this system."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Number of amino-acid residues is not provided for this non-protein system."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code with residue count is reported for this system."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "No explicit atom-count details are provided."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 63.8244806981721,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 6446
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "osmotic_urea_2p0m",
+      "system_name": "Urea aqueous solution (2.0 m) - osmotic pressure",
+      "system_role": "secondary",
+      "system_description": "Urea-water system at 2.0 m used for osmotic pressure calculations.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS",
+        "NAMD"
+      ],
+      "md_software_version": [
+        "4.0"
+      ],
+      "force_field": [
+        "TIP3P (water)"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Langevin Piston barostat",
+      "thermostat": "Langevin thermostat",
+      "long_range_electrostatics": "PME",
+      "independent_runs": 1,
+      "protocol_method": [
+        "Construct urea-water solution in a cubic box consistent with the osmotic-pressure protocol (same confining-potential strategy).",
+        "Equilibrate volume and minimize; run at constant volume briefly with solute position restraints.",
+        "Use NAMD with half-harmonic confining potential applied to the solute along z to calculate osmotic pressure from wall forces.",
+        "Integrate with 2 fs time step; Langevin thermostat at 300 K; z fluctuations allowed using Langevin piston barostat.",
+        "Run 15 ns total with confining potential; use last 10 ns for analysis."
+      ],
+      "run_simulation_length_ns": 15,
+      "max_run_simulation_length_ns": 15,
+      "total_simulation_length_ns": 15,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "The osmotic-pressure protocol specifies a 15 ns confining-potential simulation length, applied to urea solutions as well.",
+      "atom_count": 6391,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          3.98488
+        ],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "rejected",
+            "reason": "Total atom count is not explicitly reported for this system."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "Chemical formula/atom counts for urea model molecules are not provided in the text."
+          },
+          {
+            "method": "From Volume",
+            "status": "usable",
+            "reason": "Box side length is provided, allowing volume computation."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius (Rg) candidates are reported for this system."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Number of amino-acid residues is not provided for this non-protein system."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code with residue count is reported for this system."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "No explicit atom-count details are provided."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 63.27697991615027,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 6391
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "osmotic_urea_TMAO_0p5_1p0",
+      "system_name": "Urea:TMAO mixture (0.5:1.0 molality) - osmotic pressure",
+      "system_role": "secondary",
+      "system_description": "2-component urea-TMAO mixture (2:1 ratio stated in text for building mixtures while keeping volumes nearly identical) used for osmotic pressure calculations.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS",
+        "NAMD"
+      ],
+      "md_software_version": [
+        "4.0"
+      ],
+      "force_field": [
+        "TIP3P (water)"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Langevin Piston barostat",
+      "thermostat": "Langevin thermostat",
+      "long_range_electrostatics": "PME",
+      "independent_runs": 1,
+      "protocol_method": [
+        "Build urea-TMAO mixture to maintain the specified 2:1 urea:TMAO number ratio while keeping box volumes nearly identical.",
+        "Equilibrate volume, minimize, and run at constant volume with restraints for 1 ns for boundary waters to equilibrate.",
+        "Run NAMD with half-harmonic confining potential and solute volume constraints to calculate osmotic pressure from wall forces.",
+        "Integrate with 2 fs time step; Langevin thermostat at 300 K; z fluctuations allowed using Langevin piston barostat.",
+        "Run 15 ns total and use last 10 ns for analysis."
+      ],
+      "run_simulation_length_ns": 15,
+      "max_run_simulation_length_ns": 15,
+      "total_simulation_length_ns": 15,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "The osmotic-pressure protocol specifies 15 ns confining-potential simulations and is stated to be used for urea-TMAO mixtures as well.",
+      "atom_count": 6441,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          3.99523
+        ],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "rejected",
+            "reason": "Total atom count is not explicitly reported for this system."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "Chemical formula/atom counts for the solute models are not provided in the text."
+          },
+          {
+            "method": "From Volume",
+            "status": "usable",
+            "reason": "Box side length is provided, allowing volume computation."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius (Rg) candidates are reported for this system."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Number of amino-acid residues is not provided for this non-protein system."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code with residue count is reported for this system."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "No explicit atom-count details are provided."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 63.771312926268656,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 6441
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "osmotic_urea_TMAO_1p0_2p0",
+      "system_name": "Urea:TMAO mixture (1.0:2.0 molality) - osmotic pressure",
+      "system_role": "secondary",
+      "system_description": "Urea-TMAO mixture used to test osmotic pressure additivity.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS",
+        "NAMD"
+      ],
+      "md_software_version": [
+        "4.0"
+      ],
+      "force_field": [
+        "TIP3P (water)"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Langevin Piston barostat",
+      "thermostat": "Langevin thermostat",
+      "long_range_electrostatics": "PME",
+      "independent_runs": 1,
+      "protocol_method": [
+        "Build urea-TMAO mixture with the specified ratio while keeping box volumes nearly identical.",
+        "Equilibrate volume and minimize; run at constant volume briefly with restraints so boundary waters equilibrate.",
+        "Run NAMD with half-harmonic confining potential for solute volume constraints to calculate osmotic pressure from wall forces.",
+        "Integrate with 2 fs time step; Langevin thermostat at 300 K; z fluctuations allowed using Langevin piston barostat.",
+        "Run 15 ns total and use last 10 ns for analysis."
+      ],
+      "run_simulation_length_ns": 15,
+      "max_run_simulation_length_ns": 15,
+      "total_simulation_length_ns": 15,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "The osmotic-pressure protocol specifies 15 ns confining-potential simulations and is stated to be used for urea-TMAO mixtures as well.",
+      "atom_count": 6136,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          3.93108
+        ],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "rejected",
+            "reason": "Total atom count is not explicitly reported for this system."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "Chemical formula/atom counts for the solute models are not provided in the text."
+          },
+          {
+            "method": "From Volume",
+            "status": "usable",
+            "reason": "Box side length is provided, allowing volume computation."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius (Rg) candidates are reported for this system."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Number of amino-acid residues is not provided for this non-protein system."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code with residue count is reported for this system."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "No explicit atom-count details are provided."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 60.74851222911572,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 6136
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "pref_polygly_2mTMAO",
+      "system_name": "Polyglycine (10-mer) in ~2 M TMAO - preferential interaction Γ(r)",
+      "system_role": "secondary",
+      "system_description": "Infinitely repeating extended homopolypeptide (glycine; 10-mer per periodic image) with backbone restraints; preferential interaction Γ(r) computed from NVT trajectories.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "4.0"
+      ],
+      "force_field": [
+        "Amber99sb",
+        "Kast model (TMAO)",
+        "Osmotic model (TMAO)"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NVT",
+      "barostat": null,
+      "thermostat": "Nose-Hoover thermostat",
+      "long_range_electrostatics": "PME",
+      "independent_runs": 1,
+      "protocol_method": [
+        "Simulate an infinitely repeating 10-mer homopolypeptide with position restraints on backbone atoms (periodic bonding between end residues).",
+        "Run NVT simulation at 300 K using GROMACS 4.0 with Amber99sb force field for peptide/protein interactions.",
+        "Use Nose-Hoover thermostat at 300 K; constrain bond lengths using LINCS; calculate electrostatics with PME and include long-range LJ corrections.",
+        "Simulate for 50 ns; compute preferential interaction Γ(r) using Eq. 2 from the NVT trajectory (last 40 ns used for analysis)."
+      ],
+      "run_simulation_length_ns": 50,
+      "max_run_simulation_length_ns": 50,
+      "total_simulation_length_ns": 50,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "Methods state polypeptide systems were simulated for 50 ns with the last 40 ns used for analysis for preferential interaction calculations.",
+      "atom_count": 5818,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          3.6,
+          4,
+          4
+        ],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 10,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "rejected",
+            "reason": "Total atom count is not explicitly reported for this system."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "Chemical formula/atom counts for solutes used in the MD model are not provided in the text."
+          },
+          {
+            "method": "From Volume",
+            "status": "usable",
+            "reason": "Box dimensions are provided, allowing volume computation."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius (Rg) candidates are reported for this system."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "usable",
+            "reason": "Residue count per periodic polypeptide is given as 10-mer in the text."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code with residue count is reported for this system."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "No explicit atom-count details are provided."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 57.6,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 5818
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "pref_polyphe_2mTMAO",
+      "system_name": "Polyphenylalanine (10-mer) in ~2 M TMAO - preferential interaction Γ(r)",
+      "system_role": "secondary",
+      "system_description": "Infinitely repeating extended homopolypeptide (phenylalanine; 10-mer per periodic image) with backbone restraints; preferential interaction Γ(r) computed from NVT trajectories.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "4.0"
+      ],
+      "force_field": [
+        "Amber99sb",
+        "Kast model (TMAO)",
+        "Osmotic model (TMAO)"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NVT",
+      "barostat": null,
+      "thermostat": "Nose-Hoover thermostat",
+      "long_range_electrostatics": "PME",
+      "independent_runs": 1,
+      "protocol_method": [
+        "Simulate infinitely repeating 10-mer homopolypeptide (phenylalanine) with backbone restraints.",
+        "Run NVT simulation at 300 K using GROMACS 4.0 with Amber99sb force field for peptide interactions.",
+        "Use Nose-Hoover thermostat; LINCS for constrained bonds; PME electrostatics and LJ long-range corrections.",
+        "Simulate for 50 ns; compute Γ(r) using Eq. 2 (last 40 ns used for analysis)."
+      ],
+      "run_simulation_length_ns": 50,
+      "max_run_simulation_length_ns": 50,
+      "total_simulation_length_ns": 50,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "Methods state polypeptide systems were simulated for 50 ns with the last 40 ns used for analysis for preferential interaction calculations.",
+      "atom_count": 5818,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          3.6,
+          4,
+          4
+        ],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 10,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "rejected",
+            "reason": "Total atom count is not explicitly reported for this system."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "Chemical formula/atom counts for solutes used in the MD model are not provided in the text."
+          },
+          {
+            "method": "From Volume",
+            "status": "usable",
+            "reason": "Box dimensions are provided, allowing volume computation."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius (Rg) candidates are reported for this system."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "usable",
+            "reason": "Residue count per periodic polypeptide is given as 10-mer in the text."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code with residue count is reported for this system."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "No explicit atom-count details are provided."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 57.6,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 5818
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "pref_polyasn_2mTMAO",
+      "system_name": "Polyasparagine (10-mer) in ~2 M TMAO - preferential interaction Γ(r)",
+      "system_role": "secondary",
+      "system_description": "Infinitely repeating extended homopolypeptide (asparagine; 10-mer per periodic image) with backbone restraints; preferential interaction Γ(r) computed from NVT trajectories.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "4.0"
+      ],
+      "force_field": [
+        "Amber99sb",
+        "Kast model (TMAO)",
+        "Osmotic model (TMAO)"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NVT",
+      "barostat": null,
+      "thermostat": "Nose-Hoover thermostat",
+      "long_range_electrostatics": "PME",
+      "independent_runs": 1,
+      "protocol_method": [
+        "Simulate infinitely repeating 10-mer homopolypeptide (asparagine) with backbone restraints.",
+        "Run NVT simulation at 300 K using GROMACS 4.0 with Amber99sb force field for peptide interactions.",
+        "Use Nose-Hoover thermostat; LINCS for constrained bonds; PME electrostatics and LJ long-range corrections.",
+        "Simulate for 50 ns; compute Γ(r) using Eq. 2 (last 40 ns used for analysis)."
+      ],
+      "run_simulation_length_ns": 50,
+      "max_run_simulation_length_ns": 50,
+      "total_simulation_length_ns": 50,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "Methods state polypeptide systems were simulated for 50 ns with the last 40 ns used for analysis for preferential interaction calculations.",
+      "atom_count": 5818,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          3.6,
+          4,
+          4
+        ],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 10,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "rejected",
+            "reason": "Total atom count is not explicitly reported for this system."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "Chemical formula/atom counts for solutes used in the MD model are not provided in the text."
+          },
+          {
+            "method": "From Volume",
+            "status": "usable",
+            "reason": "Box dimensions are provided, allowing volume computation."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius (Rg) candidates are reported for this system."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "usable",
+            "reason": "Residue count per periodic polypeptide is given as 10-mer in the text."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code with residue count is reported for this system."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "No explicit atom-count details are provided."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 57.6,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 5818
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "pref_polyasp_2mTMAO",
+      "system_name": "Polyaspartic acid (10-mer) in ~2 M TMAO - preferential interaction Γ(r)",
+      "system_role": "secondary",
+      "system_description": "Infinitely repeating extended homopolypeptide (aspartic acid; 10-mer per periodic image) with backbone restraints; preferential interaction Γ(r) computed from NVT trajectories.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "4.0"
+      ],
+      "force_field": [
+        "Amber99sb",
+        "Kast model (TMAO)",
+        "Osmotic model (TMAO)"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NVT",
+      "barostat": null,
+      "thermostat": "Nose-Hoover thermostat",
+      "long_range_electrostatics": "PME",
+      "independent_runs": 1,
+      "protocol_method": [
+        "Simulate infinitely repeating 10-mer homopolypeptide (aspartic acid) with backbone restraints.",
+        "Run NVT simulation at 300 K using GROMACS 4.0 with Amber99sb force field for peptide interactions.",
+        "Use Nose-Hoover thermostat; LINCS for constrained bonds; PME electrostatics and LJ long-range corrections.",
+        "Simulate for 50 ns; compute Γ(r) using Eq. 2 (last 40 ns used for analysis)."
+      ],
+      "run_simulation_length_ns": 50,
+      "max_run_simulation_length_ns": 50,
+      "total_simulation_length_ns": 50,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "Methods state polypeptide systems were simulated for 50 ns with the last 40 ns used for analysis for preferential interaction calculations.",
+      "atom_count": 5818,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          3.6,
+          4,
+          4
+        ],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 10,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "rejected",
+            "reason": "Total atom count is not explicitly reported for this system."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "Chemical formula/atom counts for solutes used in the MD model are not provided in the text."
+          },
+          {
+            "method": "From Volume",
+            "status": "usable",
+            "reason": "Box dimensions are provided, allowing volume computation."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius (Rg) candidates are reported for this system."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "usable",
+            "reason": "Residue count per periodic polypeptide is given as 10-mer in the text."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code with residue count is reported for this system."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "No explicit atom-count details are provided."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 57.6,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 5818
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "pref_Trp_cage_2mTMAO",
+      "system_name": "Trp-cage miniprotein (~2 M TMAO) - preferential interaction Γ(r)",
+      "system_role": "primary",
+      "system_description": "Trp-cage miniprotein in folded state in ~2 M TMAO; preferential interaction Γ(r) computed from NVT simulations.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "4.0"
+      ],
+      "force_field": [
+        "Amber99sb",
+        "Kast model (TMAO)",
+        "Osmotic model (TMAO)"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NVT",
+      "barostat": null,
+      "thermostat": "Nose-Hoover thermostat",
+      "long_range_electrostatics": "PME",
+      "independent_runs": 1,
+      "protocol_method": [
+        "Build protein system with protein in folded state and solvated with TMAO at ~2 M; add counterions to neutralize if required.",
+        "Run GROMACS 4.0 NVT simulation with 2 fs time step at 300 K.",
+        "Use Nose-Hoover thermostat; constrain bond lengths using LINCS.",
+        "Compute electrostatics using PME and include long-range corrections for truncated Lennard-Jones interactions.",
+        "Simulate for 80 ns total and analyze the last 60 ns to compute preferential interaction Γ(r) using Eq. 2."
+      ],
+      "run_simulation_length_ns": 80,
+      "max_run_simulation_length_ns": 80,
+      "total_simulation_length_ns": 80,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "Methods state protein systems used for preferential interaction had last 60 ns out of total 80 ns for analysis.",
+      "atom_count": 6134,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          3.93071,
+          3.93071,
+          3.93071
+        ],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "rejected",
+            "reason": "Total atom count is not explicitly reported for this system."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "Chemical formula/atom counts for solute molecules used in the MD model are not provided in the text."
+          },
+          {
+            "method": "From Volume",
+            "status": "usable",
+            "reason": "Box dimensions are provided, allowing volume computation."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius (Rg) candidates are reported for this system."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Number of amino-acid residues is not explicitly stated for Trp-cage in the provided text."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code with residue count is reported for this system."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "No explicit atom-count details are provided."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 60.73136058069691,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 6134
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "pref_ubiquitin_2mTMAO",
+      "system_name": "Ubiquitin (~2.18 M TMAO) - preferential interaction Γ(r)",
+      "system_role": "secondary",
+      "system_description": "Ubiquitin protein in folded state in ~2 M TMAO (as indicated by system molarity); preferential interaction Γ(r) computed from NVT simulations.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "4.0"
+      ],
+      "force_field": [
+        "Amber99sb",
+        "Kast model (TMAO)",
+        "Osmotic model (TMAO)"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NVT",
+      "barostat": null,
+      "thermostat": "Nose-Hoover thermostat",
+      "long_range_electrostatics": "PME",
+      "independent_runs": 1,
+      "protocol_method": [
+        "Build ubiquitin system with protein in folded state solvated with TMAO; add counterions to neutralize if required.",
+        "Run GROMACS 4.0 NVT simulation with 2 fs time step at 300 K.",
+        "Use Nose-Hoover thermostat; LINCS for bond constraints; PME electrostatics and LJ long-range corrections.",
+        "Simulate for 80 ns total and analyze last 60 ns to compute Γ(r) via Eq. 2."
+      ],
+      "run_simulation_length_ns": 80,
+      "max_run_simulation_length_ns": 80,
+      "total_simulation_length_ns": 80,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "Methods state protein systems had last 60 ns out of total 80 ns for analysis in preferential interaction calculations.",
+      "atom_count": 19941,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          5.82292,
+          5.82292,
+          5.82292
+        ],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "rejected",
+            "reason": "Total atom count is not explicitly reported for this system."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "Chemical formula/atom counts for solute molecules used in the MD model are not provided in the text."
+          },
+          {
+            "method": "From Volume",
+            "status": "usable",
+            "reason": "Box dimensions are provided, allowing volume computation."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius (Rg) candidates are reported for this system."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Number of amino-acid residues is not explicitly stated for ubiquitin in the provided text."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code with residue count is reported for this system."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "No explicit atom-count details are provided."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 197.43423911984107,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 19941
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "pref_lysozyme_2mTMAO",
+      "system_name": "Lysozyme (~1.73 M TMAO) - preferential interaction Γ(r)",
+      "system_role": "secondary",
+      "system_description": "Lysozyme protein in folded state in ~2 M TMAO (as indicated by system molarity); preferential interaction Γ(r) computed from NVT simulations.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "4.0"
+      ],
+      "force_field": [
+        "Amber99sb",
+        "Kast model (TMAO)",
+        "Osmotic model (TMAO)"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NVT",
+      "barostat": null,
+      "thermostat": "Nose-Hoover thermostat",
+      "long_range_electrostatics": "PME",
+      "independent_runs": 1,
+      "protocol_method": [
+        "Build lysozyme system with protein in folded state solvated with TMAO; add counterions to neutralize if required.",
+        "Run GROMACS 4.0 NVT simulation with 2 fs time step at 300 K.",
+        "Use Nose-Hoover thermostat; LINCS for bond constraints; PME electrostatics and LJ long-range corrections.",
+        "Simulate for 80 ns total and analyze last 60 ns to compute Γ(r) via Eq. 2."
+      ],
+      "run_simulation_length_ns": 80,
+      "max_run_simulation_length_ns": 80,
+      "total_simulation_length_ns": 80,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "Methods state protein systems had last 60 ns out of total 80 ns for analysis in preferential interaction calculations.",
+      "atom_count": 29109,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          6.60542,
+          6.60542,
+          6.60542
+        ],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "rejected",
+            "reason": "Total atom count is not explicitly reported for this system."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "Chemical formula/atom counts for solute molecules used in the MD model are not provided in the text."
+          },
+          {
+            "method": "From Volume",
+            "status": "usable",
+            "reason": "Box dimensions are provided, allowing volume computation."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius (Rg) candidates are reported for this system."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Number of amino-acid residues is not explicitly stated for lysozyme in the provided text."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code with residue count is reported for this system."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "No explicit atom-count details are provided."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 288.20486741194003,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 29109
+          }
+        ],
+        "failure_reason": null
+      }
+    }
+  ],
+  "evidence": {
+    "field_evidence": [
+      {
+        "field_path": "paper.title",
+        "system_id": null,
+        "page": 1,
+        "section": "Abstract",
+        "snippet": "“Molecular Mechanism for the Preferential Exclusion of TMAO from Protein Surfaces”"
+      },
+      {
+        "field_path": "paper.year",
+        "system_id": null,
+        "page": 1,
+        "section": "Article info",
+        "snippet": "“Published: September 12, 2012”"
+      },
+      {
+        "field_path": "paper.doi",
+        "system_id": null,
+        "page": 1,
+        "section": "Article info",
+        "snippet": "“dx.doi.org/10.1021/jp304298c”"
+      },
+      {
+        "field_path": "screening.md_simulation_types",
+        "system_id": null,
+        "page": 1,
+        "section": "Abstract",
+        "snippet": "“We have developed an all-atom molecular model for TMAO …”"
+      },
+      {
+        "field_path": "screening.extraction_status",
+        "system_id": null,
+        "page": null,
+        "section": null,
+        "snippet": "All reported MD models are explicitly atomistic (no CG/QCMM described as MD in-scope)."
+      },
+      {
+        "field_path": "systems[0].md_software",
+        "system_id": "osmotic_TMAO_0p5m",
+        "page": 3,
+        "section": "Osmotic Pressure Simulations",
+        "snippet": "“constructed using GROMACS 4.0 … used as the starting configuration for further simulations using NAMD.”"
+      },
+      {
+        "field_path": "systems[0].force_field",
+        "system_id": "osmotic_TMAO_0p5m",
+        "page": 3,
+        "section": "Osmotic Pressure Simulations",
+        "snippet": "“Each system was simulated initially with the Kast model for TMAO and the TIP3P model for water.”"
+      },
+      {
+        "field_path": "systems[0].atom_inference_debug.box_side_lengths_nm",
+        "system_id": "osmotic_TMAO_0p5m",
+        "page": 3,
+        "section": "Table 1",
+        "snippet": "“0.5 17 1847 … box length (nm) 3.89607”"
+      },
+      {
+        "field_path": "systems[0].run_simulation_length_ns",
+        "system_id": "osmotic_TMAO_0p5m",
+        "page": 4,
+        "section": "Osmotic Pressure Simulations",
+        "snippet": "“Each system was simulated for 15 ns … and the last 10 ns were used for analysis.”"
+      },
+      {
+        "field_path": "systems[4].atom_count",
+        "system_id": "osmotic_TMAO_2p5m",
+        "page": 3,
+        "section": "Table 1",
+        "snippet": "“2.5 76 1737 … box length (nm) 3.92311”"
+      },
+      {
+        "field_path": "systems[5].atom_inference_debug.box_side_lengths_nm",
+        "system_id": "osmotic_urea_1p0m",
+        "page": 4,
+        "section": "Table 2",
+        "snippet": "“Urea 1.0 0 35 2014 box length (nm) 3.99634”"
+      },
+      {
+        "field_path": "systems[7].atom_inference_debug.box_side_lengths_nm",
+        "system_id": "osmotic_urea_TMAO_0p5_1p0",
+        "page": 4,
+        "section": "Table 2",
+        "snippet": "“TMAO:Urea 0.5:1.0 … box length (nm) 3.99523”"
+      },
+      {
+        "field_path": "systems[9].atom_inference_debug.residue_count_from_text",
+        "system_id": "pref_polygly_2mTMAO",
+        "page": 6,
+        "section": "Preferential Interaction of TMAO with Polypeptides and Proteins",
+        "snippet": "“Each polypeptide is 10-mer …”"
+      },
+      {
+        "field_path": "systems[9].atom_inference_debug.box_side_lengths_nm",
+        "system_id": "pref_polygly_2mTMAO",
+        "page": 4,
+        "section": "Table 3",
+        "snippet": "“polygly 70 1537 Xbox (nm) 3.6 Ybox, Zbox (nm) 4.0 molarity 2.0”"
+      },
+      {
+        "field_path": "systems[9].run_simulation_length_ns",
+        "system_id": "pref_polygly_2mTMAO",
+        "page": 4,
+        "section": "Calculations of Preferential Interaction",
+        "snippet": "“polypeptide systems were simulated for 50 ns and the last 40 ns used for analysis.”"
+      },
+      {
+        "field_path": "systems[13].atom_inference_debug.box_side_lengths_nm",
+        "system_id": "pref_Trp_cage_2mTMAO",
+        "page": 4,
+        "section": "Table 3",
+        "snippet": "“Trp-cage 70 1656 Xbox (nm) 3.93071 Ybox, Zbox (nm) 3.93071 molarity 1.8”"
+      },
+      {
+        "field_path": "systems[13].run_simulation_length_ns",
+        "system_id": "pref_Trp_cage_2mTMAO",
+        "page": 4,
+        "section": "Calculations of Preferential Interaction",
+        "snippet": "“For the protein systems, the last 60 ns out of total 80 ns of simulation was used for analysis.”"
+      },
+      {
+        "field_path": "summary_metrics.total_simulation_length_ns",
+        "system_id": null,
+        "page": null,
+        "section": null,
+        "snippet": "Derived by summing the stated run lengths: 15 ns (osmotic pressure systems) + 50 ns (polypeptides) + 80 ns (proteins)."
+      },
+      {
+        "field_path": "summary_metrics.typical_atoms_count",
+        "system_id": null,
+        "page": null,
+        "section": null,
+        "snippet": "Derived from primary system (Trp-cage) atom count estimate from box volume (box dimensions from Table 3)."
+      },
+      {
+        "field_path": "summary_metrics.max_atoms_count",
+        "system_id": null,
+        "page": 4,
+        "section": "Table 3",
+        "snippet": "Lysozyme box length (nm) 6.60542 (used to estimate maximum atom count)."
+      },
+      {
+        "field_path": "summary_metrics.time_step_fs",
+        "system_id": null,
+        "page": 3,
+        "section": "Osmotic Pressure Simulations",
+        "snippet": "“The equations of motion were integrated using a 2 fs time step.”"
+      },
+      {
+        "field_path": "summary_metrics.long_range_electrostatics",
+        "system_id": null,
+        "page": 3,
+        "section": "Osmotic Pressure Simulations",
+        "snippet": "“electrostatic interaction was treated using particle-mesh Ewald (PME) summation”"
+      },
+      {
+        "field_path": "summary_metrics.force_field",
+        "system_id": null,
+        "page": 4,
+        "section": "Calculations of Preferential Interaction",
+        "snippet": "“The Amber99sb forcefield was used to describe the polypeptide and protein interactions.”"
+      },
+      {
+        "field_path": "systems[9].atom_inference_debug.method_attempts[4].status",
+        "system_id": "pref_polygly_2mTMAO",
+        "page": 6,
+        "section": "Preferential Interaction of TMAO with Polypeptides and Proteins",
+        "snippet": "“Each polypeptide is 10-mer …”"
+      },
+      {
+        "field_path": "summary_metrics.us_federal_funding_agencies",
+        "system_id": null,
+        "page": 9,
+        "section": "Acknowledgments",
+        "snippet": "“funded by the National Science Foundation (NSF …) and the National Institutes of Health (GM086801)”"
+      }
+    ]
+  }
+}

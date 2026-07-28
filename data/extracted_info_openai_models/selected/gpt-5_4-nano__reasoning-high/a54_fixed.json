@@ -1,0 +1,473 @@
+{
+  "paper": {
+    "title": "Structure and Dynamics of Phospholipid Nanodiscs from All-Atom and Coarse-Grained Simulations",
+    "year": 2015,
+    "doi": "10.1021/acs.jpcb.5b02101"
+  },
+  "screening": {
+    "article_type": [
+      "Original Research"
+    ],
+    "md_simulation_types": [
+      "All-Atomic",
+      "United-Atom",
+      "CG"
+    ],
+    "is_original_research": true,
+    "has_relevant_atomistic_md": true,
+    "eligible_for_full_extraction": true,
+    "extraction_status": "eligible_for_full_extraction",
+    "screening_reason": null
+  },
+  "summary_metrics": {
+    "md_focus": "Phenomena study",
+    "simulation_or_experiment": "Simulation",
+    "area": "Biomolecules",
+    "us_federal_funding_agencies": [
+      "No"
+    ],
+    "funding_award_ids": [],
+    "hpc_center": [],
+    "access_teragrid_xsede_award_ids": [],
+    "access_teragrid_xsede_resources": [],
+    "md_software": [
+      "GROMACS"
+    ],
+    "md_software_version": [
+      "4.5.5",
+      "3.3.1"
+    ],
+    "force_field": [
+      "Amber99SB-ILDN (protein)",
+      "Berger (DMPC lipids; united-atom lipid force field)",
+      "TIP3P (water)"
+    ],
+    "time_step_fs": [
+      4
+    ],
+    "trajectory_recording_frequency_ps": [
+      100
+    ],
+    "production_ensemble": [
+      "NPT"
+    ],
+    "barostat": "Berendsen (isotropic for nanodisc; semi-isotropic for periodic bilayer)",
+    "thermostat": "Velocity rescaling thermostat (Bussi); coupling constant 0.5 ps",
+    "long_range_electrostatics": "PME (0.12 nm grid spacing; cubic spline interpolation)",
+    "number_of_simulated_systems": 2,
+    "total_independent_runs": null,
+    "typical_number_of_repetitions": null,
+    "max_number_of_repetitions": null,
+    "typical_run_simulation_length_ns": 520,
+    "max_simulation_length_ns": 520,
+    "total_simulation_length_ns": 1040,
+    "typical_atoms_count": 240000,
+    "max_atoms_count": 240000,
+    "atoms_identification_method": "Direct",
+    "protocol_method": [
+      "Backmapping CG nanodisc/bilayer snapshots to atomistic (simulated annealing 1300 K -> 310 K over 100 ps in NVT) followed by energy minimization (1000 steepest descent steps).",
+      "20 ns NpT with harmonic position restraints on MSP heavy atoms (nanodisc) at 310 K; then 500 ns NpT production with restraints removed (semi-isotropic pressure coupling for periodic bilayer)."
+    ],
+    "can_atoms_be_inferred": true,
+    "can_simulation_length_be_inferred": true,
+    "atoms_reasoning_summary": "Directly reported atom count: 240000.",
+    "simulation_length_identification_method": "Summed over segments",
+    "simulation_length_reasoning_summary": "For each eligible atomistic system, the paper explicitly describes a 20 ns restrained NpT segment followed by 500 ns production NpT; total per system = 20 + 500 = 520 ns.",
+    "summary_derivation_note": "Typical/max atoms and lengths are taken from the primary eligible system (nanodisc). Total simulation length sums the eligible atomistic durations for the nanodisc and periodic bilayer (2 × 520 ns)."
+  },
+  "systems": [
+    {
+      "system_id": "SYS_ND_160DMPC_MSP1dA_UA",
+      "system_name": "Nanodisc: 160 DMPC + 2× MSP1Δ (backmapped atomistic MD; united-atom lipid model)",
+      "system_role": "primary",
+      "system_description": "Empty nanodisc composed of DMPC lipids and truncated scaffold protein MSP1Δ (residues 1–22 truncated; modeled as two chains). Atomistic system obtained by backmapping the final CG nanodisc snapshot.",
+      "md_simulation_type": "United-Atom",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "4.5.5",
+        "3.3.1"
+      ],
+      "force_field": [
+        "Amber99SB-ILDN (protein)",
+        "Berger (DMPC lipids; united-atom lipid force field)",
+        "TIP3P (water)"
+      ],
+      "time_step_fs": 4,
+      "trajectory_recording_frequency_ps": 100,
+      "production_ensemble": "NPT",
+      "barostat": "Berendsen (isotropic; 2 ps coupling time constant; nanodisc)",
+      "thermostat": "Velocity rescaling thermostat (Bussi); coupling constant 0.5 ps",
+      "long_range_electrostatics": "PME (0.12 nm grid spacing; cubic spline interpolation)",
+      "independent_runs": null,
+      "protocol_method": [
+        "Backmap final CG nanodisc snapshot to atomistic representation (linear simulated annealing from 1300 K to 310 K over 100 ps in NVT) with harmonic potentials connecting atomistic particles to their corresponding CG beads.",
+        "Energy minimization (1000 steepest descent steps).",
+        "20 ns NpT with harmonic position restraints on all MSP heavy atoms (force constant 1000 kJ mol−1 nm−2) at 310 K; isotropic Berendsen pressure coupling.",
+        "Switch off position restraints and run 500 ns NpT production at 310 K (isotropic Berendsen pressure coupling)."
+      ],
+      "run_simulation_length_ns": 520,
+      "max_run_simulation_length_ns": 520,
+      "total_simulation_length_ns": 520,
+      "simulation_length_identification_method": "Summed over segments",
+      "simulation_length_reasoning_summary": "Atomistic MD described as 20 ns restrained NpT followed by 500 ns production NpT; total = 20 + 500 = 520 ns.",
+      "atom_count": 240000,
+      "atoms_identification_method": "Direct",
+      "atoms_reasoning_summary": "Directly reported atom count: 240000.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": 240000,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 356,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "1AV1"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "usable",
+            "reason": "The paper explicitly states the atom count for the backmapped ND system (ca. 240,000 atoms)."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No complete chemical formulas for the full simulated system (lipids + proteins + water) are provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit atomistic simulation box volume (nm^3) is provided for this atomistic system."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius value(s) (Rg) for the atomistic system are provided."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "The system includes lipids and water; the globular-model residue-to-atoms estimate is not appropriate for the full system."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "No explicit residue count from the PDB for the full system is provided, and the system includes lipids and water beyond the globular protein."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "usable",
+            "reason": "The explicit 'ca. 240,000 atoms' statement directly supports an inferred atom count."
+          }
+        ],
+        "chosen_method": "Direct",
+        "chosen_inputs": {
+          "direct_atom_count": 240000,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "Direct",
+            "estimate": 240000
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "SYS_PB_128DMPC_UA",
+      "system_name": "Periodic DMPC bilayer: 128 lipids (backmapped atomistic MD; united-atom lipid model)",
+      "system_role": "comparison",
+      "system_description": "Tensionless periodic bilayer used as reference/comparison; atomistic system obtained by backmapping the final CG periodic bilayer snapshot.",
+      "md_simulation_type": "United-Atom",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "4.5.5",
+        "3.3.1"
+      ],
+      "force_field": [
+        "Amber99SB-ILDN (protein; not present for this system, but Amber99SB-ILDN is described for subsequent simulations)",
+        "Berger (DMPC lipids; united-atom lipid force field)",
+        "TIP3P (water)"
+      ],
+      "time_step_fs": 4,
+      "trajectory_recording_frequency_ps": 100,
+      "production_ensemble": "NPT",
+      "barostat": "Berendsen (semi-isotropic; periodic bilayer)",
+      "thermostat": "Velocity rescaling thermostat (Bussi); coupling constant 0.5 ps",
+      "long_range_electrostatics": "PME (0.12 nm grid spacing; cubic spline interpolation)",
+      "independent_runs": null,
+      "protocol_method": [
+        "Backmap final CG periodic bilayer snapshot to atomistic representation (linear simulated annealing from 1300 K to 310 K over 100 ps in NVT) with harmonic potentials connecting atomistic particles to their corresponding CG beads.",
+        "Energy minimization (1000 steepest descent steps).",
+        "20 ns NpT at 310 K (position restraints on protein heavy atoms are described for nanodiscs; periodic bilayer uses the corresponding atomistic equilibration described in methods).",
+        "Switch off position restraints and run 500 ns NpT production with semi-isotropic pressure coupling for the periodic bilayer."
+      ],
+      "run_simulation_length_ns": 520,
+      "max_run_simulation_length_ns": 520,
+      "total_simulation_length_ns": 520,
+      "simulation_length_identification_method": "Summed over segments",
+      "simulation_length_reasoning_summary": "Atomistic MD described as 20 ns restrained NpT followed by 500 ns production NpT; total = 20 + 500 = 520 ns.",
+      "atom_count": 30000,
+      "atoms_identification_method": "Direct",
+      "atoms_reasoning_summary": "Directly reported atom count: 30000.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": 30000,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "usable",
+            "reason": "The paper explicitly states the atom count for the backmapped 128-DMPC periodic bilayer (ca. 30,000 atoms)."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No complete chemical formulas for the full simulated system (lipids + water) are provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit atomistic simulation box volume (nm^3) is provided for this atomistic system."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius value(s) (Rg) for the atomistic system are provided."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "The globular-model residue estimate is not applicable to this lipid bilayer system."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "No PDB code and residue count from PDB is provided for this system; it is not modeled as a globular protein."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "usable",
+            "reason": "The explicit 'ca. 30,000 atoms' statement directly supports an inferred atom count."
+          }
+        ],
+        "chosen_method": "Direct",
+        "chosen_inputs": {
+          "direct_atom_count": 30000,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "Direct",
+            "estimate": 30000
+          }
+        ],
+        "failure_reason": null
+      }
+    }
+  ],
+  "evidence": {
+    "field_evidence": [
+      {
+        "field_path": "paper.title",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "Structure and Dynamics of Phospholipid Nanodiscs from All-Atom and Coarse-Grained Simulations"
+      },
+      {
+        "field_path": "paper.year",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "J. Phys. Chem. B 2015, 119, 6991−7002"
+      },
+      {
+        "field_path": "paper.doi",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "DOI: 10.1021/acs.jpcb.5b02101"
+      },
+      {
+        "field_path": "screening.article_type",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "Article"
+      },
+      {
+        "field_path": "screening.md_simulation_types",
+        "system_id": null,
+        "page": 1,
+        "section": "Abstract",
+        "snippet": "combined all-atom and coarse-grained (CG) molecular dynamics (MD) simulations"
+      },
+      {
+        "field_path": "summary_metrics.total_simulation_length_ns",
+        "system_id": null,
+        "page": 3,
+        "section": "Backmapping and All-Atom MD Simulations",
+        "snippet": "a 20 ns NpT simulation ... Finally ... 500 ns NpT MD simulations were carried out."
+      },
+      {
+        "field_path": "summary_metrics.typical_atoms_count",
+        "system_id": null,
+        "page": 3,
+        "section": "Backmapping and All-Atom MD Simulations",
+        "snippet": "backmapped structures, which comprised ca. 240,000 atoms for the ND system"
+      },
+      {
+        "field_path": "summary_metrics.max_atoms_count",
+        "system_id": null,
+        "page": 3,
+        "section": "Backmapping and All-Atom MD Simulations",
+        "snippet": "ca. 240,000 atoms for the ND system"
+      },
+      {
+        "field_path": "systems[0].atom_count",
+        "system_id": "SYS_ND_160DMPC_MSP1dA_UA",
+        "page": 3,
+        "section": "Backmapping and All-Atom MD Simulations",
+        "snippet": "comprised ca. 240,000 atoms for the ND system"
+      },
+      {
+        "field_path": "systems[0].total_simulation_length_ns",
+        "system_id": "SYS_ND_160DMPC_MSP1dA_UA",
+        "page": 3,
+        "section": "Backmapping and All-Atom MD Simulations",
+        "snippet": "a 20 ns NpT simulation ... Finally ... 500 ns NpT MD simulations were carried out."
+      },
+      {
+        "field_path": "systems[0].md_simulation_type",
+        "system_id": "SYS_ND_160DMPC_MSP1dA_UA",
+        "page": 4,
+        "section": "Acyl Chain Order Parameters",
+        "snippet": "To calculate SCH ... with the united-atom lipid force field, in which no explicit hydrogens are present"
+      },
+      {
+        "field_path": "systems[0].force_field",
+        "system_id": "SYS_ND_160DMPC_MSP1dA_UA",
+        "page": 3,
+        "section": "Backmapping and All-Atom MD Simulations",
+        "snippet": "Gromos 43A2 ... together with the Berger united atom force field ... In these simulations, we switched to the Amber99SB-ILDN protein force field. ... The TIP3P water model was used."
+      },
+      {
+        "field_path": "systems[0].md_software",
+        "system_id": "SYS_ND_160DMPC_MSP1dA_UA",
+        "page": 3,
+        "section": "Backmapping and All-Atom MD Simulations",
+        "snippet": "implemented in Gromacs version 3.3.1"
+      },
+      {
+        "field_path": "systems[0].md_software_version",
+        "system_id": "SYS_ND_160DMPC_MSP1dA_UA",
+        "page": 3,
+        "section": "Backmapping and All-Atom MD Simulations",
+        "snippet": "Gromacs version 3.3.1"
+      },
+      {
+        "field_path": "systems[0].atom_inference_debug.pdb_code_candidates",
+        "system_id": "SYS_ND_160DMPC_MSP1dA_UA",
+        "page": 2,
+        "section": "Setup of the CG Simulation System",
+        "snippet": "MSP1 coordinates were obtained from the X-ray crystal structure ... (PDB 1AV1)."
+      },
+      {
+        "field_path": "systems[0].atom_inference_debug.residue_count_from_text",
+        "system_id": "SYS_ND_160DMPC_MSP1dA_UA",
+        "page": 4,
+        "section": "Results and Discussion",
+        "snippet": "both MSP1Δ chains (178 residues each)... Residues 1−178 and 179−356 correspond to MSP1Δ monomers 1 and 2"
+      },
+      {
+        "field_path": "systems[0].time_step_fs",
+        "system_id": "SYS_ND_160DMPC_MSP1dA_UA",
+        "page": 3,
+        "section": "Backmapping and All-Atom MD Simulations",
+        "snippet": "this allowed for an integration time step of 4 fs."
+      },
+      {
+        "field_path": "systems[0].trajectory_recording_frequency_ps",
+        "system_id": "SYS_ND_160DMPC_MSP1dA_UA",
+        "page": 3,
+        "section": "Analysis",
+        "snippet": "Coordinates were saved to disk every 100 and 500 ps for the AA and CG simulations, respectively."
+      },
+      {
+        "field_path": "systems[1].atom_count",
+        "system_id": "SYS_PB_128DMPC_UA",
+        "page": 3,
+        "section": "Backmapping and All-Atom MD Simulations",
+        "snippet": "ca. 240,000 atoms for the ND system and ca. 30,000 atoms for the 128-DMPC periodic bilayer"
+      },
+      {
+        "field_path": "systems[1].total_simulation_length_ns",
+        "system_id": "SYS_PB_128DMPC_UA",
+        "page": 3,
+        "section": "Backmapping and All-Atom MD Simulations",
+        "snippet": "a 20 ns NpT simulation ... Finally ... 500 ns NpT MD simulations were carried out. For the periodic bilayer, semi-isotropic pressure coupling was used"
+      },
+      {
+        "field_path": "systems[1].md_simulation_type",
+        "system_id": "SYS_PB_128DMPC_UA",
+        "page": 4,
+        "section": "Acyl Chain Order Parameters",
+        "snippet": "united-atom lipid force field, in which no explicit hydrogens are present"
+      },
+      {
+        "field_path": "systems[1].force_field",
+        "system_id": "SYS_PB_128DMPC_UA",
+        "page": 3,
+        "section": "Backmapping and All-Atom MD Simulations",
+        "snippet": "DMPC lipids were described with the Berger force field ... The TIP3P water model was used."
+      },
+      {
+        "field_path": "systems[1].md_software_version",
+        "system_id": "SYS_PB_128DMPC_UA",
+        "page": 3,
+        "section": "Backmapping and All-Atom MD Simulations",
+        "snippet": "implemented in Gromacs version 3.3.1"
+      },
+      {
+        "field_path": "systems[1].time_step_fs",
+        "system_id": "SYS_PB_128DMPC_UA",
+        "page": 3,
+        "section": "Backmapping and All-Atom MD Simulations",
+        "snippet": "this allowed for an integration time step of 4 fs."
+      },
+      {
+        "field_path": "systems[1].trajectory_recording_frequency_ps",
+        "system_id": "SYS_PB_128DMPC_UA",
+        "page": 3,
+        "section": "Analysis",
+        "snippet": "Coordinates were saved to disk every 100 and 500 ps for the AA and CG simulations, respectively."
+      }
+    ]
+  }
+}

@@ -1,0 +1,2480 @@
+{
+  "result": {
+    "paper": {
+      "title": "Functional group chemistry as a determinant of graphitic carbon nitride nanosheet dispersibility: A molecular dynamics study",
+      "year": 2025,
+      "doi": "10.1016/j.apsusc.2025.163142"
+    },
+    "screening": {
+      "article_type": [
+        "Original Research"
+      ],
+      "md_simulation_types": [
+        "All-Atomic"
+      ],
+      "is_original_research": true,
+      "has_relevant_atomistic_md": true,
+      "eligible_for_full_extraction": true,
+      "extraction_status": "eligible_for_full_extraction",
+      "screening_reason": null
+    },
+    "summary_metrics": {
+      "md_focus": "Phenomena study",
+      "simulation_or_experiment": "Both",
+      "area": "Materials Science",
+      "us_federal_funding_agencies": [],
+      "funding_award_ids": [
+        "RGPIN-2018-04281",
+        "TIER1 2021-00023",
+        "RGPIN-2020-04620"
+      ],
+      "hpc_center": [
+        "Digital Research Alliance of Canada"
+      ],
+      "access_teragrid_xsede_award_ids": [],
+      "access_teragrid_xsede_resources": [],
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "2022.3"
+      ],
+      "force_field": [
+        "OPLS-AA (via LigParGen/PolyParGen; Charge Model 5 with PAC scaling factor 1.20)"
+      ],
+      "time_step_fs": [
+        2
+      ],
+      "trajectory_recording_frequency_ps": [],
+      "production_ensemble": [
+        "NPT"
+      ],
+      "barostat": "Parrinello-Rahman (production; Berendsen during equilibration)",
+      "thermostat": "Nosé-Hoover (production; Berendsen during equilibration)",
+      "long_range_electrostatics": "PME (particle-mesh Ewald)",
+      "number_of_simulated_systems": 12,
+      "total_independent_runs": 254,
+      "typical_number_of_repetitions": 40,
+      "max_number_of_repetitions": 40,
+      "typical_run_simulation_length_ns": 10.2,
+      "max_simulation_length_ns": 20,
+      "total_simulation_length_ns": 2728,
+      "typical_atoms_count": 51712,
+      "max_atoms_count": 51712,
+      "atoms_identification_method": "From Volume",
+      "protocol_method": [],
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atoms_reasoning_summary": "Atom count was not explicitly reported for the full simulated systems; an estimate was computed using the provided US box volume (8×8×8 nm^3 => 512 nm^3) with N_atoms = 101 * Volume_nm3, giving 101*512 = 51712 atoms for eligible US systems.",
+      "simulation_length_identification_method": "From repetitions and per-run length",
+      "simulation_length_reasoning_summary": "US PMF simulations: 40 windows per functionalization, each with 200 ps (0.2 ns) equilibration plus 10 ns production => 10.2 ns per window; total per functionalization = 40*10.2 = 408 ns. Unrestrained 1L/2L simulations: each run is 20 ns; total per non-NH2 functionalization = 2*20 = 40 ns, and NH2 uses 3 independent 2L runs in addition to 1L (total = 4*20 = 80 ns). Summing all eligible systems gives 2728 ns.",
+      "summary_derivation_note": "typical_* values were taken from the COOH US system (primary role). total_simulation_length_ns sums US (restrained) and unrestrained 1L/2L runs as explicitly described; atom counts were estimated only where US box volume is explicitly given."
+    },
+    "systems": [
+      {
+        "system_id": "pristine_US",
+        "system_name": "Pristine g-C3N4 in DMF: umbrella sampling PMF (2 stacked nanosheets, US windows)",
+        "system_role": "control",
+        "system_description": "Two stacked g-C3N4 nanosheets solvated in DMF; periphery not functionalized (pristine). PMF computed via umbrella sampling along COM separation.",
+        "md_simulation_type": "All-Atomic",
+        "is_relevant_atomistic_md": true,
+        "md_software": [
+          "GROMACS"
+        ],
+        "md_software_version": [
+          "2022.3"
+        ],
+        "force_field": [
+          "OPLS-AA (via LigParGen/PolyParGen; Charge Model 5 with PAC scaling factor 1.20)"
+        ],
+        "time_step_fs": 2,
+        "trajectory_recording_frequency_ps": null,
+        "production_ensemble": "NPT",
+        "barostat": "Parrinello-Rahman (production; Berendsen during equilibration)",
+        "thermostat": "Nosé-Hoover (production; Berendsen during equilibration)",
+        "long_range_electrostatics": "PME (particle-mesh Ewald)",
+        "independent_runs": 40,
+        "protocol_method": [
+          "Umbrella sampling along COM separation (0.35–3.8 nm) via lateral shifting of one nanosheet; 40 US windows; harmonic bias force constant 5000 kJ/mol·nm^2.",
+          "Energy minimization (steepest descent) for each US window.",
+          "Equilibration in NpT for 200 ps at 300 K and 1 bar (Berendsen thermostat tau_t=0.2 ps; Berendsen barostat tau_p=5 ps).",
+          "Production run in NPT for 10 ns with LINCS constraining bonds involving hydrogens; thermostat Nosé-Hoover (tau_t=0.1 ps) and barostat Parrinello-Rahman (tau_p=1.0 ps).",
+          "Periodic boundary conditions in all 3 dimensions; PME electrostatics; 1.2 nm short-range cutoff; leap-frog integration with 2 fs time step.",
+          "Solvation model: 3500 DMF molecules randomly distributed in an 8×8×8 nm^3 box."
+        ],
+        "run_simulation_length_ns": 10.2,
+        "max_run_simulation_length_ns": 10.2,
+        "total_simulation_length_ns": 408,
+        "simulation_length_identification_method": "From repetitions and per-run length",
+        "simulation_length_reasoning_summary": "Total length per US window computed as 200 ps (0.2 ns) equilibration + 10 ns production = 10.2 ns; multiplied by 40 windows => 408 ns.",
+        "atom_count": 51712,
+        "atoms_identification_method": "From Volume",
+        "atoms_reasoning_summary": "Estimated using N_atoms = 101 * Volume_nm3 with the explicit US box size 8×8×8 nm^3 => 512 nm^3; 101*512 = 51712.",
+        "can_atoms_be_inferred": true,
+        "can_simulation_length_be_inferred": true,
+        "atom_inference_debug": {
+          "direct_atom_count": null,
+          "box_side_lengths_nm": [
+            8,
+            8,
+            8
+          ],
+          "box_volume_nm3": 512,
+          "rg_candidates_nm": [],
+          "residue_count_from_text": null,
+          "residue_count_from_figures": null,
+          "pdb_code_candidates": [],
+          "residue_count_from_pdb": null,
+          "chemical_formula_components": [],
+          "method_attempts": [
+            {
+              "method": "Direct",
+              "status": "missing_inputs",
+              "reason": "No explicit total atom count for the complete solvated system is reported."
+            },
+            {
+              "method": "From Chemical Formula",
+              "status": "missing_inputs",
+              "reason": "No complete chemical formula for the full nanosheet+DMF system is provided."
+            },
+            {
+              "method": "From Volume",
+              "status": "usable",
+              "reason": "The US box volume is explicitly given as 8×8×8 nm^3."
+            },
+            {
+              "method": "Gyration Radius - From Volume",
+              "status": "missing_inputs",
+              "reason": "No gyration radius (Rg) is reported."
+            },
+            {
+              "method": "Globular Model - From Volume",
+              "status": "rejected",
+              "reason": "Globular model requires amino-acid residue counts; not applicable to g-C3N4 nanosheet systems."
+            },
+            {
+              "method": "From PDB-Bank - Globular Model - From Volume",
+              "status": "missing_inputs",
+              "reason": "No PDB code and no residue count from PDB are provided."
+            },
+            {
+              "method": "Inferenced from text",
+              "status": "missing_inputs",
+              "reason": "Insufficient structural details to infer the atom count without using the provided volume estimate."
+            }
+          ],
+          "chosen_method": "From Volume",
+          "chosen_inputs": {
+            "direct_atom_count": null,
+            "box_volume_nm3": 512,
+            "rg_nm": null,
+            "residues": null,
+            "chemical_formula_components_used": []
+          },
+          "candidate_atom_estimates": [
+            {
+              "method": "From Volume",
+              "estimate": 51712
+            }
+          ],
+          "failure_reason": null
+        }
+      },
+      {
+        "system_id": "s0h_US",
+        "system_name": "SO3H-functionalized g-C3N4 in DMF: umbrella sampling PMF (2 stacked nanosheets, US windows)",
+        "system_role": "secondary",
+        "system_description": "Two stacked SO3H-functionalized g-C3N4 nanosheets solvated in DMF; PMF computed via umbrella sampling along COM separation.",
+        "md_simulation_type": "All-Atomic",
+        "is_relevant_atomistic_md": true,
+        "md_software": [
+          "GROMACS"
+        ],
+        "md_software_version": [
+          "2022.3"
+        ],
+        "force_field": [
+          "OPLS-AA (via LigParGen/PolyParGen; Charge Model 5 with PAC scaling factor 1.20)"
+        ],
+        "time_step_fs": 2,
+        "trajectory_recording_frequency_ps": null,
+        "production_ensemble": "NPT",
+        "barostat": "Parrinello-Rahman (production; Berendsen during equilibration)",
+        "thermostat": "Nosé-Hoover (production; Berendsen during equilibration)",
+        "long_range_electrostatics": "PME (particle-mesh Ewald)",
+        "independent_runs": 40,
+        "protocol_method": [
+          "Umbrella sampling along COM separation (0.35–3.8 nm) via lateral shifting of one nanosheet; 40 US windows; harmonic bias force constant 5000 kJ/mol·nm^2.",
+          "Energy minimization (steepest descent) for each US window.",
+          "Equilibration in NpT for 200 ps at 300 K and 1 bar (Berendsen thermostat tau_t=0.2 ps; Berendsen barostat tau_p=5 ps).",
+          "Production run in NPT for 10 ns with LINCS constraining bonds involving hydrogens; thermostat Nosé-Hoover (tau_t=0.1 ps) and barostat Parrinello-Rahman (tau_p=1.0 ps).",
+          "Periodic boundary conditions in all 3 dimensions; PME electrostatics; 1.2 nm short-range cutoff; leap-frog integration with 2 fs time step.",
+          "Solvation model: 3500 DMF molecules randomly distributed in an 8×8×8 nm^3 box.",
+          "Functionalization: periphery hydrogens replaced by SO3H groups at selected periphery sites."
+        ],
+        "run_simulation_length_ns": 10.2,
+        "max_run_simulation_length_ns": 10.2,
+        "total_simulation_length_ns": 408,
+        "simulation_length_identification_method": "From repetitions and per-run length",
+        "simulation_length_reasoning_summary": "Total length per US window computed as 200 ps (0.2 ns) equilibration + 10 ns production = 10.2 ns; multiplied by 40 windows => 408 ns.",
+        "atom_count": 51712,
+        "atoms_identification_method": "From Volume",
+        "atoms_reasoning_summary": "Estimated using N_atoms = 101 * Volume_nm3 with the explicit US box size 8×8×8 nm^3 => 512 nm^3; 101*512 = 51712.",
+        "can_atoms_be_inferred": true,
+        "can_simulation_length_be_inferred": true,
+        "atom_inference_debug": {
+          "direct_atom_count": null,
+          "box_side_lengths_nm": [
+            8,
+            8,
+            8
+          ],
+          "box_volume_nm3": 512,
+          "rg_candidates_nm": [],
+          "residue_count_from_text": null,
+          "residue_count_from_figures": null,
+          "pdb_code_candidates": [],
+          "residue_count_from_pdb": null,
+          "chemical_formula_components": [],
+          "method_attempts": [
+            {
+              "method": "Direct",
+              "status": "missing_inputs",
+              "reason": "No explicit total atom count for the complete solvated system is reported."
+            },
+            {
+              "method": "From Chemical Formula",
+              "status": "missing_inputs",
+              "reason": "No complete chemical formula for the full nanosheet+DMF system is provided."
+            },
+            {
+              "method": "From Volume",
+              "status": "usable",
+              "reason": "The US box volume is explicitly given as 8×8×8 nm^3."
+            },
+            {
+              "method": "Gyration Radius - From Volume",
+              "status": "missing_inputs",
+              "reason": "No gyration radius (Rg) is reported."
+            },
+            {
+              "method": "Globular Model - From Volume",
+              "status": "rejected",
+              "reason": "Globular model requires amino-acid residue counts; not applicable to g-C3N4 nanosheet systems."
+            },
+            {
+              "method": "From PDB-Bank - Globular Model - From Volume",
+              "status": "missing_inputs",
+              "reason": "No PDB code and no residue count from PDB are provided."
+            },
+            {
+              "method": "Inferenced from text",
+              "status": "missing_inputs",
+              "reason": "Insufficient structural details to infer the atom count without using the provided volume estimate."
+            }
+          ],
+          "chosen_method": "From Volume",
+          "chosen_inputs": {
+            "direct_atom_count": null,
+            "box_volume_nm3": 512,
+            "rg_nm": null,
+            "residues": null,
+            "chemical_formula_components_used": []
+          },
+          "candidate_atom_estimates": [
+            {
+              "method": "From Volume",
+              "estimate": 51712
+            }
+          ],
+          "failure_reason": null
+        }
+      },
+      {
+        "system_id": "cooh_US",
+        "system_name": "COOH-functionalized g-C3N4 in DMF: umbrella sampling PMF (2 stacked nanosheets, US windows)",
+        "system_role": "primary",
+        "system_description": "Two stacked COOH-functionalized g-C3N4 nanosheets solvated in DMF; PMF computed via umbrella sampling along COM separation.",
+        "md_simulation_type": "All-Atomic",
+        "is_relevant_atomistic_md": true,
+        "md_software": [
+          "GROMACS"
+        ],
+        "md_software_version": [
+          "2022.3"
+        ],
+        "force_field": [
+          "OPLS-AA (via LigParGen/PolyParGen; Charge Model 5 with PAC scaling factor 1.20)"
+        ],
+        "time_step_fs": 2,
+        "trajectory_recording_frequency_ps": null,
+        "production_ensemble": "NPT",
+        "barostat": "Parrinello-Rahman (production; Berendsen during equilibration)",
+        "thermostat": "Nosé-Hoover (production; Berendsen during equilibration)",
+        "long_range_electrostatics": "PME (particle-mesh Ewald)",
+        "independent_runs": 40,
+        "protocol_method": [
+          "Umbrella sampling along COM separation (0.35–3.8 nm) via lateral shifting of one nanosheet; 40 US windows; harmonic bias force constant 5000 kJ/mol·nm^2.",
+          "Energy minimization (steepest descent) for each US window.",
+          "Equilibration in NpT for 200 ps at 300 K and 1 bar (Berendsen thermostat tau_t=0.2 ps; Berendsen barostat tau_p=5 ps).",
+          "Production run in NPT for 10 ns with LINCS constraining bonds involving hydrogens; thermostat Nosé-Hoover (tau_t=0.1 ps) and barostat Parrinello-Rahman (tau_p=1.0 ps).",
+          "Periodic boundary conditions in all 3 dimensions; PME electrostatics; 1.2 nm short-range cutoff; leap-frog integration with 2 fs time step.",
+          "Solvation model: 3500 DMF molecules randomly distributed in an 8×8×8 nm^3 box.",
+          "Functionalization: periphery hydrogens replaced by COOH groups at selected periphery sites."
+        ],
+        "run_simulation_length_ns": 10.2,
+        "max_run_simulation_length_ns": 10.2,
+        "total_simulation_length_ns": 408,
+        "simulation_length_identification_method": "From repetitions and per-run length",
+        "simulation_length_reasoning_summary": "Total length per US window computed as 200 ps (0.2 ns) equilibration + 10 ns production = 10.2 ns; multiplied by 40 windows => 408 ns.",
+        "atom_count": 51712,
+        "atoms_identification_method": "From Volume",
+        "atoms_reasoning_summary": "Estimated using N_atoms = 101 * Volume_nm3 with the explicit US box size 8×8×8 nm^3 => 512 nm^3; 101*512 = 51712.",
+        "can_atoms_be_inferred": true,
+        "can_simulation_length_be_inferred": true,
+        "atom_inference_debug": {
+          "direct_atom_count": null,
+          "box_side_lengths_nm": [
+            8,
+            8,
+            8
+          ],
+          "box_volume_nm3": 512,
+          "rg_candidates_nm": [],
+          "residue_count_from_text": null,
+          "residue_count_from_figures": null,
+          "pdb_code_candidates": [],
+          "residue_count_from_pdb": null,
+          "chemical_formula_components": [],
+          "method_attempts": [
+            {
+              "method": "Direct",
+              "status": "missing_inputs",
+              "reason": "No explicit total atom count for the complete solvated system is reported."
+            },
+            {
+              "method": "From Chemical Formula",
+              "status": "missing_inputs",
+              "reason": "No complete chemical formula for the full nanosheet+DMF system is provided."
+            },
+            {
+              "method": "From Volume",
+              "status": "usable",
+              "reason": "The US box volume is explicitly given as 8×8×8 nm^3."
+            },
+            {
+              "method": "Gyration Radius - From Volume",
+              "status": "missing_inputs",
+              "reason": "No gyration radius (Rg) is reported."
+            },
+            {
+              "method": "Globular Model - From Volume",
+              "status": "rejected",
+              "reason": "Globular model requires amino-acid residue counts; not applicable to g-C3N4 nanosheet systems."
+            },
+            {
+              "method": "From PDB-Bank - Globular Model - From Volume",
+              "status": "missing_inputs",
+              "reason": "No PDB code and no residue count from PDB are provided."
+            },
+            {
+              "method": "Inferenced from text",
+              "status": "missing_inputs",
+              "reason": "Insufficient structural details to infer the atom count without using the provided volume estimate."
+            }
+          ],
+          "chosen_method": "From Volume",
+          "chosen_inputs": {
+            "direct_atom_count": null,
+            "box_volume_nm3": 512,
+            "rg_nm": null,
+            "residues": null,
+            "chemical_formula_components_used": []
+          },
+          "candidate_atom_estimates": [
+            {
+              "method": "From Volume",
+              "estimate": 51712
+            }
+          ],
+          "failure_reason": null
+        }
+      },
+      {
+        "system_id": "nh2_US",
+        "system_name": "NH2-functionalized g-C3N4 in DMF: umbrella sampling PMF (2 stacked nanosheets, US windows)",
+        "system_role": "secondary",
+        "system_description": "Two stacked NH2-functionalized g-C3N4 nanosheets solvated in DMF; PMF computed via umbrella sampling along COM separation.",
+        "md_simulation_type": "All-Atomic",
+        "is_relevant_atomistic_md": true,
+        "md_software": [
+          "GROMACS"
+        ],
+        "md_software_version": [
+          "2022.3"
+        ],
+        "force_field": [
+          "OPLS-AA (via LigParGen/PolyParGen; Charge Model 5 with PAC scaling factor 1.20)"
+        ],
+        "time_step_fs": 2,
+        "trajectory_recording_frequency_ps": null,
+        "production_ensemble": "NPT",
+        "barostat": "Parrinello-Rahman (production; Berendsen during equilibration)",
+        "thermostat": "Nosé-Hoover (production; Berendsen during equilibration)",
+        "long_range_electrostatics": "PME (particle-mesh Ewald)",
+        "independent_runs": 40,
+        "protocol_method": [
+          "Umbrella sampling along COM separation (0.35–3.8 nm) via lateral shifting of one nanosheet; 40 US windows; harmonic bias force constant 5000 kJ/mol·nm^2.",
+          "Energy minimization (steepest descent) for each US window.",
+          "Equilibration in NpT for 200 ps at 300 K and 1 bar (Berendsen thermostat tau_t=0.2 ps; Berendsen barostat tau_p=5 ps).",
+          "Production run in NPT for 10 ns with LINCS constraining bonds involving hydrogens; thermostat Nosé-Hoover (tau_t=0.1 ps) and barostat Parrinello-Rahman (tau_p=1.0 ps).",
+          "Periodic boundary conditions in all 3 dimensions; PME electrostatics; 1.2 nm short-range cutoff; leap-frog integration with 2 fs time step.",
+          "Solvation model: 3500 DMF molecules randomly distributed in an 8×8×8 nm^3 box.",
+          "Functionalization: periphery hydrogens replaced by NH2 groups at selected periphery sites."
+        ],
+        "run_simulation_length_ns": 10.2,
+        "max_run_simulation_length_ns": 10.2,
+        "total_simulation_length_ns": 408,
+        "simulation_length_identification_method": "From repetitions and per-run length",
+        "simulation_length_reasoning_summary": "Total length per US window computed as 200 ps (0.2 ns) equilibration + 10 ns production = 10.2 ns; multiplied by 40 windows => 408 ns.",
+        "atom_count": 51712,
+        "atoms_identification_method": "From Volume",
+        "atoms_reasoning_summary": "Estimated using N_atoms = 101 * Volume_nm3 with the explicit US box size 8×8×8 nm^3 => 512 nm^3; 101*512 = 51712.",
+        "can_atoms_be_inferred": true,
+        "can_simulation_length_be_inferred": true,
+        "atom_inference_debug": {
+          "direct_atom_count": null,
+          "box_side_lengths_nm": [
+            8,
+            8,
+            8
+          ],
+          "box_volume_nm3": 512,
+          "rg_candidates_nm": [],
+          "residue_count_from_text": null,
+          "residue_count_from_figures": null,
+          "pdb_code_candidates": [],
+          "residue_count_from_pdb": null,
+          "chemical_formula_components": [],
+          "method_attempts": [
+            {
+              "method": "Direct",
+              "status": "missing_inputs",
+              "reason": "No explicit total atom count for the complete solvated system is reported."
+            },
+            {
+              "method": "From Chemical Formula",
+              "status": "missing_inputs",
+              "reason": "No complete chemical formula for the full nanosheet+DMF system is provided."
+            },
+            {
+              "method": "From Volume",
+              "status": "usable",
+              "reason": "The US box volume is explicitly given as 8×8×8 nm^3."
+            },
+            {
+              "method": "Gyration Radius - From Volume",
+              "status": "missing_inputs",
+              "reason": "No gyration radius (Rg) is reported."
+            },
+            {
+              "method": "Globular Model - From Volume",
+              "status": "rejected",
+              "reason": "Globular model requires amino-acid residue counts; not applicable to g-C3N4 nanosheet systems."
+            },
+            {
+              "method": "From PDB-Bank - Globular Model - From Volume",
+              "status": "missing_inputs",
+              "reason": "No PDB code and no residue count from PDB are provided."
+            },
+            {
+              "method": "Inferenced from text",
+              "status": "missing_inputs",
+              "reason": "Insufficient structural details to infer the atom count without using the provided volume estimate."
+            }
+          ],
+          "chosen_method": "From Volume",
+          "chosen_inputs": {
+            "direct_atom_count": null,
+            "box_volume_nm3": 512,
+            "rg_nm": null,
+            "residues": null,
+            "chemical_formula_components_used": []
+          },
+          "candidate_atom_estimates": [
+            {
+              "method": "From Volume",
+              "estimate": 51712
+            }
+          ],
+          "failure_reason": null
+        }
+      },
+      {
+        "system_id": "oh_US",
+        "system_name": "OH-functionalized g-C3N4 in DMF: umbrella sampling PMF (2 stacked nanosheets, US windows)",
+        "system_role": "secondary",
+        "system_description": "Two stacked OH-functionalized g-C3N4 nanosheets solvated in DMF; PMF computed via umbrella sampling along COM separation.",
+        "md_simulation_type": "All-Atomic",
+        "is_relevant_atomistic_md": true,
+        "md_software": [
+          "GROMACS"
+        ],
+        "md_software_version": [
+          "2022.3"
+        ],
+        "force_field": [
+          "OPLS-AA (via LigParGen/PolyParGen; Charge Model 5 with PAC scaling factor 1.20)"
+        ],
+        "time_step_fs": 2,
+        "trajectory_recording_frequency_ps": null,
+        "production_ensemble": "NPT",
+        "barostat": "Parrinello-Rahman (production; Berendsen during equilibration)",
+        "thermostat": "Nosé-Hoover (production; Berendsen during equilibration)",
+        "long_range_electrostatics": "PME (particle-mesh Ewald)",
+        "independent_runs": 40,
+        "protocol_method": [
+          "Umbrella sampling along COM separation (0.35–3.8 nm) via lateral shifting of one nanosheet; 40 US windows; harmonic bias force constant 5000 kJ/mol·nm^2.",
+          "Energy minimization (steepest descent) for each US window.",
+          "Equilibration in NpT for 200 ps at 300 K and 1 bar (Berendsen thermostat tau_t=0.2 ps; Berendsen barostat tau_p=5 ps).",
+          "Production run in NPT for 10 ns with LINCS constraining bonds involving hydrogens; thermostat Nosé-Hoover (tau_t=0.1 ps) and barostat Parrinello-Rahman (tau_p=1.0 ps).",
+          "Periodic boundary conditions in all 3 dimensions; PME electrostatics; 1.2 nm short-range cutoff; leap-frog integration with 2 fs time step.",
+          "Solvation model: 3500 DMF molecules randomly distributed in an 8×8×8 nm^3 box.",
+          "Functionalization: periphery hydrogens replaced by OH groups at selected periphery sites."
+        ],
+        "run_simulation_length_ns": 10.2,
+        "max_run_simulation_length_ns": 10.2,
+        "total_simulation_length_ns": 408,
+        "simulation_length_identification_method": "From repetitions and per-run length",
+        "simulation_length_reasoning_summary": "Total length per US window computed as 200 ps (0.2 ns) equilibration + 10 ns production = 10.2 ns; multiplied by 40 windows => 408 ns.",
+        "atom_count": 51712,
+        "atoms_identification_method": "From Volume",
+        "atoms_reasoning_summary": "Estimated using N_atoms = 101 * Volume_nm3 with the explicit US box size 8×8×8 nm^3 => 512 nm^3; 101*512 = 51712.",
+        "can_atoms_be_inferred": true,
+        "can_simulation_length_be_inferred": true,
+        "atom_inference_debug": {
+          "direct_atom_count": null,
+          "box_side_lengths_nm": [
+            8,
+            8,
+            8
+          ],
+          "box_volume_nm3": 512,
+          "rg_candidates_nm": [],
+          "residue_count_from_text": null,
+          "residue_count_from_figures": null,
+          "pdb_code_candidates": [],
+          "residue_count_from_pdb": null,
+          "chemical_formula_components": [],
+          "method_attempts": [
+            {
+              "method": "Direct",
+              "status": "missing_inputs",
+              "reason": "No explicit total atom count for the complete solvated system is reported."
+            },
+            {
+              "method": "From Chemical Formula",
+              "status": "missing_inputs",
+              "reason": "No complete chemical formula for the full nanosheet+DMF system is provided."
+            },
+            {
+              "method": "From Volume",
+              "status": "usable",
+              "reason": "The US box volume is explicitly given as 8×8×8 nm^3."
+            },
+            {
+              "method": "Gyration Radius - From Volume",
+              "status": "missing_inputs",
+              "reason": "No gyration radius (Rg) is reported."
+            },
+            {
+              "method": "Globular Model - From Volume",
+              "status": "rejected",
+              "reason": "Globular model requires amino-acid residue counts; not applicable to g-C3N4 nanosheet systems."
+            },
+            {
+              "method": "From PDB-Bank - Globular Model - From Volume",
+              "status": "missing_inputs",
+              "reason": "No PDB code and no residue count from PDB are provided."
+            },
+            {
+              "method": "Inferenced from text",
+              "status": "missing_inputs",
+              "reason": "Insufficient structural details to infer the atom count without using the provided volume estimate."
+            }
+          ],
+          "chosen_method": "From Volume",
+          "chosen_inputs": {
+            "direct_atom_count": null,
+            "box_volume_nm3": 512,
+            "rg_nm": null,
+            "residues": null,
+            "chemical_formula_components_used": []
+          },
+          "candidate_atom_estimates": [
+            {
+              "method": "From Volume",
+              "estimate": 51712
+            }
+          ],
+          "failure_reason": null
+        }
+      },
+      {
+        "system_id": "cho_US",
+        "system_name": "CHO-functionalized g-C3N4 in DMF: umbrella sampling PMF (2 stacked nanosheets, US windows)",
+        "system_role": "secondary",
+        "system_description": "Two stacked CHO-functionalized g-C3N4 nanosheets solvated in DMF; PMF computed via umbrella sampling along COM separation.",
+        "md_simulation_type": "All-Atomic",
+        "is_relevant_atomistic_md": true,
+        "md_software": [
+          "GROMACS"
+        ],
+        "md_software_version": [
+          "2022.3"
+        ],
+        "force_field": [
+          "OPLS-AA (via LigParGen/PolyParGen; Charge Model 5 with PAC scaling factor 1.20)"
+        ],
+        "time_step_fs": 2,
+        "trajectory_recording_frequency_ps": null,
+        "production_ensemble": "NPT",
+        "barostat": "Parrinello-Rahman (production; Berendsen during equilibration)",
+        "thermostat": "Nosé-Hoover (production; Berendsen during equilibration)",
+        "long_range_electrostatics": "PME (particle-mesh Ewald)",
+        "independent_runs": 40,
+        "protocol_method": [
+          "Umbrella sampling along COM separation (0.35–3.8 nm) via lateral shifting of one nanosheet; 40 US windows; harmonic bias force constant 5000 kJ/mol·nm^2.",
+          "Energy minimization (steepest descent) for each US window.",
+          "Equilibration in NpT for 200 ps at 300 K and 1 bar (Berendsen thermostat tau_t=0.2 ps; Berendsen barostat tau_p=5 ps).",
+          "Production run in NPT for 10 ns with LINCS constraining bonds involving hydrogens; thermostat Nosé-Hoover (tau_t=0.1 ps) and barostat Parrinello-Rahman (tau_p=1.0 ps).",
+          "Periodic boundary conditions in all 3 dimensions; PME electrostatics; 1.2 nm short-range cutoff; leap-frog integration with 2 fs time step.",
+          "Solvation model: 3500 DMF molecules randomly distributed in an 8×8×8 nm^3 box.",
+          "Functionalization: periphery hydrogens replaced by aldehyde (CHO) groups at selected periphery sites."
+        ],
+        "run_simulation_length_ns": 10.2,
+        "max_run_simulation_length_ns": 10.2,
+        "total_simulation_length_ns": 408,
+        "simulation_length_identification_method": "From repetitions and per-run length",
+        "simulation_length_reasoning_summary": "Total length per US window computed as 200 ps (0.2 ns) equilibration + 10 ns production = 10.2 ns; multiplied by 40 windows => 408 ns.",
+        "atom_count": 51712,
+        "atoms_identification_method": "From Volume",
+        "atoms_reasoning_summary": "Estimated using N_atoms = 101 * Volume_nm3 with the explicit US box size 8×8×8 nm^3 => 512 nm^3; 101*512 = 51712.",
+        "can_atoms_be_inferred": true,
+        "can_simulation_length_be_inferred": true,
+        "atom_inference_debug": {
+          "direct_atom_count": null,
+          "box_side_lengths_nm": [
+            8,
+            8,
+            8
+          ],
+          "box_volume_nm3": 512,
+          "rg_candidates_nm": [],
+          "residue_count_from_text": null,
+          "residue_count_from_figures": null,
+          "pdb_code_candidates": [],
+          "residue_count_from_pdb": null,
+          "chemical_formula_components": [],
+          "method_attempts": [
+            {
+              "method": "Direct",
+              "status": "missing_inputs",
+              "reason": "No explicit total atom count for the complete solvated system is reported."
+            },
+            {
+              "method": "From Chemical Formula",
+              "status": "missing_inputs",
+              "reason": "No complete chemical formula for the full nanosheet+DMF system is provided."
+            },
+            {
+              "method": "From Volume",
+              "status": "usable",
+              "reason": "The US box volume is explicitly given as 8×8×8 nm^3."
+            },
+            {
+              "method": "Gyration Radius - From Volume",
+              "status": "missing_inputs",
+              "reason": "No gyration radius (Rg) is reported."
+            },
+            {
+              "method": "Globular Model - From Volume",
+              "status": "rejected",
+              "reason": "Globular model requires amino-acid residue counts; not applicable to g-C3N4 nanosheet systems."
+            },
+            {
+              "method": "From PDB-Bank - Globular Model - From Volume",
+              "status": "missing_inputs",
+              "reason": "No PDB code and no residue count from PDB are provided."
+            },
+            {
+              "method": "Inferenced from text",
+              "status": "missing_inputs",
+              "reason": "Insufficient structural details to infer the atom count without using the provided volume estimate."
+            }
+          ],
+          "chosen_method": "From Volume",
+          "chosen_inputs": {
+            "direct_atom_count": null,
+            "box_volume_nm3": 512,
+            "rg_nm": null,
+            "residues": null,
+            "chemical_formula_components_used": []
+          },
+          "candidate_atom_estimates": [
+            {
+              "method": "From Volume",
+              "estimate": 51712
+            }
+          ],
+          "failure_reason": null
+        }
+      },
+      {
+        "system_id": "pristine_unrestrained",
+        "system_name": "Pristine g-C3N4 in DMF: unrestrained solvent dynamics (1L and 2L)",
+        "system_role": "control",
+        "system_description": "Unrestrained DMF-solvated simulations of g-C3N4 with a single layer (1L) and two stacked layers (2L) to analyze solvent mobility and interactions.",
+        "md_simulation_type": "All-Atomic",
+        "is_relevant_atomistic_md": true,
+        "md_software": [
+          "GROMACS"
+        ],
+        "md_software_version": [
+          "2022.3"
+        ],
+        "force_field": [
+          "OPLS-AA (via LigParGen/PolyParGen; Charge Model 5 with PAC scaling factor 1.20)"
+        ],
+        "time_step_fs": 2,
+        "trajectory_recording_frequency_ps": null,
+        "production_ensemble": "NPT",
+        "barostat": "Parrinello-Rahman (production) at 1 bar (explicit for US; unrestrained stated as using identical thermostat/barostat settings)",
+        "thermostat": "Nosé-Hoover at 300 K (explicit for US; unrestrained stated as using identical thermostat/barostat settings)",
+        "long_range_electrostatics": null,
+        "independent_runs": 2,
+        "protocol_method": [
+          "Unrestrained simulation of DMF-solvated g-C3N4 with either a single layer (1L) or two stacked layers (2L), without applying biasing potentials.",
+          "Thermostat/barostat settings are stated to be identical to those described for the main (US) simulations (300 K, 1 bar).",
+          "Each simulation is run for 20 ns; data from the last 10 ns are used for statistical analysis.",
+          "Used for calculations of solvent mobility (fraction of solvent molecules leaving the first solvation layer)."
+        ],
+        "run_simulation_length_ns": 20,
+        "max_run_simulation_length_ns": 20,
+        "total_simulation_length_ns": 40,
+        "simulation_length_identification_method": "From repetitions and per-run length",
+        "simulation_length_reasoning_summary": "The paper states unrestrained simulations are performed for 1L and 2L, each run for 20 ns; total = (2 runs)*20 ns = 40 ns.",
+        "atom_count": null,
+        "atoms_identification_method": null,
+        "atoms_reasoning_summary": "Atom count not computed because the unrestrained simulations do not explicitly report the solvated box dimensions/volume in the provided text, preventing use of the volume-based estimate without assumptions.",
+        "can_atoms_be_inferred": false,
+        "can_simulation_length_be_inferred": true,
+        "atom_inference_debug": {
+          "direct_atom_count": null,
+          "box_side_lengths_nm": [],
+          "box_volume_nm3": null,
+          "rg_candidates_nm": [],
+          "residue_count_from_text": null,
+          "residue_count_from_figures": null,
+          "pdb_code_candidates": [],
+          "residue_count_from_pdb": null,
+          "chemical_formula_components": [],
+          "method_attempts": [
+            {
+              "method": "Direct",
+              "status": "missing_inputs",
+              "reason": "No explicit total atom count is reported for unrestrained simulations."
+            },
+            {
+              "method": "From Chemical Formula",
+              "status": "missing_inputs",
+              "reason": "No complete chemical formula for the unrestrained system is provided."
+            },
+            {
+              "method": "From Volume",
+              "status": "missing_inputs",
+              "reason": "Unrestrained simulations do not explicitly report box dimensions/volume in the provided text."
+            },
+            {
+              "method": "Gyration Radius - From Volume",
+              "status": "missing_inputs",
+              "reason": "No gyration radius (Rg) is reported."
+            },
+            {
+              "method": "Globular Model - From Volume",
+              "status": "rejected",
+              "reason": "Globular model requires amino-acid residue counts; not applicable to g-C3N4 nanosheet systems."
+            },
+            {
+              "method": "From PDB-Bank - Globular Model - From Volume",
+              "status": "missing_inputs",
+              "reason": "No PDB code and no residue count from PDB are provided."
+            },
+            {
+              "method": "Inferenced from text",
+              "status": "missing_inputs",
+              "reason": "Insufficient explicit structural information to infer the total atom count for unrestrained systems."
+            }
+          ],
+          "chosen_method": "Unknown",
+          "chosen_inputs": null,
+          "candidate_atom_estimates": [],
+          "failure_reason": "No explicit total atom count and no explicit unrestrained box volume/dimensions are given, so no non-assumptive atom-count method can be applied."
+        }
+      },
+      {
+        "system_id": "s0h_unrestrained",
+        "system_name": "SO3H-functionalized g-C3N4 in DMF: unrestrained solvent dynamics (1L and 2L)",
+        "system_role": "secondary",
+        "system_description": "Unrestrained DMF-solvated simulations of SO3H-functionalized g-C3N4 with a single layer (1L) and two stacked layers (2L).",
+        "md_simulation_type": "All-Atomic",
+        "is_relevant_atomistic_md": true,
+        "md_software": [
+          "GROMACS"
+        ],
+        "md_software_version": [
+          "2022.3"
+        ],
+        "force_field": [
+          "OPLS-AA (via LigParGen/PolyParGen; Charge Model 5 with PAC scaling factor 1.20)"
+        ],
+        "time_step_fs": 2,
+        "trajectory_recording_frequency_ps": null,
+        "production_ensemble": "NPT",
+        "barostat": "Parrinello-Rahman (production) at 1 bar (explicit for US; unrestrained stated as using identical thermostat/barostat settings)",
+        "thermostat": "Nosé-Hoover at 300 K (explicit for US; unrestrained stated as using identical thermostat/barostat settings)",
+        "long_range_electrostatics": null,
+        "independent_runs": 2,
+        "protocol_method": [
+          "Unrestrained simulation of DMF-solvated g-C3N4 with either a single layer (1L) or two stacked layers (2L), without applying biasing potentials.",
+          "Thermostat/barostat settings are stated to be identical to those described for the main (US) simulations (300 K, 1 bar).",
+          "Each simulation is run for 20 ns; data from the last 10 ns are used for statistical analysis.",
+          "Functionalization: periphery SO3H groups."
+        ],
+        "run_simulation_length_ns": 20,
+        "max_run_simulation_length_ns": 20,
+        "total_simulation_length_ns": 40,
+        "simulation_length_identification_method": "From repetitions and per-run length",
+        "simulation_length_reasoning_summary": "The paper states unrestrained simulations are performed for 1L and 2L, each run for 20 ns; total = (2 runs)*20 ns = 40 ns.",
+        "atom_count": null,
+        "atoms_identification_method": null,
+        "atoms_reasoning_summary": "Atom count not computed because the unrestrained simulations do not explicitly report solvated box dimensions/volume in the provided text, preventing use of the volume-based estimate without assumptions.",
+        "can_atoms_be_inferred": false,
+        "can_simulation_length_be_inferred": true,
+        "atom_inference_debug": {
+          "direct_atom_count": null,
+          "box_side_lengths_nm": [],
+          "box_volume_nm3": null,
+          "rg_candidates_nm": [],
+          "residue_count_from_text": null,
+          "residue_count_from_figures": null,
+          "pdb_code_candidates": [],
+          "residue_count_from_pdb": null,
+          "chemical_formula_components": [],
+          "method_attempts": [
+            {
+              "method": "Direct",
+              "status": "missing_inputs",
+              "reason": "No explicit total atom count is reported for unrestrained simulations."
+            },
+            {
+              "method": "From Chemical Formula",
+              "status": "missing_inputs",
+              "reason": "No complete chemical formula for the unrestrained system is provided."
+            },
+            {
+              "method": "From Volume",
+              "status": "missing_inputs",
+              "reason": "Unrestrained simulations do not explicitly report box dimensions/volume in the provided text."
+            },
+            {
+              "method": "Gyration Radius - From Volume",
+              "status": "missing_inputs",
+              "reason": "No gyration radius (Rg) is reported."
+            },
+            {
+              "method": "Globular Model - From Volume",
+              "status": "rejected",
+              "reason": "Globular model requires amino-acid residue counts; not applicable to g-C3N4 nanosheet systems."
+            },
+            {
+              "method": "From PDB-Bank - Globular Model - From Volume",
+              "status": "missing_inputs",
+              "reason": "No PDB code and no residue count from PDB are provided."
+            },
+            {
+              "method": "Inferenced from text",
+              "status": "missing_inputs",
+              "reason": "Insufficient explicit structural information to infer the total atom count for unrestrained systems."
+            }
+          ],
+          "chosen_method": "Unknown",
+          "chosen_inputs": null,
+          "candidate_atom_estimates": [],
+          "failure_reason": "No explicit total atom count and no explicit unrestrained box volume/dimensions are given, so no non-assumptive atom-count method can be applied."
+        }
+      },
+      {
+        "system_id": "cooh_unrestrained",
+        "system_name": "COOH-functionalized g-C3N4 in DMF: unrestrained solvent dynamics (1L and 2L)",
+        "system_role": "secondary",
+        "system_description": "Unrestrained DMF-solvated simulations of COOH-functionalized g-C3N4 with a single layer (1L) and two stacked layers (2L).",
+        "md_simulation_type": "All-Atomic",
+        "is_relevant_atomistic_md": true,
+        "md_software": [
+          "GROMACS"
+        ],
+        "md_software_version": [
+          "2022.3"
+        ],
+        "force_field": [
+          "OPLS-AA (via LigParGen/PolyParGen; Charge Model 5 with PAC scaling factor 1.20)"
+        ],
+        "time_step_fs": 2,
+        "trajectory_recording_frequency_ps": null,
+        "production_ensemble": "NPT",
+        "barostat": "Parrinello-Rahman (production) at 1 bar (explicit for US; unrestrained stated as using identical thermostat/barostat settings)",
+        "thermostat": "Nosé-Hoover at 300 K (explicit for US; unrestrained stated as using identical thermostat/barostat settings)",
+        "long_range_electrostatics": null,
+        "independent_runs": 2,
+        "protocol_method": [
+          "Unrestrained simulation of DMF-solvated g-C3N4 with either a single layer (1L) or two stacked layers (2L), without applying biasing potentials.",
+          "Thermostat/barostat settings are stated to be identical to those described for the main (US) simulations (300 K, 1 bar).",
+          "Each simulation is run for 20 ns; data from the last 10 ns are used for statistical analysis.",
+          "Functionalization: periphery COOH groups."
+        ],
+        "run_simulation_length_ns": 20,
+        "max_run_simulation_length_ns": 20,
+        "total_simulation_length_ns": 40,
+        "simulation_length_identification_method": "From repetitions and per-run length",
+        "simulation_length_reasoning_summary": "The paper states unrestrained simulations are performed for 1L and 2L, each run for 20 ns; total = (2 runs)*20 ns = 40 ns.",
+        "atom_count": null,
+        "atoms_identification_method": null,
+        "atoms_reasoning_summary": "Atom count not computed because the unrestrained simulations do not explicitly report solvated box dimensions/volume in the provided text, preventing use of the volume-based estimate without assumptions.",
+        "can_atoms_be_inferred": false,
+        "can_simulation_length_be_inferred": true,
+        "atom_inference_debug": {
+          "direct_atom_count": null,
+          "box_side_lengths_nm": [],
+          "box_volume_nm3": null,
+          "rg_candidates_nm": [],
+          "residue_count_from_text": null,
+          "residue_count_from_figures": null,
+          "pdb_code_candidates": [],
+          "residue_count_from_pdb": null,
+          "chemical_formula_components": [],
+          "method_attempts": [
+            {
+              "method": "Direct",
+              "status": "missing_inputs",
+              "reason": "No explicit total atom count is reported for unrestrained simulations."
+            },
+            {
+              "method": "From Chemical Formula",
+              "status": "missing_inputs",
+              "reason": "No complete chemical formula for the unrestrained system is provided."
+            },
+            {
+              "method": "From Volume",
+              "status": "missing_inputs",
+              "reason": "Unrestrained simulations do not explicitly report box dimensions/volume in the provided text."
+            },
+            {
+              "method": "Gyration Radius - From Volume",
+              "status": "missing_inputs",
+              "reason": "No gyration radius (Rg) is reported."
+            },
+            {
+              "method": "Globular Model - From Volume",
+              "status": "rejected",
+              "reason": "Globular model requires amino-acid residue counts; not applicable to g-C3N4 nanosheet systems."
+            },
+            {
+              "method": "From PDB-Bank - Globular Model - From Volume",
+              "status": "missing_inputs",
+              "reason": "No PDB code and no residue count from PDB are provided."
+            },
+            {
+              "method": "Inferenced from text",
+              "status": "missing_inputs",
+              "reason": "Insufficient explicit structural information to infer the total atom count for unrestrained systems."
+            }
+          ],
+          "chosen_method": "Unknown",
+          "chosen_inputs": null,
+          "candidate_atom_estimates": [],
+          "failure_reason": "No explicit total atom count and no explicit unrestrained box volume/dimensions are given, so no non-assumptive atom-count method can be applied."
+        }
+      },
+      {
+        "system_id": "nh2_unrestrained",
+        "system_name": "NH2-functionalized g-C3N4 in DMF: unrestrained solvent dynamics (1L and 2L; NH2 triplicate verification)",
+        "system_role": "secondary",
+        "system_description": "Unrestrained DMF-solvated simulations of NH2-functionalized g-C3N4 with a single layer (1L) and two stacked layers (2L). Additionally, three independent unrestrained simulations with different initial geometries were performed to verify face-to-face π–π stacking.",
+        "md_simulation_type": "All-Atomic",
+        "is_relevant_atomistic_md": true,
+        "md_software": [
+          "GROMACS"
+        ],
+        "md_software_version": [
+          "2022.3"
+        ],
+        "force_field": [
+          "OPLS-AA (via LigParGen/PolyParGen; Charge Model 5 with PAC scaling factor 1.20)"
+        ],
+        "time_step_fs": 2,
+        "trajectory_recording_frequency_ps": null,
+        "production_ensemble": "NPT",
+        "barostat": "Parrinello-Rahman (production) at 1 bar (explicit for US; unrestrained stated as using identical thermostat/barostat settings)",
+        "thermostat": "Nosé-Hoover at 300 K (explicit for US; unrestrained stated as using identical thermostat/barostat settings)",
+        "long_range_electrostatics": null,
+        "independent_runs": 4,
+        "protocol_method": [
+          "Unrestrained simulation of DMF-solvated g-C3N4 with either a single layer (1L) or two stacked layers (2L), without applying biasing potentials.",
+          "Thermostat/barostat settings are stated to be identical to those described for the main (US) simulations (300 K, 1 bar).",
+          "Each simulation is run for 20 ns; data from the last 10 ns are used for statistical analysis.",
+          "NH2 additional sampling: three independent unrestrained simulations (different initial geometries) used to verify face-to-face π–π stacking configuration (reported as having consistent H-bonding over the final 10 ns)."
+        ],
+        "run_simulation_length_ns": 20,
+        "max_run_simulation_length_ns": 20,
+        "total_simulation_length_ns": 80,
+        "simulation_length_identification_method": "From repetitions and per-run length",
+        "simulation_length_reasoning_summary": "Total computed as 1L (1 run)*20 ns plus 2L NH2 verification (3 independent unrestrained runs)*20 ns => (1+3)*20 = 80 ns.",
+        "atom_count": null,
+        "atoms_identification_method": null,
+        "atoms_reasoning_summary": "Atom count not computed because the unrestrained simulations do not explicitly report solvated box dimensions/volume in the provided text, preventing use of the volume-based estimate without assumptions.",
+        "can_atoms_be_inferred": false,
+        "can_simulation_length_be_inferred": true,
+        "atom_inference_debug": {
+          "direct_atom_count": null,
+          "box_side_lengths_nm": [],
+          "box_volume_nm3": null,
+          "rg_candidates_nm": [],
+          "residue_count_from_text": null,
+          "residue_count_from_figures": null,
+          "pdb_code_candidates": [],
+          "residue_count_from_pdb": null,
+          "chemical_formula_components": [],
+          "method_attempts": [
+            {
+              "method": "Direct",
+              "status": "missing_inputs",
+              "reason": "No explicit total atom count is reported for unrestrained simulations."
+            },
+            {
+              "method": "From Chemical Formula",
+              "status": "missing_inputs",
+              "reason": "No complete chemical formula for the unrestrained system is provided."
+            },
+            {
+              "method": "From Volume",
+              "status": "missing_inputs",
+              "reason": "Unrestrained simulations do not explicitly report box dimensions/volume in the provided text."
+            },
+            {
+              "method": "Gyration Radius - From Volume",
+              "status": "missing_inputs",
+              "reason": "No gyration radius (Rg) is reported."
+            },
+            {
+              "method": "Globular Model - From Volume",
+              "status": "rejected",
+              "reason": "Globular model requires amino-acid residue counts; not applicable to g-C3N4 nanosheet systems."
+            },
+            {
+              "method": "From PDB-Bank - Globular Model - From Volume",
+              "status": "missing_inputs",
+              "reason": "No PDB code and no residue count from PDB are provided."
+            },
+            {
+              "method": "Inferenced from text",
+              "status": "missing_inputs",
+              "reason": "Insufficient explicit structural information to infer the total atom count for unrestrained systems."
+            }
+          ],
+          "chosen_method": "Unknown",
+          "chosen_inputs": null,
+          "candidate_atom_estimates": [],
+          "failure_reason": "No explicit total atom count and no explicit unrestrained box volume/dimensions are given, so no non-assumptive atom-count method can be applied."
+        }
+      },
+      {
+        "system_id": "oh_unrestrained",
+        "system_name": "OH-functionalized g-C3N4 in DMF: unrestrained solvent dynamics (1L and 2L)",
+        "system_role": "secondary",
+        "system_description": "Unrestrained DMF-solvated simulations of OH-functionalized g-C3N4 with a single layer (1L) and two stacked layers (2L).",
+        "md_simulation_type": "All-Atomic",
+        "is_relevant_atomistic_md": true,
+        "md_software": [
+          "GROMACS"
+        ],
+        "md_software_version": [
+          "2022.3"
+        ],
+        "force_field": [
+          "OPLS-AA (via LigParGen/PolyParGen; Charge Model 5 with PAC scaling factor 1.20)"
+        ],
+        "time_step_fs": 2,
+        "trajectory_recording_frequency_ps": null,
+        "production_ensemble": "NPT",
+        "barostat": "Parrinello-Rahman (production) at 1 bar (explicit for US; unrestrained stated as using identical thermostat/barostat settings)",
+        "thermostat": "Nosé-Hoover at 300 K (explicit for US; unrestrained stated as using identical thermostat/barostat settings)",
+        "long_range_electrostatics": null,
+        "independent_runs": 2,
+        "protocol_method": [
+          "Unrestrained simulation of DMF-solvated g-C3N4 with either a single layer (1L) or two stacked layers (2L), without applying biasing potentials.",
+          "Thermostat/barostat settings are stated to be identical to those described for the main (US) simulations (300 K, 1 bar).",
+          "Each simulation is run for 20 ns; data from the last 10 ns are used for statistical analysis.",
+          "Functionalization: periphery hydroxyl (OH) groups."
+        ],
+        "run_simulation_length_ns": 20,
+        "max_run_simulation_length_ns": 20,
+        "total_simulation_length_ns": 40,
+        "simulation_length_identification_method": "From repetitions and per-run length",
+        "simulation_length_reasoning_summary": "The paper states unrestrained simulations are performed for 1L and 2L, each run for 20 ns; total = (2 runs)*20 ns = 40 ns.",
+        "atom_count": null,
+        "atoms_identification_method": null,
+        "atoms_reasoning_summary": "Atom count not computed because the unrestrained simulations do not explicitly report solvated box dimensions/volume in the provided text, preventing use of the volume-based estimate without assumptions.",
+        "can_atoms_be_inferred": false,
+        "can_simulation_length_be_inferred": true,
+        "atom_inference_debug": {
+          "direct_atom_count": null,
+          "box_side_lengths_nm": [],
+          "box_volume_nm3": null,
+          "rg_candidates_nm": [],
+          "residue_count_from_text": null,
+          "residue_count_from_figures": null,
+          "pdb_code_candidates": [],
+          "residue_count_from_pdb": null,
+          "chemical_formula_components": [],
+          "method_attempts": [
+            {
+              "method": "Direct",
+              "status": "missing_inputs",
+              "reason": "No explicit total atom count is reported for unrestrained simulations."
+            },
+            {
+              "method": "From Chemical Formula",
+              "status": "missing_inputs",
+              "reason": "No complete chemical formula for the unrestrained system is provided."
+            },
+            {
+              "method": "From Volume",
+              "status": "missing_inputs",
+              "reason": "Unrestrained simulations do not explicitly report box dimensions/volume in the provided text."
+            },
+            {
+              "method": "Gyration Radius - From Volume",
+              "status": "missing_inputs",
+              "reason": "No gyration radius (Rg) is reported."
+            },
+            {
+              "method": "Globular Model - From Volume",
+              "status": "rejected",
+              "reason": "Globular model requires amino-acid residue counts; not applicable to g-C3N4 nanosheet systems."
+            },
+            {
+              "method": "From PDB-Bank - Globular Model - From Volume",
+              "status": "missing_inputs",
+              "reason": "No PDB code and no residue count from PDB are provided."
+            },
+            {
+              "method": "Inferenced from text",
+              "status": "missing_inputs",
+              "reason": "Insufficient explicit structural information to infer the total atom count for unrestrained systems."
+            }
+          ],
+          "chosen_method": "Unknown",
+          "chosen_inputs": null,
+          "candidate_atom_estimates": [],
+          "failure_reason": "No explicit total atom count and no explicit unrestrained box volume/dimensions are given, so no non-assumptive atom-count method can be applied."
+        }
+      },
+      {
+        "system_id": "cho_unrestrained",
+        "system_name": "CHO-functionalized g-C3N4 in DMF: unrestrained solvent dynamics (1L and 2L)",
+        "system_role": "secondary",
+        "system_description": "Unrestrained DMF-solvated simulations of CHO-functionalized g-C3N4 with a single layer (1L) and two stacked layers (2L).",
+        "md_simulation_type": "All-Atomic",
+        "is_relevant_atomistic_md": true,
+        "md_software": [
+          "GROMACS"
+        ],
+        "md_software_version": [
+          "2022.3"
+        ],
+        "force_field": [
+          "OPLS-AA (via LigParGen/PolyParGen; Charge Model 5 with PAC scaling factor 1.20)"
+        ],
+        "time_step_fs": 2,
+        "trajectory_recording_frequency_ps": null,
+        "production_ensemble": "NPT",
+        "barostat": "Parrinello-Rahman (production) at 1 bar (explicit for US; unrestrained stated as using identical thermostat/barostat settings)",
+        "thermostat": "Nosé-Hoover at 300 K (explicit for US; unrestrained stated as using identical thermostat/barostat settings)",
+        "long_range_electrostatics": null,
+        "independent_runs": 2,
+        "protocol_method": [
+          "Unrestrained simulation of DMF-solvated g-C3N4 with either a single layer (1L) or two stacked layers (2L), without applying biasing potentials.",
+          "Thermostat/barostat settings are stated to be identical to those described for the main (US) simulations (300 K, 1 bar).",
+          "Each simulation is run for 20 ns; data from the last 10 ns are used for statistical analysis.",
+          "Functionalization: periphery aldehyde (CHO) groups."
+        ],
+        "run_simulation_length_ns": 20,
+        "max_run_simulation_length_ns": 20,
+        "total_simulation_length_ns": 40,
+        "simulation_length_identification_method": "From repetitions and per-run length",
+        "simulation_length_reasoning_summary": "The paper states unrestrained simulations are performed for 1L and 2L, each run for 20 ns; total = (2 runs)*20 ns = 40 ns.",
+        "atom_count": null,
+        "atoms_identification_method": null,
+        "atoms_reasoning_summary": "Atom count not computed because the unrestrained simulations do not explicitly report solvated box dimensions/volume in the provided text, preventing use of the volume-based estimate without assumptions.",
+        "can_atoms_be_inferred": false,
+        "can_simulation_length_be_inferred": true,
+        "atom_inference_debug": {
+          "direct_atom_count": null,
+          "box_side_lengths_nm": [],
+          "box_volume_nm3": null,
+          "rg_candidates_nm": [],
+          "residue_count_from_text": null,
+          "residue_count_from_figures": null,
+          "pdb_code_candidates": [],
+          "residue_count_from_pdb": null,
+          "chemical_formula_components": [],
+          "method_attempts": [
+            {
+              "method": "Direct",
+              "status": "missing_inputs",
+              "reason": "No explicit total atom count is reported for unrestrained simulations."
+            },
+            {
+              "method": "From Chemical Formula",
+              "status": "missing_inputs",
+              "reason": "No complete chemical formula for the unrestrained system is provided."
+            },
+            {
+              "method": "From Volume",
+              "status": "missing_inputs",
+              "reason": "Unrestrained simulations do not explicitly report box dimensions/volume in the provided text."
+            },
+            {
+              "method": "Gyration Radius - From Volume",
+              "status": "missing_inputs",
+              "reason": "No gyration radius (Rg) is reported."
+            },
+            {
+              "method": "Globular Model - From Volume",
+              "status": "rejected",
+              "reason": "Globular model requires amino-acid residue counts; not applicable to g-C3N4 nanosheet systems."
+            },
+            {
+              "method": "From PDB-Bank - Globular Model - From Volume",
+              "status": "missing_inputs",
+              "reason": "No PDB code and no residue count from PDB are provided."
+            },
+            {
+              "method": "Inferenced from text",
+              "status": "missing_inputs",
+              "reason": "Insufficient explicit structural information to infer the total atom count for unrestrained systems."
+            }
+          ],
+          "chosen_method": "Unknown",
+          "chosen_inputs": null,
+          "candidate_atom_estimates": [],
+          "failure_reason": "No explicit total atom count and no explicit unrestrained box volume/dimensions are given, so no non-assumptive atom-count method can be applied."
+        }
+      }
+    ],
+    "evidence": {
+      "field_evidence": [
+        {
+          "field_path": "paper.title",
+          "system_id": null,
+          "page": 1,
+          "section": null,
+          "snippet": "Functional group chemistry as a determinant of graphitic carbon nitride nanosheet dispersibility: A molecular dynamics study"
+        },
+        {
+          "field_path": "paper.year",
+          "system_id": null,
+          "page": 1,
+          "section": null,
+          "snippet": "Applied Surface Science 699 (2025) 163142"
+        },
+        {
+          "field_path": "paper.doi",
+          "system_id": null,
+          "page": 1,
+          "section": null,
+          "snippet": "https://doi.org/10.1016/j.apsusc.2025.163142"
+        },
+        {
+          "field_path": "screening.article_type",
+          "system_id": null,
+          "page": 1,
+          "section": null,
+          "snippet": "Full Length Article ... This study contributes to addressing ... Utilizing molecular dynamics simulations..."
+        },
+        {
+          "field_path": "screening.md_simulation_types",
+          "system_id": null,
+          "page": 1,
+          "section": "Abstract",
+          "snippet": "Utilizing molecular dynamics simulations, functionalization with sulfonic (SO3H), carboxyl (COOH), amine (NH2), hydroxyl (OH), and aldehyde (CHO) is explored..."
+        },
+        {
+          "field_path": "systems[2].md_software",
+          "system_id": "cooh_US",
+          "page": 3,
+          "section": "Methods",
+          "snippet": "All simulations are performed using GROMACS software (version 2022.3)."
+        },
+        {
+          "field_path": "systems[2].force_field",
+          "system_id": "cooh_US",
+          "page": 2,
+          "section": "Methods",
+          "snippet": "These parameters ... conform to the OPLS-AA force field... incorporate the Charge Model 5 ... PAC scaling factor of 1.20."
+        },
+        {
+          "field_path": "systems[2].atom_inference_debug.box_side_lengths_nm",
+          "system_id": "cooh_US",
+          "page": 2,
+          "section": "Methods",
+          "snippet": "nanosheets are immersed in DMF (with 3500 DMF molecules randomly distributed in an 8 × 8 × 8 nm3 box)."
+        },
+        {
+          "field_path": "systems[0].total_simulation_length_ns",
+          "system_id": "pristine_US",
+          "page": 3,
+          "section": "Methods",
+          "snippet": "For each functionalization, 40 US windows are used... A production run is then carried out for 10 ns... equilibration in an NpT ensemble for 200 ps..."
+        },
+        {
+          "field_path": "systems[2].simulation_length_identification_method",
+          "system_id": "cooh_US",
+          "page": 3,
+          "section": "Methods",
+          "snippet": "40 US windows... equilibration ... 200 ps ... A production run ... 10 ns"
+        },
+        {
+          "field_path": "systems[2].time_step_fs",
+          "system_id": "cooh_US",
+          "page": 3,
+          "section": "Methods",
+          "snippet": "equations of motion ... integrated using leap-frog algorithm with a 2-fs time step during both equilibration and production stages."
+        },
+        {
+          "field_path": "systems[2].thermostat",
+          "system_id": "cooh_US",
+          "page": 3,
+          "section": "Methods",
+          "snippet": "temperature and pressure maintained at 300 K and 1 bar using the Berendsen thermostat... Nosé-Hoover thermostat..."
+        },
+        {
+          "field_path": "systems[2].barostat",
+          "system_id": "cooh_US",
+          "page": 3,
+          "section": "Methods",
+          "snippet": "barostat (time constant = 5 ps)... Parrinello-Rahman barostat (time constant = 1.0 ps)."
+        },
+        {
+          "field_path": "systems[2].long_range_electrostatics",
+          "system_id": "cooh_US",
+          "page": 3,
+          "section": "Methods",
+          "snippet": "Long-range electrostatic interactions are computed using the particle-mesh Ewald method"
+        },
+        {
+          "field_path": "systems[2].total_independent_runs",
+          "system_id": "cooh_US",
+          "page": 3,
+          "section": "Methods",
+          "snippet": "For each functionalization, 40 US windows are used..."
+        },
+        {
+          "field_path": "systems[8].total_simulation_length_ns",
+          "system_id": "cooh_unrestrained",
+          "page": 3,
+          "section": "Methods",
+          "snippet": "additional unrestrained simulations ... Each simulation is run for 20 ns, with data from the last 10 ns used for statistical analysis."
+        },
+        {
+          "field_path": "systems[9].independent_runs",
+          "system_id": "nh2_unrestrained",
+          "page": 4,
+          "section": "Results",
+          "snippet": "we performed three independent unrestrained simulations ... averaging 6.4–6.7 H-bonds over the final 10 ns"
+        },
+        {
+          "field_path": "summary_metrics.total_simulation_length_ns",
+          "system_id": null,
+          "page": 3,
+          "section": "Methods",
+          "snippet": "40 US windows... equilibration ... 200 ps... production ... 10 ns... additional unrestrained simulations ... run for 20 ns"
+        },
+        {
+          "field_path": "summary_metrics.hpc_center",
+          "system_id": null,
+          "page": 10,
+          "section": "Acknowledgement",
+          "snippet": "Digital Research Alliance of Canada is gratefully acknowledged for providing the computing resources and technical support."
+        }
+      ]
+    }
+  },
+  "metrics": {
+    "input_tokens": 27860,
+    "cached_input_tokens": 3840,
+    "output_tokens": 29453,
+    "reasoning_tokens": 13276,
+    "total_tokens": 57313,
+    "response_id": "resp_0070c810ebed69e00169c1ce32bba881959a23eea38f9a2d72",
+    "status": "completed",
+    "model": "gpt-5.4-nano-2026-03-17",
+    "wall_seconds": 159.94897624105215
+  },
+  "uploaded_file_id": "file-Wqy5GDBVLt1KqubJL9p2TU",
+  "raw_response": {
+    "id": "resp_0070c810ebed69e00169c1ce32bba881959a23eea38f9a2d72",
+    "created_at": 1774308915.0,
+    "error": null,
+    "incomplete_details": null,
+    "instructions": null,
+    "metadata": {},
+    "model": "gpt-5.4-nano-2026-03-17",
+    "object": "response",
+    "output": [
+      {
+        "id": "rs_0070c810ebed69e00169c1ce367e0881958458d50d0cc8a481",
+        "summary": [],
+        "type": "reasoning",
+        "content": null,
+        "encrypted_content": null,
+        "status": null
+      },
+      {
+        "id": "msg_0070c810ebed69e00169c1ce7cf81c8195b43e76d777804fa7",
+        "content": [
+          {
+            "annotations": [],
+            "text": "{\n  \"paper\": {\n    \"title\": \"Functional group chemistry as a determinant of graphitic carbon nitride nanosheet dispersibility: A molecular dynamics study\",\n    \"year\": 2025,\n    \"doi\": \"10.1016/j.apsusc.2025.163142\"\n  },\n  \"screening\": {\n    \"article_type\": [\n      \"Original Research\"\n    ],\n    \"md_simulation_types\": [\n      \"All-Atomic\"\n    ],\n    \"is_original_research\": true,\n    \"has_relevant_atomistic_md\": true,\n    \"eligible_for_full_extraction\": true,\n    \"extraction_status\": \"eligible_for_full_extraction\",\n    \"screening_reason\": null\n  },\n  \"summary_metrics\": {\n    \"md_focus\": \"Phenomena study\",\n    \"simulation_or_experiment\": \"Both\",\n    \"area\": \"Materials Science\",\n    \"us_federal_funding_agencies\": [],\n    \"funding_award_ids\": [\n      \"RGPIN-2018-04281\",\n      \"TIER1 2021-00023\",\n      \"RGPIN-2020-04620\"\n    ],\n    \"hpc_center\": [\n      \"Digital Research Alliance of Canada\"\n    ],\n    \"access_teragrid_xsede_award_ids\": [],\n    \"access_teragrid_xsede_resources\": [],\n    \"md_software\": [\n      \"GROMACS\"\n    ],\n    \"md_software_version\": [\n      \"2022.3\"\n    ],\n    \"force_field\": [\n      \"OPLS-AA (via LigParGen/PolyParGen; Charge Model 5 with PAC scaling factor 1.20)\"\n    ],\n    \"time_step_fs\": [\n      2\n    ],\n    \"trajectory_recording_frequency_ps\": [],\n    \"production_ensemble\": [\n      \"NPT\"\n    ],\n    \"barostat\": \"Parrinello-Rahman (production; Berendsen during equilibration)\",\n    \"thermostat\": \"Nosé-Hoover (production; Berendsen during equilibration)\",\n    \"long_range_electrostatics\": \"PME (particle-mesh Ewald)\",\n    \"number_of_simulated_systems\": 12,\n    \"total_independent_runs\": 254,\n    \"typical_number_of_repetitions\": 40,\n    \"max_number_of_repetitions\": 40,\n    \"typical_run_simulation_length_ns\": 10.2,\n    \"max_simulation_length_ns\": 20,\n    \"total_simulation_length_ns\": 2728,\n    \"typical_atoms_count\": 51712,\n    \"max_atoms_count\": 51712,\n    \"atoms_identification_method\": \"From Volume\",\n    \"protocol_method\": [],\n    \"can_atoms_be_inferred\": true,\n    \"can_simulation_length_be_inferred\": true,\n    \"atoms_reasoning_summary\": \"Atom count was not explicitly reported for the full simulated systems; an estimate was computed using the provided US box volume (8×8×8 nm^3 => 512 nm^3) with N_atoms = 101 * Volume_nm3, giving 101*512 = 51712 atoms for eligible US systems.\",\n    \"simulation_length_identification_method\": \"From repetitions and per-run length\",\n    \"simulation_length_reasoning_summary\": \"US PMF simulations: 40 windows per functionalization, each with 200 ps (0.2 ns) equilibration plus 10 ns production => 10.2 ns per window; total per functionalization = 40*10.2 = 408 ns. Unrestrained 1L/2L simulations: each run is 20 ns; total per non-NH2 functionalization = 2*20 = 40 ns, and NH2 uses 3 independent 2L runs in addition to 1L (total = 4*20 = 80 ns). Summing all eligible systems gives 2728 ns.\",\n    \"summary_derivation_note\": \"typical_* values were taken from the COOH US system (primary role). total_simulation_length_ns sums US (restrained) and unrestrained 1L/2L runs as explicitly described; atom counts were estimated only where US box volume is explicitly given.\"\n  },\n  \"systems\": [\n    {\n      \"system_id\": \"pristine_US\",\n      \"system_name\": \"Pristine g-C3N4 in DMF: umbrella sampling PMF (2 stacked nanosheets, US windows)\",\n      \"system_role\": \"control\",\n      \"system_description\": \"Two stacked g-C3N4 nanosheets solvated in DMF; periphery not functionalized (pristine). PMF computed via umbrella sampling along COM separation.\",\n      \"md_simulation_type\": \"All-Atomic\",\n      \"is_relevant_atomistic_md\": true,\n      \"md_software\": [\n        \"GROMACS\"\n      ],\n      \"md_software_version\": [\n        \"2022.3\"\n      ],\n      \"force_field\": [\n        \"OPLS-AA (via LigParGen/PolyParGen; Charge Model 5 with PAC scaling factor 1.20)\"\n      ],\n      \"time_step_fs\": 2,\n      \"trajectory_recording_frequency_ps\": null,\n      \"production_ensemble\": \"NPT\",\n      \"barostat\": \"Parrinello-Rahman (production; Berendsen during equilibration)\",\n      \"thermostat\": \"Nosé-Hoover (production; Berendsen during equilibration)\",\n      \"long_range_electrostatics\": \"PME (particle-mesh Ewald)\",\n      \"independent_runs\": 40,\n      \"protocol_method\": [\n        \"Umbrella sampling along COM separation (0.35–3.8 nm) via lateral shifting of one nanosheet; 40 US windows; harmonic bias force constant 5000 kJ/mol·nm^2.\",\n        \"Energy minimization (steepest descent) for each US window.\",\n        \"Equilibration in NpT for 200 ps at 300 K and 1 bar (Berendsen thermostat tau_t=0.2 ps; Berendsen barostat tau_p=5 ps).\",\n        \"Production run in NPT for 10 ns with LINCS constraining bonds involving hydrogens; thermostat Nosé-Hoover (tau_t=0.1 ps) and barostat Parrinello-Rahman (tau_p=1.0 ps).\",\n        \"Periodic boundary conditions in all 3 dimensions; PME electrostatics; 1.2 nm short-range cutoff; leap-frog integration with 2 fs time step.\",\n        \"Solvation model: 3500 DMF molecules randomly distributed in an 8×8×8 nm^3 box.\"\n      ],\n      \"run_simulation_length_ns\": 10.2,\n      \"max_run_simulation_length_ns\": 10.2,\n      \"total_simulation_length_ns\": 408,\n      \"simulation_length_identification_method\": \"From repetitions and per-run length\",\n      \"simulation_length_reasoning_summary\": \"Total length per US window computed as 200 ps (0.2 ns) equilibration + 10 ns production = 10.2 ns; multiplied by 40 windows => 408 ns.\",\n      \"atom_count\": 51712,\n      \"atoms_identification_method\": \"From Volume\",\n      \"atoms_reasoning_summary\": \"Estimated using N_atoms = 101 * Volume_nm3 with the explicit US box size 8×8×8 nm^3 => 512 nm^3; 101*512 = 51712.\",\n      \"can_atoms_be_inferred\": true,\n      \"can_simulation_length_be_inferred\": true,\n      \"atom_inference_debug\": {\n        \"direct_atom_count\": null,\n        \"box_side_lengths_nm\": [\n          8,\n          8,\n          8\n        ],\n        \"box_volume_nm3\": 512,\n        \"rg_candidates_nm\": [],\n        \"residue_count_from_text\": null,\n        \"residue_count_from_figures\": null,\n        \"pdb_code_candidates\": [],\n        \"residue_count_from_pdb\": null,\n        \"chemical_formula_components\": [],\n        \"method_attempts\": [\n          {\n            \"method\": \"Direct\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No explicit total atom count for the complete solvated system is reported.\"\n          },\n          {\n            \"method\": \"From Chemical Formula\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No complete chemical formula for the full nanosheet+DMF system is provided.\"\n          },\n          {\n            \"method\": \"From Volume\",\n            \"status\": \"usable\",\n            \"reason\": \"The US box volume is explicitly given as 8×8×8 nm^3.\"\n          },\n          {\n            \"method\": \"Gyration Radius - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No gyration radius (Rg) is reported.\"\n          },\n          {\n            \"method\": \"Globular Model - From Volume\",\n            \"status\": \"rejected\",\n            \"reason\": \"Globular model requires amino-acid residue counts; not applicable to g-C3N4 nanosheet systems.\"\n          },\n          {\n            \"method\": \"From PDB-Bank - Globular Model - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No PDB code and no residue count from PDB are provided.\"\n          },\n          {\n            \"method\": \"Inferenced from text\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"Insufficient structural details to infer the atom count without using the provided volume estimate.\"\n          }\n        ],\n        \"chosen_method\": \"From Volume\",\n        \"chosen_inputs\": {\n          \"direct_atom_count\": null,\n          \"box_volume_nm3\": 512,\n          \"rg_nm\": null,\n          \"residues\": null,\n          \"chemical_formula_components_used\": []\n        },\n        \"candidate_atom_estimates\": [\n          {\n            \"method\": \"From Volume\",\n            \"estimate\": 51712\n          }\n        ],\n        \"failure_reason\": null\n      }\n    },\n    {\n      \"system_id\": \"s0h_US\",\n      \"system_name\": \"SO3H-functionalized g-C3N4 in DMF: umbrella sampling PMF (2 stacked nanosheets, US windows)\",\n      \"system_role\": \"secondary\",\n      \"system_description\": \"Two stacked SO3H-functionalized g-C3N4 nanosheets solvated in DMF; PMF computed via umbrella sampling along COM separation.\",\n      \"md_simulation_type\": \"All-Atomic\",\n      \"is_relevant_atomistic_md\": true,\n      \"md_software\": [\n        \"GROMACS\"\n      ],\n      \"md_software_version\": [\n        \"2022.3\"\n      ],\n      \"force_field\": [\n        \"OPLS-AA (via LigParGen/PolyParGen; Charge Model 5 with PAC scaling factor 1.20)\"\n      ],\n      \"time_step_fs\": 2,\n      \"trajectory_recording_frequency_ps\": null,\n      \"production_ensemble\": \"NPT\",\n      \"barostat\": \"Parrinello-Rahman (production; Berendsen during equilibration)\",\n      \"thermostat\": \"Nosé-Hoover (production; Berendsen during equilibration)\",\n      \"long_range_electrostatics\": \"PME (particle-mesh Ewald)\",\n      \"independent_runs\": 40,\n      \"protocol_method\": [\n        \"Umbrella sampling along COM separation (0.35–3.8 nm) via lateral shifting of one nanosheet; 40 US windows; harmonic bias force constant 5000 kJ/mol·nm^2.\",\n        \"Energy minimization (steepest descent) for each US window.\",\n        \"Equilibration in NpT for 200 ps at 300 K and 1 bar (Berendsen thermostat tau_t=0.2 ps; Berendsen barostat tau_p=5 ps).\",\n        \"Production run in NPT for 10 ns with LINCS constraining bonds involving hydrogens; thermostat Nosé-Hoover (tau_t=0.1 ps) and barostat Parrinello-Rahman (tau_p=1.0 ps).\",\n        \"Periodic boundary conditions in all 3 dimensions; PME electrostatics; 1.2 nm short-range cutoff; leap-frog integration with 2 fs time step.\",\n        \"Solvation model: 3500 DMF molecules randomly distributed in an 8×8×8 nm^3 box.\",\n        \"Functionalization: periphery hydrogens replaced by SO3H groups at selected periphery sites.\"\n      ],\n      \"run_simulation_length_ns\": 10.2,\n      \"max_run_simulation_length_ns\": 10.2,\n      \"total_simulation_length_ns\": 408,\n      \"simulation_length_identification_method\": \"From repetitions and per-run length\",\n      \"simulation_length_reasoning_summary\": \"Total length per US window computed as 200 ps (0.2 ns) equilibration + 10 ns production = 10.2 ns; multiplied by 40 windows => 408 ns.\",\n      \"atom_count\": 51712,\n      \"atoms_identification_method\": \"From Volume\",\n      \"atoms_reasoning_summary\": \"Estimated using N_atoms = 101 * Volume_nm3 with the explicit US box size 8×8×8 nm^3 => 512 nm^3; 101*512 = 51712.\",\n      \"can_atoms_be_inferred\": true,\n      \"can_simulation_length_be_inferred\": true,\n      \"atom_inference_debug\": {\n        \"direct_atom_count\": null,\n        \"box_side_lengths_nm\": [\n          8,\n          8,\n          8\n        ],\n        \"box_volume_nm3\": 512,\n        \"rg_candidates_nm\": [],\n        \"residue_count_from_text\": null,\n        \"residue_count_from_figures\": null,\n        \"pdb_code_candidates\": [],\n        \"residue_count_from_pdb\": null,\n        \"chemical_formula_components\": [],\n        \"method_attempts\": [\n          {\n            \"method\": \"Direct\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No explicit total atom count for the complete solvated system is reported.\"\n          },\n          {\n            \"method\": \"From Chemical Formula\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No complete chemical formula for the full nanosheet+DMF system is provided.\"\n          },\n          {\n            \"method\": \"From Volume\",\n            \"status\": \"usable\",\n            \"reason\": \"The US box volume is explicitly given as 8×8×8 nm^3.\"\n          },\n          {\n            \"method\": \"Gyration Radius - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No gyration radius (Rg) is reported.\"\n          },\n          {\n            \"method\": \"Globular Model - From Volume\",\n            \"status\": \"rejected\",\n            \"reason\": \"Globular model requires amino-acid residue counts; not applicable to g-C3N4 nanosheet systems.\"\n          },\n          {\n            \"method\": \"From PDB-Bank - Globular Model - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No PDB code and no residue count from PDB are provided.\"\n          },\n          {\n            \"method\": \"Inferenced from text\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"Insufficient structural details to infer the atom count without using the provided volume estimate.\"\n          }\n        ],\n        \"chosen_method\": \"From Volume\",\n        \"chosen_inputs\": {\n          \"direct_atom_count\": null,\n          \"box_volume_nm3\": 512,\n          \"rg_nm\": null,\n          \"residues\": null,\n          \"chemical_formula_components_used\": []\n        },\n        \"candidate_atom_estimates\": [\n          {\n            \"method\": \"From Volume\",\n            \"estimate\": 51712\n          }\n        ],\n        \"failure_reason\": null\n      }\n    },\n    {\n      \"system_id\": \"cooh_US\",\n      \"system_name\": \"COOH-functionalized g-C3N4 in DMF: umbrella sampling PMF (2 stacked nanosheets, US windows)\",\n      \"system_role\": \"primary\",\n      \"system_description\": \"Two stacked COOH-functionalized g-C3N4 nanosheets solvated in DMF; PMF computed via umbrella sampling along COM separation.\",\n      \"md_simulation_type\": \"All-Atomic\",\n      \"is_relevant_atomistic_md\": true,\n      \"md_software\": [\n        \"GROMACS\"\n      ],\n      \"md_software_version\": [\n        \"2022.3\"\n      ],\n      \"force_field\": [\n        \"OPLS-AA (via LigParGen/PolyParGen; Charge Model 5 with PAC scaling factor 1.20)\"\n      ],\n      \"time_step_fs\": 2,\n      \"trajectory_recording_frequency_ps\": null,\n      \"production_ensemble\": \"NPT\",\n      \"barostat\": \"Parrinello-Rahman (production; Berendsen during equilibration)\",\n      \"thermostat\": \"Nosé-Hoover (production; Berendsen during equilibration)\",\n      \"long_range_electrostatics\": \"PME (particle-mesh Ewald)\",\n      \"independent_runs\": 40,\n      \"protocol_method\": [\n        \"Umbrella sampling along COM separation (0.35–3.8 nm) via lateral shifting of one nanosheet; 40 US windows; harmonic bias force constant 5000 kJ/mol·nm^2.\",\n        \"Energy minimization (steepest descent) for each US window.\",\n        \"Equilibration in NpT for 200 ps at 300 K and 1 bar (Berendsen thermostat tau_t=0.2 ps; Berendsen barostat tau_p=5 ps).\",\n        \"Production run in NPT for 10 ns with LINCS constraining bonds involving hydrogens; thermostat Nosé-Hoover (tau_t=0.1 ps) and barostat Parrinello-Rahman (tau_p=1.0 ps).\",\n        \"Periodic boundary conditions in all 3 dimensions; PME electrostatics; 1.2 nm short-range cutoff; leap-frog integration with 2 fs time step.\",\n        \"Solvation model: 3500 DMF molecules randomly distributed in an 8×8×8 nm^3 box.\",\n        \"Functionalization: periphery hydrogens replaced by COOH groups at selected periphery sites.\"\n      ],\n      \"run_simulation_length_ns\": 10.2,\n      \"max_run_simulation_length_ns\": 10.2,\n      \"total_simulation_length_ns\": 408,\n      \"simulation_length_identification_method\": \"From repetitions and per-run length\",\n      \"simulation_length_reasoning_summary\": \"Total length per US window computed as 200 ps (0.2 ns) equilibration + 10 ns production = 10.2 ns; multiplied by 40 windows => 408 ns.\",\n      \"atom_count\": 51712,\n      \"atoms_identification_method\": \"From Volume\",\n      \"atoms_reasoning_summary\": \"Estimated using N_atoms = 101 * Volume_nm3 with the explicit US box size 8×8×8 nm^3 => 512 nm^3; 101*512 = 51712.\",\n      \"can_atoms_be_inferred\": true,\n      \"can_simulation_length_be_inferred\": true,\n      \"atom_inference_debug\": {\n        \"direct_atom_count\": null,\n        \"box_side_lengths_nm\": [\n          8,\n          8,\n          8\n        ],\n        \"box_volume_nm3\": 512,\n        \"rg_candidates_nm\": [],\n        \"residue_count_from_text\": null,\n        \"residue_count_from_figures\": null,\n        \"pdb_code_candidates\": [],\n        \"residue_count_from_pdb\": null,\n        \"chemical_formula_components\": [],\n        \"method_attempts\": [\n          {\n            \"method\": \"Direct\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No explicit total atom count for the complete solvated system is reported.\"\n          },\n          {\n            \"method\": \"From Chemical Formula\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No complete chemical formula for the full nanosheet+DMF system is provided.\"\n          },\n          {\n            \"method\": \"From Volume\",\n            \"status\": \"usable\",\n            \"reason\": \"The US box volume is explicitly given as 8×8×8 nm^3.\"\n          },\n          {\n            \"method\": \"Gyration Radius - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No gyration radius (Rg) is reported.\"\n          },\n          {\n            \"method\": \"Globular Model - From Volume\",\n            \"status\": \"rejected\",\n            \"reason\": \"Globular model requires amino-acid residue counts; not applicable to g-C3N4 nanosheet systems.\"\n          },\n          {\n            \"method\": \"From PDB-Bank - Globular Model - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No PDB code and no residue count from PDB are provided.\"\n          },\n          {\n            \"method\": \"Inferenced from text\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"Insufficient structural details to infer the atom count without using the provided volume estimate.\"\n          }\n        ],\n        \"chosen_method\": \"From Volume\",\n        \"chosen_inputs\": {\n          \"direct_atom_count\": null,\n          \"box_volume_nm3\": 512,\n          \"rg_nm\": null,\n          \"residues\": null,\n          \"chemical_formula_components_used\": []\n        },\n        \"candidate_atom_estimates\": [\n          {\n            \"method\": \"From Volume\",\n            \"estimate\": 51712\n          }\n        ],\n        \"failure_reason\": null\n      }\n    },\n    {\n      \"system_id\": \"nh2_US\",\n      \"system_name\": \"NH2-functionalized g-C3N4 in DMF: umbrella sampling PMF (2 stacked nanosheets, US windows)\",\n      \"system_role\": \"secondary\",\n      \"system_description\": \"Two stacked NH2-functionalized g-C3N4 nanosheets solvated in DMF; PMF computed via umbrella sampling along COM separation.\",\n      \"md_simulation_type\": \"All-Atomic\",\n      \"is_relevant_atomistic_md\": true,\n      \"md_software\": [\n        \"GROMACS\"\n      ],\n      \"md_software_version\": [\n        \"2022.3\"\n      ],\n      \"force_field\": [\n        \"OPLS-AA (via LigParGen/PolyParGen; Charge Model 5 with PAC scaling factor 1.20)\"\n      ],\n      \"time_step_fs\": 2,\n      \"trajectory_recording_frequency_ps\": null,\n      \"production_ensemble\": \"NPT\",\n      \"barostat\": \"Parrinello-Rahman (production; Berendsen during equilibration)\",\n      \"thermostat\": \"Nosé-Hoover (production; Berendsen during equilibration)\",\n      \"long_range_electrostatics\": \"PME (particle-mesh Ewald)\",\n      \"independent_runs\": 40,\n      \"protocol_method\": [\n        \"Umbrella sampling along COM separation (0.35–3.8 nm) via lateral shifting of one nanosheet; 40 US windows; harmonic bias force constant 5000 kJ/mol·nm^2.\",\n        \"Energy minimization (steepest descent) for each US window.\",\n        \"Equilibration in NpT for 200 ps at 300 K and 1 bar (Berendsen thermostat tau_t=0.2 ps; Berendsen barostat tau_p=5 ps).\",\n        \"Production run in NPT for 10 ns with LINCS constraining bonds involving hydrogens; thermostat Nosé-Hoover (tau_t=0.1 ps) and barostat Parrinello-Rahman (tau_p=1.0 ps).\",\n        \"Periodic boundary conditions in all 3 dimensions; PME electrostatics; 1.2 nm short-range cutoff; leap-frog integration with 2 fs time step.\",\n        \"Solvation model: 3500 DMF molecules randomly distributed in an 8×8×8 nm^3 box.\",\n        \"Functionalization: periphery hydrogens replaced by NH2 groups at selected periphery sites.\"\n      ],\n      \"run_simulation_length_ns\": 10.2,\n      \"max_run_simulation_length_ns\": 10.2,\n      \"total_simulation_length_ns\": 408,\n      \"simulation_length_identification_method\": \"From repetitions and per-run length\",\n      \"simulation_length_reasoning_summary\": \"Total length per US window computed as 200 ps (0.2 ns) equilibration + 10 ns production = 10.2 ns; multiplied by 40 windows => 408 ns.\",\n      \"atom_count\": 51712,\n      \"atoms_identification_method\": \"From Volume\",\n      \"atoms_reasoning_summary\": \"Estimated using N_atoms = 101 * Volume_nm3 with the explicit US box size 8×8×8 nm^3 => 512 nm^3; 101*512 = 51712.\",\n      \"can_atoms_be_inferred\": true,\n      \"can_simulation_length_be_inferred\": true,\n      \"atom_inference_debug\": {\n        \"direct_atom_count\": null,\n        \"box_side_lengths_nm\": [\n          8,\n          8,\n          8\n        ],\n        \"box_volume_nm3\": 512,\n        \"rg_candidates_nm\": [],\n        \"residue_count_from_text\": null,\n        \"residue_count_from_figures\": null,\n        \"pdb_code_candidates\": [],\n        \"residue_count_from_pdb\": null,\n        \"chemical_formula_components\": [],\n        \"method_attempts\": [\n          {\n            \"method\": \"Direct\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No explicit total atom count for the complete solvated system is reported.\"\n          },\n          {\n            \"method\": \"From Chemical Formula\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No complete chemical formula for the full nanosheet+DMF system is provided.\"\n          },\n          {\n            \"method\": \"From Volume\",\n            \"status\": \"usable\",\n            \"reason\": \"The US box volume is explicitly given as 8×8×8 nm^3.\"\n          },\n          {\n            \"method\": \"Gyration Radius - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No gyration radius (Rg) is reported.\"\n          },\n          {\n            \"method\": \"Globular Model - From Volume\",\n            \"status\": \"rejected\",\n            \"reason\": \"Globular model requires amino-acid residue counts; not applicable to g-C3N4 nanosheet systems.\"\n          },\n          {\n            \"method\": \"From PDB-Bank - Globular Model - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No PDB code and no residue count from PDB are provided.\"\n          },\n          {\n            \"method\": \"Inferenced from text\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"Insufficient structural details to infer the atom count without using the provided volume estimate.\"\n          }\n        ],\n        \"chosen_method\": \"From Volume\",\n        \"chosen_inputs\": {\n          \"direct_atom_count\": null,\n          \"box_volume_nm3\": 512,\n          \"rg_nm\": null,\n          \"residues\": null,\n          \"chemical_formula_components_used\": []\n        },\n        \"candidate_atom_estimates\": [\n          {\n            \"method\": \"From Volume\",\n            \"estimate\": 51712\n          }\n        ],\n        \"failure_reason\": null\n      }\n    },\n    {\n      \"system_id\": \"oh_US\",\n      \"system_name\": \"OH-functionalized g-C3N4 in DMF: umbrella sampling PMF (2 stacked nanosheets, US windows)\",\n      \"system_role\": \"secondary\",\n      \"system_description\": \"Two stacked OH-functionalized g-C3N4 nanosheets solvated in DMF; PMF computed via umbrella sampling along COM separation.\",\n      \"md_simulation_type\": \"All-Atomic\",\n      \"is_relevant_atomistic_md\": true,\n      \"md_software\": [\n        \"GROMACS\"\n      ],\n      \"md_software_version\": [\n        \"2022.3\"\n      ],\n      \"force_field\": [\n        \"OPLS-AA (via LigParGen/PolyParGen; Charge Model 5 with PAC scaling factor 1.20)\"\n      ],\n      \"time_step_fs\": 2,\n      \"trajectory_recording_frequency_ps\": null,\n      \"production_ensemble\": \"NPT\",\n      \"barostat\": \"Parrinello-Rahman (production; Berendsen during equilibration)\",\n      \"thermostat\": \"Nosé-Hoover (production; Berendsen during equilibration)\",\n      \"long_range_electrostatics\": \"PME (particle-mesh Ewald)\",\n      \"independent_runs\": 40,\n      \"protocol_method\": [\n        \"Umbrella sampling along COM separation (0.35–3.8 nm) via lateral shifting of one nanosheet; 40 US windows; harmonic bias force constant 5000 kJ/mol·nm^2.\",\n        \"Energy minimization (steepest descent) for each US window.\",\n        \"Equilibration in NpT for 200 ps at 300 K and 1 bar (Berendsen thermostat tau_t=0.2 ps; Berendsen barostat tau_p=5 ps).\",\n        \"Production run in NPT for 10 ns with LINCS constraining bonds involving hydrogens; thermostat Nosé-Hoover (tau_t=0.1 ps) and barostat Parrinello-Rahman (tau_p=1.0 ps).\",\n        \"Periodic boundary conditions in all 3 dimensions; PME electrostatics; 1.2 nm short-range cutoff; leap-frog integration with 2 fs time step.\",\n        \"Solvation model: 3500 DMF molecules randomly distributed in an 8×8×8 nm^3 box.\",\n        \"Functionalization: periphery hydrogens replaced by OH groups at selected periphery sites.\"\n      ],\n      \"run_simulation_length_ns\": 10.2,\n      \"max_run_simulation_length_ns\": 10.2,\n      \"total_simulation_length_ns\": 408,\n      \"simulation_length_identification_method\": \"From repetitions and per-run length\",\n      \"simulation_length_reasoning_summary\": \"Total length per US window computed as 200 ps (0.2 ns) equilibration + 10 ns production = 10.2 ns; multiplied by 40 windows => 408 ns.\",\n      \"atom_count\": 51712,\n      \"atoms_identification_method\": \"From Volume\",\n      \"atoms_reasoning_summary\": \"Estimated using N_atoms = 101 * Volume_nm3 with the explicit US box size 8×8×8 nm^3 => 512 nm^3; 101*512 = 51712.\",\n      \"can_atoms_be_inferred\": true,\n      \"can_simulation_length_be_inferred\": true,\n      \"atom_inference_debug\": {\n        \"direct_atom_count\": null,\n        \"box_side_lengths_nm\": [\n          8,\n          8,\n          8\n        ],\n        \"box_volume_nm3\": 512,\n        \"rg_candidates_nm\": [],\n        \"residue_count_from_text\": null,\n        \"residue_count_from_figures\": null,\n        \"pdb_code_candidates\": [],\n        \"residue_count_from_pdb\": null,\n        \"chemical_formula_components\": [],\n        \"method_attempts\": [\n          {\n            \"method\": \"Direct\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No explicit total atom count for the complete solvated system is reported.\"\n          },\n          {\n            \"method\": \"From Chemical Formula\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No complete chemical formula for the full nanosheet+DMF system is provided.\"\n          },\n          {\n            \"method\": \"From Volume\",\n            \"status\": \"usable\",\n            \"reason\": \"The US box volume is explicitly given as 8×8×8 nm^3.\"\n          },\n          {\n            \"method\": \"Gyration Radius - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No gyration radius (Rg) is reported.\"\n          },\n          {\n            \"method\": \"Globular Model - From Volume\",\n            \"status\": \"rejected\",\n            \"reason\": \"Globular model requires amino-acid residue counts; not applicable to g-C3N4 nanosheet systems.\"\n          },\n          {\n            \"method\": \"From PDB-Bank - Globular Model - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No PDB code and no residue count from PDB are provided.\"\n          },\n          {\n            \"method\": \"Inferenced from text\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"Insufficient structural details to infer the atom count without using the provided volume estimate.\"\n          }\n        ],\n        \"chosen_method\": \"From Volume\",\n        \"chosen_inputs\": {\n          \"direct_atom_count\": null,\n          \"box_volume_nm3\": 512,\n          \"rg_nm\": null,\n          \"residues\": null,\n          \"chemical_formula_components_used\": []\n        },\n        \"candidate_atom_estimates\": [\n          {\n            \"method\": \"From Volume\",\n            \"estimate\": 51712\n          }\n        ],\n        \"failure_reason\": null\n      }\n    },\n    {\n      \"system_id\": \"cho_US\",\n      \"system_name\": \"CHO-functionalized g-C3N4 in DMF: umbrella sampling PMF (2 stacked nanosheets, US windows)\",\n      \"system_role\": \"secondary\",\n      \"system_description\": \"Two stacked CHO-functionalized g-C3N4 nanosheets solvated in DMF; PMF computed via umbrella sampling along COM separation.\",\n      \"md_simulation_type\": \"All-Atomic\",\n      \"is_relevant_atomistic_md\": true,\n      \"md_software\": [\n        \"GROMACS\"\n      ],\n      \"md_software_version\": [\n        \"2022.3\"\n      ],\n      \"force_field\": [\n        \"OPLS-AA (via LigParGen/PolyParGen; Charge Model 5 with PAC scaling factor 1.20)\"\n      ],\n      \"time_step_fs\": 2,\n      \"trajectory_recording_frequency_ps\": null,\n      \"production_ensemble\": \"NPT\",\n      \"barostat\": \"Parrinello-Rahman (production; Berendsen during equilibration)\",\n      \"thermostat\": \"Nosé-Hoover (production; Berendsen during equilibration)\",\n      \"long_range_electrostatics\": \"PME (particle-mesh Ewald)\",\n      \"independent_runs\": 40,\n      \"protocol_method\": [\n        \"Umbrella sampling along COM separation (0.35–3.8 nm) via lateral shifting of one nanosheet; 40 US windows; harmonic bias force constant 5000 kJ/mol·nm^2.\",\n        \"Energy minimization (steepest descent) for each US window.\",\n        \"Equilibration in NpT for 200 ps at 300 K and 1 bar (Berendsen thermostat tau_t=0.2 ps; Berendsen barostat tau_p=5 ps).\",\n        \"Production run in NPT for 10 ns with LINCS constraining bonds involving hydrogens; thermostat Nosé-Hoover (tau_t=0.1 ps) and barostat Parrinello-Rahman (tau_p=1.0 ps).\",\n        \"Periodic boundary conditions in all 3 dimensions; PME electrostatics; 1.2 nm short-range cutoff; leap-frog integration with 2 fs time step.\",\n        \"Solvation model: 3500 DMF molecules randomly distributed in an 8×8×8 nm^3 box.\",\n        \"Functionalization: periphery hydrogens replaced by aldehyde (CHO) groups at selected periphery sites.\"\n      ],\n      \"run_simulation_length_ns\": 10.2,\n      \"max_run_simulation_length_ns\": 10.2,\n      \"total_simulation_length_ns\": 408,\n      \"simulation_length_identification_method\": \"From repetitions and per-run length\",\n      \"simulation_length_reasoning_summary\": \"Total length per US window computed as 200 ps (0.2 ns) equilibration + 10 ns production = 10.2 ns; multiplied by 40 windows => 408 ns.\",\n      \"atom_count\": 51712,\n      \"atoms_identification_method\": \"From Volume\",\n      \"atoms_reasoning_summary\": \"Estimated using N_atoms = 101 * Volume_nm3 with the explicit US box size 8×8×8 nm^3 => 512 nm^3; 101*512 = 51712.\",\n      \"can_atoms_be_inferred\": true,\n      \"can_simulation_length_be_inferred\": true,\n      \"atom_inference_debug\": {\n        \"direct_atom_count\": null,\n        \"box_side_lengths_nm\": [\n          8,\n          8,\n          8\n        ],\n        \"box_volume_nm3\": 512,\n        \"rg_candidates_nm\": [],\n        \"residue_count_from_text\": null,\n        \"residue_count_from_figures\": null,\n        \"pdb_code_candidates\": [],\n        \"residue_count_from_pdb\": null,\n        \"chemical_formula_components\": [],\n        \"method_attempts\": [\n          {\n            \"method\": \"Direct\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No explicit total atom count for the complete solvated system is reported.\"\n          },\n          {\n            \"method\": \"From Chemical Formula\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No complete chemical formula for the full nanosheet+DMF system is provided.\"\n          },\n          {\n            \"method\": \"From Volume\",\n            \"status\": \"usable\",\n            \"reason\": \"The US box volume is explicitly given as 8×8×8 nm^3.\"\n          },\n          {\n            \"method\": \"Gyration Radius - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No gyration radius (Rg) is reported.\"\n          },\n          {\n            \"method\": \"Globular Model - From Volume\",\n            \"status\": \"rejected\",\n            \"reason\": \"Globular model requires amino-acid residue counts; not applicable to g-C3N4 nanosheet systems.\"\n          },\n          {\n            \"method\": \"From PDB-Bank - Globular Model - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No PDB code and no residue count from PDB are provided.\"\n          },\n          {\n            \"method\": \"Inferenced from text\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"Insufficient structural details to infer the atom count without using the provided volume estimate.\"\n          }\n        ],\n        \"chosen_method\": \"From Volume\",\n        \"chosen_inputs\": {\n          \"direct_atom_count\": null,\n          \"box_volume_nm3\": 512,\n          \"rg_nm\": null,\n          \"residues\": null,\n          \"chemical_formula_components_used\": []\n        },\n        \"candidate_atom_estimates\": [\n          {\n            \"method\": \"From Volume\",\n            \"estimate\": 51712\n          }\n        ],\n        \"failure_reason\": null\n      }\n    },\n    {\n      \"system_id\": \"pristine_unrestrained\",\n      \"system_name\": \"Pristine g-C3N4 in DMF: unrestrained solvent dynamics (1L and 2L)\",\n      \"system_role\": \"control\",\n      \"system_description\": \"Unrestrained DMF-solvated simulations of g-C3N4 with a single layer (1L) and two stacked layers (2L) to analyze solvent mobility and interactions.\",\n      \"md_simulation_type\": \"All-Atomic\",\n      \"is_relevant_atomistic_md\": true,\n      \"md_software\": [\n        \"GROMACS\"\n      ],\n      \"md_software_version\": [\n        \"2022.3\"\n      ],\n      \"force_field\": [\n        \"OPLS-AA (via LigParGen/PolyParGen; Charge Model 5 with PAC scaling factor 1.20)\"\n      ],\n      \"time_step_fs\": 2,\n      \"trajectory_recording_frequency_ps\": null,\n      \"production_ensemble\": \"NPT\",\n      \"barostat\": \"Parrinello-Rahman (production) at 1 bar (explicit for US; unrestrained stated as using identical thermostat/barostat settings)\",\n      \"thermostat\": \"Nosé-Hoover at 300 K (explicit for US; unrestrained stated as using identical thermostat/barostat settings)\",\n      \"long_range_electrostatics\": null,\n      \"independent_runs\": 2,\n      \"protocol_method\": [\n        \"Unrestrained simulation of DMF-solvated g-C3N4 with either a single layer (1L) or two stacked layers (2L), without applying biasing potentials.\",\n        \"Thermostat/barostat settings are stated to be identical to those described for the main (US) simulations (300 K, 1 bar).\",\n        \"Each simulation is run for 20 ns; data from the last 10 ns are used for statistical analysis.\",\n        \"Used for calculations of solvent mobility (fraction of solvent molecules leaving the first solvation layer).\"\n      ],\n      \"run_simulation_length_ns\": 20,\n      \"max_run_simulation_length_ns\": 20,\n      \"total_simulation_length_ns\": 40,\n      \"simulation_length_identification_method\": \"From repetitions and per-run length\",\n      \"simulation_length_reasoning_summary\": \"The paper states unrestrained simulations are performed for 1L and 2L, each run for 20 ns; total = (2 runs)*20 ns = 40 ns.\",\n      \"atom_count\": null,\n      \"atoms_identification_method\": null,\n      \"atoms_reasoning_summary\": \"Atom count not computed because the unrestrained simulations do not explicitly report the solvated box dimensions/volume in the provided text, preventing use of the volume-based estimate without assumptions.\",\n      \"can_atoms_be_inferred\": false,\n      \"can_simulation_length_be_inferred\": true,\n      \"atom_inference_debug\": {\n        \"direct_atom_count\": null,\n        \"box_side_lengths_nm\": [],\n        \"box_volume_nm3\": null,\n        \"rg_candidates_nm\": [],\n        \"residue_count_from_text\": null,\n        \"residue_count_from_figures\": null,\n        \"pdb_code_candidates\": [],\n        \"residue_count_from_pdb\": null,\n        \"chemical_formula_components\": [],\n        \"method_attempts\": [\n          {\n            \"method\": \"Direct\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No explicit total atom count is reported for unrestrained simulations.\"\n          },\n          {\n            \"method\": \"From Chemical Formula\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No complete chemical formula for the unrestrained system is provided.\"\n          },\n          {\n            \"method\": \"From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"Unrestrained simulations do not explicitly report box dimensions/volume in the provided text.\"\n          },\n          {\n            \"method\": \"Gyration Radius - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No gyration radius (Rg) is reported.\"\n          },\n          {\n            \"method\": \"Globular Model - From Volume\",\n            \"status\": \"rejected\",\n            \"reason\": \"Globular model requires amino-acid residue counts; not applicable to g-C3N4 nanosheet systems.\"\n          },\n          {\n            \"method\": \"From PDB-Bank - Globular Model - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No PDB code and no residue count from PDB are provided.\"\n          },\n          {\n            \"method\": \"Inferenced from text\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"Insufficient explicit structural information to infer the total atom count for unrestrained systems.\"\n          }\n        ],\n        \"chosen_method\": \"Unknown\",\n        \"chosen_inputs\": null,\n        \"candidate_atom_estimates\": [],\n        \"failure_reason\": \"No explicit total atom count and no explicit unrestrained box volume/dimensions are given, so no non-assumptive atom-count method can be applied.\"\n      }\n    },\n    {\n      \"system_id\": \"s0h_unrestrained\",\n      \"system_name\": \"SO3H-functionalized g-C3N4 in DMF: unrestrained solvent dynamics (1L and 2L)\",\n      \"system_role\": \"secondary\",\n      \"system_description\": \"Unrestrained DMF-solvated simulations of SO3H-functionalized g-C3N4 with a single layer (1L) and two stacked layers (2L).\",\n      \"md_simulation_type\": \"All-Atomic\",\n      \"is_relevant_atomistic_md\": true,\n      \"md_software\": [\n        \"GROMACS\"\n      ],\n      \"md_software_version\": [\n        \"2022.3\"\n      ],\n      \"force_field\": [\n        \"OPLS-AA (via LigParGen/PolyParGen; Charge Model 5 with PAC scaling factor 1.20)\"\n      ],\n      \"time_step_fs\": 2,\n      \"trajectory_recording_frequency_ps\": null,\n      \"production_ensemble\": \"NPT\",\n      \"barostat\": \"Parrinello-Rahman (production) at 1 bar (explicit for US; unrestrained stated as using identical thermostat/barostat settings)\",\n      \"thermostat\": \"Nosé-Hoover at 300 K (explicit for US; unrestrained stated as using identical thermostat/barostat settings)\",\n      \"long_range_electrostatics\": null,\n      \"independent_runs\": 2,\n      \"protocol_method\": [\n        \"Unrestrained simulation of DMF-solvated g-C3N4 with either a single layer (1L) or two stacked layers (2L), without applying biasing potentials.\",\n        \"Thermostat/barostat settings are stated to be identical to those described for the main (US) simulations (300 K, 1 bar).\",\n        \"Each simulation is run for 20 ns; data from the last 10 ns are used for statistical analysis.\",\n        \"Functionalization: periphery SO3H groups.\"\n      ],\n      \"run_simulation_length_ns\": 20,\n      \"max_run_simulation_length_ns\": 20,\n      \"total_simulation_length_ns\": 40,\n      \"simulation_length_identification_method\": \"From repetitions and per-run length\",\n      \"simulation_length_reasoning_summary\": \"The paper states unrestrained simulations are performed for 1L and 2L, each run for 20 ns; total = (2 runs)*20 ns = 40 ns.\",\n      \"atom_count\": null,\n      \"atoms_identification_method\": null,\n      \"atoms_reasoning_summary\": \"Atom count not computed because the unrestrained simulations do not explicitly report solvated box dimensions/volume in the provided text, preventing use of the volume-based estimate without assumptions.\",\n      \"can_atoms_be_inferred\": false,\n      \"can_simulation_length_be_inferred\": true,\n      \"atom_inference_debug\": {\n        \"direct_atom_count\": null,\n        \"box_side_lengths_nm\": [],\n        \"box_volume_nm3\": null,\n        \"rg_candidates_nm\": [],\n        \"residue_count_from_text\": null,\n        \"residue_count_from_figures\": null,\n        \"pdb_code_candidates\": [],\n        \"residue_count_from_pdb\": null,\n        \"chemical_formula_components\": [],\n        \"method_attempts\": [\n          {\n            \"method\": \"Direct\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No explicit total atom count is reported for unrestrained simulations.\"\n          },\n          {\n            \"method\": \"From Chemical Formula\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No complete chemical formula for the unrestrained system is provided.\"\n          },\n          {\n            \"method\": \"From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"Unrestrained simulations do not explicitly report box dimensions/volume in the provided text.\"\n          },\n          {\n            \"method\": \"Gyration Radius - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No gyration radius (Rg) is reported.\"\n          },\n          {\n            \"method\": \"Globular Model - From Volume\",\n            \"status\": \"rejected\",\n            \"reason\": \"Globular model requires amino-acid residue counts; not applicable to g-C3N4 nanosheet systems.\"\n          },\n          {\n            \"method\": \"From PDB-Bank - Globular Model - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No PDB code and no residue count from PDB are provided.\"\n          },\n          {\n            \"method\": \"Inferenced from text\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"Insufficient explicit structural information to infer the total atom count for unrestrained systems.\"\n          }\n        ],\n        \"chosen_method\": \"Unknown\",\n        \"chosen_inputs\": null,\n        \"candidate_atom_estimates\": [],\n        \"failure_reason\": \"No explicit total atom count and no explicit unrestrained box volume/dimensions are given, so no non-assumptive atom-count method can be applied.\"\n      }\n    },\n    {\n      \"system_id\": \"cooh_unrestrained\",\n      \"system_name\": \"COOH-functionalized g-C3N4 in DMF: unrestrained solvent dynamics (1L and 2L)\",\n      \"system_role\": \"secondary\",\n      \"system_description\": \"Unrestrained DMF-solvated simulations of COOH-functionalized g-C3N4 with a single layer (1L) and two stacked layers (2L).\",\n      \"md_simulation_type\": \"All-Atomic\",\n      \"is_relevant_atomistic_md\": true,\n      \"md_software\": [\n        \"GROMACS\"\n      ],\n      \"md_software_version\": [\n        \"2022.3\"\n      ],\n      \"force_field\": [\n        \"OPLS-AA (via LigParGen/PolyParGen; Charge Model 5 with PAC scaling factor 1.20)\"\n      ],\n      \"time_step_fs\": 2,\n      \"trajectory_recording_frequency_ps\": null,\n      \"production_ensemble\": \"NPT\",\n      \"barostat\": \"Parrinello-Rahman (production) at 1 bar (explicit for US; unrestrained stated as using identical thermostat/barostat settings)\",\n      \"thermostat\": \"Nosé-Hoover at 300 K (explicit for US; unrestrained stated as using identical thermostat/barostat settings)\",\n      \"long_range_electrostatics\": null,\n      \"independent_runs\": 2,\n      \"protocol_method\": [\n        \"Unrestrained simulation of DMF-solvated g-C3N4 with either a single layer (1L) or two stacked layers (2L), without applying biasing potentials.\",\n        \"Thermostat/barostat settings are stated to be identical to those described for the main (US) simulations (300 K, 1 bar).\",\n        \"Each simulation is run for 20 ns; data from the last 10 ns are used for statistical analysis.\",\n        \"Functionalization: periphery COOH groups.\"\n      ],\n      \"run_simulation_length_ns\": 20,\n      \"max_run_simulation_length_ns\": 20,\n      \"total_simulation_length_ns\": 40,\n      \"simulation_length_identification_method\": \"From repetitions and per-run length\",\n      \"simulation_length_reasoning_summary\": \"The paper states unrestrained simulations are performed for 1L and 2L, each run for 20 ns; total = (2 runs)*20 ns = 40 ns.\",\n      \"atom_count\": null,\n      \"atoms_identification_method\": null,\n      \"atoms_reasoning_summary\": \"Atom count not computed because the unrestrained simulations do not explicitly report solvated box dimensions/volume in the provided text, preventing use of the volume-based estimate without assumptions.\",\n      \"can_atoms_be_inferred\": false,\n      \"can_simulation_length_be_inferred\": true,\n      \"atom_inference_debug\": {\n        \"direct_atom_count\": null,\n        \"box_side_lengths_nm\": [],\n        \"box_volume_nm3\": null,\n        \"rg_candidates_nm\": [],\n        \"residue_count_from_text\": null,\n        \"residue_count_from_figures\": null,\n        \"pdb_code_candidates\": [],\n        \"residue_count_from_pdb\": null,\n        \"chemical_formula_components\": [],\n        \"method_attempts\": [\n          {\n            \"method\": \"Direct\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No explicit total atom count is reported for unrestrained simulations.\"\n          },\n          {\n            \"method\": \"From Chemical Formula\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No complete chemical formula for the unrestrained system is provided.\"\n          },\n          {\n            \"method\": \"From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"Unrestrained simulations do not explicitly report box dimensions/volume in the provided text.\"\n          },\n          {\n            \"method\": \"Gyration Radius - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No gyration radius (Rg) is reported.\"\n          },\n          {\n            \"method\": \"Globular Model - From Volume\",\n            \"status\": \"rejected\",\n            \"reason\": \"Globular model requires amino-acid residue counts; not applicable to g-C3N4 nanosheet systems.\"\n          },\n          {\n            \"method\": \"From PDB-Bank - Globular Model - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No PDB code and no residue count from PDB are provided.\"\n          },\n          {\n            \"method\": \"Inferenced from text\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"Insufficient explicit structural information to infer the total atom count for unrestrained systems.\"\n          }\n        ],\n        \"chosen_method\": \"Unknown\",\n        \"chosen_inputs\": null,\n        \"candidate_atom_estimates\": [],\n        \"failure_reason\": \"No explicit total atom count and no explicit unrestrained box volume/dimensions are given, so no non-assumptive atom-count method can be applied.\"\n      }\n    },\n    {\n      \"system_id\": \"nh2_unrestrained\",\n      \"system_name\": \"NH2-functionalized g-C3N4 in DMF: unrestrained solvent dynamics (1L and 2L; NH2 triplicate verification)\",\n      \"system_role\": \"secondary\",\n      \"system_description\": \"Unrestrained DMF-solvated simulations of NH2-functionalized g-C3N4 with a single layer (1L) and two stacked layers (2L). Additionally, three independent unrestrained simulations with different initial geometries were performed to verify face-to-face π–π stacking.\",\n      \"md_simulation_type\": \"All-Atomic\",\n      \"is_relevant_atomistic_md\": true,\n      \"md_software\": [\n        \"GROMACS\"\n      ],\n      \"md_software_version\": [\n        \"2022.3\"\n      ],\n      \"force_field\": [\n        \"OPLS-AA (via LigParGen/PolyParGen; Charge Model 5 with PAC scaling factor 1.20)\"\n      ],\n      \"time_step_fs\": 2,\n      \"trajectory_recording_frequency_ps\": null,\n      \"production_ensemble\": \"NPT\",\n      \"barostat\": \"Parrinello-Rahman (production) at 1 bar (explicit for US; unrestrained stated as using identical thermostat/barostat settings)\",\n      \"thermostat\": \"Nosé-Hoover at 300 K (explicit for US; unrestrained stated as using identical thermostat/barostat settings)\",\n      \"long_range_electrostatics\": null,\n      \"independent_runs\": 4,\n      \"protocol_method\": [\n        \"Unrestrained simulation of DMF-solvated g-C3N4 with either a single layer (1L) or two stacked layers (2L), without applying biasing potentials.\",\n        \"Thermostat/barostat settings are stated to be identical to those described for the main (US) simulations (300 K, 1 bar).\",\n        \"Each simulation is run for 20 ns; data from the last 10 ns are used for statistical analysis.\",\n        \"NH2 additional sampling: three independent unrestrained simulations (different initial geometries) used to verify face-to-face π–π stacking configuration (reported as having consistent H-bonding over the final 10 ns).\"\n      ],\n      \"run_simulation_length_ns\": 20,\n      \"max_run_simulation_length_ns\": 20,\n      \"total_simulation_length_ns\": 80,\n      \"simulation_length_identification_method\": \"From repetitions and per-run length\",\n      \"simulation_length_reasoning_summary\": \"Total computed as 1L (1 run)*20 ns plus 2L NH2 verification (3 independent unrestrained runs)*20 ns => (1+3)*20 = 80 ns.\",\n      \"atom_count\": null,\n      \"atoms_identification_method\": null,\n      \"atoms_reasoning_summary\": \"Atom count not computed because the unrestrained simulations do not explicitly report solvated box dimensions/volume in the provided text, preventing use of the volume-based estimate without assumptions.\",\n      \"can_atoms_be_inferred\": false,\n      \"can_simulation_length_be_inferred\": true,\n      \"atom_inference_debug\": {\n        \"direct_atom_count\": null,\n        \"box_side_lengths_nm\": [],\n        \"box_volume_nm3\": null,\n        \"rg_candidates_nm\": [],\n        \"residue_count_from_text\": null,\n        \"residue_count_from_figures\": null,\n        \"pdb_code_candidates\": [],\n        \"residue_count_from_pdb\": null,\n        \"chemical_formula_components\": [],\n        \"method_attempts\": [\n          {\n            \"method\": \"Direct\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No explicit total atom count is reported for unrestrained simulations.\"\n          },\n          {\n            \"method\": \"From Chemical Formula\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No complete chemical formula for the unrestrained system is provided.\"\n          },\n          {\n            \"method\": \"From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"Unrestrained simulations do not explicitly report box dimensions/volume in the provided text.\"\n          },\n          {\n            \"method\": \"Gyration Radius - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No gyration radius (Rg) is reported.\"\n          },\n          {\n            \"method\": \"Globular Model - From Volume\",\n            \"status\": \"rejected\",\n            \"reason\": \"Globular model requires amino-acid residue counts; not applicable to g-C3N4 nanosheet systems.\"\n          },\n          {\n            \"method\": \"From PDB-Bank - Globular Model - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No PDB code and no residue count from PDB are provided.\"\n          },\n          {\n            \"method\": \"Inferenced from text\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"Insufficient explicit structural information to infer the total atom count for unrestrained systems.\"\n          }\n        ],\n        \"chosen_method\": \"Unknown\",\n        \"chosen_inputs\": null,\n        \"candidate_atom_estimates\": [],\n        \"failure_reason\": \"No explicit total atom count and no explicit unrestrained box volume/dimensions are given, so no non-assumptive atom-count method can be applied.\"\n      }\n    },\n    {\n      \"system_id\": \"oh_unrestrained\",\n      \"system_name\": \"OH-functionalized g-C3N4 in DMF: unrestrained solvent dynamics (1L and 2L)\",\n      \"system_role\": \"secondary\",\n      \"system_description\": \"Unrestrained DMF-solvated simulations of OH-functionalized g-C3N4 with a single layer (1L) and two stacked layers (2L).\",\n      \"md_simulation_type\": \"All-Atomic\",\n      \"is_relevant_atomistic_md\": true,\n      \"md_software\": [\n        \"GROMACS\"\n      ],\n      \"md_software_version\": [\n        \"2022.3\"\n      ],\n      \"force_field\": [\n        \"OPLS-AA (via LigParGen/PolyParGen; Charge Model 5 with PAC scaling factor 1.20)\"\n      ],\n      \"time_step_fs\": 2,\n      \"trajectory_recording_frequency_ps\": null,\n      \"production_ensemble\": \"NPT\",\n      \"barostat\": \"Parrinello-Rahman (production) at 1 bar (explicit for US; unrestrained stated as using identical thermostat/barostat settings)\",\n      \"thermostat\": \"Nosé-Hoover at 300 K (explicit for US; unrestrained stated as using identical thermostat/barostat settings)\",\n      \"long_range_electrostatics\": null,\n      \"independent_runs\": 2,\n      \"protocol_method\": [\n        \"Unrestrained simulation of DMF-solvated g-C3N4 with either a single layer (1L) or two stacked layers (2L), without applying biasing potentials.\",\n        \"Thermostat/barostat settings are stated to be identical to those described for the main (US) simulations (300 K, 1 bar).\",\n        \"Each simulation is run for 20 ns; data from the last 10 ns are used for statistical analysis.\",\n        \"Functionalization: periphery hydroxyl (OH) groups.\"\n      ],\n      \"run_simulation_length_ns\": 20,\n      \"max_run_simulation_length_ns\": 20,\n      \"total_simulation_length_ns\": 40,\n      \"simulation_length_identification_method\": \"From repetitions and per-run length\",\n      \"simulation_length_reasoning_summary\": \"The paper states unrestrained simulations are performed for 1L and 2L, each run for 20 ns; total = (2 runs)*20 ns = 40 ns.\",\n      \"atom_count\": null,\n      \"atoms_identification_method\": null,\n      \"atoms_reasoning_summary\": \"Atom count not computed because the unrestrained simulations do not explicitly report solvated box dimensions/volume in the provided text, preventing use of the volume-based estimate without assumptions.\",\n      \"can_atoms_be_inferred\": false,\n      \"can_simulation_length_be_inferred\": true,\n      \"atom_inference_debug\": {\n        \"direct_atom_count\": null,\n        \"box_side_lengths_nm\": [],\n        \"box_volume_nm3\": null,\n        \"rg_candidates_nm\": [],\n        \"residue_count_from_text\": null,\n        \"residue_count_from_figures\": null,\n        \"pdb_code_candidates\": [],\n        \"residue_count_from_pdb\": null,\n        \"chemical_formula_components\": [],\n        \"method_attempts\": [\n          {\n            \"method\": \"Direct\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No explicit total atom count is reported for unrestrained simulations.\"\n          },\n          {\n            \"method\": \"From Chemical Formula\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No complete chemical formula for the unrestrained system is provided.\"\n          },\n          {\n            \"method\": \"From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"Unrestrained simulations do not explicitly report box dimensions/volume in the provided text.\"\n          },\n          {\n            \"method\": \"Gyration Radius - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No gyration radius (Rg) is reported.\"\n          },\n          {\n            \"method\": \"Globular Model - From Volume\",\n            \"status\": \"rejected\",\n            \"reason\": \"Globular model requires amino-acid residue counts; not applicable to g-C3N4 nanosheet systems.\"\n          },\n          {\n            \"method\": \"From PDB-Bank - Globular Model - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No PDB code and no residue count from PDB are provided.\"\n          },\n          {\n            \"method\": \"Inferenced from text\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"Insufficient explicit structural information to infer the total atom count for unrestrained systems.\"\n          }\n        ],\n        \"chosen_method\": \"Unknown\",\n        \"chosen_inputs\": null,\n        \"candidate_atom_estimates\": [],\n        \"failure_reason\": \"No explicit total atom count and no explicit unrestrained box volume/dimensions are given, so no non-assumptive atom-count method can be applied.\"\n      }\n    },\n    {\n      \"system_id\": \"cho_unrestrained\",\n      \"system_name\": \"CHO-functionalized g-C3N4 in DMF: unrestrained solvent dynamics (1L and 2L)\",\n      \"system_role\": \"secondary\",\n      \"system_description\": \"Unrestrained DMF-solvated simulations of CHO-functionalized g-C3N4 with a single layer (1L) and two stacked layers (2L).\",\n      \"md_simulation_type\": \"All-Atomic\",\n      \"is_relevant_atomistic_md\": true,\n      \"md_software\": [\n        \"GROMACS\"\n      ],\n      \"md_software_version\": [\n        \"2022.3\"\n      ],\n      \"force_field\": [\n        \"OPLS-AA (via LigParGen/PolyParGen; Charge Model 5 with PAC scaling factor 1.20)\"\n      ],\n      \"time_step_fs\": 2,\n      \"trajectory_recording_frequency_ps\": null,\n      \"production_ensemble\": \"NPT\",\n      \"barostat\": \"Parrinello-Rahman (production) at 1 bar (explicit for US; unrestrained stated as using identical thermostat/barostat settings)\",\n      \"thermostat\": \"Nosé-Hoover at 300 K (explicit for US; unrestrained stated as using identical thermostat/barostat settings)\",\n      \"long_range_electrostatics\": null,\n      \"independent_runs\": 2,\n      \"protocol_method\": [\n        \"Unrestrained simulation of DMF-solvated g-C3N4 with either a single layer (1L) or two stacked layers (2L), without applying biasing potentials.\",\n        \"Thermostat/barostat settings are stated to be identical to those described for the main (US) simulations (300 K, 1 bar).\",\n        \"Each simulation is run for 20 ns; data from the last 10 ns are used for statistical analysis.\",\n        \"Functionalization: periphery aldehyde (CHO) groups.\"\n      ],\n      \"run_simulation_length_ns\": 20,\n      \"max_run_simulation_length_ns\": 20,\n      \"total_simulation_length_ns\": 40,\n      \"simulation_length_identification_method\": \"From repetitions and per-run length\",\n      \"simulation_length_reasoning_summary\": \"The paper states unrestrained simulations are performed for 1L and 2L, each run for 20 ns; total = (2 runs)*20 ns = 40 ns.\",\n      \"atom_count\": null,\n      \"atoms_identification_method\": null,\n      \"atoms_reasoning_summary\": \"Atom count not computed because the unrestrained simulations do not explicitly report solvated box dimensions/volume in the provided text, preventing use of the volume-based estimate without assumptions.\",\n      \"can_atoms_be_inferred\": false,\n      \"can_simulation_length_be_inferred\": true,\n      \"atom_inference_debug\": {\n        \"direct_atom_count\": null,\n        \"box_side_lengths_nm\": [],\n        \"box_volume_nm3\": null,\n        \"rg_candidates_nm\": [],\n        \"residue_count_from_text\": null,\n        \"residue_count_from_figures\": null,\n        \"pdb_code_candidates\": [],\n        \"residue_count_from_pdb\": null,\n        \"chemical_formula_components\": [],\n        \"method_attempts\": [\n          {\n            \"method\": \"Direct\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No explicit total atom count is reported for unrestrained simulations.\"\n          },\n          {\n            \"method\": \"From Chemical Formula\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No complete chemical formula for the unrestrained system is provided.\"\n          },\n          {\n            \"method\": \"From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"Unrestrained simulations do not explicitly report box dimensions/volume in the provided text.\"\n          },\n          {\n            \"method\": \"Gyration Radius - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No gyration radius (Rg) is reported.\"\n          },\n          {\n            \"method\": \"Globular Model - From Volume\",\n            \"status\": \"rejected\",\n            \"reason\": \"Globular model requires amino-acid residue counts; not applicable to g-C3N4 nanosheet systems.\"\n          },\n          {\n            \"method\": \"From PDB-Bank - Globular Model - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No PDB code and no residue count from PDB are provided.\"\n          },\n          {\n            \"method\": \"Inferenced from text\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"Insufficient explicit structural information to infer the total atom count for unrestrained systems.\"\n          }\n        ],\n        \"chosen_method\": \"Unknown\",\n        \"chosen_inputs\": null,\n        \"candidate_atom_estimates\": [],\n        \"failure_reason\": \"No explicit total atom count and no explicit unrestrained box volume/dimensions are given, so no non-assumptive atom-count method can be applied.\"\n      }\n    }\n  ],\n  \"evidence\": {\n    \"field_evidence\": [\n      {\n        \"field_path\": \"paper.title\",\n        \"system_id\": null,\n        \"page\": 1,\n        \"section\": null,\n        \"snippet\": \"Functional group chemistry as a determinant of graphitic carbon nitride nanosheet dispersibility: A molecular dynamics study\"\n      },\n      {\n        \"field_path\": \"paper.year\",\n        \"system_id\": null,\n        \"page\": 1,\n        \"section\": null,\n        \"snippet\": \"Applied Surface Science 699 (2025) 163142\"\n      },\n      {\n        \"field_path\": \"paper.doi\",\n        \"system_id\": null,\n        \"page\": 1,\n        \"section\": null,\n        \"snippet\": \"https://doi.org/10.1016/j.apsusc.2025.163142\"\n      },\n      {\n        \"field_path\": \"screening.article_type\",\n        \"system_id\": null,\n        \"page\": 1,\n        \"section\": null,\n        \"snippet\": \"Full Length Article ... This study contributes to addressing ... Utilizing molecular dynamics simulations...\"\n      },\n      {\n        \"field_path\": \"screening.md_simulation_types\",\n        \"system_id\": null,\n        \"page\": 1,\n        \"section\": \"Abstract\",\n        \"snippet\": \"Utilizing molecular dynamics simulations, functionalization with sulfonic (SO3H), carboxyl (COOH), amine (NH2), hydroxyl (OH), and aldehyde (CHO) is explored...\"\n      },\n      {\n        \"field_path\": \"systems[2].md_software\",\n        \"system_id\": \"cooh_US\",\n        \"page\": 3,\n        \"section\": \"Methods\",\n        \"snippet\": \"All simulations are performed using GROMACS software (version 2022.3).\"\n      },\n      {\n        \"field_path\": \"systems[2].force_field\",\n        \"system_id\": \"cooh_US\",\n        \"page\": 2,\n        \"section\": \"Methods\",\n        \"snippet\": \"These parameters ... conform to the OPLS-AA force field... incorporate the Charge Model 5 ... PAC scaling factor of 1.20.\"\n      },\n      {\n        \"field_path\": \"systems[2].atom_inference_debug.box_side_lengths_nm\",\n        \"system_id\": \"cooh_US\",\n        \"page\": 2,\n        \"section\": \"Methods\",\n        \"snippet\": \"nanosheets are immersed in DMF (with 3500 DMF molecules randomly distributed in an 8 × 8 × 8 nm3 box).\"\n      },\n      {\n        \"field_path\": \"systems[0].total_simulation_length_ns\",\n        \"system_id\": \"pristine_US\",\n        \"page\": 3,\n        \"section\": \"Methods\",\n        \"snippet\": \"For each functionalization, 40 US windows are used... A production run is then carried out for 10 ns... equilibration in an NpT ensemble for 200 ps...\"\n      },\n      {\n        \"field_path\": \"systems[2].simulation_length_identification_method\",\n        \"system_id\": \"cooh_US\",\n        \"page\": 3,\n        \"section\": \"Methods\",\n        \"snippet\": \"40 US windows... equilibration ... 200 ps ... A production run ... 10 ns\"\n      },\n      {\n        \"field_path\": \"systems[2].time_step_fs\",\n        \"system_id\": \"cooh_US\",\n        \"page\": 3,\n        \"section\": \"Methods\",\n        \"snippet\": \"equations of motion ... integrated using leap-frog algorithm with a 2-fs time step during both equilibration and production stages.\"\n      },\n      {\n        \"field_path\": \"systems[2].thermostat\",\n        \"system_id\": \"cooh_US\",\n        \"page\": 3,\n        \"section\": \"Methods\",\n        \"snippet\": \"temperature and pressure maintained at 300 K and 1 bar using the Berendsen thermostat... Nosé-Hoover thermostat...\"\n      },\n      {\n        \"field_path\": \"systems[2].barostat\",\n        \"system_id\": \"cooh_US\",\n        \"page\": 3,\n        \"section\": \"Methods\",\n        \"snippet\": \"barostat (time constant = 5 ps)... Parrinello-Rahman barostat (time constant = 1.0 ps).\"\n      },\n      {\n        \"field_path\": \"systems[2].long_range_electrostatics\",\n        \"system_id\": \"cooh_US\",\n        \"page\": 3,\n        \"section\": \"Methods\",\n        \"snippet\": \"Long-range electrostatic interactions are computed using the particle-mesh Ewald method\"\n      },\n      {\n        \"field_path\": \"systems[2].total_independent_runs\",\n        \"system_id\": \"cooh_US\",\n        \"page\": 3,\n        \"section\": \"Methods\",\n        \"snippet\": \"For each functionalization, 40 US windows are used...\"\n      },\n      {\n        \"field_path\": \"systems[8].total_simulation_length_ns\",\n        \"system_id\": \"cooh_unrestrained\",\n        \"page\": 3,\n        \"section\": \"Methods\",\n        \"snippet\": \"additional unrestrained simulations ... Each simulation is run for 20 ns, with data from the last 10 ns used for statistical analysis.\"\n      },\n      {\n        \"field_path\": \"systems[9].independent_runs\",\n        \"system_id\": \"nh2_unrestrained\",\n        \"page\": 4,\n        \"section\": \"Results\",\n        \"snippet\": \"we performed three independent unrestrained simulations ... averaging 6.4–6.7 H-bonds over the final 10 ns\"\n      },\n      {\n        \"field_path\": \"summary_metrics.total_simulation_length_ns\",\n        \"system_id\": null,\n        \"page\": 3,\n        \"section\": \"Methods\",\n        \"snippet\": \"40 US windows... equilibration ... 200 ps... production ... 10 ns... additional unrestrained simulations ... run for 20 ns\"\n      },\n      {\n        \"field_path\": \"summary_metrics.hpc_center\",\n        \"system_id\": null,\n        \"page\": 10,\n        \"section\": \"Acknowledgement\",\n        \"snippet\": \"Digital Research Alliance of Canada is gratefully acknowledged for providing the computing resources and technical support.\"\n      }\n    ]\n  }\n}",
+            "type": "output_text",
+            "logprobs": []
+          }
+        ],
+        "role": "assistant",
+        "status": "completed",
+        "type": "message",
+        "phase": "final_answer"
+      }
+    ],
+    "parallel_tool_calls": true,
+    "temperature": 1.0,
+    "tool_choice": "auto",
+    "tools": [],
+    "top_p": 0.98,
+    "background": false,
+    "completed_at": 1774309073.0,
+    "conversation": null,
+    "max_output_tokens": null,
+    "max_tool_calls": null,
+    "previous_response_id": null,
+    "prompt": null,
+    "prompt_cache_key": null,
+    "prompt_cache_retention": null,
+    "reasoning": {
+      "effort": "high",
+      "generate_summary": null,
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "status": "completed",
+    "text": {
+      "format": {
+        "name": "md_simulation_characteristics",
+        "schema_": {
+          "title": "md_simulation_characteristics",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "paper",
+            "screening",
+            "summary_metrics",
+            "systems",
+            "evidence"
+          ],
+          "properties": {
+            "paper": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "title",
+                "year",
+                "doi"
+              ],
+              "properties": {
+                "title": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "year": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "doi": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            },
+            "screening": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "article_type",
+                "md_simulation_types",
+                "is_original_research",
+                "has_relevant_atomistic_md",
+                "eligible_for_full_extraction",
+                "extraction_status",
+                "screening_reason"
+              ],
+              "properties": {
+                "article_type": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "Original Research",
+                      "Review",
+                      "Book"
+                    ]
+                  }
+                },
+                "md_simulation_types": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "No",
+                      "All-Atomic",
+                      "United-Atom",
+                      "CG",
+                      "QCMM"
+                    ]
+                  }
+                },
+                "is_original_research": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "has_relevant_atomistic_md": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "eligible_for_full_extraction": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "extraction_status": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "enum": [
+                    "eligible_for_full_extraction",
+                    "stop_review_article",
+                    "stop_not_original_research",
+                    "stop_no_relevant_md",
+                    "stop_only_non_atomistic_md",
+                    "stop_insufficient_evidence",
+                    null
+                  ]
+                },
+                "screening_reason": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            },
+            "summary_metrics": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "additionalProperties": false,
+              "required": [
+                "md_focus",
+                "simulation_or_experiment",
+                "area",
+                "us_federal_funding_agencies",
+                "funding_award_ids",
+                "hpc_center",
+                "access_teragrid_xsede_award_ids",
+                "access_teragrid_xsede_resources",
+                "md_software",
+                "md_software_version",
+                "force_field",
+                "time_step_fs",
+                "trajectory_recording_frequency_ps",
+                "production_ensemble",
+                "barostat",
+                "thermostat",
+                "long_range_electrostatics",
+                "number_of_simulated_systems",
+                "total_independent_runs",
+                "typical_number_of_repetitions",
+                "max_number_of_repetitions",
+                "typical_run_simulation_length_ns",
+                "max_simulation_length_ns",
+                "total_simulation_length_ns",
+                "typical_atoms_count",
+                "max_atoms_count",
+                "atoms_identification_method",
+                "protocol_method",
+                "can_atoms_be_inferred",
+                "can_simulation_length_be_inferred",
+                "atoms_reasoning_summary",
+                "simulation_length_identification_method",
+                "simulation_length_reasoning_summary",
+                "summary_derivation_note"
+              ],
+              "properties": {
+                "md_focus": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "enum": [
+                    "Phenomena study",
+                    "Methods",
+                    "Software",
+                    null
+                  ]
+                },
+                "simulation_or_experiment": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "enum": [
+                    "Simulation",
+                    "Experiment",
+                    "Both",
+                    "Unknown",
+                    null
+                  ]
+                },
+                "area": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "enum": [
+                    "Biomolecules",
+                    "Chemistry",
+                    "Materials Science",
+                    null
+                  ]
+                },
+                "us_federal_funding_agencies": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "NSF",
+                      "NIH",
+                      "DoE",
+                      "No"
+                    ]
+                  }
+                },
+                "funding_award_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "hpc_center": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "access_teragrid_xsede_award_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "access_teragrid_xsede_resources": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "md_software": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "md_software_version": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "force_field": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "time_step_fs": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  }
+                },
+                "trajectory_recording_frequency_ps": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  }
+                },
+                "production_ensemble": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "NPT",
+                      "NVT",
+                      "NVE"
+                    ]
+                  }
+                },
+                "barostat": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "thermostat": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "long_range_electrostatics": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "number_of_simulated_systems": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "total_independent_runs": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "typical_number_of_repetitions": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "max_number_of_repetitions": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "typical_run_simulation_length_ns": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "max_simulation_length_ns": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "total_simulation_length_ns": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "typical_atoms_count": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "max_atoms_count": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "atoms_identification_method": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "enum": [
+                    "Direct",
+                    "From Volume",
+                    "Gyration Radius - From Volume",
+                    "Globular Model - From Volume",
+                    "From Chemical Formula",
+                    "From PDB-Bank - Globular Model - From Volume",
+                    "Inferenced from text",
+                    "Unknown",
+                    null
+                  ]
+                },
+                "protocol_method": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "can_atoms_be_inferred": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "can_simulation_length_be_inferred": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "atoms_reasoning_summary": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "simulation_length_identification_method": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "enum": [
+                    "Direct",
+                    "From steps and timestep",
+                    "From repetitions and per-run length",
+                    "Summed over segments",
+                    "Inferenced from text",
+                    "Unknown",
+                    null
+                  ]
+                },
+                "simulation_length_reasoning_summary": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "summary_derivation_note": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            },
+            "systems": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "system_id",
+                  "system_name",
+                  "system_role",
+                  "system_description",
+                  "md_simulation_type",
+                  "is_relevant_atomistic_md",
+                  "md_software",
+                  "md_software_version",
+                  "force_field",
+                  "time_step_fs",
+                  "trajectory_recording_frequency_ps",
+                  "production_ensemble",
+                  "barostat",
+                  "thermostat",
+                  "long_range_electrostatics",
+                  "independent_runs",
+                  "protocol_method",
+                  "run_simulation_length_ns",
+                  "max_run_simulation_length_ns",
+                  "total_simulation_length_ns",
+                  "simulation_length_identification_method",
+                  "simulation_length_reasoning_summary",
+                  "atom_count",
+                  "atoms_identification_method",
+                  "atoms_reasoning_summary",
+                  "can_atoms_be_inferred",
+                  "can_simulation_length_be_inferred",
+                  "atom_inference_debug"
+                ],
+                "properties": {
+                  "system_id": {
+                    "type": "string"
+                  },
+                  "system_name": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "system_role": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "enum": [
+                      "primary",
+                      "secondary",
+                      "control",
+                      "comparison",
+                      null
+                    ]
+                  },
+                  "system_description": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "md_simulation_type": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "enum": [
+                      "All-Atomic",
+                      "United-Atom",
+                      null
+                    ]
+                  },
+                  "is_relevant_atomistic_md": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  },
+                  "md_software": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "md_software_version": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "force_field": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "time_step_fs": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "trajectory_recording_frequency_ps": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "production_ensemble": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "enum": [
+                      "NPT",
+                      "NVT",
+                      "NVE",
+                      null
+                    ]
+                  },
+                  "barostat": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "thermostat": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "long_range_electrostatics": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "independent_runs": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "protocol_method": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "run_simulation_length_ns": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "max_run_simulation_length_ns": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "total_simulation_length_ns": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "simulation_length_identification_method": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "enum": [
+                      "Direct",
+                      "From steps and timestep",
+                      "From repetitions and per-run length",
+                      "Summed over segments",
+                      "Inferenced from text",
+                      "Unknown",
+                      null
+                    ]
+                  },
+                  "simulation_length_reasoning_summary": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "atom_count": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "atoms_identification_method": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "enum": [
+                      "Direct",
+                      "From Volume",
+                      "Gyration Radius - From Volume",
+                      "Globular Model - From Volume",
+                      "From PDB-Bank - Globular Model - From Volume",
+                      "From Chemical Formula",
+                      "Inferenced from text",
+                      "Unknown",
+                      null
+                    ]
+                  },
+                  "atoms_reasoning_summary": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "can_atoms_be_inferred": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  },
+                  "can_simulation_length_be_inferred": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  },
+                  "atom_inference_debug": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "direct_atom_count",
+                      "box_side_lengths_nm",
+                      "box_volume_nm3",
+                      "rg_candidates_nm",
+                      "residue_count_from_text",
+                      "residue_count_from_figures",
+                      "pdb_code_candidates",
+                      "residue_count_from_pdb",
+                      "chemical_formula_components",
+                      "method_attempts",
+                      "chosen_method",
+                      "chosen_inputs",
+                      "candidate_atom_estimates",
+                      "failure_reason"
+                    ],
+                    "properties": {
+                      "direct_atom_count": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "box_side_lengths_nm": {
+                        "type": "array",
+                        "items": {
+                          "type": "number"
+                        }
+                      },
+                      "box_volume_nm3": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "rg_candidates_nm": {
+                        "type": "array",
+                        "items": {
+                          "type": "number"
+                        }
+                      },
+                      "residue_count_from_text": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "residue_count_from_figures": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "pdb_code_candidates": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "residue_count_from_pdb": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "chemical_formula_components": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "name",
+                            "count",
+                            "atoms_per_molecule"
+                          ],
+                          "properties": {
+                            "name": {
+                              "type": "string"
+                            },
+                            "count": {
+                              "type": [
+                                "integer",
+                                "null"
+                              ]
+                            },
+                            "atoms_per_molecule": {
+                              "type": [
+                                "integer",
+                                "null"
+                              ]
+                            }
+                          }
+                        }
+                      },
+                      "method_attempts": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "method",
+                            "status",
+                            "reason"
+                          ],
+                          "properties": {
+                            "method": {
+                              "type": "string",
+                              "enum": [
+                                "Direct",
+                                "From Chemical Formula",
+                                "From Volume",
+                                "Gyration Radius - From Volume",
+                                "Globular Model - From Volume",
+                                "From PDB-Bank - Globular Model - From Volume",
+                                "Inferenced from text"
+                              ]
+                            },
+                            "status": {
+                              "type": "string",
+                              "enum": [
+                                "usable",
+                                "missing_inputs",
+                                "rejected"
+                              ]
+                            },
+                            "reason": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            }
+                          }
+                        }
+                      },
+                      "chosen_method": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "enum": [
+                          "Direct",
+                          "From Chemical Formula",
+                          "From Volume",
+                          "Gyration Radius - From Volume",
+                          "Globular Model - From Volume",
+                          "From PDB-Bank - Globular Model - From Volume",
+                          "Inferenced from text",
+                          "Unknown",
+                          null
+                        ]
+                      },
+                      "chosen_inputs": {
+                        "type": [
+                          "object",
+                          "null"
+                        ],
+                        "additionalProperties": false,
+                        "required": [
+                          "direct_atom_count",
+                          "box_volume_nm3",
+                          "rg_nm",
+                          "residues",
+                          "chemical_formula_components_used"
+                        ],
+                        "properties": {
+                          "direct_atom_count": {
+                            "type": [
+                              "integer",
+                              "null"
+                            ]
+                          },
+                          "box_volume_nm3": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "rg_nm": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "residues": {
+                            "type": [
+                              "integer",
+                              "null"
+                            ]
+                          },
+                          "chemical_formula_components_used": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "required": [
+                                "name",
+                                "count",
+                                "atoms_per_molecule"
+                              ],
+                              "properties": {
+                                "name": {
+                                  "type": "string"
+                                },
+                                "count": {
+                                  "type": [
+                                    "integer",
+                                    "null"
+                                  ]
+                                },
+                                "atoms_per_molecule": {
+                                  "type": [
+                                    "integer",
+                                    "null"
+                                  ]
+                                }
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "candidate_atom_estimates": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "method",
+                            "estimate"
+                          ],
+                          "properties": {
+                            "method": {
+                              "type": "string"
+                            },
+                            "estimate": {
+                              "type": [
+                                "integer",
+                                "null"
+                              ]
+                            }
+                          }
+                        }
+                      },
+                      "failure_reason": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "evidence": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "field_evidence"
+              ],
+              "properties": {
+                "field_evidence": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "field_path",
+                      "system_id",
+                      "page",
+                      "section",
+                      "snippet"
+                    ],
+                    "properties": {
+                      "field_path": {
+                        "type": "string"
+                      },
+                      "system_id": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "page": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "section": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "snippet": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "type": "json_schema",
+        "description": null,
+        "strict": true
+      },
+      "verbosity": "medium"
+    },
+    "top_logprobs": 0,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 27860,
+      "input_tokens_details": {
+        "cached_tokens": 3840
+      },
+      "output_tokens": 29453,
+      "output_tokens_details": {
+        "reasoning_tokens": 13276
+      },
+      "total_tokens": 57313
+    },
+    "user": null,
+    "billing": {
+      "payer": "developer"
+    },
+    "frequency_penalty": 0.0,
+    "presence_penalty": 0.0,
+    "store": false
+  }
+}

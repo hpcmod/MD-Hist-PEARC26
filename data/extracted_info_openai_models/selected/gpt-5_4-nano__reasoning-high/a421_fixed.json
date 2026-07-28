@@ -1,0 +1,924 @@
+{
+  "paper": {
+    "title": "Molecular Dynamics Simulation of Dopamine Diffusion within and Permeation through POPC Phospholipid Bilayer Membrane",
+    "year": 2014,
+    "doi": "10.3866/PKU.WHXB201311281"
+  },
+  "screening": {
+    "article_type": [
+      "Original Research"
+    ],
+    "md_simulation_types": [
+      "United-Atom"
+    ],
+    "is_original_research": true,
+    "has_relevant_atomistic_md": true,
+    "eligible_for_full_extraction": true,
+    "extraction_status": "eligible_for_full_extraction",
+    "screening_reason": null
+  },
+  "summary_metrics": {
+    "md_focus": "Phenomena study",
+    "simulation_or_experiment": "Simulation",
+    "area": "Biomolecules",
+    "us_federal_funding_agencies": [
+      "No"
+    ],
+    "funding_award_ids": [
+      "21163024"
+    ],
+    "hpc_center": [
+      "云南大学高性能计算中心"
+    ],
+    "access_teragrid_xsede_award_ids": [],
+    "access_teragrid_xsede_resources": [],
+    "md_software": [
+      "GROMACS"
+    ],
+    "md_software_version": [
+      "4.5"
+    ],
+    "force_field": [
+      "GROMOS 96",
+      "SPC water model",
+      "POPC force field (adapted to GROMACS format)"
+    ],
+    "time_step_fs": [
+      2
+    ],
+    "trajectory_recording_frequency_ps": [
+      2,
+      1
+    ],
+    "production_ensemble": [],
+    "barostat": null,
+    "thermostat": "Berendsen temperature coupling (during constrained equilibration ramp)",
+    "long_range_electrostatics": "PME",
+    "number_of_simulated_systems": 5,
+    "total_independent_runs": 204,
+    "typical_number_of_repetitions": 80,
+    "max_number_of_repetitions": 121,
+    "typical_run_simulation_length_ns": 0.6,
+    "max_simulation_length_ns": 3.28,
+    "total_simulation_length_ns": 174.28,
+    "typical_atoms_count": 62822,
+    "max_atoms_count": 62822,
+    "atoms_identification_method": "From Chemical Formula",
+    "protocol_method": [
+      "Energy minimization (steepest descent)",
+      "Constrained equilibration with LINCS (temperature ramp to 310 K)",
+      "Unconstrained MD production (3 ns)",
+      "Biased trajectory along reaction coordinate (umbrella sampling setup/trajectory)",
+      "Umbrella sampling re-equilibration (WHAM analysis)"
+    ],
+    "can_atoms_be_inferred": true,
+    "can_simulation_length_be_inferred": true,
+    "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted chemical composition.",
+    "simulation_length_identification_method": "Summed over segments",
+    "simulation_length_reasoning_summary": "For the initial system, total length sums steepest-descent steps (40000×2 fs = 0.08 ns), constrained equilibration (200 ps = 0.20 ns), and production MD (3 ns = 3.0 ns) for 3.28 ns. For reaction-coordinate trajectories, length is from steps (500000×2 fs = 1.0 ns). For umbrella re-equilibration, length is from steps (xz: 300000×2 fs = 0.6 ns; y: 500000×2 fs = 1.0 ns), multiplied by the number of umbrella windows (80 for xz, 121 for y).",
+    "summary_derivation_note": "Typical and maximum run lengths come from the primary eligible production system (xz umbrella re-equilibration: 0.6 ns per window; max per-run is the initial system total 3.28 ns). Total simulation length sums eligible systems across independent runs (including umbrella windows). Atom counts are left null because UA-site counts for POPC are not explicitly recoverable from the provided text."
+  },
+  "systems": [
+    {
+      "system_id": "S1_initial_POPC_water_DA_equilibration",
+      "system_name": "POPC-water + DA (initial minimization/equilibration and 3 ns production)",
+      "system_role": "secondary",
+      "system_description": "Constructed POPC membrane-water + dopamine complex: 128 POPC, 1 DA, SPC water total 6393, then box enlarged in y adding 8995 more waters; energy minimization then constrained equilibration and 3 ns production at 310 K.",
+      "md_simulation_type": "United-Atom",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "4.5"
+      ],
+      "force_field": [
+        "GROMOS 96",
+        "SPC water model",
+        "POPC force field parameters (converted to GROMACS format)"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": 2,
+      "production_ensemble": null,
+      "barostat": null,
+      "thermostat": "Berendsen temperature coupling (during constrained equilibration ramp to 310 K)",
+      "long_range_electrostatics": "PME",
+      "independent_runs": 1,
+      "protocol_method": [
+        "Steepest descent energy minimization (40000 steps or convergence criterion)",
+        "Constrained equilibration (LINCS) for 200 ps with temperature ramp to 310 K",
+        "Unconstrained MD production for 3 ns at 310 K (every 2 ps output)"
+      ],
+      "run_simulation_length_ns": 3.28,
+      "max_run_simulation_length_ns": 3.28,
+      "total_simulation_length_ns": 3.28,
+      "simulation_length_identification_method": "Summed over segments",
+      "simulation_length_reasoning_summary": "Total computed as 40000 steps×2 fs = 80 ps (0.08 ns) + 200 ps (0.20 ns) + stated 3 ns production, giving 3.28 ns.",
+      "atom_count": 62822,
+      "atoms_identification_method": "From Chemical Formula",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted chemical composition.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [
+          {
+            "name": "POPC",
+            "count": 128,
+            "atoms_per_molecule": 130
+          },
+          {
+            "name": "SPC water",
+            "count": 15388,
+            "atoms_per_molecule": 3
+          },
+          {
+            "name": "dopamine",
+            "count": 1,
+            "atoms_per_molecule": 18
+          }
+        ],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "Total atom count of the full POPC UA system is not explicitly reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "rejected",
+            "reason": "Molecular formula atom counts do not correspond to UA interaction-site counts for POPC without the exact UA topology/site mapping."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No simulation box side lengths or volume are provided."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No protein/molecule radii (Rg) or suitable gyration information is provided."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No residue count or globular-model inputs are provided (system is a membrane + small ligand)."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code/residue mapping for the simulated system is provided."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "Text provides molecule counts but not an interaction-site/atom total."
+          }
+        ],
+        "chosen_method": "From Chemical Formula",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": [
+            {
+              "name": "POPC",
+              "count": 128,
+              "atoms_per_molecule": 130
+            },
+            {
+              "name": "SPC water",
+              "count": 15388,
+              "atoms_per_molecule": 3
+            },
+            {
+              "name": "dopamine",
+              "count": 1,
+              "atoms_per_molecule": 18
+            }
+          ]
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Chemical Formula",
+            "estimate": 62822
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "S2_biased_trajectory_xz",
+      "system_name": "Biased dopamine trajectory along xz (for umbrella sample selection)",
+      "system_role": "secondary",
+      "system_description": "Biased MD trajectory with reaction-coordinate direction in xz; used to generate track frames (1001 conformations per direction) for umbrella sampling window selection.",
+      "md_simulation_type": "United-Atom",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "4.5"
+      ],
+      "force_field": [
+        "GROMOS 96",
+        "SPC water model",
+        "POPC force field parameters (converted to GROMACS format)"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": 1,
+      "production_ensemble": null,
+      "barostat": null,
+      "thermostat": null,
+      "long_range_electrostatics": "PME",
+      "independent_runs": 1,
+      "protocol_method": [
+        "Biased MD trajectory along xz reaction coordinate (external force applied)",
+        "Output trajectory frames every 1 ps (1001 frames reported)"
+      ],
+      "run_simulation_length_ns": 1.0,
+      "max_run_simulation_length_ns": 1.0,
+      "total_simulation_length_ns": 1.0,
+      "simulation_length_identification_method": "From steps and timestep",
+      "simulation_length_reasoning_summary": "Trajectory length computed as 500000 steps × 2 fs = 1,000,000 fs = 1000 ps = 1.0 ns.",
+      "atom_count": 62822,
+      "atoms_identification_method": "From Chemical Formula",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted chemical composition.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [
+          {
+            "name": "POPC",
+            "count": 128,
+            "atoms_per_molecule": 130
+          },
+          {
+            "name": "SPC water",
+            "count": 15388,
+            "atoms_per_molecule": 3
+          },
+          {
+            "name": "dopamine",
+            "count": 1,
+            "atoms_per_molecule": 18
+          }
+        ],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "Total atom count of the full POPC UA system is not explicitly reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "rejected",
+            "reason": "Molecular formula atom counts do not correspond to UA interaction-site counts for POPC without the exact UA topology/site mapping."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No simulation box side lengths or volume are provided."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No protein/molecule radii (Rg) or suitable gyration information is provided."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No residue count or globular-model inputs are provided (system is a membrane + small ligand)."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code/residue mapping for the simulated system is provided."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "Text provides molecule counts but not an interaction-site/atom total."
+          }
+        ],
+        "chosen_method": "From Chemical Formula",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": [
+            {
+              "name": "POPC",
+              "count": 128,
+              "atoms_per_molecule": 130
+            },
+            {
+              "name": "SPC water",
+              "count": 15388,
+              "atoms_per_molecule": 3
+            },
+            {
+              "name": "dopamine",
+              "count": 1,
+              "atoms_per_molecule": 18
+            }
+          ]
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Chemical Formula",
+            "estimate": 62822
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "S3_biased_trajectory_y",
+      "system_name": "Biased dopamine trajectory along y (for umbrella sample selection)",
+      "system_role": "secondary",
+      "system_description": "Biased MD trajectory with reaction-coordinate direction in y; used to generate track frames (1001 conformations per direction) for umbrella sampling window selection.",
+      "md_simulation_type": "United-Atom",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "4.5"
+      ],
+      "force_field": [
+        "GROMOS 96",
+        "SPC water model",
+        "POPC force field parameters (converted to GROMACS format)"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": 1,
+      "production_ensemble": null,
+      "barostat": null,
+      "thermostat": null,
+      "long_range_electrostatics": "PME",
+      "independent_runs": 1,
+      "protocol_method": [
+        "Biased MD trajectory along y reaction coordinate (external force applied)",
+        "Output trajectory frames every 1 ps (1001 frames reported)"
+      ],
+      "run_simulation_length_ns": 1.0,
+      "max_run_simulation_length_ns": 1.0,
+      "total_simulation_length_ns": 1.0,
+      "simulation_length_identification_method": "From steps and timestep",
+      "simulation_length_reasoning_summary": "Trajectory length computed as 500000 steps × 2 fs = 1.0 ns.",
+      "atom_count": 62822,
+      "atoms_identification_method": "From Chemical Formula",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted chemical composition.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [
+          {
+            "name": "POPC",
+            "count": 128,
+            "atoms_per_molecule": 130
+          },
+          {
+            "name": "SPC water",
+            "count": 15388,
+            "atoms_per_molecule": 3
+          },
+          {
+            "name": "dopamine",
+            "count": 1,
+            "atoms_per_molecule": 18
+          }
+        ],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "Total atom count of the full POPC UA system is not explicitly reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "rejected",
+            "reason": "Molecular formula atom counts do not correspond to UA interaction-site counts for POPC without the exact UA topology/site mapping."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No simulation box side lengths or volume are provided."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No protein/molecule radii (Rg) or suitable gyration information is provided."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No residue count or globular-model inputs are provided (system is a membrane + small ligand)."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code/residue mapping for the simulated system is provided."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "Text provides molecule counts but not an interaction-site/atom total."
+          }
+        ],
+        "chosen_method": "From Chemical Formula",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": [
+            {
+              "name": "POPC",
+              "count": 128,
+              "atoms_per_molecule": 130
+            },
+            {
+              "name": "SPC water",
+              "count": 15388,
+              "atoms_per_molecule": 3
+            },
+            {
+              "name": "dopamine",
+              "count": 1,
+              "atoms_per_molecule": 18
+            }
+          ]
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Chemical Formula",
+            "estimate": 62822
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "S4_umbrella_reequilibration_xz",
+      "system_name": "Umbrella sampling re-equilibration windows along xz",
+      "system_role": "primary",
+      "system_description": "Umbrella sampling re-equilibration constrained by center-of-mass distance between DA moving group and POPC20 reference group along xz coordinate. 80 umbrella windows selected; each window re-equilibrated with fixed COM distance.",
+      "md_simulation_type": "United-Atom",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "4.5"
+      ],
+      "force_field": [
+        "GROMOS 96",
+        "SPC water model",
+        "POPC force field parameters (converted to GROMACS format)"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": null,
+      "barostat": null,
+      "thermostat": null,
+      "long_range_electrostatics": "PME",
+      "independent_runs": 80,
+      "protocol_method": [
+        "Umbrella sampling re-equilibration with fixed COM distance constraints (xz direction)",
+        "RMSD used to monitor re-equilibration stability (reported for two samples)"
+      ],
+      "run_simulation_length_ns": 0.6,
+      "max_run_simulation_length_ns": 0.6,
+      "total_simulation_length_ns": 48,
+      "simulation_length_identification_method": "From steps and timestep",
+      "simulation_length_reasoning_summary": "Umbrella re-equilibration length is given as 300000 steps (600 ps) for xz windows; converted to ns using 2 fs timestep: 0.6 ns per window. Multiplied by 80 windows for total 48 ns.",
+      "atom_count": 62822,
+      "atoms_identification_method": "From Chemical Formula",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted chemical composition.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [
+          {
+            "name": "POPC",
+            "count": 128,
+            "atoms_per_molecule": 130
+          },
+          {
+            "name": "SPC water",
+            "count": 15388,
+            "atoms_per_molecule": 3
+          },
+          {
+            "name": "dopamine",
+            "count": 1,
+            "atoms_per_molecule": 18
+          }
+        ],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "Total atom count of the full POPC UA system is not explicitly reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "rejected",
+            "reason": "Molecular formula atom counts do not correspond to UA interaction-site counts for POPC without the exact UA topology/site mapping."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No simulation box side lengths or volume are provided."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No protein/molecule radii (Rg) or suitable gyration information is provided."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No residue count or globular-model inputs are provided (system is a membrane + small ligand)."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code/residue mapping for the simulated system is provided."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "Text provides molecule counts but not an interaction-site/atom total."
+          }
+        ],
+        "chosen_method": "From Chemical Formula",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": [
+            {
+              "name": "POPC",
+              "count": 128,
+              "atoms_per_molecule": 130
+            },
+            {
+              "name": "SPC water",
+              "count": 15388,
+              "atoms_per_molecule": 3
+            },
+            {
+              "name": "dopamine",
+              "count": 1,
+              "atoms_per_molecule": 18
+            }
+          ]
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Chemical Formula",
+            "estimate": 62822
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "S5_umbrella_reequilibration_y",
+      "system_name": "Umbrella sampling re-equilibration windows along y",
+      "system_role": "secondary",
+      "system_description": "Umbrella sampling re-equilibration constrained by center-of-mass distance between DA moving group and POPC O9 reference atom along y coordinate. 121 umbrella windows selected; each window re-equilibrated with fixed COM distance.",
+      "md_simulation_type": "United-Atom",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "4.5"
+      ],
+      "force_field": [
+        "GROMOS 96",
+        "SPC water model",
+        "POPC force field parameters (converted to GROMACS format)"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": null,
+      "barostat": null,
+      "thermostat": null,
+      "long_range_electrostatics": "PME",
+      "independent_runs": 121,
+      "protocol_method": [
+        "Umbrella sampling re-equilibration with fixed COM distance constraints (y direction)",
+        "WHAM used to compute unbiased PMF (PMF plots shown)"
+      ],
+      "run_simulation_length_ns": 1.0,
+      "max_run_simulation_length_ns": 1.0,
+      "total_simulation_length_ns": 121,
+      "simulation_length_identification_method": "From steps and timestep",
+      "simulation_length_reasoning_summary": "Umbrella re-equilibration length is given as 500000 steps (1000 ps) for y windows; with 2 fs timestep equals 1.0 ns per window. Multiplied by 121 windows for total 121 ns.",
+      "atom_count": 62822,
+      "atoms_identification_method": "From Chemical Formula",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted chemical composition.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [
+          {
+            "name": "POPC",
+            "count": 128,
+            "atoms_per_molecule": 130
+          },
+          {
+            "name": "SPC water",
+            "count": 15388,
+            "atoms_per_molecule": 3
+          },
+          {
+            "name": "dopamine",
+            "count": 1,
+            "atoms_per_molecule": 18
+          }
+        ],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "Total atom count of the full POPC UA system is not explicitly reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "rejected",
+            "reason": "Molecular formula atom counts do not correspond to UA interaction-site counts for POPC without the exact UA topology/site mapping."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No simulation box side lengths or volume are provided."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No protein/molecule radii (Rg) or suitable gyration information is provided."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No residue count or globular-model inputs are provided (system is a membrane + small ligand)."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code/residue mapping for the simulated system is provided."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "Text provides molecule counts but not an interaction-site/atom total."
+          }
+        ],
+        "chosen_method": "From Chemical Formula",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": [
+            {
+              "name": "POPC",
+              "count": 128,
+              "atoms_per_molecule": 130
+            },
+            {
+              "name": "SPC water",
+              "count": 15388,
+              "atoms_per_molecule": 3
+            },
+            {
+              "name": "dopamine",
+              "count": 1,
+              "atoms_per_molecule": 18
+            }
+          ]
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Chemical Formula",
+            "estimate": 62822
+          }
+        ],
+        "failure_reason": null
+      }
+    }
+  ],
+  "evidence": {
+    "field_evidence": [
+      {
+        "field_path": "paper.title",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "Molecular Dynamics Simulation of Dopamine Diffusion within and Permeation through POPC Phospholipid Bilayer Membrane"
+      },
+      {
+        "field_path": "paper.year",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "Acta Phys. -Chim. Sin. 2014, 30 (1), 183-193"
+      },
+      {
+        "field_path": "paper.doi",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "doi: 10.3866/PKU.WHXB201311281"
+      },
+      {
+        "field_path": "screening.md_simulation_types",
+        "system_id": null,
+        "page": 13,
+        "section": "Supporting Information (dopamine topology)",
+        "snippet": "[moleculetype] Name dopamine; [atoms] ... CH2 ... NT ... (dopamine presented with united-atom-like groups)"
+      },
+      {
+        "field_path": "screening.article_type",
+        "system_id": null,
+        "page": 1,
+        "section": "Abstract",
+        "snippet": "本文采用...分子动力学模拟获得...自由能变化...探讨多巴胺在细胞膜中扩散和透过过程的分子动力学。"
+      },
+      {
+        "field_path": "systems[0].time_step_fs",
+        "system_id": "S1_initial_POPC_water_DA_equilibration",
+        "page": 3,
+        "section": "2.1 POPC磷脂双层膜结构和分子动力学模拟",
+        "snippet": "步长2 fs. 先用最陡下降法进行40000步... 然后...200 ps... 然后...3 ns...模拟过程中保持温度310 K."
+      },
+      {
+        "field_path": "systems[0].trajectory_recording_frequency_ps",
+        "system_id": "S1_initial_POPC_water_DA_equilibration",
+        "page": 3,
+        "section": "2.1 POPC磷脂双层膜结构和分子动力学模拟",
+        "snippet": "对整个体系进行3 ns模拟, 每2 ps输出模拟体系的结果"
+      },
+      {
+        "field_path": "systems[0].independent_runs",
+        "system_id": "S1_initial_POPC_water_DA_equilibration",
+        "page": 3,
+        "section": "3.1 POPC磷脂双层膜结构分子动力学模拟",
+        "snippet": "通过3 ns的分子动力学模拟... POPC膜-水+DA体系趋于平衡。"
+      },
+      {
+        "field_path": "systems[0].long_range_electrostatics",
+        "system_id": "S1_initial_POPC_water_DA_equilibration",
+        "page": 4,
+        "section": "2.1 POPC磷脂双层膜结构和分子动力学模拟",
+        "snippet": "并采用PME (particle-mesh Ewald)方法计算长程静电作用力。"
+      },
+      {
+        "field_path": "systems[0].force_field",
+        "system_id": "S1_initial_POPC_water_DA_equilibration",
+        "page": 3,
+        "section": "2.1 POPC磷脂双层膜结构和分子动力学模拟",
+        "snippet": "应用gromacs 4.5程序和Gromos 96力场模拟 POPC膜-水+DA体系... SPC模型水."
+      },
+      {
+        "field_path": "systems[0].protocol_method",
+        "system_id": "S1_initial_POPC_water_DA_equilibration",
+        "page": 3,
+        "section": "2.1 POPC磷脂双层膜结构和分子动力学模拟",
+        "snippet": "最陡下降法...能量优化... LINCS算法约束...200 ps...去掉约束...3 ns模拟"
+      },
+      {
+        "field_path": "systems[0].atom_inference_debug.chemical_formula_components",
+        "system_id": "S1_initial_POPC_water_DA_equilibration",
+        "page": 3,
+        "section": "2.1 POPC磷脂双层膜结构和分子动力学模拟",
+        "snippet": "使研究体系总共含有6393个水分子、128个POPC和一个DA分子... 仅仅在y方向盒子增大, 多加入8995个水分子."
+      },
+      {
+        "field_path": "systems[1].trajectory_recording_frequency_ps",
+        "system_id": "S2_biased_trajectory_xz",
+        "page": 4,
+        "section": "2.2 多巴胺透过POPC磷脂双层膜轨迹和自由能势能面",
+        "snippet": "步数500000, 每1 ps输出一个体系结构构象"
+      },
+      {
+        "field_path": "systems[1].run_simulation_length_ns",
+        "system_id": "S2_biased_trajectory_xz",
+        "page": 4,
+        "section": "2.2 多巴胺透过POPC磷脂双层膜轨迹和自由能势能面",
+        "snippet": "主要参数是: 模拟步长2 fs, 步数500000..."
+      },
+      {
+        "field_path": "systems[1].protocol_method",
+        "system_id": "S2_biased_trajectory_xz",
+        "page": 4,
+        "section": "2.2 多巴胺透过POPC磷脂双层膜轨迹和自由能势能面",
+        "snippet": "为了产生运动轨迹, 程序给一个外力...轨迹方向设定为xz和y方向"
+      },
+      {
+        "field_path": "systems[3].independent_runs",
+        "system_id": "S4_umbrella_reequilibration_xz",
+        "page": 7,
+        "section": "3.3 多巴胺运动轨迹的伞形标本选定",
+        "snippet": "在 xz 方向, 挑选了80个伞形样本做模拟计算"
+      },
+      {
+        "field_path": "systems[3].run_simulation_length_ns",
+        "system_id": "S4_umbrella_reequilibration_xz",
+        "page": 4,
+        "section": "2.2 多巴胺透过POPC磷脂双层膜轨迹和自由能势能面",
+        "snippet": "模拟步数设定为300000(600 ps)(xz 方向)... RMSD测定体系平衡性."
+      },
+      {
+        "field_path": "systems[4].independent_runs",
+        "system_id": "S5_umbrella_reequilibration_y",
+        "page": 7,
+        "section": "3.3 多巴胺运动轨迹的伞形标本选定",
+        "snippet": "在y方向, 挑选了121个伞形样本做模拟计算"
+      },
+      {
+        "field_path": "systems[4].run_simulation_length_ns",
+        "system_id": "S5_umbrella_reequilibration_y",
+        "page": 4,
+        "section": "2.2 多巴胺透过POPC磷脂双层膜轨迹和自由能势能面",
+        "snippet": "模拟步数设定为500000(1000 ps)(y 方向)... RMSD测定体系平衡性."
+      },
+      {
+        "field_path": "summary_metrics.total_simulation_length_ns",
+        "system_id": null,
+        "page": null,
+        "section": null,
+        "snippet": "Computed from reported step counts and stated segments: initial 0.08+0.20+3.0 ns; xz trajectory 1.0 ns; y trajectory 1.0 ns; umbrella xz 80×0.6 ns; umbrella y 121×1.0 ns."
+      },
+      {
+        "field_path": "summary_metrics.hpc_center",
+        "system_id": null,
+        "page": 4,
+        "section": "2.2 多巴胺透过POPC磷脂双层膜轨迹和自由能势能面",
+        "snippet": "在云南大学高性能计算中心计算机上使用四个CPU并行计算."
+      },
+      {
+        "field_path": "screening.extraction_status",
+        "system_id": null,
+        "page": 3,
+        "section": "2.1 / 2.2",
+        "snippet": "采用gromacs...分子动力学模拟...并采用umbrella sampling方法...WHAM."
+      },
+      {
+        "field_path": "summary_metrics.force_field",
+        "system_id": null,
+        "page": 3,
+        "section": "2.1 POPC磷脂双层膜结构和分子动力学模拟",
+        "snippet": "应用gromacs 4.5程序和Gromos 96力场... SPC模型水."
+      }
+    ]
+  }
+}

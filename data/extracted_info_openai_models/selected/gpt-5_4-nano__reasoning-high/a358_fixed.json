@@ -1,0 +1,633 @@
+{
+  "paper": {
+    "title": "Electric Field’s Dueling Effects through Dehydration and Ion Separation in Driving NaCl Nucleation at Charged Nanoconfined Interfaces",
+    "year": 2025,
+    "doi": "10.1021/jacs.4c16419"
+  },
+  "screening": {
+    "article_type": [
+      "Original Research"
+    ],
+    "md_simulation_types": [
+      "All-Atomic"
+    ],
+    "is_original_research": true,
+    "has_relevant_atomistic_md": true,
+    "eligible_for_full_extraction": true,
+    "extraction_status": "eligible_for_full_extraction",
+    "screening_reason": "The paper reports atomistic (explicit-water) enhanced-sampling molecular dynamics of NaCl nucleation near charged graphene interfaces using classical force fields, with explicit hydrogen atoms in the SPC/E water model."
+  },
+  "summary_metrics": {
+    "md_focus": "Phenomena study",
+    "simulation_or_experiment": "Simulation",
+    "area": "Chemistry",
+    "us_federal_funding_agencies": [
+      "DoE",
+      "NSF"
+    ],
+    "funding_award_ids": [
+      "DE-SC0021009",
+      "CHE180027P"
+    ],
+    "hpc_center": [
+      "Zaratan (UMD HPC)"
+    ],
+    "access_teragrid_xsede_award_ids": [
+      "CHE180027P"
+    ],
+    "access_teragrid_xsede_resources": [
+      "NSF ACCESS"
+    ],
+    "md_software": [
+      "PLUMED",
+      "GROMACS"
+    ],
+    "md_software_version": [
+      "2.8.1",
+      "2023.3"
+    ],
+    "force_field": [
+      "Joung-Cheatham force field (ions)",
+      "INTERFACE force field (graphene carbon)",
+      "SPC/E water model"
+    ],
+    "time_step_fs": [
+      2
+    ],
+    "trajectory_recording_frequency_ps": [],
+    "production_ensemble": [
+      "NVT"
+    ],
+    "barostat": null,
+    "thermostat": "velocity rescaling (relaxation time 0.1 ps) at 300 K",
+    "long_range_electrostatics": "Particle-mesh Ewald (PME) with slab correction",
+    "number_of_simulated_systems": 3,
+    "total_independent_runs": 27,
+    "typical_number_of_repetitions": 9,
+    "max_number_of_repetitions": 9,
+    "typical_run_simulation_length_ns": 1000,
+    "max_simulation_length_ns": 1000,
+    "total_simulation_length_ns": 24600,
+    "typical_atoms_count": 2796,
+    "max_atoms_count": 2796,
+    "atoms_identification_method": "From Chemical Formula",
+    "protocol_method": [
+      "NVT MD at 300 K with 2 fs time step and fixed graphene atoms",
+      "RAVE framework with SPIB learning an approximate 2D RC",
+      "Well-tempered metadynamics (MetaD) biasing along SPIB-optimized RC",
+      "Unbiased NVT MD (200 ns) per charge density",
+      "Biased training: 4 independent replicas x 1 μs per charge density (trial RC)",
+      "Biased production: 4 independent replicas x 1 μs per charge density (SPIB-trained RC)"
+    ],
+    "can_atoms_be_inferred": true,
+    "can_simulation_length_be_inferred": true,
+    "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted chemical composition.",
+    "simulation_length_identification_method": "From repetitions and per-run length",
+    "simulation_length_reasoning_summary": "For each charge density: unbiased NVT MD of 200 ns plus two biased sets of 4 independent replicas each, with 1 μs per replica for training and 1 μs per replica for production; total per system = 200 + 4*1000 + 4*1000 = 8200 ns. Across 3 eligible systems: 3*8200 = 24600 ns.",
+    "summary_derivation_note": "Typical/max run length were taken from the clearly stated biased replica length (1 μs). Total duration and total independent runs were obtained by summing unbiased (200 ns, 1 run assumed per charge density as stated) and biased training/production replicas for each charge-density system."
+  },
+  "systems": [
+    {
+      "system_id": "charge_density_sigma_82_mC_m2",
+      "system_name": "σ = 82 mC/m²",
+      "system_role": "secondary",
+      "system_description": "Two planar charged graphene surfaces separated by 3.92 nm, with an aqueous NaCl solution slab (156 NaCl pairs + 828 water molecules) in between; electrode carbon atoms carry negative/positive charges corresponding to σ = 82 mC/m²; NaCl nucleation studied under electric field using SPIB-RAVE and well-tempered metadynamics.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "PLUMED",
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "2.8.1",
+        "2023.3"
+      ],
+      "force_field": [
+        "Joung-Cheatham force field (ions)",
+        "INTERFACE force field (graphene carbon)",
+        "SPC/E water model"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NVT",
+      "barostat": null,
+      "thermostat": "velocity rescaling (relaxation time 0.1 ps) at 300 K",
+      "long_range_electrostatics": "Particle-mesh Ewald (PME) with slab correction",
+      "independent_runs": 9,
+      "protocol_method": [
+        "NVT MD at 300 K with 2 fs time step (velocity rescaling, relaxation time 0.1 ps)",
+        "Unbiased NVT MD lasting 200 ns for the charge density",
+        "RAVE framework with SPIB learning an approximate 2D RC from trial-biased MD",
+        "Well-tempered metadynamics (MetaD) along the SPIB-optimized RC",
+        "Biased training replicas: 4 independent replicas along trial RC, 1 μs each",
+        "Biased production replicas: 4 independent replicas along SPIB-trained RC, 1 μs each"
+      ],
+      "run_simulation_length_ns": null,
+      "max_run_simulation_length_ns": 1000,
+      "total_simulation_length_ns": 8200,
+      "simulation_length_identification_method": "From repetitions and per-run length",
+      "simulation_length_reasoning_summary": "Unbiased NVT MD: 200 ns. Biased training: 4 replicas x 1 μs. Biased production: 4 replicas x 1 μs. Total = 200 + 4*1000 + 4*1000 = 8200 ns.",
+      "atom_count": 2796,
+      "atoms_identification_method": "From Chemical Formula",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted chemical composition.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          2.9604,
+          2.9911,
+          12
+        ],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [
+          {
+            "name": "NaCl",
+            "count": 156,
+            "atoms_per_molecule": 2
+          },
+          {
+            "name": "H2O",
+            "count": 828,
+            "atoms_per_molecule": 3
+          }
+        ],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "Total atom count is not explicitly reported for the full system (including graphene carbon atoms)."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "Chemical composition is incomplete for atom counting because the number of graphene carbon atoms is not provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "rejected",
+            "reason": "A volume-based atom estimate would not reliably represent the actual atom count in this heterogeneous system (graphene slabs + water + ions), and would require assumptions not stated by the paper."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius candidates (Rg) are reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "This is not a globular polymer/protein system and no residue count is available."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code is provided for this system."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "The extracted text does not provide enough information (notably graphene carbon atom count) to infer total atom count confidently."
+          }
+        ],
+        "chosen_method": "From Chemical Formula",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": [
+            {
+              "name": "NaCl",
+              "count": 156,
+              "atoms_per_molecule": 2
+            },
+            {
+              "name": "H2O",
+              "count": 828,
+              "atoms_per_molecule": 3
+            }
+          ]
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Chemical Formula",
+            "estimate": 2796
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "charge_density_sigma_112_mC_m2",
+      "system_name": "σ = 112 mC/m²",
+      "system_role": "primary",
+      "system_description": "Two planar charged graphene surfaces separated by 3.92 nm with aqueous NaCl solution (156 NaCl pairs + 828 water molecules) between; graphene carbon atoms carry charges corresponding to σ = 112 mC/m²; NaCl nucleation driven by electric field using SPIB-RAVE and well-tempered metadynamics.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "PLUMED",
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "2.8.1",
+        "2023.3"
+      ],
+      "force_field": [
+        "Joung-Cheatham force field (ions)",
+        "INTERFACE force field (graphene carbon)",
+        "SPC/E water model"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NVT",
+      "barostat": null,
+      "thermostat": "velocity rescaling (relaxation time 0.1 ps) at 300 K",
+      "long_range_electrostatics": "Particle-mesh Ewald (PME) with slab correction",
+      "independent_runs": 9,
+      "protocol_method": [
+        "NVT MD at 300 K with 2 fs time step (velocity rescaling, relaxation time 0.1 ps)",
+        "Unbiased NVT MD lasting 200 ns for the charge density",
+        "RAVE framework with SPIB learning an approximate 2D RC from trial-biased MD",
+        "Well-tempered metadynamics (MetaD) along the SPIB-optimized RC",
+        "Biased training replicas: 4 independent replicas along trial RC, 1 μs each",
+        "Biased production replicas: 4 independent replicas along SPIB-trained RC, 1 μs each"
+      ],
+      "run_simulation_length_ns": null,
+      "max_run_simulation_length_ns": 1000,
+      "total_simulation_length_ns": 8200,
+      "simulation_length_identification_method": "From repetitions and per-run length",
+      "simulation_length_reasoning_summary": "Unbiased NVT MD: 200 ns. Biased training: 4 replicas x 1 μs. Biased production: 4 replicas x 1 μs. Total = 200 + 4*1000 + 4*1000 = 8200 ns.",
+      "atom_count": 2796,
+      "atoms_identification_method": "From Chemical Formula",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted chemical composition.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          2.9604,
+          2.9911,
+          12
+        ],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [
+          {
+            "name": "NaCl",
+            "count": 156,
+            "atoms_per_molecule": 2
+          },
+          {
+            "name": "H2O",
+            "count": 828,
+            "atoms_per_molecule": 3
+          }
+        ],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "Total atom count is not explicitly reported for the full system (including graphene carbon atoms)."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "Chemical composition is incomplete for atom counting because the number of graphene carbon atoms is not provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "rejected",
+            "reason": "A volume-based atom estimate would not reliably represent the actual atom count in this heterogeneous system (graphene slabs + water + ions), and would require assumptions not stated by the paper."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius candidates (Rg) are reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "This is not a globular polymer/protein system and no residue count is available."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code is provided for this system."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "The extracted text does not provide enough information (notably graphene carbon atom count) to infer total atom count confidently."
+          }
+        ],
+        "chosen_method": "From Chemical Formula",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": [
+            {
+              "name": "NaCl",
+              "count": 156,
+              "atoms_per_molecule": 2
+            },
+            {
+              "name": "H2O",
+              "count": 828,
+              "atoms_per_molecule": 3
+            }
+          ]
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Chemical Formula",
+            "estimate": 2796
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "charge_density_sigma_142_mC_m2",
+      "system_name": "σ = 142 mC/m²",
+      "system_role": "secondary",
+      "system_description": "Two planar charged graphene surfaces separated by 3.92 nm with aqueous NaCl solution (156 NaCl pairs + 828 water molecules) between; graphene carbon atoms carry charges corresponding to σ = 142 mC/m²; NaCl nucleation driven by electric field using SPIB-RAVE and well-tempered metadynamics.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "PLUMED",
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "2.8.1",
+        "2023.3"
+      ],
+      "force_field": [
+        "Joung-Cheatham force field (ions)",
+        "INTERFACE force field (graphene carbon)",
+        "SPC/E water model"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NVT",
+      "barostat": null,
+      "thermostat": "velocity rescaling (relaxation time 0.1 ps) at 300 K",
+      "long_range_electrostatics": "Particle-mesh Ewald (PME) with slab correction",
+      "independent_runs": 9,
+      "protocol_method": [
+        "NVT MD at 300 K with 2 fs time step (velocity rescaling, relaxation time 0.1 ps)",
+        "Unbiased NVT MD lasting 200 ns for the charge density",
+        "RAVE framework with SPIB learning an approximate 2D RC from trial-biased MD",
+        "Well-tempered metadynamics (MetaD) along the SPIB-optimized RC",
+        "Biased training replicas: 4 independent replicas along trial RC, 1 μs each",
+        "Biased production replicas: 4 independent replicas along SPIB-trained RC, 1 μs each"
+      ],
+      "run_simulation_length_ns": null,
+      "max_run_simulation_length_ns": 1000,
+      "total_simulation_length_ns": 8200,
+      "simulation_length_identification_method": "From repetitions and per-run length",
+      "simulation_length_reasoning_summary": "Unbiased NVT MD: 200 ns. Biased training: 4 replicas x 1 μs. Biased production: 4 replicas x 1 μs. Total = 200 + 4*1000 + 4*1000 = 8200 ns.",
+      "atom_count": 2796,
+      "atoms_identification_method": "From Chemical Formula",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted chemical composition.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          2.9604,
+          2.9911,
+          12
+        ],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [
+          {
+            "name": "NaCl",
+            "count": 156,
+            "atoms_per_molecule": 2
+          },
+          {
+            "name": "H2O",
+            "count": 828,
+            "atoms_per_molecule": 3
+          }
+        ],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "Total atom count is not explicitly reported for the full system (including graphene carbon atoms)."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "Chemical composition is incomplete for atom counting because the number of graphene carbon atoms is not provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "rejected",
+            "reason": "A volume-based atom estimate would not reliably represent the actual atom count in this heterogeneous system (graphene slabs + water + ions), and would require assumptions not stated by the paper."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius candidates (Rg) are reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "This is not a globular polymer/protein system and no residue count is available."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code is provided for this system."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "The extracted text does not provide enough information (notably graphene carbon atom count) to infer total atom count confidently."
+          }
+        ],
+        "chosen_method": "From Chemical Formula",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": [
+            {
+              "name": "NaCl",
+              "count": 156,
+              "atoms_per_molecule": 2
+            },
+            {
+              "name": "H2O",
+              "count": 828,
+              "atoms_per_molecule": 3
+            }
+          ]
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Chemical Formula",
+            "estimate": 2796
+          }
+        ],
+        "failure_reason": null
+      }
+    }
+  ],
+  "evidence": {
+    "field_evidence": [
+      {
+        "field_path": "paper.title",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "Electric Field’s Dueling Effects through Dehydration and Ion Separation in Driving NaCl Nucleation at Charged Nanoconfined Interfaces"
+      },
+      {
+        "field_path": "paper.year",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "J. Am. Chem. Soc. 2025, 147, 16876−16884"
+      },
+      {
+        "field_path": "paper.doi",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "https://doi.org/10.1021/jacs.4c16419"
+      },
+      {
+        "field_path": "screening.md_simulation_types",
+        "system_id": null,
+        "page": 1,
+        "section": "Figure 1 caption",
+        "snippet": "Blue, green, red, white, and gray balls represent sodium, chloride, oxygen, hydrogen, and carbon atoms, respectively."
+      },
+      {
+        "field_path": "systems[0].force_field",
+        "system_id": "charge_density_sigma_82_mC_m2",
+        "page": 2,
+        "section": "METHODS",
+        "snippet": "The Joung−Cheatham force field, INTERFACE force field, and SPC/E model were applied to the ions, graphene carbon, and water molecules, respectively."
+      },
+      {
+        "field_path": "systems[0].md_software",
+        "system_id": "charge_density_sigma_82_mC_m2",
+        "page": 3,
+        "section": "METHODS",
+        "snippet": "Simulations were carried out with the PLUMED package version 2.8.1 and GROMACS 2023.3."
+      },
+      {
+        "field_path": "systems[0].time_step_fs",
+        "system_id": "charge_density_sigma_82_mC_m2",
+        "page": 3,
+        "section": "METHODS",
+        "snippet": "The size of the simulation box... ensemble was applied with a time step of 2 fs in the simulations."
+      },
+      {
+        "field_path": "systems[0].atom_inference_debug.box_side_lengths_nm",
+        "system_id": "charge_density_sigma_82_mC_m2",
+        "page": 3,
+        "section": "METHODS",
+        "snippet": "The size of the simulation box was 2.96040 × 2.99110 × 12.00000 nm3."
+      },
+      {
+        "field_path": "systems[0].independent_runs",
+        "system_id": "charge_density_sigma_82_mC_m2",
+        "page": 3,
+        "section": "METHODS",
+        "snippet": "Initial training data was generated from four independent replicas of biased MD simulations... lasting 1 μs... Once SPIB was trained, four independent replicas of simulations, each 1 μs long, were carried out for each charge density."
+      },
+      {
+        "field_path": "systems[0].total_simulation_length_ns",
+        "system_id": "charge_density_sigma_82_mC_m2",
+        "page": 4,
+        "section": "RESULTS",
+        "snippet": "We first carried out unbiased MD simulations in the NVT ensemble lasting 200 ns for each charge density..."
+      },
+      {
+        "field_path": "systems[0].md_simulation_type",
+        "system_id": "charge_density_sigma_82_mC_m2",
+        "page": 2,
+        "section": "METHODS",
+        "snippet": "For simulations across all conditions, the solution comprised 156 NaCl and 828 water molecules (8.86 mol/L)... Graphene carbon atoms were kept fixed during the simulations."
+      },
+      {
+        "field_path": "systems[0].long_range_electrostatics",
+        "system_id": "charge_density_sigma_82_mC_m2",
+        "page": 3,
+        "section": "METHODS",
+        "snippet": "The long-range electrostatic interactions were calculated using particle-mesh Ewald summations with the slab correction."
+      },
+      {
+        "field_path": "systems[0].thermostat",
+        "system_id": "charge_density_sigma_82_mC_m2",
+        "page": 3,
+        "section": "METHODS",
+        "snippet": "The temperature was maintained at 300 K using canonical sampling through velocity rescaling with a relaxation time of 0.1 ps."
+      },
+      {
+        "field_path": "systems[0].protocol_method",
+        "system_id": "charge_density_sigma_82_mC_m2",
+        "page": 3,
+        "section": "METHODS",
+        "snippet": "Enhanced sampling was performed using the RAVE framework... we used the SPIB approach... and well-tempered metadynamics (MetaD) for the sampling."
+      },
+      {
+        "field_path": "systems[0].max_run_simulation_length_ns",
+        "system_id": "charge_density_sigma_82_mC_m2",
+        "page": 3,
+        "section": "METHODS",
+        "snippet": "four independent replicas of biased MD simulations... lasting 1 μs... four independent replicas of simulations, each 1 μs long..."
+      },
+      {
+        "field_path": "summary_metrics.total_simulation_length_ns",
+        "system_id": null,
+        "page": 3,
+        "section": "METHODS",
+        "snippet": "Initial training data... four independent replicas... lasting 1 μs... Once SPIB was trained, four independent replicas... each 1 μs long..."
+      },
+      {
+        "field_path": "summary_metrics.total_simulation_length_ns",
+        "system_id": null,
+        "page": 4,
+        "section": "RESULTS",
+        "snippet": "unbiased MD simulations... lasting 200 ns for each charge density"
+      },
+      {
+        "field_path": "summary_metrics.us_federal_funding_agencies",
+        "system_id": null,
+        "page": 7,
+        "section": "ACKNOWLEDGMENTS",
+        "snippet": "supported by the US Department of Energy, Office of Science... under Award DE-SC0021009... NSF ACCESS (Project CHE180027P)"
+      },
+      {
+        "field_path": "summary_metrics.funding_award_ids",
+        "system_id": null,
+        "page": 7,
+        "section": "ACKNOWLEDGMENTS",
+        "snippet": "Award DE-SC0021009... NSF ACCESS (Project CHE180027P)"
+      }
+    ]
+  }
+}

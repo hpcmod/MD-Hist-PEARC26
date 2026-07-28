@@ -1,0 +1,629 @@
+{
+  "paper": {
+    "title": "Sampling and convergence in free energy calculations of protein-ligand interactions: The binding of triphenoxypyridine derivatives to factor Xa and trypsin",
+    "year": 2003,
+    "doi": null
+  },
+  "screening": {
+    "article_type": [
+      "Original Research"
+    ],
+    "md_simulation_types": [
+      "United-Atom"
+    ],
+    "is_original_research": true,
+    "has_relevant_atomistic_md": true,
+    "eligible_for_full_extraction": true,
+    "extraction_status": "eligible_for_full_extraction",
+    "screening_reason": null
+  },
+  "summary_metrics": {
+    "md_focus": "Methods",
+    "simulation_or_experiment": "Simulation",
+    "area": "Biomolecules",
+    "us_federal_funding_agencies": [
+      "No"
+    ],
+    "funding_award_ids": [
+      "MCFI-1999-00161",
+      "HPMF-CT-1999-00-381",
+      "OC-98-007"
+    ],
+    "hpc_center": [
+      "Linux cluster (1.7 GHz Pentium-IV based machines)"
+    ],
+    "access_teragrid_xsede_award_ids": [],
+    "access_teragrid_xsede_resources": [],
+    "md_software": [
+      "GROMACS"
+    ],
+    "md_software_version": [
+      "3.0"
+    ],
+    "force_field": [
+      "GROMOS96 (43a2)"
+    ],
+    "time_step_fs": [
+      2
+    ],
+    "trajectory_recording_frequency_ps": [],
+    "production_ensemble": [
+      "NPT"
+    ],
+    "barostat": "Berendsen weak coupling to pressure (reference pressure 1 bar; coupling time 1.0 ps)",
+    "thermostat": "Berendsen thermostat (coupling time 0.1 ps; temperature 300 K)",
+    "long_range_electrostatics": "Reaction field correction (RF = 78.0) with twin-range cutoff (0.9 and 1.4 nm); electrostatics beyond long cutoff handled by RF",
+    "number_of_simulated_systems": 4,
+    "total_independent_runs": null,
+    "typical_number_of_repetitions": null,
+    "max_number_of_repetitions": null,
+    "typical_run_simulation_length_ns": 5.4,
+    "max_simulation_length_ns": 108,
+    "total_simulation_length_ns": 122.4,
+    "typical_atoms_count": null,
+    "max_atoms_count": null,
+    "atoms_identification_method": "Unknown",
+    "protocol_method": [
+      "Free energy perturbation via thermodynamic integration (TI) using coupling parameter λ (18 λ-points)",
+      "Soft-core potentials to avoid singularities during atom creation/annihilation (GROMACS implementation)",
+      "Thermodynamic cycle for relative binding free energies using mutations in protein and in water"
+    ],
+    "can_atoms_be_inferred": false,
+    "can_simulation_length_be_inferred": true,
+    "atoms_reasoning_summary": "Atom count not reported and no box dimensions/volume or residue counts are given to compute atom numbers; PDB code is given but residue count from PDB is not stated and cannot be obtained in this extraction pass.",
+    "simulation_length_identification_method": "Summed over segments",
+    "simulation_length_reasoning_summary": "Total TI length is inferred from 18 λ-points with (i) protein complexes: 50 ps equilibration + 250 ps averaging per λ-point (300 ps per λ-point), giving 18×0.3 ns = 5.4 ns; (ii) inhibitor in water: 50 ps equilibration + 150 ps averaging per λ-point (200 ps per λ-point), giving 18×0.2 ns = 3.6 ns. The maximum uses the I2→I5 convergence study stating ~6000 ps sampling at each λ-point, giving ~18×6 ns ≈ 108 ns.",
+    "summary_derivation_note": "Typical run length is taken from the primary system (factor Xa–inhibitor complex) using the baseline per-λ timing. Total simulation length sums the inferred baseline TI durations for three system categories plus the special long-sampling water case (I2→I5). Atom counts remain null due to missing quantitative inputs."
+  },
+  "systems": [
+    {
+      "system_id": "S1_water_baseline",
+      "system_name": "Inhibitor mutation in water (baseline sampling)",
+      "system_role": "control",
+      "system_description": "Thermodynamic integration (TI) free energy mutation of triphenoxypyridine inhibitors in explicit water (used for cycles defining relative binding free energies).",
+      "md_simulation_type": "United-Atom",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "3.0"
+      ],
+      "force_field": [
+        "GROMOS96 (43a2)"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Berendsen weak coupling to pressure (reference pressure 1 bar; coupling time 1.0 ps)",
+      "thermostat": "Berendsen thermostat (coupling time 0.1 ps; temperature 300 K)",
+      "long_range_electrostatics": "Reaction field correction (RF = 78.0) with twin-range cutoff (0.9 and 1.4 nm); electrostatics beyond long cutoff handled by RF",
+      "independent_runs": null,
+      "protocol_method": [
+        "Thermodynamic integration (TI) with coupling parameter λ",
+        "18 λ-points per mutation",
+        "At each λ value: 50 ps equilibration; derivative ⟨∂H/∂λ⟩ averaged over 150 ps for inhibitors in water",
+        "Soft-core potential interpolating interactions during mutations",
+        "Dummy atoms used when no direct atom correspondence exists"
+      ],
+      "run_simulation_length_ns": 3.6,
+      "max_run_simulation_length_ns": 3.6,
+      "total_simulation_length_ns": 3.6,
+      "simulation_length_identification_method": "Summed over segments",
+      "simulation_length_reasoning_summary": "18 λ-points. For inhibitors in water: 50 ps equilibration + 150 ps averaging per λ-point = 200 ps per λ-point; total = 18×0.2 ns = 3.6 ns per full TI mutation direction.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "Atom count not directly reported; no box side lengths/volume, residue counts, gyration radii, or complete chemical formulas are provided to compute atom counts from the provided information.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count for the simulated inhibitor-in-water setup is reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "Full chemical formulas for each inhibitor (including hydrogens/charge state) are not provided in a computable way."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No simulation box side lengths or explicit volume are provided."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radii (Rg) values are reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Residue count is not provided for the inhibitor-in-water system."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code is provided for the inhibitor-only system, and residue count inputs are missing."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "missing_inputs",
+            "reason": "Only approximate water molecule counts are given; protein/inhibitor atom counts are not sufficient to derive total atoms."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    },
+    {
+      "system_id": "S2_factorXa_complex_baseline",
+      "system_name": "Factor Xa–inhibitor complex (baseline TI timing)",
+      "system_role": "primary",
+      "system_description": "TI free energy mutations for inhibitors bound to factor Xa (protein-inhibitor complexes). Protein provided by PDB template 1FJS, primary chain only.",
+      "md_simulation_type": "United-Atom",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "3.0"
+      ],
+      "force_field": [
+        "GROMOS96 (43a2)"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Berendsen weak coupling to pressure (reference pressure 1 bar; coupling time 1.0 ps)",
+      "thermostat": "Berendsen thermostat (coupling time 0.1 ps; temperature 300 K)",
+      "long_range_electrostatics": "Reaction field correction (RF = 78.0) with twin-range cutoff (0.9 and 1.4 nm); electrostatics beyond long cutoff handled by RF",
+      "independent_runs": null,
+      "protocol_method": [
+        "Thermodynamic integration (TI) with coupling parameter λ",
+        "18 λ-points per mutation",
+        "At each λ value: 50 ps equilibration; derivative ⟨∂H/∂λ⟩ averaged over 250 ps for protein-inhibitor complexes",
+        "Soft-core potential interpolating interactions during mutations",
+        "Dummy atoms used when no direct atom correspondence exists"
+      ],
+      "run_simulation_length_ns": 5.4,
+      "max_run_simulation_length_ns": 5.4,
+      "total_simulation_length_ns": 5.4,
+      "simulation_length_identification_method": "Summed over segments",
+      "simulation_length_reasoning_summary": "18 λ-points. Protein complexes use 50 ps equilibration + 250 ps averaging per λ-point (= 300 ps per λ-point). Total TI length = 18×0.3 ns = 5.4 ns per full TI mutation direction.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "Atom count not reported and no box dimensions/volume or residue counts are given to compute atom numbers; PDB code is given but residue count from PDB is not stated and cannot be obtained in this extraction pass.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "1FJS"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count is reported for the factor Xa–inhibitor complex."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "Chemical formulas for each simulated inhibitor state are not given in full."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No simulation box side lengths or explicit volume are provided."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No Rg/gyration radius values are reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Residue count for the system is not stated."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "PDB code is provided (1FJS), but residue count from PDB is not stated in the article."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "missing_inputs",
+            "reason": "Only approximate water molecule counts and general setup details are given; not enough to derive total atom counts."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    },
+    {
+      "system_id": "S3_trypsin_complex_baseline",
+      "system_name": "Trypsin–inhibitor complex (baseline TI timing)",
+      "system_role": "comparison",
+      "system_description": "TI free energy mutations for inhibitors bound to trypsin (protein-inhibitor complexes). Protein provided by PDB template 1QB1, primary chain only.",
+      "md_simulation_type": "United-Atom",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "3.0"
+      ],
+      "force_field": [
+        "GROMOS96 (43a2)"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Berendsen weak coupling to pressure (reference pressure 1 bar; coupling time 1.0 ps)",
+      "thermostat": "Berendsen thermostat (coupling time 0.1 ps; temperature 300 K)",
+      "long_range_electrostatics": "Reaction field correction (RF = 78.0) with twin-range cutoff (0.9 and 1.4 nm); electrostatics beyond long cutoff handled by RF",
+      "independent_runs": null,
+      "protocol_method": [
+        "Thermodynamic integration (TI) with coupling parameter λ",
+        "18 λ-points per mutation",
+        "At each λ value: 50 ps equilibration; derivative ⟨∂H/∂λ⟩ averaged over 250 ps for protein-inhibitor complexes",
+        "Soft-core potential interpolating interactions during mutations",
+        "Dummy atoms used when no direct atom correspondence exists"
+      ],
+      "run_simulation_length_ns": 5.4,
+      "max_run_simulation_length_ns": 5.4,
+      "total_simulation_length_ns": 5.4,
+      "simulation_length_identification_method": "Summed over segments",
+      "simulation_length_reasoning_summary": "18 λ-points. Protein complexes use 50 ps equilibration + 250 ps averaging per λ-point (= 300 ps per λ-point). Total TI length = 18×0.3 ns = 5.4 ns per full TI mutation direction.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "Atom count is not reported and there is no box volume/dimensions or residue count enabling a reliable estimate; PDB code is provided but residue count from PDB is not stated.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "1QB1"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count is reported for the trypsin–inhibitor complex."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "Chemical formulas for each simulated inhibitor state are not provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No simulation box side lengths or explicit volume are provided."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius (Rg) values are reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Residue count is not stated."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "PDB code (1QB1) is given, but residue count from PDB is not stated in the article."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "missing_inputs",
+            "reason": "Only approximate water molecule count and general setup are provided; not enough for atom-count estimation."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    },
+    {
+      "system_id": "S4_water_I2_I5_extended_sampling",
+      "system_name": "Water-phase mutation I2→I5 with extended sampling",
+      "system_role": "secondary",
+      "system_description": "Specific inhibitor mutation in water used to study convergence vs sampling time; table reports increased sampling time up to 6000 ps at each λ value.",
+      "md_simulation_type": "United-Atom",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "3.0"
+      ],
+      "force_field": [
+        "GROMOS96 (43a2)"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Berendsen weak coupling to pressure (reference pressure 1 bar; coupling time 1.0 ps)",
+      "thermostat": "Berendsen thermostat (coupling time 0.1 ps; temperature 300 K)",
+      "long_range_electrostatics": "Reaction field correction (RF = 78.0) with twin-range cutoff (0.9 and 1.4 nm); electrostatics beyond long cutoff handled by RF",
+      "independent_runs": null,
+      "protocol_method": [
+        "Thermodynamic integration (TI) with coupling parameter λ",
+        "Extended sampling time per λ value for the I2→I5 and I2→I5* water mutations (convergence study)",
+        "Soft-core potential interpolation during mutations"
+      ],
+      "run_simulation_length_ns": 108,
+      "max_run_simulation_length_ns": 108,
+      "total_simulation_length_ns": 108,
+      "simulation_length_identification_method": "Summed over segments",
+      "simulation_length_reasoning_summary": "The paper reports that ~6000 ps sampling time at each λ value is needed for I2→I5 convergence in water. With 18 λ-points, total TI duration ≈ 18×6 ns = 108 ns for the long-sampling case.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "No explicit atom count, box side lengths/volume, residue count, Rg, or full chemical formulas are provided for this specific mutation state.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit atom count is provided for the I2→I5 water mutation setup."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "Full inhibitor chemical formulas are not given to compute atom counts."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No box dimensions/volume are reported."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No Rg values are reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Residue count is not provided (and inhibitors are not treated via a residue-based globular model here)."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code is provided for the isolated inhibitor."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "missing_inputs",
+            "reason": "Water counts are approximate but do not enable total atom-count estimation without inhibitor/protein atom counts."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    }
+  ],
+  "evidence": {
+    "field_evidence": [
+      {
+        "field_path": "paper.title",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "Sampling and convergence in free energy calculations of protein-ligand interactions: The binding of triphenoxypyridine derivatives to factor Xa and trypsin"
+      },
+      {
+        "field_path": "paper.year",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "Journal of Computer-Aided Molecular Design 17: 673–686, 2003."
+      },
+      {
+        "field_path": "screening.article_type",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "The binding of a set of 10 triphenoxypyridine derivatives to two serine proteases... has been used to analyze factors related to sampling and convergence in free energy calculations..."
+      },
+      {
+        "field_path": "systems[1].force_field",
+        "system_id": "S2_factorXa_complex_baseline",
+        "page": 4,
+        "section": "Force field",
+        "snippet": "The GROMOS96 (43a2) force field was used to describe both the protein and the inhibitors..."
+      },
+      {
+        "field_path": "systems[1].md_software",
+        "system_id": "S2_factorXa_complex_baseline",
+        "page": 5,
+        "section": "Computational details",
+        "snippet": "The Molecular Dynamics simulations were performed using the GROMACS package version 3.0"
+      },
+      {
+        "field_path": "systems[0].time_step_fs",
+        "system_id": "S1_water_baseline",
+        "page": 5,
+        "section": "Computational details",
+        "snippet": "The time step used for integrating the equations of motion was 0.002 ps."
+      },
+      {
+        "field_path": "systems[0].production_ensemble",
+        "system_id": "S1_water_baseline",
+        "page": 5,
+        "section": "Computational details",
+        "snippet": "The pressure was maintained by weak coupling to a reference pressure of 1 bar"
+      },
+      {
+        "field_path": "systems[0].thermostat",
+        "system_id": "S1_water_baseline",
+        "page": 5,
+        "section": "Computational details",
+        "snippet": "a Berendsen thermostat was applied... coupling time of 0.1 ps"
+      },
+      {
+        "field_path": "systems[0].barostat",
+        "system_id": "S1_water_baseline",
+        "page": 5,
+        "section": "Computational details",
+        "snippet": "pressure was maintained by weak coupling to a reference pressure of 1 bar... coupling time of 1.0 ps"
+      },
+      {
+        "field_path": "systems[0].long_range_electrostatics",
+        "system_id": "S1_water_baseline",
+        "page": 5,
+        "section": "Computational details",
+        "snippet": "To correct for the neglect of electrostatic interactions beyond the longer range cutoff, a reaction field (RF) correction with RF = 78.0 was used."
+      },
+      {
+        "field_path": "systems[1].protocol_method",
+        "system_id": "S2_factorXa_complex_baseline",
+        "page": 6,
+        "section": "Free energy calculations",
+        "snippet": "The free energy was evaluated using 18 λ-points."
+      },
+      {
+        "field_path": "systems[1].run_simulation_length_ns",
+        "system_id": "S2_factorXa_complex_baseline",
+        "page": 6,
+        "section": "Free energy calculations",
+        "snippet": "At each value of λ the system was equilibrated for 50 ps... averaged over 250 ps in the case of the protein-inhibitors complexes"
+      },
+      {
+        "field_path": "systems[0].run_simulation_length_ns",
+        "system_id": "S1_water_baseline",
+        "page": 6,
+        "section": "Free energy calculations",
+        "snippet": "At each value of λ the system was equilibrated for 50 ps... over 150 ps in the case of the inhibitors in water."
+      },
+      {
+        "field_path": "systems[2].pdb_code_candidates",
+        "system_id": "S3_trypsin_complex_baseline",
+        "page": 2,
+        "section": "Methods",
+        "snippet": "crystallographic structures of factor Xa and trypsin complexed with 2,6-diphenoxypyridine(PDB reference 1FJS for factor Xa... and 1QB1 for trypsin)"
+      },
+      {
+        "field_path": "systems[1].pdb_code_candidates",
+        "system_id": "S2_factorXa_complex_baseline",
+        "page": 2,
+        "section": "Methods",
+        "snippet": "(PDB reference 1FJS for factor Xa [11] and 1QB1 for trypsin [12])"
+      },
+      {
+        "field_path": "systems[0].atom_inference_debug.pdb_code_candidates",
+        "system_id": "S1_water_baseline",
+        "page": 2,
+        "section": "Methods",
+        "snippet": "For this reason the crystallographic structures... were used as templates to obtain initial structures."
+      },
+      {
+        "field_path": "systems[3].run_simulation_length_ns",
+        "system_id": "S4_water_I2_I5_extended_sampling",
+        "page": 8,
+        "section": "Mutations in water",
+        "snippet": "As the sampling time is increased... when the sampling time is 6 ns (Table 4)..."
+      },
+      {
+        "field_path": "systems[3].run_simulation_length_ns",
+        "system_id": "S4_water_I2_I5_extended_sampling",
+        "page": 9,
+        "section": "Table 4",
+        "snippet": "Table 4. ... Sampling time (ps) ... 6000 ... 1.0"
+      },
+      {
+        "field_path": "summary_metrics.total_simulation_length_ns",
+        "system_id": null,
+        "page": 6,
+        "section": "Free energy calculations",
+        "snippet": "The free energy was evaluated using 18 λ-points... equilibrated for 50 ps... averaged over 250 ps (complexes) and 150 ps (water)."
+      },
+      {
+        "field_path": "summary_metrics.max_simulation_length_ns",
+        "system_id": null,
+        "page": 9,
+        "section": "Table 4",
+        "snippet": "Sampling time (ps) ... 6000 ... (I2→I5 and I2→I5* in water)."
+      },
+      {
+        "field_path": "summary_metrics.funding_award_ids",
+        "system_id": null,
+        "page": 14,
+        "section": "Acknowledgements",
+        "snippet": "supported by a Marie Curie Fellowship... contract numbers MCFI-1999-00161, HPMF-CT-1999-00-381 and by the NWO contract number OC-98-007."
+      }
+    ]
+  }
+}

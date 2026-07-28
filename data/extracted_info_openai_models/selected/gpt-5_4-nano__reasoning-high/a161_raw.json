@@ -1,0 +1,1591 @@
+{
+  "result": {
+    "paper": {
+      "title": "Potential Therapeutic Effects of Terahertz Radiation on Alzheimer’s Disease-like Pathology in the Tau Transgenic Caenorhabditis elegans Model",
+      "year": 2025,
+      "doi": "10.1021/acschemneuro.4c00666"
+    },
+    "screening": {
+      "article_type": [
+        "Original Research"
+      ],
+      "md_simulation_types": [
+        "All-Atomic"
+      ],
+      "is_original_research": true,
+      "has_relevant_atomistic_md": true,
+      "eligible_for_full_extraction": true,
+      "extraction_status": "eligible_for_full_extraction",
+      "screening_reason": "Original research article with eligible atomistic MD using CHARMM36 protein force field (all-atom), including simulations of tau protofibrils under THz electric fields."
+    },
+    "summary_metrics": {
+      "md_focus": "Phenomena study",
+      "simulation_or_experiment": "Both",
+      "area": "Biomolecules",
+      "us_federal_funding_agencies": [],
+      "funding_award_ids": [
+        "U2330108"
+      ],
+      "hpc_center": [],
+      "access_teragrid_xsede_award_ids": [],
+      "access_teragrid_xsede_resources": [],
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "2020.6"
+      ],
+      "force_field": [
+        "CHARMM36 protein force field"
+      ],
+      "time_step_fs": [
+        2
+      ],
+      "trajectory_recording_frequency_ps": [],
+      "production_ensemble": [
+        "NPT"
+      ],
+      "barostat": "Parrinello-Rahman",
+      "thermostat": "Parrinello-Nose-Hoover",
+      "long_range_electrostatics": "PME",
+      "number_of_simulated_systems": 3,
+      "total_independent_runs": 9,
+      "typical_number_of_repetitions": 3,
+      "max_number_of_repetitions": 3,
+      "typical_run_simulation_length_ns": 200,
+      "max_simulation_length_ns": 200,
+      "total_simulation_length_ns": 1800,
+      "typical_atoms_count": 12482,
+      "max_atoms_count": 12482,
+      "atoms_identification_method": "Gyration Radius - From Volume",
+      "protocol_method": [
+        "Prepare tau (PDB ID: 5O3L) monomer and fibrillar structure in a cubic periodic box with CHARMM-modified TIP3P water; add Na+ and Cl− for charge neutrality.",
+        "Energy minimization followed by NVT and NPT equilibration with position restraints; constrain bonds using LINCS.",
+        "Run 200 ns production MD with dt=2 fs, PME electrostatics, thermostat Parrinello-Nose-Hoover and barostat Parrinello-Rahman.",
+        "Apply THz effect as an additional cosine electric field (amplitude 0, 0.2, or 0.5 V/nm; angular frequency 0.628 rad/ps; no pulse peak).",
+        "Repeat each condition three times (3 independent trajectories) and analyze with GROMACS/VMD (RMSD, Rg, SASA, hydrogen bonds, secondary structure)."
+      ],
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atoms_reasoning_summary": "No direct total atom counts or box volumes/side lengths were reported; atom counts were estimated using the provided Rg-based atom-count relation (from reported average Rg values for each THz condition).",
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "Production MD length was explicitly stated as 200 ns per trajectory with three repeated runs per condition; totals use 200 ns × 3 runs × 3 eligible systems.",
+      "summary_derivation_note": "Typical/maximum atoms were taken from the primary eligible system (0.5 V/nm THz), using Rg-based estimation. Typical run length and repetitions were taken from the explicit 200 ns production and three repeated simulations per condition."
+    },
+    "systems": [
+      {
+        "system_id": "tau_control_0Vnm",
+        "system_name": "Tau protofibrils (control, no THz electric field)",
+        "system_role": "control",
+        "system_description": "Tau protofibril system using CHARMM36 force field in explicit water; baseline trajectory for comparison to THz electric-field amplitudes.",
+        "md_simulation_type": "All-Atomic",
+        "is_relevant_atomistic_md": true,
+        "md_software": [
+          "GROMACS"
+        ],
+        "md_software_version": [
+          "2020.6"
+        ],
+        "force_field": [
+          "CHARMM36 protein force field"
+        ],
+        "time_step_fs": 2,
+        "trajectory_recording_frequency_ps": null,
+        "production_ensemble": "NPT",
+        "barostat": "Parrinello-Rahman",
+        "thermostat": "Parrinello-Nose-Hoover",
+        "long_range_electrostatics": "PME",
+        "independent_runs": 3,
+        "protocol_method": [
+          "Start from PDB ID 5O3L tau structure; build monomer + fibrillar setup in the center of a cubic periodic box with CHARMM-modified TIP3P water.",
+          "Add Na+ and Cl− for charge neutrality; solvated system.",
+          "Energy minimization then NVT/NPT equilibration with position restraints; LINCS constraints; leapfrog integration.",
+          "Production MD: 200 ns with dt=2 fs using PME; thermostat Parrinello-Nose-Hoover and barostat Parrinello-Rahman.",
+          "Control condition corresponds to no additional THz electric field amplitude (baseline vs 0.2/0.5 V/nm cases).",
+          "Repeat three independent runs for this condition."
+        ],
+        "run_simulation_length_ns": 200,
+        "max_run_simulation_length_ns": 200,
+        "total_simulation_length_ns": 600,
+        "simulation_length_identification_method": "Direct",
+        "simulation_length_reasoning_summary": "The paper states a 200 ns MD simulation (dt=2 fs) and that each condition was repeated three times; thus total per condition = 200 ns × 3 = 600 ns.",
+        "atom_count": 9684,
+        "atoms_identification_method": "Gyration Radius - From Volume",
+        "atoms_reasoning_summary": "Atom count was estimated from the reported average Rg value for the control tau protofibrils using the provided Rg-to-atom-count relation.",
+        "can_atoms_be_inferred": true,
+        "can_simulation_length_be_inferred": true,
+        "atom_inference_debug": {
+          "direct_atom_count": null,
+          "box_side_lengths_nm": [],
+          "box_volume_nm3": null,
+          "rg_candidates_nm": [
+            0.3885
+          ],
+          "residue_count_from_text": null,
+          "residue_count_from_figures": null,
+          "pdb_code_candidates": [
+            "5O3L"
+          ],
+          "residue_count_from_pdb": null,
+          "chemical_formula_components": [],
+          "method_attempts": [
+            {
+              "method": "Direct",
+              "status": "rejected",
+              "reason": "No explicit total atom count for the simulated tau system is reported."
+            },
+            {
+              "method": "From Chemical Formula",
+              "status": "missing_inputs",
+              "reason": "No molecular formulas/counts for the complete simulated system were provided."
+            },
+            {
+              "method": "From Volume",
+              "status": "missing_inputs",
+              "reason": "No simulation box side lengths or volume were reported."
+            },
+            {
+              "method": "Gyration Radius - From Volume",
+              "status": "usable",
+              "reason": "Average Rg for the tau control protofibrils was reported (0.3885 nm), enabling the Rg-based atom-count estimate."
+            },
+            {
+              "method": "Globular Model - From Volume",
+              "status": "missing_inputs",
+              "reason": "No total residue count for the simulated protofibril was reported."
+            },
+            {
+              "method": "From PDB-Bank - Globular Model - From Volume",
+              "status": "missing_inputs",
+              "reason": "PDB ID is given (5O3L), but residue count from PDB is not explicitly provided in the article."
+            },
+            {
+              "method": "Inferenced from text",
+              "status": "rejected",
+              "reason": "Sufficient atom count details were not provided beyond the force field and PDB starting structure."
+            }
+          ],
+          "chosen_method": "Gyration Radius - From Volume",
+          "chosen_inputs": {
+            "direct_atom_count": null,
+            "box_volume_nm3": null,
+            "rg_nm": 0.3885,
+            "residues": null,
+            "chemical_formula_components_used": []
+          },
+          "candidate_atom_estimates": [
+            {
+              "method": "Gyration Radius - From Volume",
+              "estimate": 9684
+            }
+          ],
+          "failure_reason": null
+        }
+      },
+      {
+        "system_id": "tau_plus_THZ_0_2Vnm",
+        "system_name": "Tau protofibrils + THz (0.2 V/nm)",
+        "system_role": "secondary",
+        "system_description": "Tau protofibril system under an added cosine electric field with amplitude 0.2 V/nm to probe THz destabilization of structural stability.",
+        "md_simulation_type": "All-Atomic",
+        "is_relevant_atomistic_md": true,
+        "md_software": [
+          "GROMACS"
+        ],
+        "md_software_version": [
+          "2020.6"
+        ],
+        "force_field": [
+          "CHARMM36 protein force field"
+        ],
+        "time_step_fs": 2,
+        "trajectory_recording_frequency_ps": null,
+        "production_ensemble": "NPT",
+        "barostat": "Parrinello-Rahman",
+        "thermostat": "Parrinello-Nose-Hoover",
+        "long_range_electrostatics": "PME",
+        "independent_runs": 3,
+        "protocol_method": [
+          "Start from PDB ID 5O3L tau structure; build monomer + fibrillar setup in the center of a cubic periodic box with CHARMM-modified TIP3P water.",
+          "Add Na+ and Cl− for charge neutrality; solvated system.",
+          "Energy minimization then NVT/NPT equilibration with position restraints; LINCS constraints; leapfrog integration.",
+          "Production MD: 200 ns with dt=2 fs using PME; thermostat Parrinello-Nose-Hoover and barostat Parrinello-Rahman.",
+          "Apply THz as an additional cosine electric field: amplitude 0.2 V/nm, angular frequency 0.628 rad/ps; no pulse peak.",
+          "Repeat three independent runs for this condition."
+        ],
+        "run_simulation_length_ns": 200,
+        "max_run_simulation_length_ns": 200,
+        "total_simulation_length_ns": 600,
+        "simulation_length_identification_method": "Direct",
+        "simulation_length_reasoning_summary": "The paper states 200 ns per MD simulation and three repeated runs per condition; thus total per condition = 200 ns × 3 = 600 ns.",
+        "atom_count": 8916,
+        "atoms_identification_method": "Gyration Radius - From Volume",
+        "atoms_reasoning_summary": "Atom count was estimated from the reported average Rg value for the tau+0.2 V/nm THz protofibrils (0.3263 nm) using the Rg-based atom-count relation.",
+        "can_atoms_be_inferred": true,
+        "can_simulation_length_be_inferred": true,
+        "atom_inference_debug": {
+          "direct_atom_count": null,
+          "box_side_lengths_nm": [],
+          "box_volume_nm3": null,
+          "rg_candidates_nm": [
+            0.3263
+          ],
+          "residue_count_from_text": null,
+          "residue_count_from_figures": null,
+          "pdb_code_candidates": [
+            "5O3L"
+          ],
+          "residue_count_from_pdb": null,
+          "chemical_formula_components": [],
+          "method_attempts": [
+            {
+              "method": "Direct",
+              "status": "rejected",
+              "reason": "No explicit total atom count for the simulated tau system is reported."
+            },
+            {
+              "method": "From Chemical Formula",
+              "status": "missing_inputs",
+              "reason": "No molecular formulas/counts for the complete simulated system were provided."
+            },
+            {
+              "method": "From Volume",
+              "status": "missing_inputs",
+              "reason": "No simulation box side lengths or volume were reported."
+            },
+            {
+              "method": "Gyration Radius - From Volume",
+              "status": "usable",
+              "reason": "Average Rg for the tau + 0.2 V/nm THz protofibrils was reported (0.3263 nm), enabling the Rg-based atom-count estimate."
+            },
+            {
+              "method": "Globular Model - From Volume",
+              "status": "missing_inputs",
+              "reason": "No total residue count for the simulated protofibril was reported."
+            },
+            {
+              "method": "From PDB-Bank - Globular Model - From Volume",
+              "status": "missing_inputs",
+              "reason": "PDB ID is given (5O3L), but residue count from PDB is not explicitly provided in the article."
+            },
+            {
+              "method": "Inferenced from text",
+              "status": "rejected",
+              "reason": "Sufficient atom count details were not provided beyond the force field and PDB starting structure."
+            }
+          ],
+          "chosen_method": "Gyration Radius - From Volume",
+          "chosen_inputs": {
+            "direct_atom_count": null,
+            "box_volume_nm3": null,
+            "rg_nm": 0.3263,
+            "residues": null,
+            "chemical_formula_components_used": []
+          },
+          "candidate_atom_estimates": [
+            {
+              "method": "Gyration Radius - From Volume",
+              "estimate": 8916
+            }
+          ],
+          "failure_reason": null
+        }
+      },
+      {
+        "system_id": "tau_plus_THZ_0_5Vnm",
+        "system_name": "Tau protofibrils + THz (0.5 V/nm)",
+        "system_role": "primary",
+        "system_description": "Tau protofibril system under an added cosine electric field with amplitude 0.5 V/nm to assess destabilization (RMSD/Rg/secondary structure/hydrogen bonds).",
+        "md_simulation_type": "All-Atomic",
+        "is_relevant_atomistic_md": true,
+        "md_software": [
+          "GROMACS"
+        ],
+        "md_software_version": [
+          "2020.6"
+        ],
+        "force_field": [
+          "CHARMM36 protein force field"
+        ],
+        "time_step_fs": 2,
+        "trajectory_recording_frequency_ps": null,
+        "production_ensemble": "NPT",
+        "barostat": "Parrinello-Rahman",
+        "thermostat": "Parrinello-Nose-Hoover",
+        "long_range_electrostatics": "PME",
+        "independent_runs": 3,
+        "protocol_method": [
+          "Start from PDB ID 5O3L tau structure; build monomer + fibrillar setup in the center of a cubic periodic box with CHARMM-modified TIP3P water.",
+          "Add Na+ and Cl− for charge neutrality; solvated system.",
+          "Energy minimization then NVT/NPT equilibration with position restraints; LINCS constraints; leapfrog integration.",
+          "Production MD: 200 ns with dt=2 fs using PME; thermostat Parrinello-Nose-Hoover and barostat Parrinello-Rahman.",
+          "Apply THz as an additional cosine electric field: amplitude 0.5 V/nm, angular frequency 0.628 rad/ps; no pulse peak.",
+          "Repeat three independent runs for this condition."
+        ],
+        "run_simulation_length_ns": 200,
+        "max_run_simulation_length_ns": 200,
+        "total_simulation_length_ns": 600,
+        "simulation_length_identification_method": "Direct",
+        "simulation_length_reasoning_summary": "The paper states 200 ns per MD simulation and that each group was repeated three times; thus total per condition = 200 ns × 3 = 600 ns.",
+        "atom_count": 12482,
+        "atoms_identification_method": "Gyration Radius - From Volume",
+        "atoms_reasoning_summary": "Atom count was estimated from the reported average Rg value for the tau + 0.5 V/nm THz protofibrils (0.5905 nm) using the Rg-based atom-count relation.",
+        "can_atoms_be_inferred": true,
+        "can_simulation_length_be_inferred": true,
+        "atom_inference_debug": {
+          "direct_atom_count": null,
+          "box_side_lengths_nm": [],
+          "box_volume_nm3": null,
+          "rg_candidates_nm": [
+            0.5905
+          ],
+          "residue_count_from_text": null,
+          "residue_count_from_figures": null,
+          "pdb_code_candidates": [
+            "5O3L"
+          ],
+          "residue_count_from_pdb": null,
+          "chemical_formula_components": [],
+          "method_attempts": [
+            {
+              "method": "Direct",
+              "status": "rejected",
+              "reason": "No explicit total atom count for the simulated tau system is reported."
+            },
+            {
+              "method": "From Chemical Formula",
+              "status": "missing_inputs",
+              "reason": "No molecular formulas/counts for the complete simulated system were provided."
+            },
+            {
+              "method": "From Volume",
+              "status": "missing_inputs",
+              "reason": "No simulation box side lengths or volume were reported."
+            },
+            {
+              "method": "Gyration Radius - From Volume",
+              "status": "usable",
+              "reason": "Average Rg for the tau + 0.5 V/nm THz protofibrils was reported (0.5905 nm), enabling the Rg-based atom-count estimate."
+            },
+            {
+              "method": "Globular Model - From Volume",
+              "status": "missing_inputs",
+              "reason": "No total residue count for the simulated protofibril was reported."
+            },
+            {
+              "method": "From PDB-Bank - Globular Model - From Volume",
+              "status": "missing_inputs",
+              "reason": "PDB ID is given (5O3L), but residue count from PDB is not explicitly provided in the article."
+            },
+            {
+              "method": "Inferenced from text",
+              "status": "rejected",
+              "reason": "Sufficient atom count details were not provided beyond the force field and PDB starting structure."
+            }
+          ],
+          "chosen_method": "Gyration Radius - From Volume",
+          "chosen_inputs": {
+            "direct_atom_count": null,
+            "box_volume_nm3": null,
+            "rg_nm": 0.5905,
+            "residues": null,
+            "chemical_formula_components_used": []
+          },
+          "candidate_atom_estimates": [
+            {
+              "method": "Gyration Radius - From Volume",
+              "estimate": 12482
+            }
+          ],
+          "failure_reason": null
+        }
+      }
+    ],
+    "evidence": {
+      "field_evidence": [
+        {
+          "field_path": "paper.title",
+          "system_id": null,
+          "page": 1,
+          "section": null,
+          "snippet": "Potential Therapeutic Effects of Terahertz Radiation on Alzheimer’s Disease-like Pathology in the Tau Transgenic Caenorhabditis elegans Model"
+        },
+        {
+          "field_path": "paper.year",
+          "system_id": null,
+          "page": 1,
+          "section": null,
+          "snippet": "ACS Chem. Neurosci. 2025, 16, 1710−1719"
+        },
+        {
+          "field_path": "paper.doi",
+          "system_id": null,
+          "page": 1,
+          "section": null,
+          "snippet": "https://doi.org/10.1021/acschemneuro.4c00666"
+        },
+        {
+          "field_path": "screening.article_type",
+          "system_id": null,
+          "page": 1,
+          "section": null,
+          "snippet": "Published: April 9, 2025 pubs.acs.org/chemneuro Research Article"
+        },
+        {
+          "field_path": "screening.md_simulation_types",
+          "system_id": null,
+          "page": 3,
+          "section": "2.7. Molecular Dynamic Simulation",
+          "snippet": "MD simulation was performed using the GROMACS-2020.6 package with the CHARMM36 protein force field."
+        },
+        {
+          "field_path": "systems[0].md_software_version",
+          "system_id": "tau_control_0Vnm",
+          "page": 3,
+          "section": "2.7. Molecular Dynamic Simulation",
+          "snippet": "Molecular dynamics (MD) simulation was performed using the GROMACS-2020.6 package..."
+        },
+        {
+          "field_path": "systems[0].force_field",
+          "system_id": "tau_control_0Vnm",
+          "page": 3,
+          "section": "2.7. Molecular Dynamic Simulation",
+          "snippet": "with the CHARMM36 protein force field."
+        },
+        {
+          "field_path": "systems[0].atom_inference_debug.pdb_code_candidates",
+          "system_id": "tau_control_0Vnm",
+          "page": 3,
+          "section": "2.7. Molecular Dynamic Simulation",
+          "snippet": "The crystal structure of tau was taken from protein data bank... (PDB ID: 5O3L) as a starting structure."
+        },
+        {
+          "field_path": "systems[0].time_step_fs",
+          "system_id": "tau_control_0Vnm",
+          "page": 3,
+          "section": "2.7. Molecular Dynamic Simulation",
+          "snippet": "we conducted a 200 ns MD simulation using PBC with a time step of 2 fs."
+        },
+        {
+          "field_path": "systems[0].run_simulation_length_ns",
+          "system_id": "tau_control_0Vnm",
+          "page": 3,
+          "section": "2.7. Molecular Dynamic Simulation",
+          "snippet": "During the simulation process, we conducted a 200 ns MD simulation using PBC..."
+        },
+        {
+          "field_path": "systems[0].independent_runs",
+          "system_id": "tau_control_0Vnm",
+          "page": 3,
+          "section": "2.7. Molecular Dynamic Simulation",
+          "snippet": "Each group undergoes a repeated simulation process three times to obtain three sets of simulated trajectories..."
+        },
+        {
+          "field_path": "systems[1].barostat",
+          "system_id": "tau_plus_THZ_0_2Vnm",
+          "page": 3,
+          "section": "2.7. Molecular Dynamic Simulation",
+          "snippet": "Temperature and pressure were controlled by the Parrinello-Nose−Hoover and Parrinello−Rahman methods, respectively."
+        },
+        {
+          "field_path": "systems[1].thermostat",
+          "system_id": "tau_plus_THZ_0_2Vnm",
+          "page": 3,
+          "section": "2.7. Molecular Dynamic Simulation",
+          "snippet": "Temperature and pressure were controlled by the Parrinello-Nose−Hoover and Parrinello−Rahman methods, respectively."
+        },
+        {
+          "field_path": "systems[0].long_range_electrostatics",
+          "system_id": "tau_control_0Vnm",
+          "page": 3,
+          "section": "2.7. Molecular Dynamic Simulation",
+          "snippet": "PME was used for long-range electrostatics."
+        },
+        {
+          "field_path": "systems[1].atom_inference_debug.rg_candidates_nm",
+          "system_id": "tau_plus_THZ_0_2Vnm",
+          "page": 5,
+          "section": "3.6. Terahertz Waves Reduced Protein Compactness of Tau Protofibrils",
+          "snippet": "the average Rg values for the tau, tau+0.2, and tau+0.5 V/nm THz complexes were 0.3885, 0.3263, and 0.5905 nm, respectively."
+        },
+        {
+          "field_path": "systems[2].atom_inference_debug.rg_candidates_nm",
+          "system_id": "tau_plus_THZ_0_5Vnm",
+          "page": 5,
+          "section": "3.6. Terahertz Waves Reduced Protein Compactness of Tau Protofibrils",
+          "snippet": "the average Rg values for the tau, tau+0.2, and tau+0.5 V/nm THz complexes were 0.3885, 0.3263, and 0.5905 nm, respectively."
+        },
+        {
+          "field_path": "systems[1].protocol_method",
+          "system_id": "tau_plus_THZ_0_2Vnm",
+          "page": 3,
+          "section": "2.7. Molecular Dynamic Simulation",
+          "snippet": "For the THz group, an additional electric field is generated... amplitude is 0.2 or 0.5 V/nm, the angular frequency is 0.628 rad/ps, and there is no pulse peak involved."
+        },
+        {
+          "field_path": "summary_metrics.total_simulation_length_ns",
+          "system_id": null,
+          "page": 3,
+          "section": "2.7. Molecular Dynamic Simulation",
+          "snippet": "During the simulation process, we conducted a 200 ns MD simulation... Each group undergoes a repeated simulation process three times..."
+        }
+      ]
+    }
+  },
+  "metrics": {
+    "input_tokens": 22901,
+    "cached_input_tokens": 3840,
+    "output_tokens": 15013,
+    "reasoning_tokens": 9189,
+    "total_tokens": 37914,
+    "response_id": "resp_08d3a39341f32c420169c043c9b1508197b328bb34d9c529de",
+    "status": "completed",
+    "model": "gpt-5.4-nano-2026-03-17",
+    "wall_seconds": 74.2243995028548
+  },
+  "uploaded_file_id": "file-CxYruM5vYTRTggHBsPRCZh",
+  "raw_response": {
+    "id": "resp_08d3a39341f32c420169c043c9b1508197b328bb34d9c529de",
+    "created_at": 1774207947.0,
+    "error": null,
+    "incomplete_details": null,
+    "instructions": null,
+    "metadata": {},
+    "model": "gpt-5.4-nano-2026-03-17",
+    "object": "response",
+    "output": [
+      {
+        "id": "rs_08d3a39341f32c420169c043cbc3188197bb1452ff40b0c7ac",
+        "summary": [],
+        "type": "reasoning",
+        "content": null,
+        "encrypted_content": null,
+        "status": null
+      },
+      {
+        "id": "msg_08d3a39341f32c420169c043f78f2c8197be51fe95c15f718b",
+        "content": [
+          {
+            "annotations": [],
+            "text": "{\n  \"paper\": {\n    \"title\": \"Potential Therapeutic Effects of Terahertz Radiation on Alzheimer’s Disease-like Pathology in the Tau Transgenic Caenorhabditis elegans Model\",\n    \"year\": 2025,\n    \"doi\": \"10.1021/acschemneuro.4c00666\"\n  },\n  \"screening\": {\n    \"article_type\": [\n      \"Original Research\"\n    ],\n    \"md_simulation_types\": [\n      \"All-Atomic\"\n    ],\n    \"is_original_research\": true,\n    \"has_relevant_atomistic_md\": true,\n    \"eligible_for_full_extraction\": true,\n    \"extraction_status\": \"eligible_for_full_extraction\",\n    \"screening_reason\": \"Original research article with eligible atomistic MD using CHARMM36 protein force field (all-atom), including simulations of tau protofibrils under THz electric fields.\"\n  },\n  \"summary_metrics\": {\n    \"md_focus\": \"Phenomena study\",\n    \"simulation_or_experiment\": \"Both\",\n    \"area\": \"Biomolecules\",\n    \"us_federal_funding_agencies\": [],\n    \"funding_award_ids\": [\n      \"U2330108\"\n    ],\n    \"hpc_center\": [],\n    \"access_teragrid_xsede_award_ids\": [],\n    \"access_teragrid_xsede_resources\": [],\n    \"md_software\": [\n      \"GROMACS\"\n    ],\n    \"md_software_version\": [\n      \"2020.6\"\n    ],\n    \"force_field\": [\n      \"CHARMM36 protein force field\"\n    ],\n    \"time_step_fs\": [\n      2\n    ],\n    \"trajectory_recording_frequency_ps\": [],\n    \"production_ensemble\": [\n      \"NPT\"\n    ],\n    \"barostat\": \"Parrinello-Rahman\",\n    \"thermostat\": \"Parrinello-Nose-Hoover\",\n    \"long_range_electrostatics\": \"PME\",\n    \"number_of_simulated_systems\": 3,\n    \"total_independent_runs\": 9,\n    \"typical_number_of_repetitions\": 3,\n    \"max_number_of_repetitions\": 3,\n    \"typical_run_simulation_length_ns\": 200,\n    \"max_simulation_length_ns\": 200,\n    \"total_simulation_length_ns\": 1800,\n    \"typical_atoms_count\": 12482,\n    \"max_atoms_count\": 12482,\n    \"atoms_identification_method\": \"Gyration Radius - From Volume\",\n    \"protocol_method\": [\n      \"Prepare tau (PDB ID: 5O3L) monomer and fibrillar structure in a cubic periodic box with CHARMM-modified TIP3P water; add Na+ and Cl− for charge neutrality.\",\n      \"Energy minimization followed by NVT and NPT equilibration with position restraints; constrain bonds using LINCS.\",\n      \"Run 200 ns production MD with dt=2 fs, PME electrostatics, thermostat Parrinello-Nose-Hoover and barostat Parrinello-Rahman.\",\n      \"Apply THz effect as an additional cosine electric field (amplitude 0, 0.2, or 0.5 V/nm; angular frequency 0.628 rad/ps; no pulse peak).\",\n      \"Repeat each condition three times (3 independent trajectories) and analyze with GROMACS/VMD (RMSD, Rg, SASA, hydrogen bonds, secondary structure).\"\n    ],\n    \"can_atoms_be_inferred\": true,\n    \"can_simulation_length_be_inferred\": true,\n    \"atoms_reasoning_summary\": \"No direct total atom counts or box volumes/side lengths were reported; atom counts were estimated using the provided Rg-based atom-count relation (from reported average Rg values for each THz condition).\",\n    \"simulation_length_identification_method\": \"Direct\",\n    \"simulation_length_reasoning_summary\": \"Production MD length was explicitly stated as 200 ns per trajectory with three repeated runs per condition; totals use 200 ns × 3 runs × 3 eligible systems.\",\n    \"summary_derivation_note\": \"Typical/maximum atoms were taken from the primary eligible system (0.5 V/nm THz), using Rg-based estimation. Typical run length and repetitions were taken from the explicit 200 ns production and three repeated simulations per condition.\"\n  },\n  \"systems\": [\n    {\n      \"system_id\": \"tau_control_0Vnm\",\n      \"system_name\": \"Tau protofibrils (control, no THz electric field)\",\n      \"system_role\": \"control\",\n      \"system_description\": \"Tau protofibril system using CHARMM36 force field in explicit water; baseline trajectory for comparison to THz electric-field amplitudes.\",\n      \"md_simulation_type\": \"All-Atomic\",\n      \"is_relevant_atomistic_md\": true,\n      \"md_software\": [\n        \"GROMACS\"\n      ],\n      \"md_software_version\": [\n        \"2020.6\"\n      ],\n      \"force_field\": [\n        \"CHARMM36 protein force field\"\n      ],\n      \"time_step_fs\": 2,\n      \"trajectory_recording_frequency_ps\": null,\n      \"production_ensemble\": \"NPT\",\n      \"barostat\": \"Parrinello-Rahman\",\n      \"thermostat\": \"Parrinello-Nose-Hoover\",\n      \"long_range_electrostatics\": \"PME\",\n      \"independent_runs\": 3,\n      \"protocol_method\": [\n        \"Start from PDB ID 5O3L tau structure; build monomer + fibrillar setup in the center of a cubic periodic box with CHARMM-modified TIP3P water.\",\n        \"Add Na+ and Cl− for charge neutrality; solvated system.\",\n        \"Energy minimization then NVT/NPT equilibration with position restraints; LINCS constraints; leapfrog integration.\",\n        \"Production MD: 200 ns with dt=2 fs using PME; thermostat Parrinello-Nose-Hoover and barostat Parrinello-Rahman.\",\n        \"Control condition corresponds to no additional THz electric field amplitude (baseline vs 0.2/0.5 V/nm cases).\",\n        \"Repeat three independent runs for this condition.\"\n      ],\n      \"run_simulation_length_ns\": 200,\n      \"max_run_simulation_length_ns\": 200,\n      \"total_simulation_length_ns\": 600,\n      \"simulation_length_identification_method\": \"Direct\",\n      \"simulation_length_reasoning_summary\": \"The paper states a 200 ns MD simulation (dt=2 fs) and that each condition was repeated three times; thus total per condition = 200 ns × 3 = 600 ns.\",\n      \"atom_count\": 9684,\n      \"atoms_identification_method\": \"Gyration Radius - From Volume\",\n      \"atoms_reasoning_summary\": \"Atom count was estimated from the reported average Rg value for the control tau protofibrils using the provided Rg-to-atom-count relation.\",\n      \"can_atoms_be_inferred\": true,\n      \"can_simulation_length_be_inferred\": true,\n      \"atom_inference_debug\": {\n        \"direct_atom_count\": null,\n        \"box_side_lengths_nm\": [],\n        \"box_volume_nm3\": null,\n        \"rg_candidates_nm\": [\n          0.3885\n        ],\n        \"residue_count_from_text\": null,\n        \"residue_count_from_figures\": null,\n        \"pdb_code_candidates\": [\n          \"5O3L\"\n        ],\n        \"residue_count_from_pdb\": null,\n        \"chemical_formula_components\": [],\n        \"method_attempts\": [\n          {\n            \"method\": \"Direct\",\n            \"status\": \"rejected\",\n            \"reason\": \"No explicit total atom count for the simulated tau system is reported.\"\n          },\n          {\n            \"method\": \"From Chemical Formula\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No molecular formulas/counts for the complete simulated system were provided.\"\n          },\n          {\n            \"method\": \"From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No simulation box side lengths or volume were reported.\"\n          },\n          {\n            \"method\": \"Gyration Radius - From Volume\",\n            \"status\": \"usable\",\n            \"reason\": \"Average Rg for the tau control protofibrils was reported (0.3885 nm), enabling the Rg-based atom-count estimate.\"\n          },\n          {\n            \"method\": \"Globular Model - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No total residue count for the simulated protofibril was reported.\"\n          },\n          {\n            \"method\": \"From PDB-Bank - Globular Model - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"PDB ID is given (5O3L), but residue count from PDB is not explicitly provided in the article.\"\n          },\n          {\n            \"method\": \"Inferenced from text\",\n            \"status\": \"rejected\",\n            \"reason\": \"Sufficient atom count details were not provided beyond the force field and PDB starting structure.\"\n          }\n        ],\n        \"chosen_method\": \"Gyration Radius - From Volume\",\n        \"chosen_inputs\": {\n          \"direct_atom_count\": null,\n          \"box_volume_nm3\": null,\n          \"rg_nm\": 0.3885,\n          \"residues\": null,\n          \"chemical_formula_components_used\": []\n        },\n        \"candidate_atom_estimates\": [\n          {\n            \"method\": \"Gyration Radius - From Volume\",\n            \"estimate\": 9684\n          }\n        ],\n        \"failure_reason\": null\n      }\n    },\n    {\n      \"system_id\": \"tau_plus_THZ_0_2Vnm\",\n      \"system_name\": \"Tau protofibrils + THz (0.2 V/nm)\",\n      \"system_role\": \"secondary\",\n      \"system_description\": \"Tau protofibril system under an added cosine electric field with amplitude 0.2 V/nm to probe THz destabilization of structural stability.\",\n      \"md_simulation_type\": \"All-Atomic\",\n      \"is_relevant_atomistic_md\": true,\n      \"md_software\": [\n        \"GROMACS\"\n      ],\n      \"md_software_version\": [\n        \"2020.6\"\n      ],\n      \"force_field\": [\n        \"CHARMM36 protein force field\"\n      ],\n      \"time_step_fs\": 2,\n      \"trajectory_recording_frequency_ps\": null,\n      \"production_ensemble\": \"NPT\",\n      \"barostat\": \"Parrinello-Rahman\",\n      \"thermostat\": \"Parrinello-Nose-Hoover\",\n      \"long_range_electrostatics\": \"PME\",\n      \"independent_runs\": 3,\n      \"protocol_method\": [\n        \"Start from PDB ID 5O3L tau structure; build monomer + fibrillar setup in the center of a cubic periodic box with CHARMM-modified TIP3P water.\",\n        \"Add Na+ and Cl− for charge neutrality; solvated system.\",\n        \"Energy minimization then NVT/NPT equilibration with position restraints; LINCS constraints; leapfrog integration.\",\n        \"Production MD: 200 ns with dt=2 fs using PME; thermostat Parrinello-Nose-Hoover and barostat Parrinello-Rahman.\",\n        \"Apply THz as an additional cosine electric field: amplitude 0.2 V/nm, angular frequency 0.628 rad/ps; no pulse peak.\",\n        \"Repeat three independent runs for this condition.\"\n      ],\n      \"run_simulation_length_ns\": 200,\n      \"max_run_simulation_length_ns\": 200,\n      \"total_simulation_length_ns\": 600,\n      \"simulation_length_identification_method\": \"Direct\",\n      \"simulation_length_reasoning_summary\": \"The paper states 200 ns per MD simulation and three repeated runs per condition; thus total per condition = 200 ns × 3 = 600 ns.\",\n      \"atom_count\": 8916,\n      \"atoms_identification_method\": \"Gyration Radius - From Volume\",\n      \"atoms_reasoning_summary\": \"Atom count was estimated from the reported average Rg value for the tau+0.2 V/nm THz protofibrils (0.3263 nm) using the Rg-based atom-count relation.\",\n      \"can_atoms_be_inferred\": true,\n      \"can_simulation_length_be_inferred\": true,\n      \"atom_inference_debug\": {\n        \"direct_atom_count\": null,\n        \"box_side_lengths_nm\": [],\n        \"box_volume_nm3\": null,\n        \"rg_candidates_nm\": [\n          0.3263\n        ],\n        \"residue_count_from_text\": null,\n        \"residue_count_from_figures\": null,\n        \"pdb_code_candidates\": [\n          \"5O3L\"\n        ],\n        \"residue_count_from_pdb\": null,\n        \"chemical_formula_components\": [],\n        \"method_attempts\": [\n          {\n            \"method\": \"Direct\",\n            \"status\": \"rejected\",\n            \"reason\": \"No explicit total atom count for the simulated tau system is reported.\"\n          },\n          {\n            \"method\": \"From Chemical Formula\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No molecular formulas/counts for the complete simulated system were provided.\"\n          },\n          {\n            \"method\": \"From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No simulation box side lengths or volume were reported.\"\n          },\n          {\n            \"method\": \"Gyration Radius - From Volume\",\n            \"status\": \"usable\",\n            \"reason\": \"Average Rg for the tau + 0.2 V/nm THz protofibrils was reported (0.3263 nm), enabling the Rg-based atom-count estimate.\"\n          },\n          {\n            \"method\": \"Globular Model - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No total residue count for the simulated protofibril was reported.\"\n          },\n          {\n            \"method\": \"From PDB-Bank - Globular Model - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"PDB ID is given (5O3L), but residue count from PDB is not explicitly provided in the article.\"\n          },\n          {\n            \"method\": \"Inferenced from text\",\n            \"status\": \"rejected\",\n            \"reason\": \"Sufficient atom count details were not provided beyond the force field and PDB starting structure.\"\n          }\n        ],\n        \"chosen_method\": \"Gyration Radius - From Volume\",\n        \"chosen_inputs\": {\n          \"direct_atom_count\": null,\n          \"box_volume_nm3\": null,\n          \"rg_nm\": 0.3263,\n          \"residues\": null,\n          \"chemical_formula_components_used\": []\n        },\n        \"candidate_atom_estimates\": [\n          {\n            \"method\": \"Gyration Radius - From Volume\",\n            \"estimate\": 8916\n          }\n        ],\n        \"failure_reason\": null\n      }\n    },\n    {\n      \"system_id\": \"tau_plus_THZ_0_5Vnm\",\n      \"system_name\": \"Tau protofibrils + THz (0.5 V/nm)\",\n      \"system_role\": \"primary\",\n      \"system_description\": \"Tau protofibril system under an added cosine electric field with amplitude 0.5 V/nm to assess destabilization (RMSD/Rg/secondary structure/hydrogen bonds).\",\n      \"md_simulation_type\": \"All-Atomic\",\n      \"is_relevant_atomistic_md\": true,\n      \"md_software\": [\n        \"GROMACS\"\n      ],\n      \"md_software_version\": [\n        \"2020.6\"\n      ],\n      \"force_field\": [\n        \"CHARMM36 protein force field\"\n      ],\n      \"time_step_fs\": 2,\n      \"trajectory_recording_frequency_ps\": null,\n      \"production_ensemble\": \"NPT\",\n      \"barostat\": \"Parrinello-Rahman\",\n      \"thermostat\": \"Parrinello-Nose-Hoover\",\n      \"long_range_electrostatics\": \"PME\",\n      \"independent_runs\": 3,\n      \"protocol_method\": [\n        \"Start from PDB ID 5O3L tau structure; build monomer + fibrillar setup in the center of a cubic periodic box with CHARMM-modified TIP3P water.\",\n        \"Add Na+ and Cl− for charge neutrality; solvated system.\",\n        \"Energy minimization then NVT/NPT equilibration with position restraints; LINCS constraints; leapfrog integration.\",\n        \"Production MD: 200 ns with dt=2 fs using PME; thermostat Parrinello-Nose-Hoover and barostat Parrinello-Rahman.\",\n        \"Apply THz as an additional cosine electric field: amplitude 0.5 V/nm, angular frequency 0.628 rad/ps; no pulse peak.\",\n        \"Repeat three independent runs for this condition.\"\n      ],\n      \"run_simulation_length_ns\": 200,\n      \"max_run_simulation_length_ns\": 200,\n      \"total_simulation_length_ns\": 600,\n      \"simulation_length_identification_method\": \"Direct\",\n      \"simulation_length_reasoning_summary\": \"The paper states 200 ns per MD simulation and that each group was repeated three times; thus total per condition = 200 ns × 3 = 600 ns.\",\n      \"atom_count\": 12482,\n      \"atoms_identification_method\": \"Gyration Radius - From Volume\",\n      \"atoms_reasoning_summary\": \"Atom count was estimated from the reported average Rg value for the tau + 0.5 V/nm THz protofibrils (0.5905 nm) using the Rg-based atom-count relation.\",\n      \"can_atoms_be_inferred\": true,\n      \"can_simulation_length_be_inferred\": true,\n      \"atom_inference_debug\": {\n        \"direct_atom_count\": null,\n        \"box_side_lengths_nm\": [],\n        \"box_volume_nm3\": null,\n        \"rg_candidates_nm\": [\n          0.5905\n        ],\n        \"residue_count_from_text\": null,\n        \"residue_count_from_figures\": null,\n        \"pdb_code_candidates\": [\n          \"5O3L\"\n        ],\n        \"residue_count_from_pdb\": null,\n        \"chemical_formula_components\": [],\n        \"method_attempts\": [\n          {\n            \"method\": \"Direct\",\n            \"status\": \"rejected\",\n            \"reason\": \"No explicit total atom count for the simulated tau system is reported.\"\n          },\n          {\n            \"method\": \"From Chemical Formula\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No molecular formulas/counts for the complete simulated system were provided.\"\n          },\n          {\n            \"method\": \"From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No simulation box side lengths or volume were reported.\"\n          },\n          {\n            \"method\": \"Gyration Radius - From Volume\",\n            \"status\": \"usable\",\n            \"reason\": \"Average Rg for the tau + 0.5 V/nm THz protofibrils was reported (0.5905 nm), enabling the Rg-based atom-count estimate.\"\n          },\n          {\n            \"method\": \"Globular Model - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No total residue count for the simulated protofibril was reported.\"\n          },\n          {\n            \"method\": \"From PDB-Bank - Globular Model - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"PDB ID is given (5O3L), but residue count from PDB is not explicitly provided in the article.\"\n          },\n          {\n            \"method\": \"Inferenced from text\",\n            \"status\": \"rejected\",\n            \"reason\": \"Sufficient atom count details were not provided beyond the force field and PDB starting structure.\"\n          }\n        ],\n        \"chosen_method\": \"Gyration Radius - From Volume\",\n        \"chosen_inputs\": {\n          \"direct_atom_count\": null,\n          \"box_volume_nm3\": null,\n          \"rg_nm\": 0.5905,\n          \"residues\": null,\n          \"chemical_formula_components_used\": []\n        },\n        \"candidate_atom_estimates\": [\n          {\n            \"method\": \"Gyration Radius - From Volume\",\n            \"estimate\": 12482\n          }\n        ],\n        \"failure_reason\": null\n      }\n    }\n  ],\n  \"evidence\": {\n    \"field_evidence\": [\n      {\n        \"field_path\": \"paper.title\",\n        \"system_id\": null,\n        \"page\": 1,\n        \"section\": null,\n        \"snippet\": \"Potential Therapeutic Effects of Terahertz Radiation on Alzheimer’s Disease-like Pathology in the Tau Transgenic Caenorhabditis elegans Model\"\n      },\n      {\n        \"field_path\": \"paper.year\",\n        \"system_id\": null,\n        \"page\": 1,\n        \"section\": null,\n        \"snippet\": \"ACS Chem. Neurosci. 2025, 16, 1710−1719\"\n      },\n      {\n        \"field_path\": \"paper.doi\",\n        \"system_id\": null,\n        \"page\": 1,\n        \"section\": null,\n        \"snippet\": \"https://doi.org/10.1021/acschemneuro.4c00666\"\n      },\n      {\n        \"field_path\": \"screening.article_type\",\n        \"system_id\": null,\n        \"page\": 1,\n        \"section\": null,\n        \"snippet\": \"Published: April 9, 2025 pubs.acs.org/chemneuro Research Article\"\n      },\n      {\n        \"field_path\": \"screening.md_simulation_types\",\n        \"system_id\": null,\n        \"page\": 3,\n        \"section\": \"2.7. Molecular Dynamic Simulation\",\n        \"snippet\": \"MD simulation was performed using the GROMACS-2020.6 package with the CHARMM36 protein force field.\"\n      },\n      {\n        \"field_path\": \"systems[0].md_software_version\",\n        \"system_id\": \"tau_control_0Vnm\",\n        \"page\": 3,\n        \"section\": \"2.7. Molecular Dynamic Simulation\",\n        \"snippet\": \"Molecular dynamics (MD) simulation was performed using the GROMACS-2020.6 package...\"\n      },\n      {\n        \"field_path\": \"systems[0].force_field\",\n        \"system_id\": \"tau_control_0Vnm\",\n        \"page\": 3,\n        \"section\": \"2.7. Molecular Dynamic Simulation\",\n        \"snippet\": \"with the CHARMM36 protein force field.\"\n      },\n      {\n        \"field_path\": \"systems[0].atom_inference_debug.pdb_code_candidates\",\n        \"system_id\": \"tau_control_0Vnm\",\n        \"page\": 3,\n        \"section\": \"2.7. Molecular Dynamic Simulation\",\n        \"snippet\": \"The crystal structure of tau was taken from protein data bank... (PDB ID: 5O3L) as a starting structure.\"\n      },\n      {\n        \"field_path\": \"systems[0].time_step_fs\",\n        \"system_id\": \"tau_control_0Vnm\",\n        \"page\": 3,\n        \"section\": \"2.7. Molecular Dynamic Simulation\",\n        \"snippet\": \"we conducted a 200 ns MD simulation using PBC with a time step of 2 fs.\"\n      },\n      {\n        \"field_path\": \"systems[0].run_simulation_length_ns\",\n        \"system_id\": \"tau_control_0Vnm\",\n        \"page\": 3,\n        \"section\": \"2.7. Molecular Dynamic Simulation\",\n        \"snippet\": \"During the simulation process, we conducted a 200 ns MD simulation using PBC...\"\n      },\n      {\n        \"field_path\": \"systems[0].independent_runs\",\n        \"system_id\": \"tau_control_0Vnm\",\n        \"page\": 3,\n        \"section\": \"2.7. Molecular Dynamic Simulation\",\n        \"snippet\": \"Each group undergoes a repeated simulation process three times to obtain three sets of simulated trajectories...\"\n      },\n      {\n        \"field_path\": \"systems[1].barostat\",\n        \"system_id\": \"tau_plus_THZ_0_2Vnm\",\n        \"page\": 3,\n        \"section\": \"2.7. Molecular Dynamic Simulation\",\n        \"snippet\": \"Temperature and pressure were controlled by the Parrinello-Nose−Hoover and Parrinello−Rahman methods, respectively.\"\n      },\n      {\n        \"field_path\": \"systems[1].thermostat\",\n        \"system_id\": \"tau_plus_THZ_0_2Vnm\",\n        \"page\": 3,\n        \"section\": \"2.7. Molecular Dynamic Simulation\",\n        \"snippet\": \"Temperature and pressure were controlled by the Parrinello-Nose−Hoover and Parrinello−Rahman methods, respectively.\"\n      },\n      {\n        \"field_path\": \"systems[0].long_range_electrostatics\",\n        \"system_id\": \"tau_control_0Vnm\",\n        \"page\": 3,\n        \"section\": \"2.7. Molecular Dynamic Simulation\",\n        \"snippet\": \"PME was used for long-range electrostatics.\"\n      },\n      {\n        \"field_path\": \"systems[1].atom_inference_debug.rg_candidates_nm\",\n        \"system_id\": \"tau_plus_THZ_0_2Vnm\",\n        \"page\": 5,\n        \"section\": \"3.6. Terahertz Waves Reduced Protein Compactness of Tau Protofibrils\",\n        \"snippet\": \"the average Rg values for the tau, tau+0.2, and tau+0.5 V/nm THz complexes were 0.3885, 0.3263, and 0.5905 nm, respectively.\"\n      },\n      {\n        \"field_path\": \"systems[2].atom_inference_debug.rg_candidates_nm\",\n        \"system_id\": \"tau_plus_THZ_0_5Vnm\",\n        \"page\": 5,\n        \"section\": \"3.6. Terahertz Waves Reduced Protein Compactness of Tau Protofibrils\",\n        \"snippet\": \"the average Rg values for the tau, tau+0.2, and tau+0.5 V/nm THz complexes were 0.3885, 0.3263, and 0.5905 nm, respectively.\"\n      },\n      {\n        \"field_path\": \"systems[1].protocol_method\",\n        \"system_id\": \"tau_plus_THZ_0_2Vnm\",\n        \"page\": 3,\n        \"section\": \"2.7. Molecular Dynamic Simulation\",\n        \"snippet\": \"For the THz group, an additional electric field is generated... amplitude is 0.2 or 0.5 V/nm, the angular frequency is 0.628 rad/ps, and there is no pulse peak involved.\"\n      },\n      {\n        \"field_path\": \"summary_metrics.total_simulation_length_ns\",\n        \"system_id\": null,\n        \"page\": 3,\n        \"section\": \"2.7. Molecular Dynamic Simulation\",\n        \"snippet\": \"During the simulation process, we conducted a 200 ns MD simulation... Each group undergoes a repeated simulation process three times...\"\n      }\n    ]\n  }\n}",
+            "type": "output_text",
+            "logprobs": []
+          }
+        ],
+        "role": "assistant",
+        "status": "completed",
+        "type": "message",
+        "phase": "final_answer"
+      }
+    ],
+    "parallel_tool_calls": true,
+    "temperature": 1.0,
+    "tool_choice": "auto",
+    "tools": [],
+    "top_p": 0.98,
+    "background": false,
+    "completed_at": 1774208019.0,
+    "conversation": null,
+    "max_output_tokens": null,
+    "max_tool_calls": null,
+    "previous_response_id": null,
+    "prompt": null,
+    "prompt_cache_key": null,
+    "prompt_cache_retention": null,
+    "reasoning": {
+      "effort": "high",
+      "generate_summary": null,
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "status": "completed",
+    "text": {
+      "format": {
+        "name": "md_simulation_characteristics",
+        "schema_": {
+          "title": "md_simulation_characteristics",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "paper",
+            "screening",
+            "summary_metrics",
+            "systems",
+            "evidence"
+          ],
+          "properties": {
+            "paper": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "title",
+                "year",
+                "doi"
+              ],
+              "properties": {
+                "title": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "year": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "doi": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            },
+            "screening": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "article_type",
+                "md_simulation_types",
+                "is_original_research",
+                "has_relevant_atomistic_md",
+                "eligible_for_full_extraction",
+                "extraction_status",
+                "screening_reason"
+              ],
+              "properties": {
+                "article_type": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "Original Research",
+                      "Review",
+                      "Book"
+                    ]
+                  }
+                },
+                "md_simulation_types": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "No",
+                      "All-Atomic",
+                      "United-Atom",
+                      "CG",
+                      "QCMM"
+                    ]
+                  }
+                },
+                "is_original_research": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "has_relevant_atomistic_md": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "eligible_for_full_extraction": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "extraction_status": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "enum": [
+                    "eligible_for_full_extraction",
+                    "stop_review_article",
+                    "stop_not_original_research",
+                    "stop_no_relevant_md",
+                    "stop_only_non_atomistic_md",
+                    "stop_insufficient_evidence",
+                    null
+                  ]
+                },
+                "screening_reason": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            },
+            "summary_metrics": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "additionalProperties": false,
+              "required": [
+                "md_focus",
+                "simulation_or_experiment",
+                "area",
+                "us_federal_funding_agencies",
+                "funding_award_ids",
+                "hpc_center",
+                "access_teragrid_xsede_award_ids",
+                "access_teragrid_xsede_resources",
+                "md_software",
+                "md_software_version",
+                "force_field",
+                "time_step_fs",
+                "trajectory_recording_frequency_ps",
+                "production_ensemble",
+                "barostat",
+                "thermostat",
+                "long_range_electrostatics",
+                "number_of_simulated_systems",
+                "total_independent_runs",
+                "typical_number_of_repetitions",
+                "max_number_of_repetitions",
+                "typical_run_simulation_length_ns",
+                "max_simulation_length_ns",
+                "total_simulation_length_ns",
+                "typical_atoms_count",
+                "max_atoms_count",
+                "atoms_identification_method",
+                "protocol_method",
+                "can_atoms_be_inferred",
+                "can_simulation_length_be_inferred",
+                "atoms_reasoning_summary",
+                "simulation_length_identification_method",
+                "simulation_length_reasoning_summary",
+                "summary_derivation_note"
+              ],
+              "properties": {
+                "md_focus": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "enum": [
+                    "Phenomena study",
+                    "Methods",
+                    "Software",
+                    null
+                  ]
+                },
+                "simulation_or_experiment": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "enum": [
+                    "Simulation",
+                    "Experiment",
+                    "Both",
+                    "Unknown",
+                    null
+                  ]
+                },
+                "area": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "enum": [
+                    "Biomolecules",
+                    "Chemistry",
+                    "Materials Science",
+                    null
+                  ]
+                },
+                "us_federal_funding_agencies": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "NSF",
+                      "NIH",
+                      "DoE",
+                      "No"
+                    ]
+                  }
+                },
+                "funding_award_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "hpc_center": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "access_teragrid_xsede_award_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "access_teragrid_xsede_resources": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "md_software": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "md_software_version": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "force_field": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "time_step_fs": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  }
+                },
+                "trajectory_recording_frequency_ps": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  }
+                },
+                "production_ensemble": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "NPT",
+                      "NVT",
+                      "NVE"
+                    ]
+                  }
+                },
+                "barostat": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "thermostat": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "long_range_electrostatics": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "number_of_simulated_systems": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "total_independent_runs": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "typical_number_of_repetitions": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "max_number_of_repetitions": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "typical_run_simulation_length_ns": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "max_simulation_length_ns": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "total_simulation_length_ns": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "typical_atoms_count": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "max_atoms_count": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "atoms_identification_method": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "enum": [
+                    "Direct",
+                    "From Volume",
+                    "Gyration Radius - From Volume",
+                    "Globular Model - From Volume",
+                    "From Chemical Formula",
+                    "From PDB-Bank - Globular Model - From Volume",
+                    "Inferenced from text",
+                    "Unknown",
+                    null
+                  ]
+                },
+                "protocol_method": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "can_atoms_be_inferred": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "can_simulation_length_be_inferred": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "atoms_reasoning_summary": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "simulation_length_identification_method": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "enum": [
+                    "Direct",
+                    "From steps and timestep",
+                    "From repetitions and per-run length",
+                    "Summed over segments",
+                    "Inferenced from text",
+                    "Unknown",
+                    null
+                  ]
+                },
+                "simulation_length_reasoning_summary": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "summary_derivation_note": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            },
+            "systems": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "system_id",
+                  "system_name",
+                  "system_role",
+                  "system_description",
+                  "md_simulation_type",
+                  "is_relevant_atomistic_md",
+                  "md_software",
+                  "md_software_version",
+                  "force_field",
+                  "time_step_fs",
+                  "trajectory_recording_frequency_ps",
+                  "production_ensemble",
+                  "barostat",
+                  "thermostat",
+                  "long_range_electrostatics",
+                  "independent_runs",
+                  "protocol_method",
+                  "run_simulation_length_ns",
+                  "max_run_simulation_length_ns",
+                  "total_simulation_length_ns",
+                  "simulation_length_identification_method",
+                  "simulation_length_reasoning_summary",
+                  "atom_count",
+                  "atoms_identification_method",
+                  "atoms_reasoning_summary",
+                  "can_atoms_be_inferred",
+                  "can_simulation_length_be_inferred",
+                  "atom_inference_debug"
+                ],
+                "properties": {
+                  "system_id": {
+                    "type": "string"
+                  },
+                  "system_name": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "system_role": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "enum": [
+                      "primary",
+                      "secondary",
+                      "control",
+                      "comparison",
+                      null
+                    ]
+                  },
+                  "system_description": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "md_simulation_type": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "enum": [
+                      "All-Atomic",
+                      "United-Atom",
+                      null
+                    ]
+                  },
+                  "is_relevant_atomistic_md": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  },
+                  "md_software": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "md_software_version": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "force_field": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "time_step_fs": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "trajectory_recording_frequency_ps": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "production_ensemble": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "enum": [
+                      "NPT",
+                      "NVT",
+                      "NVE",
+                      null
+                    ]
+                  },
+                  "barostat": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "thermostat": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "long_range_electrostatics": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "independent_runs": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "protocol_method": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "run_simulation_length_ns": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "max_run_simulation_length_ns": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "total_simulation_length_ns": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "simulation_length_identification_method": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "enum": [
+                      "Direct",
+                      "From steps and timestep",
+                      "From repetitions and per-run length",
+                      "Summed over segments",
+                      "Inferenced from text",
+                      "Unknown",
+                      null
+                    ]
+                  },
+                  "simulation_length_reasoning_summary": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "atom_count": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "atoms_identification_method": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "enum": [
+                      "Direct",
+                      "From Volume",
+                      "Gyration Radius - From Volume",
+                      "Globular Model - From Volume",
+                      "From PDB-Bank - Globular Model - From Volume",
+                      "From Chemical Formula",
+                      "Inferenced from text",
+                      "Unknown",
+                      null
+                    ]
+                  },
+                  "atoms_reasoning_summary": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "can_atoms_be_inferred": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  },
+                  "can_simulation_length_be_inferred": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  },
+                  "atom_inference_debug": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "direct_atom_count",
+                      "box_side_lengths_nm",
+                      "box_volume_nm3",
+                      "rg_candidates_nm",
+                      "residue_count_from_text",
+                      "residue_count_from_figures",
+                      "pdb_code_candidates",
+                      "residue_count_from_pdb",
+                      "chemical_formula_components",
+                      "method_attempts",
+                      "chosen_method",
+                      "chosen_inputs",
+                      "candidate_atom_estimates",
+                      "failure_reason"
+                    ],
+                    "properties": {
+                      "direct_atom_count": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "box_side_lengths_nm": {
+                        "type": "array",
+                        "items": {
+                          "type": "number"
+                        }
+                      },
+                      "box_volume_nm3": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "rg_candidates_nm": {
+                        "type": "array",
+                        "items": {
+                          "type": "number"
+                        }
+                      },
+                      "residue_count_from_text": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "residue_count_from_figures": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "pdb_code_candidates": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "residue_count_from_pdb": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "chemical_formula_components": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "name",
+                            "count",
+                            "atoms_per_molecule"
+                          ],
+                          "properties": {
+                            "name": {
+                              "type": "string"
+                            },
+                            "count": {
+                              "type": [
+                                "integer",
+                                "null"
+                              ]
+                            },
+                            "atoms_per_molecule": {
+                              "type": [
+                                "integer",
+                                "null"
+                              ]
+                            }
+                          }
+                        }
+                      },
+                      "method_attempts": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "method",
+                            "status",
+                            "reason"
+                          ],
+                          "properties": {
+                            "method": {
+                              "type": "string",
+                              "enum": [
+                                "Direct",
+                                "From Chemical Formula",
+                                "From Volume",
+                                "Gyration Radius - From Volume",
+                                "Globular Model - From Volume",
+                                "From PDB-Bank - Globular Model - From Volume",
+                                "Inferenced from text"
+                              ]
+                            },
+                            "status": {
+                              "type": "string",
+                              "enum": [
+                                "usable",
+                                "missing_inputs",
+                                "rejected"
+                              ]
+                            },
+                            "reason": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            }
+                          }
+                        }
+                      },
+                      "chosen_method": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "enum": [
+                          "Direct",
+                          "From Chemical Formula",
+                          "From Volume",
+                          "Gyration Radius - From Volume",
+                          "Globular Model - From Volume",
+                          "From PDB-Bank - Globular Model - From Volume",
+                          "Inferenced from text",
+                          "Unknown",
+                          null
+                        ]
+                      },
+                      "chosen_inputs": {
+                        "type": [
+                          "object",
+                          "null"
+                        ],
+                        "additionalProperties": false,
+                        "required": [
+                          "direct_atom_count",
+                          "box_volume_nm3",
+                          "rg_nm",
+                          "residues",
+                          "chemical_formula_components_used"
+                        ],
+                        "properties": {
+                          "direct_atom_count": {
+                            "type": [
+                              "integer",
+                              "null"
+                            ]
+                          },
+                          "box_volume_nm3": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "rg_nm": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "residues": {
+                            "type": [
+                              "integer",
+                              "null"
+                            ]
+                          },
+                          "chemical_formula_components_used": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "required": [
+                                "name",
+                                "count",
+                                "atoms_per_molecule"
+                              ],
+                              "properties": {
+                                "name": {
+                                  "type": "string"
+                                },
+                                "count": {
+                                  "type": [
+                                    "integer",
+                                    "null"
+                                  ]
+                                },
+                                "atoms_per_molecule": {
+                                  "type": [
+                                    "integer",
+                                    "null"
+                                  ]
+                                }
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "candidate_atom_estimates": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "method",
+                            "estimate"
+                          ],
+                          "properties": {
+                            "method": {
+                              "type": "string"
+                            },
+                            "estimate": {
+                              "type": [
+                                "integer",
+                                "null"
+                              ]
+                            }
+                          }
+                        }
+                      },
+                      "failure_reason": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "evidence": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "field_evidence"
+              ],
+              "properties": {
+                "field_evidence": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "field_path",
+                      "system_id",
+                      "page",
+                      "section",
+                      "snippet"
+                    ],
+                    "properties": {
+                      "field_path": {
+                        "type": "string"
+                      },
+                      "system_id": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "page": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "section": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "snippet": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "type": "json_schema",
+        "description": null,
+        "strict": true
+      },
+      "verbosity": "medium"
+    },
+    "top_logprobs": 0,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 22901,
+      "input_tokens_details": {
+        "cached_tokens": 3840
+      },
+      "output_tokens": 15013,
+      "output_tokens_details": {
+        "reasoning_tokens": 9189
+      },
+      "total_tokens": 37914
+    },
+    "user": null,
+    "billing": {
+      "payer": "developer"
+    },
+    "frequency_penalty": 0.0,
+    "presence_penalty": 0.0,
+    "store": false
+  }
+}

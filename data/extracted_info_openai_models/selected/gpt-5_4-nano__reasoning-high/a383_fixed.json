@@ -1,0 +1,601 @@
+{
+  "paper": {
+    "title": "Multiscale Computational Framework for the Liquid−Liquid Phase Separation of Intrinsically Disordered Proteins",
+    "year": 2024,
+    "doi": "10.1021/acs.langmuir.4c00209"
+  },
+  "screening": {
+    "article_type": [
+      "Original Research"
+    ],
+    "md_simulation_types": [
+      "All-Atomic",
+      "CG"
+    ],
+    "is_original_research": true,
+    "has_relevant_atomistic_md": true,
+    "eligible_for_full_extraction": true,
+    "extraction_status": "eligible_for_full_extraction",
+    "screening_reason": null
+  },
+  "summary_metrics": {
+    "md_focus": "Methods",
+    "simulation_or_experiment": "Simulation",
+    "area": "Biomolecules",
+    "us_federal_funding_agencies": [],
+    "funding_award_ids": [],
+    "hpc_center": [
+      "HKUST ITSC (HPC2 and HPC3)"
+    ],
+    "access_teragrid_xsede_award_ids": [],
+    "access_teragrid_xsede_resources": [],
+    "md_software": [
+      "GROMACS"
+    ],
+    "md_software_version": [
+      "2019.5.1"
+    ],
+    "force_field": [
+      "OPLS/AA",
+      "TIP5P (water model)"
+    ],
+    "time_step_fs": [
+      2.0
+    ],
+    "trajectory_recording_frequency_ps": [],
+    "production_ensemble": [
+      "NPT"
+    ],
+    "barostat": "Parrinello−Rahman",
+    "thermostat": "modified Berendsen thermostat",
+    "long_range_electrostatics": "Particle Mesh Ewald (PME), real-space cutoff 1.0 nm",
+    "number_of_simulated_systems": 3,
+    "total_independent_runs": 220,
+    "typical_number_of_repetitions": null,
+    "max_number_of_repetitions": null,
+    "typical_run_simulation_length_ns": 200,
+    "max_simulation_length_ns": 400,
+    "total_simulation_length_ns": 46800,
+    "typical_atoms_count": 12747,
+    "max_atoms_count": 12747,
+    "atoms_identification_method": "Gyration Radius - From Volume",
+    "protocol_method": [],
+    "can_atoms_be_inferred": true,
+    "can_simulation_length_be_inferred": true,
+    "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted gyration radius using the Rg-to-volume model.",
+    "simulation_length_identification_method": "Direct",
+    "simulation_length_reasoning_summary": "AA-MD production trajectories are explicitly stated as 200 ns for stickers and 400 ns for spacers (NPT ensemble). Sticker-pair AA-MD uses the same 'stickers' production duration.",
+    "summary_derivation_note": "Included only eligible atomistic systems (All-Atomic): (i) single stickers (independent runs = 16), (ii) single spacers (independent runs = 14), and (iii) sticker pairs for MMPBSA (independent runs = 190). Total AA-MD time sums production length × independent runs across these systems; typical/max lengths and typical/max atom counts come from the primary sticker system where an atom-count estimate was possible."
+  },
+  "systems": [
+    {
+      "system_id": "AA_stickers_single",
+      "system_name": "FUS hexapeptide stickers (single LARKS) in explicit water + 1.5 M NaCl (dodecahedron box)",
+      "system_role": "primary",
+      "system_description": "All-atom MD of a single 6-residue LARKS sticker peptide solvated in a dodecahedron box with TIP5P water and NaCl up to 1.5 M.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "2019.5.1"
+      ],
+      "force_field": [
+        "OPLS/AA",
+        "TIP5P (water model)"
+      ],
+      "time_step_fs": 2.0,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello−Rahman barostat",
+      "thermostat": "modified Berendsen thermostat",
+      "long_range_electrostatics": "PME with 1.0 nm real-space cutoff",
+      "independent_runs": 16,
+      "protocol_method": [
+        "Energy minimization: steepest-descent",
+        "NVT equilibration: 50000 steps (100 ps) at 300 K",
+        "NPT equilibration: 50000 steps (100 ps) at 300 K and 1 atm",
+        "Production: NPT production trajectories (200 ns)",
+        "Constraints: LINCS",
+        "Electrostatics: PME (real-space cutoff 1.0 nm)",
+        "van der Waals: cutoff 1.0 nm",
+        "Periodic boundary conditions in x/y/z"
+      ],
+      "run_simulation_length_ns": 200,
+      "max_run_simulation_length_ns": 200,
+      "total_simulation_length_ns": 3200,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "Production run duration for stickers is explicitly stated as 200 ns (NPT).",
+      "atom_count": 12747,
+      "atoms_identification_method": "Gyration Radius - From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted gyration radius using the Rg-to-volume model.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [
+          0.608,
+          0.698
+        ],
+        "residue_count_from_text": 6,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count for the AA sticker system is reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No chemical formulas for the solvated AA systems are provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Box volume is not reported (only a dodecahedron box is mentioned)."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "usable",
+            "reason": "The paper reports sticker radius of gyration values; Rg can be converted to nm and used in the provided Rg-based atom-count formula."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "usable",
+            "reason": "The sticker length is 6 residues; the provided globular-model scaling can be applied using residues."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB codes are provided for the AA sticker system."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "Insufficient information to infer atom count without Rg/box volume or chemical composition."
+          }
+        ],
+        "chosen_method": "Gyration Radius - From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": 0.608,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "Gyration Radius - From Volume",
+            "estimate": 12747
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "AA_spacers_single",
+      "system_name": "FUS spacer/linker peptides (single spacer peptide) in explicit water + 1.5 M NaCl (dodecahedron box)",
+      "system_role": "secondary",
+      "system_description": "All-atom MD of a single spacer peptide solvated in a dodecahedron box with TIP5P water and NaCl up to 1.5 M. The paper uses multiple linker/spacer lengths (varies by spacer).",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "2019.5.1"
+      ],
+      "force_field": [
+        "OPLS/AA",
+        "TIP5P (water model)"
+      ],
+      "time_step_fs": 2.0,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello−Rahman barostat",
+      "thermostat": "modified Berendsen thermostat",
+      "long_range_electrostatics": "PME with 1.0 nm real-space cutoff",
+      "independent_runs": 14,
+      "protocol_method": [
+        "Energy minimization: steepest-descent",
+        "NVT equilibration: 50000 steps (100 ps) at 300 K",
+        "NPT equilibration: 50000 steps (100 ps) at 300 K and 1 atm",
+        "Production: NPT production trajectories (400 ns)",
+        "Constraints: LINCS",
+        "Electrostatics: PME (real-space cutoff 1.0 nm)",
+        "van der Waals: cutoff 1.0 nm",
+        "Periodic boundary conditions in x/y/z"
+      ],
+      "run_simulation_length_ns": 400,
+      "max_run_simulation_length_ns": 400,
+      "total_simulation_length_ns": 5600,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "Production run duration for spacers is explicitly stated as 400 ns (NPT).",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "Spacer peptides have multiple linker lengths (Table 1) and the paper does not provide a single representative spacer residue count or explicit Rg/box volume for the ensemble of spacer systems; therefore a single atom-count estimate cannot be computed confidently for this aggregated spacer system.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count for the AA spacer system is reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No chemical formulas for the solvated AA systems are provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Box volume is not reported (only a dodecahedron box is mentioned)."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No spacer radius of gyration values are provided."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No single residue count is provided for the aggregated spacer system; spacer lengths vary across multiple linkers."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB codes are provided for the AA spacer system."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "Cannot infer a single atom count for all spacers because the paper provides multiple spacer lengths but does not provide a single representative Rg/residue count/box volume."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    },
+    {
+      "system_id": "AA_sticker_pairs",
+      "system_name": "FUS sticker-sticker pairs (two hexapeptide stickers) in explicit water + 1.5 M NaCl (dodecahedron box)",
+      "system_role": "secondary",
+      "system_description": "All-atom MD of a pair of hexapeptide LARKS stickers inserted together for docking/AA-MD/MMPBSA binding-energy distribution calculations.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "2019.5.1"
+      ],
+      "force_field": [
+        "OPLS/AA",
+        "TIP5P (water model)"
+      ],
+      "time_step_fs": 2.0,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello−Rahman barostat",
+      "thermostat": "modified Berendsen thermostat",
+      "long_range_electrostatics": "PME with 1.0 nm real-space cutoff",
+      "independent_runs": 190,
+      "protocol_method": [
+        "Energy minimization: steepest-descent",
+        "NVT equilibration: 50000 steps (100 ps) at 300 K",
+        "NPT equilibration: 50000 steps (100 ps) at 300 K and 1 atm",
+        "Production: NPT production trajectories (200 ns) for stickers/pairs used in binding-energy analysis",
+        "Constraints: LINCS",
+        "Electrostatics: PME (real-space cutoff 1.0 nm)",
+        "van der Waals: cutoff 1.0 nm",
+        "Periodic boundary conditions in x/y/z"
+      ],
+      "run_simulation_length_ns": 200,
+      "max_run_simulation_length_ns": 200,
+      "total_simulation_length_ns": 38000,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "Sticker 'production run trajectories' are explicitly stated as 200 ns; the paper states that AA-MD and MMPBSA are performed for all possible pairs (190) of LARKS structures selected from FUS protein.",
+      "atom_count": 12524,
+      "atoms_identification_method": "Globular Model - From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted residue count using the globular-model volume estimate.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 12,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count for the AA sticker-pair system is reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No chemical formulas for the solvated AA systems are provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Box volume is not reported (only a dodecahedron box is mentioned)."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No sticker-pair radius of gyration values are provided."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "usable",
+            "reason": "The paper states stickers are hexapeptides and pairs use two hexapeptide stickers; total residues = 12, enabling the provided residue-based globular scaling."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB codes are provided for the AA sticker-pair system."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "Insufficient information to infer atom count without Rg/box volume or chemical composition."
+          }
+        ],
+        "chosen_method": "Globular Model - From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": 12,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "Globular Model - From Volume",
+            "estimate": 12524
+          }
+        ],
+        "failure_reason": null
+      }
+    }
+  ],
+  "evidence": {
+    "field_evidence": [
+      {
+        "field_path": "paper.title",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "Multiscale Computational Framework for the Liquid−Liquid Phase Separation of Intrinsically Disordered Proteins"
+      },
+      {
+        "field_path": "paper.year",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "Langmuir 2024, 40, 7607−7619"
+      },
+      {
+        "field_path": "paper.doi",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "https://doi.org/10.1021/acs.langmuir.4c00209"
+      },
+      {
+        "field_path": "screening.article_type",
+        "system_id": null,
+        "page": 1,
+        "section": "Abstract/Article type",
+        "snippet": "■ INTRODUCTION ... ■ METHODS AND MATERIALS ... ■ RESULTS AND DISCUSSION"
+      },
+      {
+        "field_path": "screening.md_simulation_types",
+        "system_id": null,
+        "page": 1,
+        "section": "Abstract",
+        "snippet": "pairwise potential energies ... estimated via ... all atomistic molecular dynamics (AA-MD) simulations ... Subsequently ... coarse-grained (CG) beads"
+      },
+      {
+        "field_path": "summary_metrics.total_simulation_length_ns",
+        "system_id": null,
+        "page": null,
+        "section": "Methods-derived calculation",
+        "snippet": "Production: 200 ns for stickers and 400 ns for spacers (NPT). Also: all possible pairs (190) of LARKS structures selected from FUS protein."
+      },
+      {
+        "field_path": "systems[0].md_simulation_type",
+        "system_id": "AA_stickers_single",
+        "page": 4,
+        "section": "AA-MD simulations",
+        "snippet": "AA-MD simulations ... using GROMACS (v2019.5.1). The OPLS/AA force field and tip5p model were employed"
+      },
+      {
+        "field_path": "systems[0].md_software",
+        "system_id": "AA_stickers_single",
+        "page": 4,
+        "section": "AA-MD simulations",
+        "snippet": "performed ... using GROMACS (v2019.5.1)"
+      },
+      {
+        "field_path": "systems[0].md_software_version",
+        "system_id": "AA_stickers_single",
+        "page": 4,
+        "section": "AA-MD simulations",
+        "snippet": "GROMACS43 (v2019.5.1)"
+      },
+      {
+        "field_path": "systems[0].force_field",
+        "system_id": "AA_stickers_single",
+        "page": 4,
+        "section": "AA-MD simulations",
+        "snippet": "The OPLS/AA force field ... tip5p model"
+      },
+      {
+        "field_path": "systems[0].time_step_fs",
+        "system_id": "AA_stickers_single",
+        "page": 4,
+        "section": "AA-MD simulations",
+        "snippet": "a 2.0 fs time step was used"
+      },
+      {
+        "field_path": "systems[0].production_ensemble",
+        "system_id": "AA_stickers_single",
+        "page": 4,
+        "section": "AA-MD simulations",
+        "snippet": "Finally, 200 and 400 ns production run trajectories were produced ... as an NPT ensemble"
+      },
+      {
+        "field_path": "systems[0].barostat",
+        "system_id": "AA_stickers_single",
+        "page": 4,
+        "section": "AA-MD simulations",
+        "snippet": "Temperature and pressure were controlled using the modified Berendsen thermostat and Parrinello−Rahman barostat"
+      },
+      {
+        "field_path": "systems[0].thermostat",
+        "system_id": "AA_stickers_single",
+        "page": 4,
+        "section": "AA-MD simulations",
+        "snippet": "modified Berendsen thermostat"
+      },
+      {
+        "field_path": "systems[0].long_range_electrostatics",
+        "system_id": "AA_stickers_single",
+        "page": 4,
+        "section": "AA-MD simulations",
+        "snippet": "Long-range electrostatic interactions ... particle mesh Ewald algorithm with a cutoff of 1.0 nm for the real space interactions"
+      },
+      {
+        "field_path": "systems[0].run_simulation_length_ns",
+        "system_id": "AA_stickers_single",
+        "page": 4,
+        "section": "AA-MD simulations",
+        "snippet": "200 and 400 ns production run trajectories were produced for stickers and spacers, respectively"
+      },
+      {
+        "field_path": "systems[0].independent_runs",
+        "system_id": "AA_stickers_single",
+        "page": 9,
+        "section": "Sticker selection",
+        "snippet": "binding energy distributions of 16 of the putative stickers were more favorable"
+      },
+      {
+        "field_path": "systems[0].atom_count",
+        "system_id": "AA_stickers_single",
+        "page": 9,
+        "section": "Atom count estimation input",
+        "snippet": "radius of gyration ... found to be 6.08 ± 0.6 Å (Figure 3(C))"
+      },
+      {
+        "field_path": "systems[0].atom_inference_debug.rg_candidates_nm",
+        "system_id": "AA_stickers_single",
+        "page": 9,
+        "section": "Sticker conformational properties",
+        "snippet": "6.08 ± 0.6 Å ... radius of gyration ... estimated ... 6.98 Å"
+      },
+      {
+        "field_path": "systems[0].atom_inference_debug.residue_count_from_text",
+        "system_id": "AA_stickers_single",
+        "page": 3,
+        "section": "Characterization of Stickers / Model development",
+        "snippet": "Each six amino acid sticker is represented as one CG bead."
+      },
+      {
+        "field_path": "systems[1].independent_runs",
+        "system_id": "AA_spacers_single",
+        "page": 7,
+        "section": "Table 2",
+        "snippet": "FUS-full protein ... No. of spacers 14"
+      },
+      {
+        "field_path": "systems[1].run_simulation_length_ns",
+        "system_id": "AA_spacers_single",
+        "page": 4,
+        "section": "AA-MD simulations",
+        "snippet": "200 and 400 ns production run trajectories were produced for stickers and spacers, respectively"
+      },
+      {
+        "field_path": "systems[1].atom_inference_debug.residue_count_from_text",
+        "system_id": "AA_spacers_single",
+        "page": 7,
+        "section": "Table 1",
+        "snippet": "Table 1 lists spacer/linker amino-acid counts by linker number (e.g., 9, 21, 10, ... 88)"
+      },
+      {
+        "field_path": "systems[2].independent_runs",
+        "system_id": "AA_sticker_pairs",
+        "page": 4,
+        "section": "AA-MD and MMPBSA calculations",
+        "snippet": "Docking analysis, MD simulations, and MMPBSA computations were performed for all possible pairs (190) of LARKS structures"
+      },
+      {
+        "field_path": "systems[2].atom_inference_debug.residue_count_from_text",
+        "system_id": "AA_sticker_pairs",
+        "page": 4,
+        "section": "AA-MD system construction",
+        "snippet": "Two hexapeptide stickers (LARKS) ... were inserted into a dodecahedron box."
+      },
+      {
+        "field_path": "systems[2].run_simulation_length_ns",
+        "system_id": "AA_sticker_pairs",
+        "page": 4,
+        "section": "AA-MD simulations",
+        "snippet": "200 and 400 ns production run trajectories were produced for stickers and spacers, respectively"
+      },
+      {
+        "field_path": "systems[0].total_simulation_length_ns",
+        "system_id": "AA_stickers_single",
+        "page": null,
+        "section": "Derived",
+        "snippet": "total = 200 ns (stickers) × 16 (selected stickers)"
+      },
+      {
+        "field_path": "systems[1].total_simulation_length_ns",
+        "system_id": "AA_spacers_single",
+        "page": null,
+        "section": "Derived",
+        "snippet": "total = 400 ns (spacers) × 14 (spacers in FUS-full CG representation)"
+      },
+      {
+        "field_path": "systems[2].total_simulation_length_ns",
+        "system_id": "AA_sticker_pairs",
+        "page": null,
+        "section": "Derived",
+        "snippet": "total = 200 ns (stickers/pairs) × 190 (all possible pairs)"
+      }
+    ]
+  }
+}

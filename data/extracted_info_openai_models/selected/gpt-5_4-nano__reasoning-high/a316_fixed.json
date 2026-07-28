@@ -1,0 +1,536 @@
+{
+  "paper": {
+    "title": "Complex Formations between Surfactants and Polyelectrolytes of the Same Charge on a Water Surface",
+    "year": 2017,
+    "doi": "10.1021/acs.langmuir.7b01246"
+  },
+  "screening": {
+    "article_type": [
+      "Original Research"
+    ],
+    "md_simulation_types": [
+      "All-Atomic"
+    ],
+    "is_original_research": true,
+    "has_relevant_atomistic_md": true,
+    "eligible_for_full_extraction": true,
+    "extraction_status": "eligible_for_full_extraction",
+    "screening_reason": null
+  },
+  "summary_metrics": {
+    "md_focus": "Phenomena study",
+    "simulation_or_experiment": "Both",
+    "area": "Chemistry",
+    "us_federal_funding_agencies": [],
+    "funding_award_ids": [],
+    "hpc_center": [],
+    "access_teragrid_xsede_award_ids": [],
+    "access_teragrid_xsede_resources": [],
+    "md_software": [
+      "GROMACS",
+      "PLUMED",
+      "VMD"
+    ],
+    "md_software_version": [
+      "5.1.2",
+      "2.4.4",
+      "1.9.2"
+    ],
+    "force_field": [
+      "OPLS-AA (SDS/HPAM)",
+      "Aqvist ion parameters (NaCl/CaCl2)",
+      "SPC/E water model"
+    ],
+    "time_step_fs": [
+      2
+    ],
+    "trajectory_recording_frequency_ps": [],
+    "production_ensemble": [
+      "NPT"
+    ],
+    "barostat": null,
+    "thermostat": "V-rescale thermostat (293 K) with temperature constant 0.1 ps",
+    "long_range_electrostatics": "PME with grid spacing 0.16 nm",
+    "number_of_simulated_systems": 3,
+    "total_independent_runs": 3,
+    "typical_number_of_repetitions": 1,
+    "max_number_of_repetitions": 1,
+    "typical_run_simulation_length_ns": 140,
+    "max_simulation_length_ns": 140,
+    "total_simulation_length_ns": 420,
+    "typical_atoms_count": 25250,
+    "max_atoms_count": 25250,
+    "atoms_identification_method": "From Volume",
+    "protocol_method": [],
+    "can_atoms_be_inferred": true,
+    "can_simulation_length_be_inferred": true,
+    "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+    "simulation_length_identification_method": "Direct",
+    "simulation_length_reasoning_summary": "For each eligible system, the paper states full-atom MD was run for 40 ns (with 30 ns equilibration and 10 ns used for analysis) and well-tempered metadynamics was run for 100 ns; the total per-system simulated time was taken as 40 + 100 = 140 ns.",
+    "summary_derivation_note": "Typical values were taken from the primary (CaCl2) system; totals sum the per-system simulated time (140 ns each) across 3 eligible AA systems (no excess ions, excess NaCl, excess CaCl2)."
+  },
+  "systems": [
+    {
+      "system_id": "SYS1",
+      "system_name": "SDS + HPAM on water surface (no excess ions)",
+      "system_role": "control",
+      "system_description": "Simulation box (5.0 x 5.0 x 10.0 nm3) with two water surfaces containing SDS at fixed surface coverage (114 SDS total) and two HPAM oligomers; no additional excess salt beyond intrinsic ions.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS",
+        "PLUMED",
+        "VMD"
+      ],
+      "md_software_version": [
+        "5.1.2",
+        "2.4.4",
+        "1.9.2"
+      ],
+      "force_field": [
+        "OPLS-AA (SDS/HPAM)",
+        "Aqvist ion parameters (NaCl/CaCl2)",
+        "SPC/E water model"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": null,
+      "thermostat": "V-rescale thermostat (293 K) with temperature constant 0.1 ps",
+      "long_range_electrostatics": "PME with grid spacing 0.16 nm",
+      "independent_runs": 1,
+      "protocol_method": [
+        "Energy minimization (steepest descent, 10,000 steps)",
+        "All-atom NVT MD using GROMACS 5.1.2 GPU algorithm (SETTLE for water, P-LINCS for other bonds; LJ cutoff 2.1 nm for MD; Coulomb cutoff 2.1 nm; PME electrostatics)",
+        "Well-tempered metadynamics (PLUMED 2.4.4) using CV: z-distance between acrylic acid groups in HPAM and z-component of SDS S atoms; bias factor 20; deposition period 0.4 ps (typical MD last frame used as initial configuration)",
+        "Reweighting algorithm of Tiwary and Parrinello to obtain binding free energy"
+      ],
+      "run_simulation_length_ns": 140,
+      "max_run_simulation_length_ns": 140,
+      "total_simulation_length_ns": 140,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "Paper states typical all-atom MD was carried out for 40 ns (30 ns equilibration + final 10 ns used for analysis). Separately, well-tempered metadynamics simulations were carried out for 100 ns for convergence; total per-system simulated time was taken as 40 + 100 = 140 ns.",
+      "atom_count": 25250,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          5,
+          5,
+          10
+        ],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "Explicit total atom count for the simulated system is not reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "The article does not provide complete molecular formulas/atom counts for the specific HPAM oligomer used (needs full monomer unit composition and atom accounting beyond the provided monomer count and functional-group ratio)."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Box volume in nm^3 is not explicitly stated (only side lengths are given); therefore the volume-to-atom formula is not applied here."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius (Rg) values are provided for the system."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "Globular-model residue count formula is intended for amino-acid residues; no residue count is given."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code candidates are provided."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "missing_inputs",
+            "reason": "No additional textual information supports a reliable inferred total atom count."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 250.0,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 25250
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "SYS2",
+      "system_name": "SDS + HPAM on water surface (30 excess NaCl)",
+      "system_role": "secondary",
+      "system_description": "Same base system as SYS1 with additional excess NaCl: 30 water molecules replaced by 30 NaCl (30 excess Na+ and 30 excess Cl−) on top of intrinsic ions.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS",
+        "PLUMED",
+        "VMD"
+      ],
+      "md_software_version": [
+        "5.1.2",
+        "2.4.4",
+        "1.9.2"
+      ],
+      "force_field": [
+        "OPLS-AA (SDS/HPAM)",
+        "Aqvist ion parameters (NaCl/CaCl2)",
+        "SPC/E water model"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": null,
+      "thermostat": "V-rescale thermostat (293 K) with temperature constant 0.1 ps",
+      "long_range_electrostatics": "PME with grid spacing 0.16 nm",
+      "independent_runs": 1,
+      "protocol_method": [
+        "Energy minimization (steepest descent, 10,000 steps)",
+        "All-atom NVT MD using GROMACS 5.1.2 GPU algorithm (SETTLE for water, P-LINCS for other bonds; LJ cutoff 2.1 nm for MD; Coulomb cutoff 2.1 nm; PME electrostatics)",
+        "Well-tempered metadynamics (PLUMED 2.4.4) using CV: z-distance between acrylic acid groups in HPAM and z-component of SDS S atoms; bias factor 20; deposition period 0.4 ps (typical MD last frame used as initial configuration)",
+        "Reweighting algorithm of Tiwary and Parrinello to obtain binding free energy"
+      ],
+      "run_simulation_length_ns": 140,
+      "max_run_simulation_length_ns": 140,
+      "total_simulation_length_ns": 140,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "Paper states typical all-atom MD was carried out for 40 ns (30 ns equilibration + final 10 ns used for analysis). Separately, well-tempered metadynamics simulations were carried out for 100 ns for convergence; total per-system simulated time was taken as 40 + 100 = 140 ns.",
+      "atom_count": 25250,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          5,
+          5,
+          10
+        ],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "Explicit total atom count for the simulated system is not reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "The article does not provide complete molecular formulas/atom counts for the specific HPAM oligomer used (needs full monomer unit composition and atom accounting beyond the provided monomer count and functional-group ratio)."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Box volume in nm^3 is not explicitly stated (only side lengths are given); therefore the volume-to-atom formula is not applied here."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius (Rg) values are provided for the system."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "Globular-model residue count formula is intended for amino-acid residues; no residue count is given."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code candidates are provided."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "missing_inputs",
+            "reason": "No additional textual information supports a reliable inferred total atom count."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 250.0,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 25250
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "SYS3",
+      "system_name": "SDS + HPAM on water surface (30 excess CaCl2)",
+      "system_role": "primary",
+      "system_description": "Same base system as SYS1 with additional excess CaCl2: 90 water molecules replaced by 30 CaCl2 (30 excess Ca2+ and 60 excess Cl−) to yield 30 excess CaCl2.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS",
+        "PLUMED",
+        "VMD"
+      ],
+      "md_software_version": [
+        "5.1.2",
+        "2.4.4",
+        "1.9.2"
+      ],
+      "force_field": [
+        "OPLS-AA (SDS/HPAM)",
+        "Aqvist ion parameters (NaCl/CaCl2)",
+        "SPC/E water model"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": null,
+      "thermostat": "V-rescale thermostat (293 K) with temperature constant 0.1 ps",
+      "long_range_electrostatics": "PME with grid spacing 0.16 nm",
+      "independent_runs": 1,
+      "protocol_method": [
+        "Energy minimization (steepest descent, 10,000 steps)",
+        "All-atom NVT MD using GROMACS 5.1.2 GPU algorithm (SETTLE for water, P-LINCS for other bonds; LJ cutoff 2.1 nm for MD; Coulomb cutoff 2.1 nm; PME electrostatics)",
+        "Well-tempered metadynamics (PLUMED 2.4.4) using CV: z-distance between acrylic acid groups in HPAM and z-component of SDS S atoms; bias factor 20; deposition period 0.4 ps (typical MD last frame used as initial configuration)",
+        "Reweighting algorithm of Tiwary and Parrinello to obtain binding free energy"
+      ],
+      "run_simulation_length_ns": 140,
+      "max_run_simulation_length_ns": 140,
+      "total_simulation_length_ns": 140,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "Paper states typical all-atom MD was carried out for 40 ns (30 ns equilibration + final 10 ns used for analysis). Separately, well-tempered metadynamics simulations were carried out for 100 ns for convergence; total per-system simulated time was taken as 40 + 100 = 140 ns.",
+      "atom_count": 25250,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          5,
+          5,
+          10
+        ],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "Explicit total atom count for the simulated system is not reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "The article does not provide complete molecular formulas/atom counts for the specific HPAM oligomer used (needs full monomer unit composition and atom accounting beyond the provided monomer count and functional-group ratio)."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Box volume in nm^3 is not explicitly stated (only side lengths are given); therefore the volume-to-atom formula is not applied here."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius (Rg) values are provided for the system."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "Globular-model residue count formula is intended for amino-acid residues; no residue count is given."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code candidates are provided."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "missing_inputs",
+            "reason": "No additional textual information supports a reliable inferred total atom count."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 250.0,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 25250
+          }
+        ],
+        "failure_reason": null
+      }
+    }
+  ],
+  "evidence": {
+    "field_evidence": [
+      {
+        "field_path": "paper.title",
+        "system_id": null,
+        "page": 1,
+        "section": "Abstract",
+        "snippet": "Complex Formations between Surfactants and Polyelectrolytes of the Same Charge on a Water Surface"
+      },
+      {
+        "field_path": "paper.year",
+        "system_id": null,
+        "page": 1,
+        "section": "Header",
+        "snippet": "© 2017 American Chemical Society"
+      },
+      {
+        "field_path": "paper.doi",
+        "system_id": null,
+        "page": 1,
+        "section": "Header",
+        "snippet": "DOI: 10.1021/acs.langmuir.7b01246"
+      },
+      {
+        "field_path": "screening.article_type",
+        "system_id": null,
+        "page": 1,
+        "section": "Abstract",
+        "snippet": "The mechanism of complex formation ... was investigated using molecular dynamics simulations and phase-sensitive sum-frequency generation vibrational spectroscopy."
+      },
+      {
+        "field_path": "screening.md_simulation_types",
+        "system_id": null,
+        "page": 2,
+        "section": "MD Simulations",
+        "snippet": "We employed full atomistic MD simulations to study the interaction between SDS and HPAM..."
+      },
+      {
+        "field_path": "systems[0].md_simulation_type",
+        "system_id": "SYS1",
+        "page": 2,
+        "section": "MD Simulations",
+        "snippet": "We employed full atomistic MD simulations..."
+      },
+      {
+        "field_path": "systems[0].md_software",
+        "system_id": "SYS1",
+        "page": 2,
+        "section": "MD Simulations",
+        "snippet": "All simulations were performed using the GROMACS 5.1.2 GPU computation algorithm"
+      },
+      {
+        "field_path": "systems[0].md_software_version",
+        "system_id": "SYS1",
+        "page": 3,
+        "section": "Enhanced Sampling Method",
+        "snippet": "The well-tempered metadynamics simulations were carried out using PLUMED 2.44"
+      },
+      {
+        "field_path": "systems[0].force_field",
+        "system_id": "SYS1",
+        "page": 2,
+        "section": "MD Simulations",
+        "snippet": "The all-atom optimized potentials for liquid simulation (OPLS-AA) were used... The behavior of water molecules was described by the extended single-point charge (SPC/E) model."
+      },
+      {
+        "field_path": "systems[0].time_step_fs",
+        "system_id": "SYS1",
+        "page": 2,
+        "section": "MD Simulations",
+        "snippet": "The OH bonds of water were constrained by the SETTLE algorithm to enable a simulation time step of 2 fs."
+      },
+      {
+        "field_path": "systems[0].long_range_electrostatics",
+        "system_id": "SYS1",
+        "page": 2,
+        "section": "MD Simulations",
+        "snippet": "The long-range Coulomb interaction was treated with the particle mesh Ewald (PME) algorithm with a grid spacing of 0.16 nm."
+      },
+      {
+        "field_path": "atom_inference_debug.box_side_lengths_nm",
+        "system_id": "SYS1",
+        "page": 2,
+        "section": "MD Simulations",
+        "snippet": "a simulation box of 5 nm × 5 nm × 10 nm with two water surfaces was created."
+      },
+      {
+        "field_path": "systems[0].run_simulation_length_ns",
+        "system_id": "SYS1",
+        "page": 2,
+        "section": "MD Simulations",
+        "snippet": "The simulations were carried out for 40 ns, but 30 ns was needed to reach equilibrium... trajectories of the final 10 ns were used for the analysis"
+      },
+      {
+        "field_path": "systems[0].run_simulation_length_ns",
+        "system_id": "SYS1",
+        "page": 3,
+        "section": "Enhanced Sampling Method",
+        "snippet": "The simulations were carried out for 100 ns, where the convergence was attained."
+      },
+      {
+        "field_path": "systems[1].system_description",
+        "system_id": "SYS2",
+        "page": 3,
+        "section": "Figure 2 caption",
+        "snippet": "(b) Thirty excess NaCl."
+      },
+      {
+        "field_path": "systems[2].system_description",
+        "system_id": "SYS3",
+        "page": 3,
+        "section": "Figure 2 caption",
+        "snippet": "(c) Thirty excess CaCl2."
+      },
+      {
+        "field_path": "systems[0].system_description",
+        "system_id": "SYS1",
+        "page": 3,
+        "section": "Figure 2 caption",
+        "snippet": "(a) No excess ions."
+      }
+    ]
+  }
+}

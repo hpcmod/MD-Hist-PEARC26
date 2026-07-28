@@ -1,0 +1,2138 @@
+{
+  "result": {
+    "paper": {
+      "title": "The importance of the membrane interface as the reference state for membrane protein stability",
+      "year": 2018,
+      "doi": "10.1016/j.bbamem.2018.09.012"
+    },
+    "screening": {
+      "article_type": [
+        "Original Research"
+      ],
+      "md_simulation_types": [
+        "United-Atom"
+      ],
+      "is_original_research": true,
+      "has_relevant_atomistic_md": true,
+      "eligible_for_full_extraction": true,
+      "extraction_status": "eligible_for_full_extraction",
+      "screening_reason": null
+    },
+    "summary_metrics": {
+      "md_focus": "Phenomena study",
+      "simulation_or_experiment": "Simulation",
+      "area": "Biomolecules",
+      "us_federal_funding_agencies": [
+        "NIH"
+      ],
+      "funding_award_ids": [
+        "GM7463"
+      ],
+      "hpc_center": [
+        "Center for High Performance Computing, Shanghai Jiao Tong University",
+        "Maryland Advanced Research Computing Center (MARCC)"
+      ],
+      "access_teragrid_xsede_award_ids": [],
+      "access_teragrid_xsede_resources": [],
+      "md_software": [
+        "GROMACS",
+        "hippo beta"
+      ],
+      "md_software_version": [
+        "4.0"
+      ],
+      "force_field": [
+        "OPLS-AA (protein)",
+        "United-atom lipid parameters for POPC",
+        "TIP3P (water)"
+      ],
+      "time_step_fs": [
+        2
+      ],
+      "trajectory_recording_frequency_ps": [],
+      "production_ensemble": [
+        "NPT"
+      ],
+      "barostat": "Weak semi-isotropic pressure coupling (compressibility κz = κxy = 4.6 · 10−5 bar−1; time constant τP = 1 ps)",
+      "thermostat": "Weak temperature coupling (separate baths for water, lipids, protein; time constant τT = 0.1 ps)",
+      "long_range_electrostatics": "Particle Mesh Ewald (PME)",
+      "number_of_simulated_systems": 8,
+      "total_independent_runs": null,
+      "typical_number_of_repetitions": null,
+      "max_number_of_repetitions": null,
+      "typical_run_simulation_length_ns": 1500,
+      "max_simulation_length_ns": 1500,
+      "total_simulation_length_ns": 12000,
+      "typical_atoms_count": null,
+      "max_atoms_count": null,
+      "atoms_identification_method": "Globular Model - From Volume",
+      "protocol_method": [
+        "Construct peptide sequences ac-LLLLXLLLL-nme (L8X) and ac-ALALXLALA-nme (L4A4X) with central residue X (20 naturally occurring amino acids); peptides length n = 9 residues.",
+        "Embed each peptide into the water phase of a box containing a preformed POPC lipid bilayer; start from an ideal α-helix placed 10 Å from the bilayer surface.",
+        "Run MD in the NPT ensemble with PME electrostatics (vdW cutoff 10 Å) and LINCS constraints on bonds involving hydrogen.",
+        "Couple water, lipids, and protein separately to heat bath (τT = 0.1 ps) and maintain 1 bar with weak semi-isotropic pressure coupling (τP = 1 ps; κz = κxy = 4.6 · 10−5 bar−1).",
+        "Use elevated temperature (150 °C) with secondary-structure restraints to prevent unfolding bias for polar/charged sequences; classify TM state by zCM < 8 Å and θ < 50° and compute ΔG from p(z)/pTM."
+      ],
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atoms_reasoning_summary": "No explicit atom count, box dimensions/volume, or radius of gyration values are reported in the provided PDF text. Atom-count inference is therefore limited to a generic globular-model estimate using the peptide residue length (n = 9) as the only extractable structural count; actual system atom counts (including lipids/solvent) cannot be recovered here, so per-system atom_count is left null.",
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "The Methods state that 1.5 μs of MD were run for each peptide sequence. For each explicitly listed eligible peptide system (L8X variants and L10D/L10E), this yields 1500 ns per system.",
+      "summary_derivation_note": "Systems[] includes 8 eligible representative atomistic (UA-lipid) peptide setups explicitly discussed in the text. Total simulation time is computed as 8 × 1.5 μs = 12000 ns. Typical and maximum run lengths follow from the primary system length of 1.5 μs."
+    },
+    "systems": [
+      {
+        "system_id": "sys_L8Q",
+        "system_name": "L8Q peptide in POPC bilayer (surface-to-TM partitioning)",
+        "system_role": "primary",
+        "system_description": "Peptide ac-LLLLQLLLL-nme (L8X; X = Q) embedded in a POPC lipid bilayer and simulated to obtain interface-to-transmembrane partitioning free energies.",
+        "md_simulation_type": "United-Atom",
+        "is_relevant_atomistic_md": true,
+        "md_software": [
+          "GROMACS",
+          "hippo beta"
+        ],
+        "md_software_version": [
+          "4.0"
+        ],
+        "force_field": [
+          "OPLS-AA (protein)",
+          "TIP3P (water)",
+          "United-atom lipid parameters for POPC"
+        ],
+        "time_step_fs": 2,
+        "trajectory_recording_frequency_ps": null,
+        "production_ensemble": "NPT",
+        "barostat": "Weak semi-isotropic pressure coupling (compressibility κz = κxy = 4.6 · 10−5 bar−1; time constant τP = 1 ps)",
+        "thermostat": "Weak temperature coupling (separate baths for water, lipids, protein; time constant τT = 0.1 ps)",
+        "long_range_electrostatics": "PME",
+        "independent_runs": null,
+        "protocol_method": [
+          "Construct L8X peptide (X = Q) as ac-LLLLXLLLL-nme with initial ideal α-helix placed 10 Å from the bilayer surface.",
+          "Embed peptide in water box containing a preformed POPC bilayer.",
+          "Run NPT MD with PME electrostatics and vdW cutoff 10 Å; constrain H-bonded constraints with LINCS.",
+          "Use elevated temperature (150 °C) with secondary-structure restraints to retain helix integrity; compute partitioning free energy using peptide insertion depth along membrane normal (ΔG from probability distribution)."
+        ],
+        "run_simulation_length_ns": 1500,
+        "max_run_simulation_length_ns": 1500,
+        "total_simulation_length_ns": 1500,
+        "simulation_length_identification_method": "Direct",
+        "simulation_length_reasoning_summary": "The paper states that 1.5 μs of MD were run for each peptide sequence; L8Q is one such peptide sequence.",
+        "atom_count": null,
+        "atoms_identification_method": "Globular Model - From Volume",
+        "atoms_reasoning_summary": "No total atom count or box dimensions/volume are provided in the provided PDF text. A globular-model estimate is possible only from peptide residue length (n = 9), but it does not capture the full system (lipids + water), so atom_count is not confidently recoverable here.",
+        "can_atoms_be_inferred": true,
+        "can_simulation_length_be_inferred": true,
+        "atom_inference_debug": {
+          "direct_atom_count": null,
+          "box_side_lengths_nm": [],
+          "box_volume_nm3": null,
+          "rg_candidates_nm": [],
+          "residue_count_from_text": 9,
+          "residue_count_from_figures": null,
+          "pdb_code_candidates": [],
+          "residue_count_from_pdb": null,
+          "chemical_formula_components": [],
+          "method_attempts": [
+            {
+              "method": "Direct",
+              "status": "missing_inputs",
+              "reason": "Explicit total atom count for the full simulation system (peptide+bilayer+solvent) is not reported in the provided text."
+            },
+            {
+              "method": "From Chemical Formula",
+              "status": "missing_inputs",
+              "reason": "No molecular formula for the full simulated system (including lipids and solvent) is provided."
+            },
+            {
+              "method": "From Volume",
+              "status": "missing_inputs",
+              "reason": "No box side lengths or explicit box volume are provided."
+            },
+            {
+              "method": "Gyration Radius - From Volume",
+              "status": "missing_inputs",
+              "reason": "No radius of gyration (Rg) values are provided."
+            },
+            {
+              "method": "Globular Model - From Volume",
+              "status": "usable",
+              "reason": "Peptide length n = 9 residues is explicitly stated, enabling a model-side atom estimate."
+            },
+            {
+              "method": "From PDB-Bank - Globular Model - From Volume",
+              "status": "missing_inputs",
+              "reason": "No PDB code and no PDB-derived residue count are provided."
+            },
+            {
+              "method": "Inferenced from text",
+              "status": "rejected",
+              "reason": "Only peptide residue length is available; no system-level structural counts sufficient to derive total atom count are stated."
+            }
+          ],
+          "chosen_method": "Globular Model - From Volume",
+          "chosen_inputs": {
+            "direct_atom_count": null,
+            "box_volume_nm3": null,
+            "rg_nm": null,
+            "residues": 9,
+            "chemical_formula_components_used": []
+          },
+          "candidate_atom_estimates": [
+            {
+              "method": "Globular Model - From Volume (using residues=9)",
+              "estimate": 11574
+            }
+          ],
+          "failure_reason": null
+        }
+      },
+      {
+        "system_id": "sys_L8W",
+        "system_name": "L8W peptide in POPC bilayer (surface-to-TM partitioning)",
+        "system_role": "secondary",
+        "system_description": "Peptide ac-LLLLWL LLL-nme (L8X; X = W) embedded in POPC bilayer; used as a representative hydrophobic case with strong preference for TM orientation.",
+        "md_simulation_type": "United-Atom",
+        "is_relevant_atomistic_md": true,
+        "md_software": [
+          "GROMACS",
+          "hippo beta"
+        ],
+        "md_software_version": [
+          "4.0"
+        ],
+        "force_field": [
+          "OPLS-AA (protein)",
+          "TIP3P (water)",
+          "United-atom lipid parameters for POPC"
+        ],
+        "time_step_fs": 2,
+        "trajectory_recording_frequency_ps": null,
+        "production_ensemble": "NPT",
+        "barostat": "Weak semi-isotropic pressure coupling (compressibility κz = κxy = 4.6 · 10−5 bar−1; time constant τP = 1 ps)",
+        "thermostat": "Weak temperature coupling (separate baths for water, lipids, protein; time constant τT = 0.1 ps)",
+        "long_range_electrostatics": "PME",
+        "independent_runs": null,
+        "protocol_method": [
+          "Construct L8X peptide (X = W) as ac-LLLLXLLLL-nme with initial ideal α-helix placed 10 Å from the bilayer surface.",
+          "Embed peptide in water box containing a preformed POPC bilayer.",
+          "Run NPT MD with PME electrostatics and vdW cutoff 10 Å; constrain H-bonded constraints with LINCS.",
+          "Use elevated temperature (150 °C) with secondary-structure restraints to retain helix integrity; classify TM state by zCM and tilt angle and compute ΔG from peptide position statistics."
+        ],
+        "run_simulation_length_ns": 1500,
+        "max_run_simulation_length_ns": 1500,
+        "total_simulation_length_ns": 1500,
+        "simulation_length_identification_method": "Direct",
+        "simulation_length_reasoning_summary": "The Methods state 1.5 μs were run for each peptide sequence; L8W is a peptide sequence.",
+        "atom_count": null,
+        "atoms_identification_method": "Globular Model - From Volume",
+        "atoms_reasoning_summary": "Atom count for the full simulated system is not provided, and box dimensions/volume and Rg values are absent in the provided text. A globular-model estimate from n=9 residues is possible but not system-complete; atom_count is left null.",
+        "can_atoms_be_inferred": true,
+        "can_simulation_length_be_inferred": true,
+        "atom_inference_debug": {
+          "direct_atom_count": null,
+          "box_side_lengths_nm": [],
+          "box_volume_nm3": null,
+          "rg_candidates_nm": [],
+          "residue_count_from_text": 9,
+          "residue_count_from_figures": null,
+          "pdb_code_candidates": [],
+          "residue_count_from_pdb": null,
+          "chemical_formula_components": [],
+          "method_attempts": [
+            {
+              "method": "Direct",
+              "status": "missing_inputs",
+              "reason": "Explicit total atom count for the full simulation system is not reported in the provided text."
+            },
+            {
+              "method": "From Chemical Formula",
+              "status": "missing_inputs",
+              "reason": "No full-system chemical formula is provided."
+            },
+            {
+              "method": "From Volume",
+              "status": "missing_inputs",
+              "reason": "No box side lengths or explicit box volume are provided."
+            },
+            {
+              "method": "Gyration Radius - From Volume",
+              "status": "missing_inputs",
+              "reason": "No Rg values are provided."
+            },
+            {
+              "method": "Globular Model - From Volume",
+              "status": "usable",
+              "reason": "Peptide length n = 9 residues is explicitly stated."
+            },
+            {
+              "method": "From PDB-Bank - Globular Model - From Volume",
+              "status": "missing_inputs",
+              "reason": "No PDB code and no PDB-derived residue count are provided."
+            },
+            {
+              "method": "Inferenced from text",
+              "status": "rejected",
+              "reason": "No system-level structural counts sufficient for atom-count derivation are stated."
+            }
+          ],
+          "chosen_method": "Globular Model - From Volume",
+          "chosen_inputs": {
+            "direct_atom_count": null,
+            "box_volume_nm3": null,
+            "rg_nm": null,
+            "residues": 9,
+            "chemical_formula_components_used": []
+          },
+          "candidate_atom_estimates": [
+            {
+              "method": "Globular Model - From Volume (using residues=9)",
+              "estimate": 11574
+            }
+          ],
+          "failure_reason": null
+        }
+      },
+      {
+        "system_id": "sys_L8K",
+        "system_name": "L8K peptide in POPC bilayer (cationic snorkeling events)",
+        "system_role": "comparison",
+        "system_description": "Peptide ac-LLLLKL LLLL-nme (L8X; X = K) simulated under the same POPC bilayer conditions to quantify interface-to-TM partitioning; cationic sequences prefer one interfacial state but can insert briefly into TM due to snorkeling.",
+        "md_simulation_type": "United-Atom",
+        "is_relevant_atomistic_md": true,
+        "md_software": [
+          "GROMACS",
+          "hippo beta"
+        ],
+        "md_software_version": [
+          "4.0"
+        ],
+        "force_field": [
+          "OPLS-AA (protein)",
+          "TIP3P (water)",
+          "United-atom lipid parameters for POPC"
+        ],
+        "time_step_fs": 2,
+        "trajectory_recording_frequency_ps": null,
+        "production_ensemble": "NPT",
+        "barostat": "Weak semi-isotropic pressure coupling (compressibility κz = κxy = 4.6 · 10−5 bar−1; time constant τP = 1 ps)",
+        "thermostat": "Weak temperature coupling (separate baths for water, lipids, protein; time constant τT = 0.1 ps)",
+        "long_range_electrostatics": "PME",
+        "independent_runs": null,
+        "protocol_method": [
+          "Construct L8X peptide (X = K) as ac-LLLLXLLLL-nme with initial ideal α-helix placed 10 Å from the bilayer surface.",
+          "Embed peptide in water box containing preformed POPC bilayer.",
+          "Run NPT MD (PME electrostatics, vdW cutoff 10 Å; LINCS on bonds involving hydrogen).",
+          "Use elevated temperature with secondary-structure restraints; compute TM insertion propensity using zCM and tilt-angle criteria and derive ΔG for interface-to-TM partitioning."
+        ],
+        "run_simulation_length_ns": 1500,
+        "max_run_simulation_length_ns": 1500,
+        "total_simulation_length_ns": 1500,
+        "simulation_length_identification_method": "Direct",
+        "simulation_length_reasoning_summary": "The Methods specify 1.5 μs MD for each peptide sequence; L8K is among those sequences (L8X with X varying over 20 residues).",
+        "atom_count": null,
+        "atoms_identification_method": "Globular Model - From Volume",
+        "atoms_reasoning_summary": "The provided text does not report system atom counts, box dimensions/volume, or solute Rg. Only peptide residue count (n=9) is available; atom_count cannot be recovered for the full system, so it remains null.",
+        "can_atoms_be_inferred": true,
+        "can_simulation_length_be_inferred": true,
+        "atom_inference_debug": {
+          "direct_atom_count": null,
+          "box_side_lengths_nm": [],
+          "box_volume_nm3": null,
+          "rg_candidates_nm": [],
+          "residue_count_from_text": 9,
+          "residue_count_from_figures": null,
+          "pdb_code_candidates": [],
+          "residue_count_from_pdb": null,
+          "chemical_formula_components": [],
+          "method_attempts": [
+            {
+              "method": "Direct",
+              "status": "missing_inputs",
+              "reason": "No explicit total atom count is provided."
+            },
+            {
+              "method": "From Chemical Formula",
+              "status": "missing_inputs",
+              "reason": "No chemical formula for the full simulated system is provided."
+            },
+            {
+              "method": "From Volume",
+              "status": "missing_inputs",
+              "reason": "No box side lengths or volume are provided."
+            },
+            {
+              "method": "Gyration Radius - From Volume",
+              "status": "missing_inputs",
+              "reason": "No gyration radius values are provided."
+            },
+            {
+              "method": "Globular Model - From Volume",
+              "status": "usable",
+              "reason": "Peptide length n=9 residues is explicitly stated."
+            },
+            {
+              "method": "From PDB-Bank - Globular Model - From Volume",
+              "status": "missing_inputs",
+              "reason": "No PDB code is provided."
+            },
+            {
+              "method": "Inferenced from text",
+              "status": "rejected",
+              "reason": "No system-level structural counts are reported sufficient to derive total atom count."
+            }
+          ],
+          "chosen_method": "Globular Model - From Volume",
+          "chosen_inputs": {
+            "direct_atom_count": null,
+            "box_volume_nm3": null,
+            "rg_nm": null,
+            "residues": 9,
+            "chemical_formula_components_used": []
+          },
+          "candidate_atom_estimates": [
+            {
+              "method": "Globular Model - From Volume (using residues=9)",
+              "estimate": 11574
+            }
+          ],
+          "failure_reason": null
+        }
+      },
+      {
+        "system_id": "sys_L8R",
+        "system_name": "L8R peptide in POPC bilayer (cationic snorkeling events)",
+        "system_role": "comparison",
+        "system_description": "Peptide ac-LLLLRLLLLL-nme (L8X; X = R) simulated to assess how a positively charged central residue influences interface-to-TM partitioning; cationic sequences preferentially occupy an interfacial state but may insert briefly into TM orientation.",
+        "md_simulation_type": "United-Atom",
+        "is_relevant_atomistic_md": true,
+        "md_software": [
+          "GROMACS",
+          "hippo beta"
+        ],
+        "md_software_version": [
+          "4.0"
+        ],
+        "force_field": [
+          "OPLS-AA (protein)",
+          "TIP3P (water)",
+          "United-atom lipid parameters for POPC"
+        ],
+        "time_step_fs": 2,
+        "trajectory_recording_frequency_ps": null,
+        "production_ensemble": "NPT",
+        "barostat": "Weak semi-isotropic pressure coupling (compressibility κz = κxy = 4.6 · 10−5 bar−1; time constant τP = 1 ps)",
+        "thermostat": "Weak temperature coupling (separate baths for water, lipids, protein; time constant τT = 0.1 ps)",
+        "long_range_electrostatics": "PME",
+        "independent_runs": null,
+        "protocol_method": [
+          "Construct L8X peptide (X = R) as ac-LLLLXLLLL-nme with initial ideal α-helix placed 10 Å from the bilayer surface.",
+          "Embed peptide into a preformed POPC bilayer in water.",
+          "Run NPT MD using GROMACS with PME and LINCS constraints.",
+          "Apply elevated-temperature protocol with secondary-structure restraints; classify TM using zCM and tilt-angle thresholds and compute ΔG from insertion-depth statistics."
+        ],
+        "run_simulation_length_ns": 1500,
+        "max_run_simulation_length_ns": 1500,
+        "total_simulation_length_ns": 1500,
+        "simulation_length_identification_method": "Direct",
+        "simulation_length_reasoning_summary": "Using the Methods statement that 1.5 μs MD were run for each peptide sequence, L8R is assigned 1500 ns.",
+        "atom_count": null,
+        "atoms_identification_method": "Globular Model - From Volume",
+        "atoms_reasoning_summary": "No full-system atom count, box dimensions/volume, or Rg are given in the provided text. Only peptide residue count (n=9) supports a coarse model-based estimate, so atom_count remains null.",
+        "can_atoms_be_inferred": true,
+        "can_simulation_length_be_inferred": true,
+        "atom_inference_debug": {
+          "direct_atom_count": null,
+          "box_side_lengths_nm": [],
+          "box_volume_nm3": null,
+          "rg_candidates_nm": [],
+          "residue_count_from_text": 9,
+          "residue_count_from_figures": null,
+          "pdb_code_candidates": [],
+          "residue_count_from_pdb": null,
+          "chemical_formula_components": [],
+          "method_attempts": [
+            {
+              "method": "Direct",
+              "status": "missing_inputs",
+              "reason": "No explicit total atom count is stated."
+            },
+            {
+              "method": "From Chemical Formula",
+              "status": "missing_inputs",
+              "reason": "No chemical formula for the complete simulation system is provided."
+            },
+            {
+              "method": "From Volume",
+              "status": "missing_inputs",
+              "reason": "No box dimensions/volume are provided."
+            },
+            {
+              "method": "Gyration Radius - From Volume",
+              "status": "missing_inputs",
+              "reason": "No Rg values are provided."
+            },
+            {
+              "method": "Globular Model - From Volume",
+              "status": "usable",
+              "reason": "Peptide length n=9 residues is explicitly stated."
+            },
+            {
+              "method": "From PDB-Bank - Globular Model - From Volume",
+              "status": "missing_inputs",
+              "reason": "No PDB code is provided."
+            },
+            {
+              "method": "Inferenced from text",
+              "status": "rejected",
+              "reason": "Insufficient structural counts in the text for system atom-count derivation."
+            }
+          ],
+          "chosen_method": "Globular Model - From Volume",
+          "chosen_inputs": {
+            "direct_atom_count": null,
+            "box_volume_nm3": null,
+            "rg_nm": null,
+            "residues": 9,
+            "chemical_formula_components_used": []
+          },
+          "candidate_atom_estimates": [
+            {
+              "method": "Globular Model - From Volume (using residues=9)",
+              "estimate": 11574
+            }
+          ],
+          "failure_reason": null
+        }
+      },
+      {
+        "system_id": "sys_L8D_anionic",
+        "system_name": "L8D peptide in POPC bilayer (anionic, no insertion)",
+        "system_role": "comparison",
+        "system_description": "Peptide ac-LLLLDLLLLL-nme (L8X; X = D in anionic form) simulated to test effect of a negatively charged central residue; anionic Asp remains in interfacial state throughout 1.5 μs.",
+        "md_simulation_type": "United-Atom",
+        "is_relevant_atomistic_md": true,
+        "md_software": [
+          "GROMACS",
+          "hippo beta"
+        ],
+        "md_software_version": [
+          "4.0"
+        ],
+        "force_field": [
+          "OPLS-AA (protein)",
+          "TIP3P (water)",
+          "United-atom lipid parameters for POPC"
+        ],
+        "time_step_fs": 2,
+        "trajectory_recording_frequency_ps": null,
+        "production_ensemble": "NPT",
+        "barostat": "Weak semi-isotropic pressure coupling (compressibility κz = κxy = 4.6 · 10−5 bar−1; time constant τP = 1 ps)",
+        "thermostat": "Weak temperature coupling (separate baths for water, lipids, protein; time constant τT = 0.1 ps)",
+        "long_range_electrostatics": "PME",
+        "independent_runs": null,
+        "protocol_method": [
+          "Construct L8X peptide (X = D; anionic form) as ac-LLLLXLLLL-nme with initial ideal α-helix placed 10 Å from the bilayer surface.",
+          "Embed peptide in water box containing preformed POPC bilayer.",
+          "Run NPT MD with PME electrostatics and vdW cutoff 10 Å; constrain bonds involving hydrogen with LINCS.",
+          "Apply elevated-temperature protocol with secondary-structure restraints; evaluate interfacial vs TM occupancy from zCM and tilt-angle criteria."
+        ],
+        "run_simulation_length_ns": 1500,
+        "max_run_simulation_length_ns": 1500,
+        "total_simulation_length_ns": 1500,
+        "simulation_length_identification_method": "Direct",
+        "simulation_length_reasoning_summary": "The text states L8D remains in the S-state throughout the 1.5 μs simulations, and Methods state 1.5 μs for each peptide sequence.",
+        "atom_count": null,
+        "atoms_identification_method": "Globular Model - From Volume",
+        "atoms_reasoning_summary": "No system atom count, box dimensions/volume, or Rg values are provided. With only peptide residue length (n=9) extractable, atom-count estimation cannot represent the full system; atom_count is left null.",
+        "can_atoms_be_inferred": true,
+        "can_simulation_length_be_inferred": true,
+        "atom_inference_debug": {
+          "direct_atom_count": null,
+          "box_side_lengths_nm": [],
+          "box_volume_nm3": null,
+          "rg_candidates_nm": [],
+          "residue_count_from_text": 9,
+          "residue_count_from_figures": null,
+          "pdb_code_candidates": [],
+          "residue_count_from_pdb": null,
+          "chemical_formula_components": [],
+          "method_attempts": [
+            {
+              "method": "Direct",
+              "status": "missing_inputs",
+              "reason": "Explicit total atom count for the full system is not given."
+            },
+            {
+              "method": "From Chemical Formula",
+              "status": "missing_inputs",
+              "reason": "No chemical formula for the full simulated system is given."
+            },
+            {
+              "method": "From Volume",
+              "status": "missing_inputs",
+              "reason": "No box side lengths or volume are given."
+            },
+            {
+              "method": "Gyration Radius - From Volume",
+              "status": "missing_inputs",
+              "reason": "No Rg values are given."
+            },
+            {
+              "method": "Globular Model - From Volume",
+              "status": "usable",
+              "reason": "Peptide length n=9 residues is stated."
+            },
+            {
+              "method": "From PDB-Bank - Globular Model - From Volume",
+              "status": "missing_inputs",
+              "reason": "No PDB code or PDB-derived residue count is provided."
+            },
+            {
+              "method": "Inferenced from text",
+              "status": "rejected",
+              "reason": "Text does not provide enough counts for system-level atom derivation."
+            }
+          ],
+          "chosen_method": "Globular Model - From Volume",
+          "chosen_inputs": {
+            "direct_atom_count": null,
+            "box_volume_nm3": null,
+            "rg_nm": null,
+            "residues": 9,
+            "chemical_formula_components_used": []
+          },
+          "candidate_atom_estimates": [
+            {
+              "method": "Globular Model - From Volume (using residues=9)",
+              "estimate": 11574
+            }
+          ],
+          "failure_reason": null
+        }
+      },
+      {
+        "system_id": "sys_L8E_anionic",
+        "system_name": "L8E peptide in POPC bilayer (anionic, no insertion)",
+        "system_role": "comparison",
+        "system_description": "Peptide ac-LLLLELLLL-nme (L8X; X = E in anionic form) simulated under the same POPC bilayer protocol; anionic Glu remains in the S-state throughout 1.5 μs.",
+        "md_simulation_type": "United-Atom",
+        "is_relevant_atomistic_md": true,
+        "md_software": [
+          "GROMACS",
+          "hippo beta"
+        ],
+        "md_software_version": [
+          "4.0"
+        ],
+        "force_field": [
+          "OPLS-AA (protein)",
+          "TIP3P (water)",
+          "United-atom lipid parameters for POPC"
+        ],
+        "time_step_fs": 2,
+        "trajectory_recording_frequency_ps": null,
+        "production_ensemble": "NPT",
+        "barostat": "Weak semi-isotropic pressure coupling (compressibility κz = κxy = 4.6 · 10−5 bar−1; time constant τP = 1 ps)",
+        "thermostat": "Weak temperature coupling (separate baths for water, lipids, protein; time constant τT = 0.1 ps)",
+        "long_range_electrostatics": "PME",
+        "independent_runs": null,
+        "protocol_method": [
+          "Construct L8X peptide (X = E; anionic form) as ac-LLLLXLLLL-nme with initial ideal α-helix placed 10 Å from the bilayer surface.",
+          "Embed peptide in water box containing preformed POPC bilayer.",
+          "Run NPT MD with PME electrostatics and vdW cutoff 10 Å; constrain bonds involving hydrogen with LINCS.",
+          "Apply elevated-temperature protocol with secondary-structure restraints; compute interfacial vs TM occupancy from peptide position and tilt-angle criteria."
+        ],
+        "run_simulation_length_ns": 1500,
+        "max_run_simulation_length_ns": 1500,
+        "total_simulation_length_ns": 1500,
+        "simulation_length_identification_method": "Direct",
+        "simulation_length_reasoning_summary": "The text states that both L8E and L8D remain in the S-state throughout the 1.5 μs simulations, so L8E is assigned 1500 ns.",
+        "atom_count": null,
+        "atoms_identification_method": "Globular Model - From Volume",
+        "atoms_reasoning_summary": "No full-system atom count, box dimensions/volume, or Rg values appear in the provided PDF text. Only peptide residue count (n=9) is extractable, so system atom count cannot be reliably determined; atom_count is left null.",
+        "can_atoms_be_inferred": true,
+        "can_simulation_length_be_inferred": true,
+        "atom_inference_debug": {
+          "direct_atom_count": null,
+          "box_side_lengths_nm": [],
+          "box_volume_nm3": null,
+          "rg_candidates_nm": [],
+          "residue_count_from_text": 9,
+          "residue_count_from_figures": null,
+          "pdb_code_candidates": [],
+          "residue_count_from_pdb": null,
+          "chemical_formula_components": [],
+          "method_attempts": [
+            {
+              "method": "Direct",
+              "status": "missing_inputs",
+              "reason": "No explicit total atom count for the system is provided."
+            },
+            {
+              "method": "From Chemical Formula",
+              "status": "missing_inputs",
+              "reason": "No full system chemical formula is provided."
+            },
+            {
+              "method": "From Volume",
+              "status": "missing_inputs",
+              "reason": "No box side lengths or volume are provided."
+            },
+            {
+              "method": "Gyration Radius - From Volume",
+              "status": "missing_inputs",
+              "reason": "No Rg is provided."
+            },
+            {
+              "method": "Globular Model - From Volume",
+              "status": "usable",
+              "reason": "Peptide length n=9 residues is stated."
+            },
+            {
+              "method": "From PDB-Bank - Globular Model - From Volume",
+              "status": "missing_inputs",
+              "reason": "No PDB code is provided."
+            },
+            {
+              "method": "Inferenced from text",
+              "status": "rejected",
+              "reason": "Only residue length is known; insufficient information to infer full system atom count."
+            }
+          ],
+          "chosen_method": "Globular Model - From Volume",
+          "chosen_inputs": {
+            "direct_atom_count": null,
+            "box_volume_nm3": null,
+            "rg_nm": null,
+            "residues": 9,
+            "chemical_formula_components_used": []
+          },
+          "candidate_atom_estimates": [
+            {
+              "method": "Globular Model - From Volume (using residues=9)",
+              "estimate": 11574
+            }
+          ],
+          "failure_reason": null
+        }
+      },
+      {
+        "system_id": "sys_L10D",
+        "system_name": "L10D peptide in POPC bilayer (charged Asp with increased hydrophobicity)",
+        "system_role": "comparison",
+        "system_description": "Longer charged Asp-containing peptide with flanking Leu residues (L10D) tested to assess how increasing hydrophobicity affects insertion propensity in POPC.",
+        "md_simulation_type": "United-Atom",
+        "is_relevant_atomistic_md": true,
+        "md_software": [
+          "GROMACS",
+          "hippo beta"
+        ],
+        "md_software_version": [
+          "4.0"
+        ],
+        "force_field": [
+          "OPLS-AA (protein)",
+          "TIP3P (water)",
+          "United-atom lipid parameters for POPC"
+        ],
+        "time_step_fs": 2,
+        "trajectory_recording_frequency_ps": null,
+        "production_ensemble": "NPT",
+        "barostat": "Weak semi-isotropic pressure coupling (compressibility κz = κxy = 4.6 · 10−5 bar−1; time constant τP = 1 ps)",
+        "thermostat": "Weak temperature coupling (separate baths for water, lipids, protein; time constant τT = 0.1 ps)",
+        "long_range_electrostatics": "PME",
+        "independent_runs": null,
+        "protocol_method": [
+          "Construct the longer peptide variant with flanking Leu residues around Asp (L10D) as described in the text.",
+          "Embed into water phase of a box containing a preformed POPC bilayer; start from an ideal α-helix placed 10 Å from the bilayer surface.",
+          "Run NPT MD with PME electrostatics and LINCS constraints on H-involving bonds; use elevated temperature protocol with secondary-structure restraints for helix integrity."
+        ],
+        "run_simulation_length_ns": 1500,
+        "max_run_simulation_length_ns": 1500,
+        "total_simulation_length_ns": 1500,
+        "simulation_length_identification_method": "Direct",
+        "simulation_length_reasoning_summary": "The text specifies that L10D (and L10E) exhibited insertion events during the 1.5 μs simulations; therefore run length is 1500 ns.",
+        "atom_count": null,
+        "atoms_identification_method": "Globular Model - From Volume",
+        "atoms_reasoning_summary": "No explicit atom count or box dimensions/volume are provided. Only peptide residue length information is available in the provided text for the base carrier (n=9); atom count for the full system cannot be recovered here, so atom_count is null.",
+        "can_atoms_be_inferred": true,
+        "can_simulation_length_be_inferred": true,
+        "atom_inference_debug": {
+          "direct_atom_count": null,
+          "box_side_lengths_nm": [],
+          "box_volume_nm3": null,
+          "rg_candidates_nm": [],
+          "residue_count_from_text": null,
+          "residue_count_from_figures": null,
+          "pdb_code_candidates": [],
+          "residue_count_from_pdb": null,
+          "chemical_formula_components": [],
+          "method_attempts": [
+            {
+              "method": "Direct",
+              "status": "missing_inputs",
+              "reason": "No explicit total atom count is reported."
+            },
+            {
+              "method": "From Chemical Formula",
+              "status": "missing_inputs",
+              "reason": "No molecular formula for L10D (and full system) is provided."
+            },
+            {
+              "method": "From Volume",
+              "status": "missing_inputs",
+              "reason": "No box dimensions/volume are provided."
+            },
+            {
+              "method": "Gyration Radius - From Volume",
+              "status": "missing_inputs",
+              "reason": "No Rg is provided."
+            },
+            {
+              "method": "Globular Model - From Volume",
+              "status": "missing_inputs",
+              "reason": "Residue count for L10D is not explicitly stated in the provided text (only described via flanking Leu concept)."
+            },
+            {
+              "method": "From PDB-Bank - Globular Model - From Volume",
+              "status": "missing_inputs",
+              "reason": "No PDB code is provided."
+            },
+            {
+              "method": "Inferenced from text",
+              "status": "missing_inputs",
+              "reason": "While the label 'L10D' suggests a longer sequence, the explicit amino-acid residue count for the simulated peptide is not stated in the provided text."
+            }
+          ],
+          "chosen_method": "Unknown",
+          "chosen_inputs": null,
+          "candidate_atom_estimates": [],
+          "failure_reason": "Insufficient information in the provided PDF text to infer residue count/volume and thereby estimate system atom count for L10D."
+        }
+      },
+      {
+        "system_id": "sys_L10E",
+        "system_name": "L10E peptide in POPC bilayer (charged Glu with increased hydrophobicity)",
+        "system_role": "comparison",
+        "system_description": "Longer charged Glu-containing peptide with flanking Leu residues (L10E) tested to assess insertion propensity; insertion events occur rarely and peptide remains mostly in S-state in the 1.5 μs simulations.",
+        "md_simulation_type": "United-Atom",
+        "is_relevant_atomistic_md": true,
+        "md_software": [
+          "GROMACS",
+          "hippo beta"
+        ],
+        "md_software_version": [
+          "4.0"
+        ],
+        "force_field": [
+          "OPLS-AA (protein)",
+          "TIP3P (water)",
+          "United-atom lipid parameters for POPC"
+        ],
+        "time_step_fs": 2,
+        "trajectory_recording_frequency_ps": null,
+        "production_ensemble": "NPT",
+        "barostat": "Weak semi-isotropic pressure coupling (compressibility κz = κxy = 4.6 · 10−5 bar−1; time constant τP = 1 ps)",
+        "thermostat": "Weak temperature coupling (separate baths for water, lipids, protein; time constant τT = 0.1 ps)",
+        "long_range_electrostatics": "PME",
+        "independent_runs": null,
+        "protocol_method": [
+          "Construct the longer peptide variant with flanking Leu residues around Glu (L10E) as described in the text.",
+          "Embed into water phase of a box containing a preformed POPC bilayer; start from an ideal α-helix placed 10 Å from the bilayer surface.",
+          "Run NPT MD with PME electrostatics and LINCS constraints on H-involving bonds; use elevated temperature protocol with secondary-structure restraints for helix integrity."
+        ],
+        "run_simulation_length_ns": 1500,
+        "max_run_simulation_length_ns": 1500,
+        "total_simulation_length_ns": 1500,
+        "simulation_length_identification_method": "Direct",
+        "simulation_length_reasoning_summary": "The text states L10E exhibited short insertion events during the 1.5 μs simulations; therefore run length is 1500 ns.",
+        "atom_count": null,
+        "atoms_identification_method": "Unknown",
+        "atoms_reasoning_summary": "No explicit atom count or box dimensions/volume are provided for the L10E system in the provided text. The explicit residue count for L10E is not stated, so atom count cannot be inferred confidently; atom_count is left null.",
+        "can_atoms_be_inferred": false,
+        "can_simulation_length_be_inferred": true,
+        "atom_inference_debug": {
+          "direct_atom_count": null,
+          "box_side_lengths_nm": [],
+          "box_volume_nm3": null,
+          "rg_candidates_nm": [],
+          "residue_count_from_text": null,
+          "residue_count_from_figures": null,
+          "pdb_code_candidates": [],
+          "residue_count_from_pdb": null,
+          "chemical_formula_components": [],
+          "method_attempts": [
+            {
+              "method": "Direct",
+              "status": "missing_inputs",
+              "reason": "No explicit total atom count is reported."
+            },
+            {
+              "method": "From Chemical Formula",
+              "status": "missing_inputs",
+              "reason": "No molecular formula for L10E (and full system) is provided."
+            },
+            {
+              "method": "From Volume",
+              "status": "missing_inputs",
+              "reason": "No box dimensions/volume are provided."
+            },
+            {
+              "method": "Gyration Radius - From Volume",
+              "status": "missing_inputs",
+              "reason": "No Rg is provided."
+            },
+            {
+              "method": "Globular Model - From Volume",
+              "status": "missing_inputs",
+              "reason": "Residue count for L10E is not explicitly stated in the provided text (only described via flanking Leu concept)."
+            },
+            {
+              "method": "From PDB-Bank - Globular Model - From Volume",
+              "status": "missing_inputs",
+              "reason": "No PDB code is provided."
+            },
+            {
+              "method": "Inferenced from text",
+              "status": "missing_inputs",
+              "reason": "While the label 'L10E' suggests a longer sequence, the explicit amino-acid residue count for the simulated peptide is not stated in the provided text."
+            }
+          ],
+          "chosen_method": "Unknown",
+          "chosen_inputs": null,
+          "candidate_atom_estimates": [],
+          "failure_reason": "Insufficient information in the provided PDF text to infer residue count/volume and thereby estimate system atom count for L10E."
+        }
+      }
+    ],
+    "evidence": {
+      "field_evidence": [
+        {
+          "field_path": "paper.title",
+          "system_id": null,
+          "page": 1,
+          "section": null,
+          "snippet": "The importance of the membrane interface as the reference state for membrane protein stability"
+        },
+        {
+          "field_path": "paper.year",
+          "system_id": null,
+          "page": 1,
+          "section": null,
+          "snippet": "BBA - Biomembranes 1860 (2018) 2539–2548"
+        },
+        {
+          "field_path": "paper.doi",
+          "system_id": null,
+          "page": 1,
+          "section": null,
+          "snippet": "https://doi.org/10.1016/j.bbamem.2018.09.012"
+        },
+        {
+          "field_path": "screening.article_type",
+          "system_id": null,
+          "page": 1,
+          "section": "Abstract",
+          "snippet": "The insertion of nascent polypeptide chains into lipid bilayer membranes ... We have used μs-scale simulations ..."
+        },
+        {
+          "field_path": "screening.md_simulation_types",
+          "system_id": null,
+          "page": 7,
+          "section": "3.1.1 Molecular dynamics (MD)",
+          "snippet": "using OPLS-AA for the protein [62], TIP3P for water [63], and united atom lipid parameters for POPC [64]"
+        },
+        {
+          "field_path": "summary_metrics.total_simulation_length_ns",
+          "system_id": null,
+          "page": 7,
+          "section": "3.1.1 Molecular dynamics (MD)",
+          "snippet": "1.5 μs of MD were run for each peptide sequence."
+        },
+        {
+          "field_path": "systems[0].md_simulation_type",
+          "system_id": "sys_L8Q",
+          "page": 7,
+          "section": "3.1.1 Molecular dynamics (MD)",
+          "snippet": "united atom lipid parameters for POPC"
+        },
+        {
+          "field_path": "systems[0].md_software",
+          "system_id": "sys_L8Q",
+          "page": 7,
+          "section": "3.1.1 Molecular dynamics (MD)",
+          "snippet": "All simulations were performed and analyzed using GROMACS version 4.0 ... and hippo beta"
+        },
+        {
+          "field_path": "systems[0].force_field",
+          "system_id": "sys_L8Q",
+          "page": 7,
+          "section": "3.1.1 Molecular dynamics (MD)",
+          "snippet": "using OPLS-AA for the protein, TIP3P for water, and united atom lipid parameters for POPC"
+        },
+        {
+          "field_path": "systems[0].time_step_fs",
+          "system_id": "sys_L8Q",
+          "page": 7,
+          "section": "3.1.1 Molecular dynamics (MD)",
+          "snippet": "Simulations were run with a 2 fs integration time-step"
+        },
+        {
+          "field_path": "systems[0].run_simulation_length_ns",
+          "system_id": "sys_L8Q",
+          "page": 3,
+          "section": "Fig. 2 caption",
+          "snippet": "Multiple transitions between these 3 states occur during 1.5 μs"
+        },
+        {
+          "field_path": "systems[0].atom_inference_debug.residue_count_from_text",
+          "system_id": "sys_L8Q",
+          "page": 3,
+          "section": "2. Results",
+          "snippet": "The length of these sequences (n = 9) results in a computed range..."
+        },
+        {
+          "field_path": "systems[1].run_simulation_length_ns",
+          "system_id": "sys_L8W",
+          "page": 7,
+          "section": "3.1.1 Molecular dynamics (MD)",
+          "snippet": "1.5 μs of MD were run for each peptide sequence."
+        },
+        {
+          "field_path": "systems[1].atom_inference_debug.residue_count_from_text",
+          "system_id": "sys_L8W",
+          "page": 3,
+          "section": "2. Results",
+          "snippet": "The length of these sequences (n = 9)"
+        },
+        {
+          "field_path": "systems[2].run_simulation_length_ns",
+          "system_id": "sys_L8K",
+          "page": 7,
+          "section": "3.1.1 Molecular dynamics (MD)",
+          "snippet": "1.5 μs of MD were run for each peptide sequence."
+        },
+        {
+          "field_path": "systems[2].atom_inference_debug.residue_count_from_text",
+          "system_id": "sys_L8K",
+          "page": 3,
+          "section": "2. Results",
+          "snippet": "The length of these sequences (n = 9)"
+        },
+        {
+          "field_path": "systems[3].run_simulation_length_ns",
+          "system_id": "sys_L8R",
+          "page": 7,
+          "section": "3.1.1 Molecular dynamics (MD)",
+          "snippet": "1.5 μs of MD were run for each peptide sequence."
+        },
+        {
+          "field_path": "systems[3].atom_inference_debug.residue_count_from_text",
+          "system_id": "sys_L8R",
+          "page": 3,
+          "section": "2. Results",
+          "snippet": "The length of these sequences (n = 9)"
+        },
+        {
+          "field_path": "systems[4].run_simulation_length_ns",
+          "system_id": "sys_L8D_anionic",
+          "page": 4,
+          "section": "2.1 Equilibrium partitioning process",
+          "snippet": "both remain in the S-state throughout the 1.5 μs simulations, never inserting"
+        },
+        {
+          "field_path": "systems[5].run_simulation_length_ns",
+          "system_id": "sys_L8E_anionic",
+          "page": 4,
+          "section": "2.1 Equilibrium partitioning process",
+          "snippet": "both remain in the S-state throughout the 1.5 μs simulations, never inserting"
+        },
+        {
+          "field_path": "systems[4].atom_inference_debug.residue_count_from_text",
+          "system_id": "sys_L8D_anionic",
+          "page": 3,
+          "section": "2. Results",
+          "snippet": "The length of these sequences (n = 9)"
+        },
+        {
+          "field_path": "systems[5].atom_inference_debug.residue_count_from_text",
+          "system_id": "sys_L8E_anionic",
+          "page": 3,
+          "section": "2. Results",
+          "snippet": "The length of these sequences (n = 9)"
+        },
+        {
+          "field_path": "systems[6].run_simulation_length_ns",
+          "system_id": "sys_L10D",
+          "page": 4,
+          "section": "2.1 Equilibrium partitioning process",
+          "snippet": "These two sequences exhibited several short insertion events during the 1.5 μs simulations"
+        },
+        {
+          "field_path": "systems[7].run_simulation_length_ns",
+          "system_id": "sys_L10E",
+          "page": 4,
+          "section": "2.1 Equilibrium partitioning process",
+          "snippet": "These two sequences exhibited several short insertion events during the 1.5 μs simulations"
+        }
+      ]
+    }
+  },
+  "metrics": {
+    "input_tokens": 25854,
+    "cached_input_tokens": 3840,
+    "output_tokens": 23849,
+    "reasoning_tokens": 12234,
+    "total_tokens": 49703,
+    "response_id": "resp_024c9690768422250169c03b148c48819596508033322be931",
+    "status": "completed",
+    "model": "gpt-5.4-nano-2026-03-17",
+    "wall_seconds": 186.71955121308565
+  },
+  "uploaded_file_id": "file-UAU8wZcSDb3MyvF9ozQzq1",
+  "raw_response": {
+    "id": "resp_024c9690768422250169c03b148c48819596508033322be931",
+    "created_at": 1774205778.0,
+    "error": null,
+    "incomplete_details": null,
+    "instructions": null,
+    "metadata": {},
+    "model": "gpt-5.4-nano-2026-03-17",
+    "object": "response",
+    "output": [
+      {
+        "id": "rs_024c9690768422250169c03b53b64481958362a08a4d9b31a1",
+        "summary": [],
+        "type": "reasoning",
+        "content": null,
+        "encrypted_content": null,
+        "status": null
+      },
+      {
+        "id": "msg_024c9690768422250169c03b922e748195a68f0e0d4fe404c5",
+        "content": [
+          {
+            "annotations": [],
+            "text": "{\n  \"paper\": {\n    \"title\": \"The importance of the membrane interface as the reference state for membrane protein stability\",\n    \"year\": 2018,\n    \"doi\": \"10.1016/j.bbamem.2018.09.012\"\n  },\n  \"screening\": {\n    \"article_type\": [\n      \"Original Research\"\n    ],\n    \"md_simulation_types\": [\n      \"United-Atom\"\n    ],\n    \"is_original_research\": true,\n    \"has_relevant_atomistic_md\": true,\n    \"eligible_for_full_extraction\": true,\n    \"extraction_status\": \"eligible_for_full_extraction\",\n    \"screening_reason\": null\n  },\n  \"summary_metrics\": {\n    \"md_focus\": \"Phenomena study\",\n    \"simulation_or_experiment\": \"Simulation\",\n    \"area\": \"Biomolecules\",\n    \"us_federal_funding_agencies\": [\n      \"NIH\"\n    ],\n    \"funding_award_ids\": [\n      \"GM7463\"\n    ],\n    \"hpc_center\": [\n      \"Center for High Performance Computing, Shanghai Jiao Tong University\",\n      \"Maryland Advanced Research Computing Center (MARCC)\"\n    ],\n    \"access_teragrid_xsede_award_ids\": [],\n    \"access_teragrid_xsede_resources\": [],\n    \"md_software\": [\n      \"GROMACS\",\n      \"hippo beta\"\n    ],\n    \"md_software_version\": [\n      \"4.0\"\n    ],\n    \"force_field\": [\n      \"OPLS-AA (protein)\",\n      \"United-atom lipid parameters for POPC\",\n      \"TIP3P (water)\"\n    ],\n    \"time_step_fs\": [\n      2\n    ],\n    \"trajectory_recording_frequency_ps\": [],\n    \"production_ensemble\": [\n      \"NPT\"\n    ],\n    \"barostat\": \"Weak semi-isotropic pressure coupling (compressibility κz = κxy = 4.6 · 10−5 bar−1; time constant τP = 1 ps)\",\n    \"thermostat\": \"Weak temperature coupling (separate baths for water, lipids, protein; time constant τT = 0.1 ps)\",\n    \"long_range_electrostatics\": \"Particle Mesh Ewald (PME)\",\n    \"number_of_simulated_systems\": 8,\n    \"total_independent_runs\": null,\n    \"typical_number_of_repetitions\": null,\n    \"max_number_of_repetitions\": null,\n    \"typical_run_simulation_length_ns\": 1500,\n    \"max_simulation_length_ns\": 1500,\n    \"total_simulation_length_ns\": 12000,\n    \"typical_atoms_count\": null,\n    \"max_atoms_count\": null,\n    \"atoms_identification_method\": \"Globular Model - From Volume\",\n    \"protocol_method\": [\n      \"Construct peptide sequences ac-LLLLXLLLL-nme (L8X) and ac-ALALXLALA-nme (L4A4X) with central residue X (20 naturally occurring amino acids); peptides length n = 9 residues.\",\n      \"Embed each peptide into the water phase of a box containing a preformed POPC lipid bilayer; start from an ideal α-helix placed 10 Å from the bilayer surface.\",\n      \"Run MD in the NPT ensemble with PME electrostatics (vdW cutoff 10 Å) and LINCS constraints on bonds involving hydrogen.\",\n      \"Couple water, lipids, and protein separately to heat bath (τT = 0.1 ps) and maintain 1 bar with weak semi-isotropic pressure coupling (τP = 1 ps; κz = κxy = 4.6 · 10−5 bar−1).\",\n      \"Use elevated temperature (150 °C) with secondary-structure restraints to prevent unfolding bias for polar/charged sequences; classify TM state by zCM < 8 Å and θ < 50° and compute ΔG from p(z)/pTM.\"\n    ],\n    \"can_atoms_be_inferred\": true,\n    \"can_simulation_length_be_inferred\": true,\n    \"atoms_reasoning_summary\": \"No explicit atom count, box dimensions/volume, or radius of gyration values are reported in the provided PDF text. Atom-count inference is therefore limited to a generic globular-model estimate using the peptide residue length (n = 9) as the only extractable structural count; actual system atom counts (including lipids/solvent) cannot be recovered here, so per-system atom_count is left null.\",\n    \"simulation_length_identification_method\": \"Direct\",\n    \"simulation_length_reasoning_summary\": \"The Methods state that 1.5 μs of MD were run for each peptide sequence. For each explicitly listed eligible peptide system (L8X variants and L10D/L10E), this yields 1500 ns per system.\",\n    \"summary_derivation_note\": \"Systems[] includes 8 eligible representative atomistic (UA-lipid) peptide setups explicitly discussed in the text. Total simulation time is computed as 8 × 1.5 μs = 12000 ns. Typical and maximum run lengths follow from the primary system length of 1.5 μs.\"\n  },\n  \"systems\": [\n    {\n      \"system_id\": \"sys_L8Q\",\n      \"system_name\": \"L8Q peptide in POPC bilayer (surface-to-TM partitioning)\",\n      \"system_role\": \"primary\",\n      \"system_description\": \"Peptide ac-LLLLQLLLL-nme (L8X; X = Q) embedded in a POPC lipid bilayer and simulated to obtain interface-to-transmembrane partitioning free energies.\",\n      \"md_simulation_type\": \"United-Atom\",\n      \"is_relevant_atomistic_md\": true,\n      \"md_software\": [\n        \"GROMACS\",\n        \"hippo beta\"\n      ],\n      \"md_software_version\": [\n        \"4.0\"\n      ],\n      \"force_field\": [\n        \"OPLS-AA (protein)\",\n        \"TIP3P (water)\",\n        \"United-atom lipid parameters for POPC\"\n      ],\n      \"time_step_fs\": 2,\n      \"trajectory_recording_frequency_ps\": null,\n      \"production_ensemble\": \"NPT\",\n      \"barostat\": \"Weak semi-isotropic pressure coupling (compressibility κz = κxy = 4.6 · 10−5 bar−1; time constant τP = 1 ps)\",\n      \"thermostat\": \"Weak temperature coupling (separate baths for water, lipids, protein; time constant τT = 0.1 ps)\",\n      \"long_range_electrostatics\": \"PME\",\n      \"independent_runs\": null,\n      \"protocol_method\": [\n        \"Construct L8X peptide (X = Q) as ac-LLLLXLLLL-nme with initial ideal α-helix placed 10 Å from the bilayer surface.\",\n        \"Embed peptide in water box containing a preformed POPC bilayer.\",\n        \"Run NPT MD with PME electrostatics and vdW cutoff 10 Å; constrain H-bonded constraints with LINCS.\",\n        \"Use elevated temperature (150 °C) with secondary-structure restraints to retain helix integrity; compute partitioning free energy using peptide insertion depth along membrane normal (ΔG from probability distribution).\"\n      ],\n      \"run_simulation_length_ns\": 1500,\n      \"max_run_simulation_length_ns\": 1500,\n      \"total_simulation_length_ns\": 1500,\n      \"simulation_length_identification_method\": \"Direct\",\n      \"simulation_length_reasoning_summary\": \"The paper states that 1.5 μs of MD were run for each peptide sequence; L8Q is one such peptide sequence.\",\n      \"atom_count\": null,\n      \"atoms_identification_method\": \"Globular Model - From Volume\",\n      \"atoms_reasoning_summary\": \"No total atom count or box dimensions/volume are provided in the provided PDF text. A globular-model estimate is possible only from peptide residue length (n = 9), but it does not capture the full system (lipids + water), so atom_count is not confidently recoverable here.\",\n      \"can_atoms_be_inferred\": true,\n      \"can_simulation_length_be_inferred\": true,\n      \"atom_inference_debug\": {\n        \"direct_atom_count\": null,\n        \"box_side_lengths_nm\": [],\n        \"box_volume_nm3\": null,\n        \"rg_candidates_nm\": [],\n        \"residue_count_from_text\": 9,\n        \"residue_count_from_figures\": null,\n        \"pdb_code_candidates\": [],\n        \"residue_count_from_pdb\": null,\n        \"chemical_formula_components\": [],\n        \"method_attempts\": [\n          {\n            \"method\": \"Direct\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"Explicit total atom count for the full simulation system (peptide+bilayer+solvent) is not reported in the provided text.\"\n          },\n          {\n            \"method\": \"From Chemical Formula\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No molecular formula for the full simulated system (including lipids and solvent) is provided.\"\n          },\n          {\n            \"method\": \"From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No box side lengths or explicit box volume are provided.\"\n          },\n          {\n            \"method\": \"Gyration Radius - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No radius of gyration (Rg) values are provided.\"\n          },\n          {\n            \"method\": \"Globular Model - From Volume\",\n            \"status\": \"usable\",\n            \"reason\": \"Peptide length n = 9 residues is explicitly stated, enabling a model-side atom estimate.\"\n          },\n          {\n            \"method\": \"From PDB-Bank - Globular Model - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No PDB code and no PDB-derived residue count are provided.\"\n          },\n          {\n            \"method\": \"Inferenced from text\",\n            \"status\": \"rejected\",\n            \"reason\": \"Only peptide residue length is available; no system-level structural counts sufficient to derive total atom count are stated.\"\n          }\n        ],\n        \"chosen_method\": \"Globular Model - From Volume\",\n        \"chosen_inputs\": {\n          \"direct_atom_count\": null,\n          \"box_volume_nm3\": null,\n          \"rg_nm\": null,\n          \"residues\": 9,\n          \"chemical_formula_components_used\": []\n        },\n        \"candidate_atom_estimates\": [\n          {\n            \"method\": \"Globular Model - From Volume (using residues=9)\",\n            \"estimate\": 11574\n          }\n        ],\n        \"failure_reason\": null\n      }\n    },\n    {\n      \"system_id\": \"sys_L8W\",\n      \"system_name\": \"L8W peptide in POPC bilayer (surface-to-TM partitioning)\",\n      \"system_role\": \"secondary\",\n      \"system_description\": \"Peptide ac-LLLLWL LLL-nme (L8X; X = W) embedded in POPC bilayer; used as a representative hydrophobic case with strong preference for TM orientation.\",\n      \"md_simulation_type\": \"United-Atom\",\n      \"is_relevant_atomistic_md\": true,\n      \"md_software\": [\n        \"GROMACS\",\n        \"hippo beta\"\n      ],\n      \"md_software_version\": [\n        \"4.0\"\n      ],\n      \"force_field\": [\n        \"OPLS-AA (protein)\",\n        \"TIP3P (water)\",\n        \"United-atom lipid parameters for POPC\"\n      ],\n      \"time_step_fs\": 2,\n      \"trajectory_recording_frequency_ps\": null,\n      \"production_ensemble\": \"NPT\",\n      \"barostat\": \"Weak semi-isotropic pressure coupling (compressibility κz = κxy = 4.6 · 10−5 bar−1; time constant τP = 1 ps)\",\n      \"thermostat\": \"Weak temperature coupling (separate baths for water, lipids, protein; time constant τT = 0.1 ps)\",\n      \"long_range_electrostatics\": \"PME\",\n      \"independent_runs\": null,\n      \"protocol_method\": [\n        \"Construct L8X peptide (X = W) as ac-LLLLXLLLL-nme with initial ideal α-helix placed 10 Å from the bilayer surface.\",\n        \"Embed peptide in water box containing a preformed POPC bilayer.\",\n        \"Run NPT MD with PME electrostatics and vdW cutoff 10 Å; constrain H-bonded constraints with LINCS.\",\n        \"Use elevated temperature (150 °C) with secondary-structure restraints to retain helix integrity; classify TM state by zCM and tilt angle and compute ΔG from peptide position statistics.\"\n      ],\n      \"run_simulation_length_ns\": 1500,\n      \"max_run_simulation_length_ns\": 1500,\n      \"total_simulation_length_ns\": 1500,\n      \"simulation_length_identification_method\": \"Direct\",\n      \"simulation_length_reasoning_summary\": \"The Methods state 1.5 μs were run for each peptide sequence; L8W is a peptide sequence.\",\n      \"atom_count\": null,\n      \"atoms_identification_method\": \"Globular Model - From Volume\",\n      \"atoms_reasoning_summary\": \"Atom count for the full simulated system is not provided, and box dimensions/volume and Rg values are absent in the provided text. A globular-model estimate from n=9 residues is possible but not system-complete; atom_count is left null.\",\n      \"can_atoms_be_inferred\": true,\n      \"can_simulation_length_be_inferred\": true,\n      \"atom_inference_debug\": {\n        \"direct_atom_count\": null,\n        \"box_side_lengths_nm\": [],\n        \"box_volume_nm3\": null,\n        \"rg_candidates_nm\": [],\n        \"residue_count_from_text\": 9,\n        \"residue_count_from_figures\": null,\n        \"pdb_code_candidates\": [],\n        \"residue_count_from_pdb\": null,\n        \"chemical_formula_components\": [],\n        \"method_attempts\": [\n          {\n            \"method\": \"Direct\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"Explicit total atom count for the full simulation system is not reported in the provided text.\"\n          },\n          {\n            \"method\": \"From Chemical Formula\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No full-system chemical formula is provided.\"\n          },\n          {\n            \"method\": \"From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No box side lengths or explicit box volume are provided.\"\n          },\n          {\n            \"method\": \"Gyration Radius - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No Rg values are provided.\"\n          },\n          {\n            \"method\": \"Globular Model - From Volume\",\n            \"status\": \"usable\",\n            \"reason\": \"Peptide length n = 9 residues is explicitly stated.\"\n          },\n          {\n            \"method\": \"From PDB-Bank - Globular Model - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No PDB code and no PDB-derived residue count are provided.\"\n          },\n          {\n            \"method\": \"Inferenced from text\",\n            \"status\": \"rejected\",\n            \"reason\": \"No system-level structural counts sufficient for atom-count derivation are stated.\"\n          }\n        ],\n        \"chosen_method\": \"Globular Model - From Volume\",\n        \"chosen_inputs\": {\n          \"direct_atom_count\": null,\n          \"box_volume_nm3\": null,\n          \"rg_nm\": null,\n          \"residues\": 9,\n          \"chemical_formula_components_used\": []\n        },\n        \"candidate_atom_estimates\": [\n          {\n            \"method\": \"Globular Model - From Volume (using residues=9)\",\n            \"estimate\": 11574\n          }\n        ],\n        \"failure_reason\": null\n      }\n    },\n    {\n      \"system_id\": \"sys_L8K\",\n      \"system_name\": \"L8K peptide in POPC bilayer (cationic snorkeling events)\",\n      \"system_role\": \"comparison\",\n      \"system_description\": \"Peptide ac-LLLLKL LLLL-nme (L8X; X = K) simulated under the same POPC bilayer conditions to quantify interface-to-TM partitioning; cationic sequences prefer one interfacial state but can insert briefly into TM due to snorkeling.\",\n      \"md_simulation_type\": \"United-Atom\",\n      \"is_relevant_atomistic_md\": true,\n      \"md_software\": [\n        \"GROMACS\",\n        \"hippo beta\"\n      ],\n      \"md_software_version\": [\n        \"4.0\"\n      ],\n      \"force_field\": [\n        \"OPLS-AA (protein)\",\n        \"TIP3P (water)\",\n        \"United-atom lipid parameters for POPC\"\n      ],\n      \"time_step_fs\": 2,\n      \"trajectory_recording_frequency_ps\": null,\n      \"production_ensemble\": \"NPT\",\n      \"barostat\": \"Weak semi-isotropic pressure coupling (compressibility κz = κxy = 4.6 · 10−5 bar−1; time constant τP = 1 ps)\",\n      \"thermostat\": \"Weak temperature coupling (separate baths for water, lipids, protein; time constant τT = 0.1 ps)\",\n      \"long_range_electrostatics\": \"PME\",\n      \"independent_runs\": null,\n      \"protocol_method\": [\n        \"Construct L8X peptide (X = K) as ac-LLLLXLLLL-nme with initial ideal α-helix placed 10 Å from the bilayer surface.\",\n        \"Embed peptide in water box containing preformed POPC bilayer.\",\n        \"Run NPT MD (PME electrostatics, vdW cutoff 10 Å; LINCS on bonds involving hydrogen).\",\n        \"Use elevated temperature with secondary-structure restraints; compute TM insertion propensity using zCM and tilt-angle criteria and derive ΔG for interface-to-TM partitioning.\"\n      ],\n      \"run_simulation_length_ns\": 1500,\n      \"max_run_simulation_length_ns\": 1500,\n      \"total_simulation_length_ns\": 1500,\n      \"simulation_length_identification_method\": \"Direct\",\n      \"simulation_length_reasoning_summary\": \"The Methods specify 1.5 μs MD for each peptide sequence; L8K is among those sequences (L8X with X varying over 20 residues).\",\n      \"atom_count\": null,\n      \"atoms_identification_method\": \"Globular Model - From Volume\",\n      \"atoms_reasoning_summary\": \"The provided text does not report system atom counts, box dimensions/volume, or solute Rg. Only peptide residue count (n=9) is available; atom_count cannot be recovered for the full system, so it remains null.\",\n      \"can_atoms_be_inferred\": true,\n      \"can_simulation_length_be_inferred\": true,\n      \"atom_inference_debug\": {\n        \"direct_atom_count\": null,\n        \"box_side_lengths_nm\": [],\n        \"box_volume_nm3\": null,\n        \"rg_candidates_nm\": [],\n        \"residue_count_from_text\": 9,\n        \"residue_count_from_figures\": null,\n        \"pdb_code_candidates\": [],\n        \"residue_count_from_pdb\": null,\n        \"chemical_formula_components\": [],\n        \"method_attempts\": [\n          {\n            \"method\": \"Direct\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No explicit total atom count is provided.\"\n          },\n          {\n            \"method\": \"From Chemical Formula\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No chemical formula for the full simulated system is provided.\"\n          },\n          {\n            \"method\": \"From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No box side lengths or volume are provided.\"\n          },\n          {\n            \"method\": \"Gyration Radius - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No gyration radius values are provided.\"\n          },\n          {\n            \"method\": \"Globular Model - From Volume\",\n            \"status\": \"usable\",\n            \"reason\": \"Peptide length n=9 residues is explicitly stated.\"\n          },\n          {\n            \"method\": \"From PDB-Bank - Globular Model - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No PDB code is provided.\"\n          },\n          {\n            \"method\": \"Inferenced from text\",\n            \"status\": \"rejected\",\n            \"reason\": \"No system-level structural counts are reported sufficient to derive total atom count.\"\n          }\n        ],\n        \"chosen_method\": \"Globular Model - From Volume\",\n        \"chosen_inputs\": {\n          \"direct_atom_count\": null,\n          \"box_volume_nm3\": null,\n          \"rg_nm\": null,\n          \"residues\": 9,\n          \"chemical_formula_components_used\": []\n        },\n        \"candidate_atom_estimates\": [\n          {\n            \"method\": \"Globular Model - From Volume (using residues=9)\",\n            \"estimate\": 11574\n          }\n        ],\n        \"failure_reason\": null\n      }\n    },\n    {\n      \"system_id\": \"sys_L8R\",\n      \"system_name\": \"L8R peptide in POPC bilayer (cationic snorkeling events)\",\n      \"system_role\": \"comparison\",\n      \"system_description\": \"Peptide ac-LLLLRLLLLL-nme (L8X; X = R) simulated to assess how a positively charged central residue influences interface-to-TM partitioning; cationic sequences preferentially occupy an interfacial state but may insert briefly into TM orientation.\",\n      \"md_simulation_type\": \"United-Atom\",\n      \"is_relevant_atomistic_md\": true,\n      \"md_software\": [\n        \"GROMACS\",\n        \"hippo beta\"\n      ],\n      \"md_software_version\": [\n        \"4.0\"\n      ],\n      \"force_field\": [\n        \"OPLS-AA (protein)\",\n        \"TIP3P (water)\",\n        \"United-atom lipid parameters for POPC\"\n      ],\n      \"time_step_fs\": 2,\n      \"trajectory_recording_frequency_ps\": null,\n      \"production_ensemble\": \"NPT\",\n      \"barostat\": \"Weak semi-isotropic pressure coupling (compressibility κz = κxy = 4.6 · 10−5 bar−1; time constant τP = 1 ps)\",\n      \"thermostat\": \"Weak temperature coupling (separate baths for water, lipids, protein; time constant τT = 0.1 ps)\",\n      \"long_range_electrostatics\": \"PME\",\n      \"independent_runs\": null,\n      \"protocol_method\": [\n        \"Construct L8X peptide (X = R) as ac-LLLLXLLLL-nme with initial ideal α-helix placed 10 Å from the bilayer surface.\",\n        \"Embed peptide into a preformed POPC bilayer in water.\",\n        \"Run NPT MD using GROMACS with PME and LINCS constraints.\",\n        \"Apply elevated-temperature protocol with secondary-structure restraints; classify TM using zCM and tilt-angle thresholds and compute ΔG from insertion-depth statistics.\"\n      ],\n      \"run_simulation_length_ns\": 1500,\n      \"max_run_simulation_length_ns\": 1500,\n      \"total_simulation_length_ns\": 1500,\n      \"simulation_length_identification_method\": \"Direct\",\n      \"simulation_length_reasoning_summary\": \"Using the Methods statement that 1.5 μs MD were run for each peptide sequence, L8R is assigned 1500 ns.\",\n      \"atom_count\": null,\n      \"atoms_identification_method\": \"Globular Model - From Volume\",\n      \"atoms_reasoning_summary\": \"No full-system atom count, box dimensions/volume, or Rg are given in the provided text. Only peptide residue count (n=9) supports a coarse model-based estimate, so atom_count remains null.\",\n      \"can_atoms_be_inferred\": true,\n      \"can_simulation_length_be_inferred\": true,\n      \"atom_inference_debug\": {\n        \"direct_atom_count\": null,\n        \"box_side_lengths_nm\": [],\n        \"box_volume_nm3\": null,\n        \"rg_candidates_nm\": [],\n        \"residue_count_from_text\": 9,\n        \"residue_count_from_figures\": null,\n        \"pdb_code_candidates\": [],\n        \"residue_count_from_pdb\": null,\n        \"chemical_formula_components\": [],\n        \"method_attempts\": [\n          {\n            \"method\": \"Direct\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No explicit total atom count is stated.\"\n          },\n          {\n            \"method\": \"From Chemical Formula\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No chemical formula for the complete simulation system is provided.\"\n          },\n          {\n            \"method\": \"From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No box dimensions/volume are provided.\"\n          },\n          {\n            \"method\": \"Gyration Radius - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No Rg values are provided.\"\n          },\n          {\n            \"method\": \"Globular Model - From Volume\",\n            \"status\": \"usable\",\n            \"reason\": \"Peptide length n=9 residues is explicitly stated.\"\n          },\n          {\n            \"method\": \"From PDB-Bank - Globular Model - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No PDB code is provided.\"\n          },\n          {\n            \"method\": \"Inferenced from text\",\n            \"status\": \"rejected\",\n            \"reason\": \"Insufficient structural counts in the text for system atom-count derivation.\"\n          }\n        ],\n        \"chosen_method\": \"Globular Model - From Volume\",\n        \"chosen_inputs\": {\n          \"direct_atom_count\": null,\n          \"box_volume_nm3\": null,\n          \"rg_nm\": null,\n          \"residues\": 9,\n          \"chemical_formula_components_used\": []\n        },\n        \"candidate_atom_estimates\": [\n          {\n            \"method\": \"Globular Model - From Volume (using residues=9)\",\n            \"estimate\": 11574\n          }\n        ],\n        \"failure_reason\": null\n      }\n    },\n    {\n      \"system_id\": \"sys_L8D_anionic\",\n      \"system_name\": \"L8D peptide in POPC bilayer (anionic, no insertion)\",\n      \"system_role\": \"comparison\",\n      \"system_description\": \"Peptide ac-LLLLDLLLLL-nme (L8X; X = D in anionic form) simulated to test effect of a negatively charged central residue; anionic Asp remains in interfacial state throughout 1.5 μs.\",\n      \"md_simulation_type\": \"United-Atom\",\n      \"is_relevant_atomistic_md\": true,\n      \"md_software\": [\n        \"GROMACS\",\n        \"hippo beta\"\n      ],\n      \"md_software_version\": [\n        \"4.0\"\n      ],\n      \"force_field\": [\n        \"OPLS-AA (protein)\",\n        \"TIP3P (water)\",\n        \"United-atom lipid parameters for POPC\"\n      ],\n      \"time_step_fs\": 2,\n      \"trajectory_recording_frequency_ps\": null,\n      \"production_ensemble\": \"NPT\",\n      \"barostat\": \"Weak semi-isotropic pressure coupling (compressibility κz = κxy = 4.6 · 10−5 bar−1; time constant τP = 1 ps)\",\n      \"thermostat\": \"Weak temperature coupling (separate baths for water, lipids, protein; time constant τT = 0.1 ps)\",\n      \"long_range_electrostatics\": \"PME\",\n      \"independent_runs\": null,\n      \"protocol_method\": [\n        \"Construct L8X peptide (X = D; anionic form) as ac-LLLLXLLLL-nme with initial ideal α-helix placed 10 Å from the bilayer surface.\",\n        \"Embed peptide in water box containing preformed POPC bilayer.\",\n        \"Run NPT MD with PME electrostatics and vdW cutoff 10 Å; constrain bonds involving hydrogen with LINCS.\",\n        \"Apply elevated-temperature protocol with secondary-structure restraints; evaluate interfacial vs TM occupancy from zCM and tilt-angle criteria.\"\n      ],\n      \"run_simulation_length_ns\": 1500,\n      \"max_run_simulation_length_ns\": 1500,\n      \"total_simulation_length_ns\": 1500,\n      \"simulation_length_identification_method\": \"Direct\",\n      \"simulation_length_reasoning_summary\": \"The text states L8D remains in the S-state throughout the 1.5 μs simulations, and Methods state 1.5 μs for each peptide sequence.\",\n      \"atom_count\": null,\n      \"atoms_identification_method\": \"Globular Model - From Volume\",\n      \"atoms_reasoning_summary\": \"No system atom count, box dimensions/volume, or Rg values are provided. With only peptide residue length (n=9) extractable, atom-count estimation cannot represent the full system; atom_count is left null.\",\n      \"can_atoms_be_inferred\": true,\n      \"can_simulation_length_be_inferred\": true,\n      \"atom_inference_debug\": {\n        \"direct_atom_count\": null,\n        \"box_side_lengths_nm\": [],\n        \"box_volume_nm3\": null,\n        \"rg_candidates_nm\": [],\n        \"residue_count_from_text\": 9,\n        \"residue_count_from_figures\": null,\n        \"pdb_code_candidates\": [],\n        \"residue_count_from_pdb\": null,\n        \"chemical_formula_components\": [],\n        \"method_attempts\": [\n          {\n            \"method\": \"Direct\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"Explicit total atom count for the full system is not given.\"\n          },\n          {\n            \"method\": \"From Chemical Formula\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No chemical formula for the full simulated system is given.\"\n          },\n          {\n            \"method\": \"From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No box side lengths or volume are given.\"\n          },\n          {\n            \"method\": \"Gyration Radius - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No Rg values are given.\"\n          },\n          {\n            \"method\": \"Globular Model - From Volume\",\n            \"status\": \"usable\",\n            \"reason\": \"Peptide length n=9 residues is stated.\"\n          },\n          {\n            \"method\": \"From PDB-Bank - Globular Model - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No PDB code or PDB-derived residue count is provided.\"\n          },\n          {\n            \"method\": \"Inferenced from text\",\n            \"status\": \"rejected\",\n            \"reason\": \"Text does not provide enough counts for system-level atom derivation.\"\n          }\n        ],\n        \"chosen_method\": \"Globular Model - From Volume\",\n        \"chosen_inputs\": {\n          \"direct_atom_count\": null,\n          \"box_volume_nm3\": null,\n          \"rg_nm\": null,\n          \"residues\": 9,\n          \"chemical_formula_components_used\": []\n        },\n        \"candidate_atom_estimates\": [\n          {\n            \"method\": \"Globular Model - From Volume (using residues=9)\",\n            \"estimate\": 11574\n          }\n        ],\n        \"failure_reason\": null\n      }\n    },\n    {\n      \"system_id\": \"sys_L8E_anionic\",\n      \"system_name\": \"L8E peptide in POPC bilayer (anionic, no insertion)\",\n      \"system_role\": \"comparison\",\n      \"system_description\": \"Peptide ac-LLLLELLLL-nme (L8X; X = E in anionic form) simulated under the same POPC bilayer protocol; anionic Glu remains in the S-state throughout 1.5 μs.\",\n      \"md_simulation_type\": \"United-Atom\",\n      \"is_relevant_atomistic_md\": true,\n      \"md_software\": [\n        \"GROMACS\",\n        \"hippo beta\"\n      ],\n      \"md_software_version\": [\n        \"4.0\"\n      ],\n      \"force_field\": [\n        \"OPLS-AA (protein)\",\n        \"TIP3P (water)\",\n        \"United-atom lipid parameters for POPC\"\n      ],\n      \"time_step_fs\": 2,\n      \"trajectory_recording_frequency_ps\": null,\n      \"production_ensemble\": \"NPT\",\n      \"barostat\": \"Weak semi-isotropic pressure coupling (compressibility κz = κxy = 4.6 · 10−5 bar−1; time constant τP = 1 ps)\",\n      \"thermostat\": \"Weak temperature coupling (separate baths for water, lipids, protein; time constant τT = 0.1 ps)\",\n      \"long_range_electrostatics\": \"PME\",\n      \"independent_runs\": null,\n      \"protocol_method\": [\n        \"Construct L8X peptide (X = E; anionic form) as ac-LLLLXLLLL-nme with initial ideal α-helix placed 10 Å from the bilayer surface.\",\n        \"Embed peptide in water box containing preformed POPC bilayer.\",\n        \"Run NPT MD with PME electrostatics and vdW cutoff 10 Å; constrain bonds involving hydrogen with LINCS.\",\n        \"Apply elevated-temperature protocol with secondary-structure restraints; compute interfacial vs TM occupancy from peptide position and tilt-angle criteria.\"\n      ],\n      \"run_simulation_length_ns\": 1500,\n      \"max_run_simulation_length_ns\": 1500,\n      \"total_simulation_length_ns\": 1500,\n      \"simulation_length_identification_method\": \"Direct\",\n      \"simulation_length_reasoning_summary\": \"The text states that both L8E and L8D remain in the S-state throughout the 1.5 μs simulations, so L8E is assigned 1500 ns.\",\n      \"atom_count\": null,\n      \"atoms_identification_method\": \"Globular Model - From Volume\",\n      \"atoms_reasoning_summary\": \"No full-system atom count, box dimensions/volume, or Rg values appear in the provided PDF text. Only peptide residue count (n=9) is extractable, so system atom count cannot be reliably determined; atom_count is left null.\",\n      \"can_atoms_be_inferred\": true,\n      \"can_simulation_length_be_inferred\": true,\n      \"atom_inference_debug\": {\n        \"direct_atom_count\": null,\n        \"box_side_lengths_nm\": [],\n        \"box_volume_nm3\": null,\n        \"rg_candidates_nm\": [],\n        \"residue_count_from_text\": 9,\n        \"residue_count_from_figures\": null,\n        \"pdb_code_candidates\": [],\n        \"residue_count_from_pdb\": null,\n        \"chemical_formula_components\": [],\n        \"method_attempts\": [\n          {\n            \"method\": \"Direct\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No explicit total atom count for the system is provided.\"\n          },\n          {\n            \"method\": \"From Chemical Formula\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No full system chemical formula is provided.\"\n          },\n          {\n            \"method\": \"From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No box side lengths or volume are provided.\"\n          },\n          {\n            \"method\": \"Gyration Radius - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No Rg is provided.\"\n          },\n          {\n            \"method\": \"Globular Model - From Volume\",\n            \"status\": \"usable\",\n            \"reason\": \"Peptide length n=9 residues is stated.\"\n          },\n          {\n            \"method\": \"From PDB-Bank - Globular Model - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No PDB code is provided.\"\n          },\n          {\n            \"method\": \"Inferenced from text\",\n            \"status\": \"rejected\",\n            \"reason\": \"Only residue length is known; insufficient information to infer full system atom count.\"\n          }\n        ],\n        \"chosen_method\": \"Globular Model - From Volume\",\n        \"chosen_inputs\": {\n          \"direct_atom_count\": null,\n          \"box_volume_nm3\": null,\n          \"rg_nm\": null,\n          \"residues\": 9,\n          \"chemical_formula_components_used\": []\n        },\n        \"candidate_atom_estimates\": [\n          {\n            \"method\": \"Globular Model - From Volume (using residues=9)\",\n            \"estimate\": 11574\n          }\n        ],\n        \"failure_reason\": null\n      }\n    },\n    {\n      \"system_id\": \"sys_L10D\",\n      \"system_name\": \"L10D peptide in POPC bilayer (charged Asp with increased hydrophobicity)\",\n      \"system_role\": \"comparison\",\n      \"system_description\": \"Longer charged Asp-containing peptide with flanking Leu residues (L10D) tested to assess how increasing hydrophobicity affects insertion propensity in POPC.\",\n      \"md_simulation_type\": \"United-Atom\",\n      \"is_relevant_atomistic_md\": true,\n      \"md_software\": [\n        \"GROMACS\",\n        \"hippo beta\"\n      ],\n      \"md_software_version\": [\n        \"4.0\"\n      ],\n      \"force_field\": [\n        \"OPLS-AA (protein)\",\n        \"TIP3P (water)\",\n        \"United-atom lipid parameters for POPC\"\n      ],\n      \"time_step_fs\": 2,\n      \"trajectory_recording_frequency_ps\": null,\n      \"production_ensemble\": \"NPT\",\n      \"barostat\": \"Weak semi-isotropic pressure coupling (compressibility κz = κxy = 4.6 · 10−5 bar−1; time constant τP = 1 ps)\",\n      \"thermostat\": \"Weak temperature coupling (separate baths for water, lipids, protein; time constant τT = 0.1 ps)\",\n      \"long_range_electrostatics\": \"PME\",\n      \"independent_runs\": null,\n      \"protocol_method\": [\n        \"Construct the longer peptide variant with flanking Leu residues around Asp (L10D) as described in the text.\",\n        \"Embed into water phase of a box containing a preformed POPC bilayer; start from an ideal α-helix placed 10 Å from the bilayer surface.\",\n        \"Run NPT MD with PME electrostatics and LINCS constraints on H-involving bonds; use elevated temperature protocol with secondary-structure restraints for helix integrity.\"\n      ],\n      \"run_simulation_length_ns\": 1500,\n      \"max_run_simulation_length_ns\": 1500,\n      \"total_simulation_length_ns\": 1500,\n      \"simulation_length_identification_method\": \"Direct\",\n      \"simulation_length_reasoning_summary\": \"The text specifies that L10D (and L10E) exhibited insertion events during the 1.5 μs simulations; therefore run length is 1500 ns.\",\n      \"atom_count\": null,\n      \"atoms_identification_method\": \"Globular Model - From Volume\",\n      \"atoms_reasoning_summary\": \"No explicit atom count or box dimensions/volume are provided. Only peptide residue length information is available in the provided text for the base carrier (n=9); atom count for the full system cannot be recovered here, so atom_count is null.\",\n      \"can_atoms_be_inferred\": true,\n      \"can_simulation_length_be_inferred\": true,\n      \"atom_inference_debug\": {\n        \"direct_atom_count\": null,\n        \"box_side_lengths_nm\": [],\n        \"box_volume_nm3\": null,\n        \"rg_candidates_nm\": [],\n        \"residue_count_from_text\": null,\n        \"residue_count_from_figures\": null,\n        \"pdb_code_candidates\": [],\n        \"residue_count_from_pdb\": null,\n        \"chemical_formula_components\": [],\n        \"method_attempts\": [\n          {\n            \"method\": \"Direct\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No explicit total atom count is reported.\"\n          },\n          {\n            \"method\": \"From Chemical Formula\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No molecular formula for L10D (and full system) is provided.\"\n          },\n          {\n            \"method\": \"From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No box dimensions/volume are provided.\"\n          },\n          {\n            \"method\": \"Gyration Radius - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No Rg is provided.\"\n          },\n          {\n            \"method\": \"Globular Model - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"Residue count for L10D is not explicitly stated in the provided text (only described via flanking Leu concept).\"\n          },\n          {\n            \"method\": \"From PDB-Bank - Globular Model - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No PDB code is provided.\"\n          },\n          {\n            \"method\": \"Inferenced from text\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"While the label 'L10D' suggests a longer sequence, the explicit amino-acid residue count for the simulated peptide is not stated in the provided text.\"\n          }\n        ],\n        \"chosen_method\": \"Unknown\",\n        \"chosen_inputs\": null,\n        \"candidate_atom_estimates\": [],\n        \"failure_reason\": \"Insufficient information in the provided PDF text to infer residue count/volume and thereby estimate system atom count for L10D.\"\n      }\n    },\n    {\n      \"system_id\": \"sys_L10E\",\n      \"system_name\": \"L10E peptide in POPC bilayer (charged Glu with increased hydrophobicity)\",\n      \"system_role\": \"comparison\",\n      \"system_description\": \"Longer charged Glu-containing peptide with flanking Leu residues (L10E) tested to assess insertion propensity; insertion events occur rarely and peptide remains mostly in S-state in the 1.5 μs simulations.\",\n      \"md_simulation_type\": \"United-Atom\",\n      \"is_relevant_atomistic_md\": true,\n      \"md_software\": [\n        \"GROMACS\",\n        \"hippo beta\"\n      ],\n      \"md_software_version\": [\n        \"4.0\"\n      ],\n      \"force_field\": [\n        \"OPLS-AA (protein)\",\n        \"TIP3P (water)\",\n        \"United-atom lipid parameters for POPC\"\n      ],\n      \"time_step_fs\": 2,\n      \"trajectory_recording_frequency_ps\": null,\n      \"production_ensemble\": \"NPT\",\n      \"barostat\": \"Weak semi-isotropic pressure coupling (compressibility κz = κxy = 4.6 · 10−5 bar−1; time constant τP = 1 ps)\",\n      \"thermostat\": \"Weak temperature coupling (separate baths for water, lipids, protein; time constant τT = 0.1 ps)\",\n      \"long_range_electrostatics\": \"PME\",\n      \"independent_runs\": null,\n      \"protocol_method\": [\n        \"Construct the longer peptide variant with flanking Leu residues around Glu (L10E) as described in the text.\",\n        \"Embed into water phase of a box containing a preformed POPC bilayer; start from an ideal α-helix placed 10 Å from the bilayer surface.\",\n        \"Run NPT MD with PME electrostatics and LINCS constraints on H-involving bonds; use elevated temperature protocol with secondary-structure restraints for helix integrity.\"\n      ],\n      \"run_simulation_length_ns\": 1500,\n      \"max_run_simulation_length_ns\": 1500,\n      \"total_simulation_length_ns\": 1500,\n      \"simulation_length_identification_method\": \"Direct\",\n      \"simulation_length_reasoning_summary\": \"The text states L10E exhibited short insertion events during the 1.5 μs simulations; therefore run length is 1500 ns.\",\n      \"atom_count\": null,\n      \"atoms_identification_method\": \"Unknown\",\n      \"atoms_reasoning_summary\": \"No explicit atom count or box dimensions/volume are provided for the L10E system in the provided text. The explicit residue count for L10E is not stated, so atom count cannot be inferred confidently; atom_count is left null.\",\n      \"can_atoms_be_inferred\": false,\n      \"can_simulation_length_be_inferred\": true,\n      \"atom_inference_debug\": {\n        \"direct_atom_count\": null,\n        \"box_side_lengths_nm\": [],\n        \"box_volume_nm3\": null,\n        \"rg_candidates_nm\": [],\n        \"residue_count_from_text\": null,\n        \"residue_count_from_figures\": null,\n        \"pdb_code_candidates\": [],\n        \"residue_count_from_pdb\": null,\n        \"chemical_formula_components\": [],\n        \"method_attempts\": [\n          {\n            \"method\": \"Direct\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No explicit total atom count is reported.\"\n          },\n          {\n            \"method\": \"From Chemical Formula\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No molecular formula for L10E (and full system) is provided.\"\n          },\n          {\n            \"method\": \"From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No box dimensions/volume are provided.\"\n          },\n          {\n            \"method\": \"Gyration Radius - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No Rg is provided.\"\n          },\n          {\n            \"method\": \"Globular Model - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"Residue count for L10E is not explicitly stated in the provided text (only described via flanking Leu concept).\"\n          },\n          {\n            \"method\": \"From PDB-Bank - Globular Model - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No PDB code is provided.\"\n          },\n          {\n            \"method\": \"Inferenced from text\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"While the label 'L10E' suggests a longer sequence, the explicit amino-acid residue count for the simulated peptide is not stated in the provided text.\"\n          }\n        ],\n        \"chosen_method\": \"Unknown\",\n        \"chosen_inputs\": null,\n        \"candidate_atom_estimates\": [],\n        \"failure_reason\": \"Insufficient information in the provided PDF text to infer residue count/volume and thereby estimate system atom count for L10E.\"\n      }\n    }\n  ],\n  \"evidence\": {\n    \"field_evidence\": [\n      {\n        \"field_path\": \"paper.title\",\n        \"system_id\": null,\n        \"page\": 1,\n        \"section\": null,\n        \"snippet\": \"The importance of the membrane interface as the reference state for membrane protein stability\"\n      },\n      {\n        \"field_path\": \"paper.year\",\n        \"system_id\": null,\n        \"page\": 1,\n        \"section\": null,\n        \"snippet\": \"BBA - Biomembranes 1860 (2018) 2539–2548\"\n      },\n      {\n        \"field_path\": \"paper.doi\",\n        \"system_id\": null,\n        \"page\": 1,\n        \"section\": null,\n        \"snippet\": \"https://doi.org/10.1016/j.bbamem.2018.09.012\"\n      },\n      {\n        \"field_path\": \"screening.article_type\",\n        \"system_id\": null,\n        \"page\": 1,\n        \"section\": \"Abstract\",\n        \"snippet\": \"The insertion of nascent polypeptide chains into lipid bilayer membranes ... We have used μs-scale simulations ...\"\n      },\n      {\n        \"field_path\": \"screening.md_simulation_types\",\n        \"system_id\": null,\n        \"page\": 7,\n        \"section\": \"3.1.1 Molecular dynamics (MD)\",\n        \"snippet\": \"using OPLS-AA for the protein [62], TIP3P for water [63], and united atom lipid parameters for POPC [64]\"\n      },\n      {\n        \"field_path\": \"summary_metrics.total_simulation_length_ns\",\n        \"system_id\": null,\n        \"page\": 7,\n        \"section\": \"3.1.1 Molecular dynamics (MD)\",\n        \"snippet\": \"1.5 μs of MD were run for each peptide sequence.\"\n      },\n      {\n        \"field_path\": \"systems[0].md_simulation_type\",\n        \"system_id\": \"sys_L8Q\",\n        \"page\": 7,\n        \"section\": \"3.1.1 Molecular dynamics (MD)\",\n        \"snippet\": \"united atom lipid parameters for POPC\"\n      },\n      {\n        \"field_path\": \"systems[0].md_software\",\n        \"system_id\": \"sys_L8Q\",\n        \"page\": 7,\n        \"section\": \"3.1.1 Molecular dynamics (MD)\",\n        \"snippet\": \"All simulations were performed and analyzed using GROMACS version 4.0 ... and hippo beta\"\n      },\n      {\n        \"field_path\": \"systems[0].force_field\",\n        \"system_id\": \"sys_L8Q\",\n        \"page\": 7,\n        \"section\": \"3.1.1 Molecular dynamics (MD)\",\n        \"snippet\": \"using OPLS-AA for the protein, TIP3P for water, and united atom lipid parameters for POPC\"\n      },\n      {\n        \"field_path\": \"systems[0].time_step_fs\",\n        \"system_id\": \"sys_L8Q\",\n        \"page\": 7,\n        \"section\": \"3.1.1 Molecular dynamics (MD)\",\n        \"snippet\": \"Simulations were run with a 2 fs integration time-step\"\n      },\n      {\n        \"field_path\": \"systems[0].run_simulation_length_ns\",\n        \"system_id\": \"sys_L8Q\",\n        \"page\": 3,\n        \"section\": \"Fig. 2 caption\",\n        \"snippet\": \"Multiple transitions between these 3 states occur during 1.5 μs\"\n      },\n      {\n        \"field_path\": \"systems[0].atom_inference_debug.residue_count_from_text\",\n        \"system_id\": \"sys_L8Q\",\n        \"page\": 3,\n        \"section\": \"2. Results\",\n        \"snippet\": \"The length of these sequences (n = 9) results in a computed range...\"\n      },\n      {\n        \"field_path\": \"systems[1].run_simulation_length_ns\",\n        \"system_id\": \"sys_L8W\",\n        \"page\": 7,\n        \"section\": \"3.1.1 Molecular dynamics (MD)\",\n        \"snippet\": \"1.5 μs of MD were run for each peptide sequence.\"\n      },\n      {\n        \"field_path\": \"systems[1].atom_inference_debug.residue_count_from_text\",\n        \"system_id\": \"sys_L8W\",\n        \"page\": 3,\n        \"section\": \"2. Results\",\n        \"snippet\": \"The length of these sequences (n = 9)\"\n      },\n      {\n        \"field_path\": \"systems[2].run_simulation_length_ns\",\n        \"system_id\": \"sys_L8K\",\n        \"page\": 7,\n        \"section\": \"3.1.1 Molecular dynamics (MD)\",\n        \"snippet\": \"1.5 μs of MD were run for each peptide sequence.\"\n      },\n      {\n        \"field_path\": \"systems[2].atom_inference_debug.residue_count_from_text\",\n        \"system_id\": \"sys_L8K\",\n        \"page\": 3,\n        \"section\": \"2. Results\",\n        \"snippet\": \"The length of these sequences (n = 9)\"\n      },\n      {\n        \"field_path\": \"systems[3].run_simulation_length_ns\",\n        \"system_id\": \"sys_L8R\",\n        \"page\": 7,\n        \"section\": \"3.1.1 Molecular dynamics (MD)\",\n        \"snippet\": \"1.5 μs of MD were run for each peptide sequence.\"\n      },\n      {\n        \"field_path\": \"systems[3].atom_inference_debug.residue_count_from_text\",\n        \"system_id\": \"sys_L8R\",\n        \"page\": 3,\n        \"section\": \"2. Results\",\n        \"snippet\": \"The length of these sequences (n = 9)\"\n      },\n      {\n        \"field_path\": \"systems[4].run_simulation_length_ns\",\n        \"system_id\": \"sys_L8D_anionic\",\n        \"page\": 4,\n        \"section\": \"2.1 Equilibrium partitioning process\",\n        \"snippet\": \"both remain in the S-state throughout the 1.5 μs simulations, never inserting\"\n      },\n      {\n        \"field_path\": \"systems[5].run_simulation_length_ns\",\n        \"system_id\": \"sys_L8E_anionic\",\n        \"page\": 4,\n        \"section\": \"2.1 Equilibrium partitioning process\",\n        \"snippet\": \"both remain in the S-state throughout the 1.5 μs simulations, never inserting\"\n      },\n      {\n        \"field_path\": \"systems[4].atom_inference_debug.residue_count_from_text\",\n        \"system_id\": \"sys_L8D_anionic\",\n        \"page\": 3,\n        \"section\": \"2. Results\",\n        \"snippet\": \"The length of these sequences (n = 9)\"\n      },\n      {\n        \"field_path\": \"systems[5].atom_inference_debug.residue_count_from_text\",\n        \"system_id\": \"sys_L8E_anionic\",\n        \"page\": 3,\n        \"section\": \"2. Results\",\n        \"snippet\": \"The length of these sequences (n = 9)\"\n      },\n      {\n        \"field_path\": \"systems[6].run_simulation_length_ns\",\n        \"system_id\": \"sys_L10D\",\n        \"page\": 4,\n        \"section\": \"2.1 Equilibrium partitioning process\",\n        \"snippet\": \"These two sequences exhibited several short insertion events during the 1.5 μs simulations\"\n      },\n      {\n        \"field_path\": \"systems[7].run_simulation_length_ns\",\n        \"system_id\": \"sys_L10E\",\n        \"page\": 4,\n        \"section\": \"2.1 Equilibrium partitioning process\",\n        \"snippet\": \"These two sequences exhibited several short insertion events during the 1.5 μs simulations\"\n      }\n    ]\n  }\n}",
+            "type": "output_text",
+            "logprobs": []
+          }
+        ],
+        "role": "assistant",
+        "status": "completed",
+        "type": "message",
+        "phase": "final_answer"
+      }
+    ],
+    "parallel_tool_calls": true,
+    "temperature": 1.0,
+    "tool_choice": "auto",
+    "tools": [],
+    "top_p": 0.98,
+    "background": false,
+    "completed_at": 1774205901.0,
+    "conversation": null,
+    "max_output_tokens": null,
+    "max_tool_calls": null,
+    "previous_response_id": null,
+    "prompt": null,
+    "prompt_cache_key": null,
+    "prompt_cache_retention": null,
+    "reasoning": {
+      "effort": "high",
+      "generate_summary": null,
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "status": "completed",
+    "text": {
+      "format": {
+        "name": "md_simulation_characteristics",
+        "schema_": {
+          "title": "md_simulation_characteristics",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "paper",
+            "screening",
+            "summary_metrics",
+            "systems",
+            "evidence"
+          ],
+          "properties": {
+            "paper": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "title",
+                "year",
+                "doi"
+              ],
+              "properties": {
+                "title": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "year": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "doi": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            },
+            "screening": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "article_type",
+                "md_simulation_types",
+                "is_original_research",
+                "has_relevant_atomistic_md",
+                "eligible_for_full_extraction",
+                "extraction_status",
+                "screening_reason"
+              ],
+              "properties": {
+                "article_type": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "Original Research",
+                      "Review",
+                      "Book"
+                    ]
+                  }
+                },
+                "md_simulation_types": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "No",
+                      "All-Atomic",
+                      "United-Atom",
+                      "CG",
+                      "QCMM"
+                    ]
+                  }
+                },
+                "is_original_research": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "has_relevant_atomistic_md": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "eligible_for_full_extraction": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "extraction_status": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "enum": [
+                    "eligible_for_full_extraction",
+                    "stop_review_article",
+                    "stop_not_original_research",
+                    "stop_no_relevant_md",
+                    "stop_only_non_atomistic_md",
+                    "stop_insufficient_evidence",
+                    null
+                  ]
+                },
+                "screening_reason": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            },
+            "summary_metrics": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "additionalProperties": false,
+              "required": [
+                "md_focus",
+                "simulation_or_experiment",
+                "area",
+                "us_federal_funding_agencies",
+                "funding_award_ids",
+                "hpc_center",
+                "access_teragrid_xsede_award_ids",
+                "access_teragrid_xsede_resources",
+                "md_software",
+                "md_software_version",
+                "force_field",
+                "time_step_fs",
+                "trajectory_recording_frequency_ps",
+                "production_ensemble",
+                "barostat",
+                "thermostat",
+                "long_range_electrostatics",
+                "number_of_simulated_systems",
+                "total_independent_runs",
+                "typical_number_of_repetitions",
+                "max_number_of_repetitions",
+                "typical_run_simulation_length_ns",
+                "max_simulation_length_ns",
+                "total_simulation_length_ns",
+                "typical_atoms_count",
+                "max_atoms_count",
+                "atoms_identification_method",
+                "protocol_method",
+                "can_atoms_be_inferred",
+                "can_simulation_length_be_inferred",
+                "atoms_reasoning_summary",
+                "simulation_length_identification_method",
+                "simulation_length_reasoning_summary",
+                "summary_derivation_note"
+              ],
+              "properties": {
+                "md_focus": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "enum": [
+                    "Phenomena study",
+                    "Methods",
+                    "Software",
+                    null
+                  ]
+                },
+                "simulation_or_experiment": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "enum": [
+                    "Simulation",
+                    "Experiment",
+                    "Both",
+                    "Unknown",
+                    null
+                  ]
+                },
+                "area": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "enum": [
+                    "Biomolecules",
+                    "Chemistry",
+                    "Materials Science",
+                    null
+                  ]
+                },
+                "us_federal_funding_agencies": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "NSF",
+                      "NIH",
+                      "DoE",
+                      "No"
+                    ]
+                  }
+                },
+                "funding_award_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "hpc_center": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "access_teragrid_xsede_award_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "access_teragrid_xsede_resources": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "md_software": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "md_software_version": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "force_field": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "time_step_fs": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  }
+                },
+                "trajectory_recording_frequency_ps": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  }
+                },
+                "production_ensemble": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "NPT",
+                      "NVT",
+                      "NVE"
+                    ]
+                  }
+                },
+                "barostat": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "thermostat": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "long_range_electrostatics": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "number_of_simulated_systems": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "total_independent_runs": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "typical_number_of_repetitions": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "max_number_of_repetitions": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "typical_run_simulation_length_ns": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "max_simulation_length_ns": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "total_simulation_length_ns": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "typical_atoms_count": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "max_atoms_count": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "atoms_identification_method": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "enum": [
+                    "Direct",
+                    "From Volume",
+                    "Gyration Radius - From Volume",
+                    "Globular Model - From Volume",
+                    "From Chemical Formula",
+                    "From PDB-Bank - Globular Model - From Volume",
+                    "Inferenced from text",
+                    "Unknown",
+                    null
+                  ]
+                },
+                "protocol_method": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "can_atoms_be_inferred": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "can_simulation_length_be_inferred": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "atoms_reasoning_summary": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "simulation_length_identification_method": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "enum": [
+                    "Direct",
+                    "From steps and timestep",
+                    "From repetitions and per-run length",
+                    "Summed over segments",
+                    "Inferenced from text",
+                    "Unknown",
+                    null
+                  ]
+                },
+                "simulation_length_reasoning_summary": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "summary_derivation_note": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            },
+            "systems": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "system_id",
+                  "system_name",
+                  "system_role",
+                  "system_description",
+                  "md_simulation_type",
+                  "is_relevant_atomistic_md",
+                  "md_software",
+                  "md_software_version",
+                  "force_field",
+                  "time_step_fs",
+                  "trajectory_recording_frequency_ps",
+                  "production_ensemble",
+                  "barostat",
+                  "thermostat",
+                  "long_range_electrostatics",
+                  "independent_runs",
+                  "protocol_method",
+                  "run_simulation_length_ns",
+                  "max_run_simulation_length_ns",
+                  "total_simulation_length_ns",
+                  "simulation_length_identification_method",
+                  "simulation_length_reasoning_summary",
+                  "atom_count",
+                  "atoms_identification_method",
+                  "atoms_reasoning_summary",
+                  "can_atoms_be_inferred",
+                  "can_simulation_length_be_inferred",
+                  "atom_inference_debug"
+                ],
+                "properties": {
+                  "system_id": {
+                    "type": "string"
+                  },
+                  "system_name": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "system_role": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "enum": [
+                      "primary",
+                      "secondary",
+                      "control",
+                      "comparison",
+                      null
+                    ]
+                  },
+                  "system_description": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "md_simulation_type": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "enum": [
+                      "All-Atomic",
+                      "United-Atom",
+                      null
+                    ]
+                  },
+                  "is_relevant_atomistic_md": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  },
+                  "md_software": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "md_software_version": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "force_field": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "time_step_fs": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "trajectory_recording_frequency_ps": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "production_ensemble": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "enum": [
+                      "NPT",
+                      "NVT",
+                      "NVE",
+                      null
+                    ]
+                  },
+                  "barostat": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "thermostat": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "long_range_electrostatics": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "independent_runs": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "protocol_method": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "run_simulation_length_ns": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "max_run_simulation_length_ns": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "total_simulation_length_ns": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "simulation_length_identification_method": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "enum": [
+                      "Direct",
+                      "From steps and timestep",
+                      "From repetitions and per-run length",
+                      "Summed over segments",
+                      "Inferenced from text",
+                      "Unknown",
+                      null
+                    ]
+                  },
+                  "simulation_length_reasoning_summary": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "atom_count": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "atoms_identification_method": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "enum": [
+                      "Direct",
+                      "From Volume",
+                      "Gyration Radius - From Volume",
+                      "Globular Model - From Volume",
+                      "From PDB-Bank - Globular Model - From Volume",
+                      "From Chemical Formula",
+                      "Inferenced from text",
+                      "Unknown",
+                      null
+                    ]
+                  },
+                  "atoms_reasoning_summary": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "can_atoms_be_inferred": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  },
+                  "can_simulation_length_be_inferred": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  },
+                  "atom_inference_debug": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "direct_atom_count",
+                      "box_side_lengths_nm",
+                      "box_volume_nm3",
+                      "rg_candidates_nm",
+                      "residue_count_from_text",
+                      "residue_count_from_figures",
+                      "pdb_code_candidates",
+                      "residue_count_from_pdb",
+                      "chemical_formula_components",
+                      "method_attempts",
+                      "chosen_method",
+                      "chosen_inputs",
+                      "candidate_atom_estimates",
+                      "failure_reason"
+                    ],
+                    "properties": {
+                      "direct_atom_count": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "box_side_lengths_nm": {
+                        "type": "array",
+                        "items": {
+                          "type": "number"
+                        }
+                      },
+                      "box_volume_nm3": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "rg_candidates_nm": {
+                        "type": "array",
+                        "items": {
+                          "type": "number"
+                        }
+                      },
+                      "residue_count_from_text": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "residue_count_from_figures": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "pdb_code_candidates": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "residue_count_from_pdb": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "chemical_formula_components": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "name",
+                            "count",
+                            "atoms_per_molecule"
+                          ],
+                          "properties": {
+                            "name": {
+                              "type": "string"
+                            },
+                            "count": {
+                              "type": [
+                                "integer",
+                                "null"
+                              ]
+                            },
+                            "atoms_per_molecule": {
+                              "type": [
+                                "integer",
+                                "null"
+                              ]
+                            }
+                          }
+                        }
+                      },
+                      "method_attempts": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "method",
+                            "status",
+                            "reason"
+                          ],
+                          "properties": {
+                            "method": {
+                              "type": "string",
+                              "enum": [
+                                "Direct",
+                                "From Chemical Formula",
+                                "From Volume",
+                                "Gyration Radius - From Volume",
+                                "Globular Model - From Volume",
+                                "From PDB-Bank - Globular Model - From Volume",
+                                "Inferenced from text"
+                              ]
+                            },
+                            "status": {
+                              "type": "string",
+                              "enum": [
+                                "usable",
+                                "missing_inputs",
+                                "rejected"
+                              ]
+                            },
+                            "reason": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            }
+                          }
+                        }
+                      },
+                      "chosen_method": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "enum": [
+                          "Direct",
+                          "From Chemical Formula",
+                          "From Volume",
+                          "Gyration Radius - From Volume",
+                          "Globular Model - From Volume",
+                          "From PDB-Bank - Globular Model - From Volume",
+                          "Inferenced from text",
+                          "Unknown",
+                          null
+                        ]
+                      },
+                      "chosen_inputs": {
+                        "type": [
+                          "object",
+                          "null"
+                        ],
+                        "additionalProperties": false,
+                        "required": [
+                          "direct_atom_count",
+                          "box_volume_nm3",
+                          "rg_nm",
+                          "residues",
+                          "chemical_formula_components_used"
+                        ],
+                        "properties": {
+                          "direct_atom_count": {
+                            "type": [
+                              "integer",
+                              "null"
+                            ]
+                          },
+                          "box_volume_nm3": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "rg_nm": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "residues": {
+                            "type": [
+                              "integer",
+                              "null"
+                            ]
+                          },
+                          "chemical_formula_components_used": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "required": [
+                                "name",
+                                "count",
+                                "atoms_per_molecule"
+                              ],
+                              "properties": {
+                                "name": {
+                                  "type": "string"
+                                },
+                                "count": {
+                                  "type": [
+                                    "integer",
+                                    "null"
+                                  ]
+                                },
+                                "atoms_per_molecule": {
+                                  "type": [
+                                    "integer",
+                                    "null"
+                                  ]
+                                }
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "candidate_atom_estimates": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "method",
+                            "estimate"
+                          ],
+                          "properties": {
+                            "method": {
+                              "type": "string"
+                            },
+                            "estimate": {
+                              "type": [
+                                "integer",
+                                "null"
+                              ]
+                            }
+                          }
+                        }
+                      },
+                      "failure_reason": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "evidence": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "field_evidence"
+              ],
+              "properties": {
+                "field_evidence": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "field_path",
+                      "system_id",
+                      "page",
+                      "section",
+                      "snippet"
+                    ],
+                    "properties": {
+                      "field_path": {
+                        "type": "string"
+                      },
+                      "system_id": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "page": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "section": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "snippet": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "type": "json_schema",
+        "description": null,
+        "strict": true
+      },
+      "verbosity": "medium"
+    },
+    "top_logprobs": 0,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 25854,
+      "input_tokens_details": {
+        "cached_tokens": 3840
+      },
+      "output_tokens": 23849,
+      "output_tokens_details": {
+        "reasoning_tokens": 12234
+      },
+      "total_tokens": 49703
+    },
+    "user": null,
+    "billing": {
+      "payer": "developer"
+    },
+    "frequency_penalty": 0.0,
+    "presence_penalty": 0.0,
+    "store": false
+  }
+}

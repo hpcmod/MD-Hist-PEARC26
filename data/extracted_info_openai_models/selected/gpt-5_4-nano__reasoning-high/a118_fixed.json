@@ -1,0 +1,1235 @@
+{
+  "paper": {
+    "title": "Making Soup: Preparing and Validating Models of the Bacterial Cytoplasm for Molecular Simulation",
+    "year": 2020,
+    "doi": "10.1021/acs.jcim.9b00971"
+  },
+  "screening": {
+    "article_type": [
+      "Original Research"
+    ],
+    "md_simulation_types": [
+      "All-Atomic"
+    ],
+    "is_original_research": true,
+    "has_relevant_atomistic_md": true,
+    "eligible_for_full_extraction": true,
+    "extraction_status": "eligible_for_full_extraction",
+    "screening_reason": null
+  },
+  "summary_metrics": {
+    "md_focus": "Methods",
+    "simulation_or_experiment": "Simulation",
+    "area": "Biomolecules",
+    "us_federal_funding_agencies": [],
+    "funding_award_ids": [
+      "SNIC2018-2-42",
+      "2013/00927-7",
+      "2016/04958-2"
+    ],
+    "hpc_center": [
+      "High Performance Computing Center North (Umeå, Sweden)"
+    ],
+    "access_teragrid_xsede_award_ids": [],
+    "access_teragrid_xsede_resources": [],
+    "md_software": [
+      "GROMACS"
+    ],
+    "md_software_version": [
+      "2018"
+    ],
+    "force_field": [
+      "Amber99SB-ws (modified Amber99SB)",
+      "GAFF (metabolites)",
+      "TIP4P/2005 (water)",
+      "Improved K+ parameters"
+    ],
+    "time_step_fs": [
+      2
+    ],
+    "trajectory_recording_frequency_ps": [],
+    "production_ensemble": [
+      "NPT"
+    ],
+    "barostat": "Parrinello−Rahman (10.0 ps coupling during production; Berendsen used during thermalization steps)",
+    "thermostat": "v-rescale (0.5 ps coupling) at 310 K",
+    "long_range_electrostatics": "Particle Mesh Ewald (PME)",
+    "number_of_simulated_systems": 10,
+    "total_independent_runs": 30,
+    "typical_number_of_repetitions": 3,
+    "max_number_of_repetitions": 3,
+    "typical_run_simulation_length_ns": 1000,
+    "max_simulation_length_ns": 1000,
+    "total_simulation_length_ns": 8400,
+    "typical_atoms_count": 1500000,
+    "max_atoms_count": 1500000,
+    "atoms_identification_method": "Direct",
+    "protocol_method": [
+      "All-atom explicit-solvent MD with GROMACS 2018; constraints by LINCS; timestep 2 fs; PME electrostatics; long-range dispersion corrections to energy and pressure.",
+      "Thermalization: 1 ns NVT at 310 K (v-rescale thermostat), followed by 10 ns NPT equilibration (barostat at 1 bar).",
+      "Production: cytoplasm model 1 μs per replica; dilute systems 200 ns per replica. All systems simulated in 3 replicas with different initial velocities (and different boxes for cytoplasm)."
+    ],
+    "can_atoms_be_inferred": true,
+    "can_simulation_length_be_inferred": true,
+    "atoms_reasoning_summary": "Directly reported atom count: 1500000.",
+    "simulation_length_identification_method": "Direct",
+    "simulation_length_reasoning_summary": "Production lengths are explicitly given: dilute systems 200 ns and cytoplasm models 1 μs, with 3 replicas per system; totals sum run length × replicas over eligible systems (crowded cytoplasm + each dilute crowder system).",
+    "summary_derivation_note": "Primary system chosen as the crowded cytoplasm model (explicit 1.5 million atoms, 1 μs per replica). Total atomistic duration sums cytoplasm (3×1 μs) and dilute production (9 dilute crowder systems × 3 replicas × 200 ns) based on stated production lengths and replica count."
+  },
+  "systems": [
+    {
+      "system_id": "cytoplasm_crowded_30pct",
+      "system_name": "E. coli crowded cytoplasm model (30% biomolecular fraction), 3 replicas",
+      "system_role": "primary",
+      "system_description": "All-atom explicit-solvent model of E. coli cytoplasm composed of eight different proteins (~50% of non-ribosomal cytosolic proteins), tRNA(Phe), metabolites, inorganic ions, and water; 3 independent replicas using different box contents positions/orientations.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "2018"
+      ],
+      "force_field": [
+        "Amber99SB-ws (modified Amber99SB)",
+        "GAFF (metabolites)",
+        "TIP4P/2005 (water)",
+        "Improved K+ parameters"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello−Rahman (10.0 ps coupling during production steps)",
+      "thermostat": "v-rescale (0.5 ps coupling) at 310 K",
+      "long_range_electrostatics": "PME",
+      "independent_runs": 3,
+      "protocol_method": [
+        "Energy minimization (steepest-descent to machine precision).",
+        "Cytoplasm-specific box shrinking step: 500 ps.",
+        "Thermalization: 1 ns NVT (v-rescale, 310 K).",
+        "Equilibration: 10 ns NPT (barostat at 1 bar).",
+        "Production: 1 μs per replica.",
+        "Bonds constrained with LINCS; timestep 2 fs; PME electrostatics; dispersion long-range corrections applied to energy and pressure."
+      ],
+      "run_simulation_length_ns": 1000,
+      "max_run_simulation_length_ns": 1000,
+      "total_simulation_length_ns": 3000,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "Stated that cytoplasm models were run for 1 μs, and all systems were simulated in three replicas; total per system = 1 μs × 3 = 3 μs = 3000 ns.",
+      "atom_count": 1500000,
+      "atoms_identification_method": "Direct",
+      "atoms_reasoning_summary": "Directly reported atom count: 1500000.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": 1500000,
+        "box_side_lengths_nm": [
+          22.9
+        ],
+        "box_volume_nm3": 12009,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "1DG154",
+          "1U22",
+          "1P8F56",
+          "1YEP57",
+          "1MJC58",
+          "2EIP59",
+          "1S7C60",
+          "1E9I61",
+          "4YCO"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "usable",
+            "reason": "Total atom count reported explicitly as 1.5 million atoms."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "Chemical formulas/atomic compositions for all components in the provided text were not given."
+          },
+          {
+            "method": "From Volume",
+            "status": "usable",
+            "reason": "Final cubic box volume was explicitly stated (12 009 nm^3), allowing the volume-based atom-count estimate N_atoms = 101 * Volume_nm3."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius (Rg) candidates were provided for the full cytoplasm system."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No residue count for the atomistic system (or equivalent globular-model residues) was provided for the full cytoplasm system."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Residue count from PDB was not stated in the provided text (and globular-model residues are unavailable)."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "No additional quantitative atom-count inference was presented beyond the explicit 1.5 million atoms."
+          }
+        ],
+        "chosen_method": "Direct",
+        "chosen_inputs": {
+          "direct_atom_count": 1500000,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "Direct",
+            "estimate": 1500000
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "dilute_TufA",
+      "system_name": "Dilute simulation of TufA crowder in water box, 3 replicas",
+      "system_role": "control",
+      "system_description": "Isolated protein crowder (TufA/elongation factor TU) simulated alone in a water box under dilute conditions; used as comparison to crowded cytoplasm diffusion/structural metrics.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "2018"
+      ],
+      "force_field": [
+        "Amber99SB-ws (modified Amber99SB)",
+        "TIP4P/2005 (water)"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello−Rahman (10.0 ps coupling during production steps)",
+      "thermostat": "v-rescale (0.5 ps coupling) at 310 K",
+      "long_range_electrostatics": "PME",
+      "independent_runs": 3,
+      "protocol_method": [
+        "Energy minimization (steepest-descent to machine precision).",
+        "Thermalization: 1 ns NVT (v-rescale, 310 K).",
+        "Equilibration: 10 ns NPT (barostat at 1 bar).",
+        "Production: 200 ns per replica.",
+        "Bonds constrained with LINCS; timestep 2 fs; PME electrostatics; dispersion long-range corrections applied to energy and pressure."
+      ],
+      "run_simulation_length_ns": 200,
+      "max_run_simulation_length_ns": 200,
+      "total_simulation_length_ns": 600,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "Stated that dilute crowder production runs are 200 ns and all systems have 3 replicas; total per system = 200 ns × 3 = 600 ns.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "The provided text does not report explicit atom counts, box volume, gyration radius, residue counts, or chemical composition for the isolated dilute crowder simulation boxes, so atom count cannot be computed confidently.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "1DG154"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit atom count for the isolated TufA dilute system is provided in the extracted text."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular formulas/atomic compositions for all components in the dilute TufA system were provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit dilute-system box volume/side length was provided."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No Rg candidates were provided for this system."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No residue count for this dilute system was stated in the extracted text."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Residue counts from PDB were not stated in the extracted text."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "No alternate quantitative basis for estimating atom counts for this specific isolated dilute system was provided."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    },
+    {
+      "system_id": "dilute_MetE",
+      "system_name": "Dilute simulation of MetE crowder in water box, 3 replicas",
+      "system_role": "control",
+      "system_description": "Isolated protein crowder (MetE/cobalamin-independent methionine synthase) simulated alone in a water box under dilute conditions.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "2018"
+      ],
+      "force_field": [
+        "Amber99SB-ws (modified Amber99SB)",
+        "TIP4P/2005 (water)"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello−Rahman (10.0 ps coupling during production steps)",
+      "thermostat": "v-rescale (0.5 ps coupling) at 310 K",
+      "long_range_electrostatics": "PME",
+      "independent_runs": 3,
+      "protocol_method": [
+        "Energy minimization (steepest-descent to machine precision).",
+        "Thermalization: 1 ns NVT (v-rescale, 310 K).",
+        "Equilibration: 10 ns NPT (barostat at 1 bar).",
+        "Production: 200 ns per replica.",
+        "Bonds constrained with LINCS; timestep 2 fs; PME electrostatics; dispersion long-range corrections applied to energy and pressure."
+      ],
+      "run_simulation_length_ns": 200,
+      "max_run_simulation_length_ns": 200,
+      "total_simulation_length_ns": 600,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "Stated that dilute crowder production runs are 200 ns and all systems have 3 replicas; total per system = 200 ns × 3 = 600 ns.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "The provided text does not report explicit atom counts, box volume, gyration radius, residue counts, or chemical composition for the isolated dilute MetE system, so atom count cannot be computed confidently.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "1U22"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit atom count for the isolated MetE dilute system is provided in the extracted text."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular formulas/atomic compositions for all components in the dilute MetE system were provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit dilute-system box volume/side length was provided."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No Rg candidates were provided for this system."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No residue count for this dilute system was stated in the extracted text."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Residue counts from PDB were not stated in the extracted text."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "No alternate quantitative basis for estimating atom counts for this specific isolated dilute system was provided."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    },
+    {
+      "system_id": "dilute_IcdA",
+      "system_name": "Dilute simulation of IcdA crowder in water box, 3 replicas",
+      "system_role": "control",
+      "system_description": "Isolated protein crowder (IcdA/isocitrate dehydrogenase) simulated alone in a water box under dilute conditions.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "2018"
+      ],
+      "force_field": [
+        "Amber99SB-ws (modified Amber99SB)",
+        "TIP4P/2005 (water)"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello−Rahman (10.0 ps coupling during production steps)",
+      "thermostat": "v-rescale (0.5 ps coupling) at 310 K",
+      "long_range_electrostatics": "PME",
+      "independent_runs": 3,
+      "protocol_method": [
+        "Energy minimization (steepest-descent to machine precision).",
+        "Thermalization: 1 ns NVT (v-rescale, 310 K).",
+        "Equilibration: 10 ns NPT (barostat at 1 bar).",
+        "Production: 200 ns per replica.",
+        "Bonds constrained with LINCS; timestep 2 fs; PME electrostatics; dispersion long-range corrections applied to energy and pressure."
+      ],
+      "run_simulation_length_ns": 200,
+      "max_run_simulation_length_ns": 200,
+      "total_simulation_length_ns": 600,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "Stated that dilute crowder production runs are 200 ns and all systems have 3 replicas; total per system = 200 ns × 3 = 600 ns.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "The provided text does not report explicit atom counts, box volume, gyration radius, residue counts, or chemical composition for the isolated dilute IcdA system, so atom count cannot be computed confidently.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "1P8F56"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit atom count for the isolated IcdA dilute system is provided in the extracted text."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular formulas/atomic compositions for all components in the dilute IcdA system were provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit dilute-system box volume/side length was provided."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No Rg candidates were provided for this system."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No residue count for this dilute system was stated in the extracted text."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Residue counts from PDB were not stated in the extracted text."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "No alternate quantitative basis for estimating atom counts for this specific isolated dilute system was provided."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    },
+    {
+      "system_id": "dilute_AhpC",
+      "system_name": "Dilute simulation of AhpC crowder in water box, 3 replicas",
+      "system_role": "control",
+      "system_description": "Isolated protein crowder (AhpC/alkyl hydroperoxide reductase subunit C) simulated alone in a water box under dilute conditions.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "2018"
+      ],
+      "force_field": [
+        "Amber99SB-ws (modified Amber99SB)",
+        "TIP4P/2005 (water)"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello−Rahman (10.0 ps coupling during production steps)",
+      "thermostat": "v-rescale (0.5 ps coupling) at 310 K",
+      "long_range_electrostatics": "PME",
+      "independent_runs": 3,
+      "protocol_method": [
+        "Energy minimization (steepest-descent to machine precision).",
+        "Thermalization: 1 ns NVT (v-rescale, 310 K).",
+        "Equilibration: 10 ns NPT (barostat at 1 bar).",
+        "Production: 200 ns per replica.",
+        "Bonds constrained with LINCS; timestep 2 fs; PME electrostatics; dispersion long-range corrections applied to energy and pressure."
+      ],
+      "run_simulation_length_ns": 200,
+      "max_run_simulation_length_ns": 200,
+      "total_simulation_length_ns": 600,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "Stated that dilute crowder production runs are 200 ns and all systems have 3 replicas; total per system = 200 ns × 3 = 600 ns.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "The provided text does not report explicit atom counts, box volume, gyration radius, residue counts, or chemical composition for the isolated dilute AhpC system, so atom count cannot be computed confidently.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "1YEP57"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit atom count for the isolated AhpC dilute system is provided in the extracted text."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular formulas/atomic compositions for all components in the dilute AhpC system were provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit dilute-system box volume/side length was provided."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No Rg candidates were provided for this system."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No residue count for this dilute system was stated in the extracted text."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Residue counts from PDB were not stated in the extracted text."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "No alternate quantitative basis for estimating atom counts for this specific isolated dilute system was provided."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    },
+    {
+      "system_id": "dilute_CspC",
+      "system_name": "Dilute simulation of CspC crowder in water box, 3 replicas",
+      "system_role": "control",
+      "system_description": "Isolated protein crowder (CspC/cold-shock protein) simulated alone in a water box under dilute conditions.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "2018"
+      ],
+      "force_field": [
+        "Amber99SB-ws (modified Amber99SB)",
+        "TIP4P/2005 (water)"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello−Rahman (10.0 ps coupling during production steps)",
+      "thermostat": "v-rescale (0.5 ps coupling) at 310 K",
+      "long_range_electrostatics": "PME",
+      "independent_runs": 3,
+      "protocol_method": [
+        "Energy minimization (steepest-descent to machine precision).",
+        "Thermalization: 1 ns NVT (v-rescale, 310 K).",
+        "Equilibration: 10 ns NPT (barostat at 1 bar).",
+        "Production: 200 ns per replica.",
+        "Bonds constrained with LINCS; timestep 2 fs; PME electrostatics; dispersion long-range corrections applied to energy and pressure."
+      ],
+      "run_simulation_length_ns": 200,
+      "max_run_simulation_length_ns": 200,
+      "total_simulation_length_ns": 600,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "Stated that dilute crowder production runs are 200 ns and all systems have 3 replicas; total per system = 200 ns × 3 = 600 ns.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "The provided text does not report explicit atom counts, box volume, gyration radius, residue counts, or chemical composition for the isolated dilute CspC system, so atom count cannot be computed confidently.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "1MJC58"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit atom count for the isolated CspC dilute system is provided in the extracted text."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular formulas/atomic compositions for all components in the dilute CspC system were provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit dilute-system box volume/side length was provided."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No Rg candidates were provided for this system."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No residue count for this dilute system was stated in the extracted text."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Residue counts from PDB were not stated in the extracted text."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "No alternate quantitative basis for estimating atom counts for this specific isolated dilute system was provided."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    },
+    {
+      "system_id": "dilute_Ppa",
+      "system_name": "Dilute simulation of Ppa crowder in water box, 3 replicas",
+      "system_role": "control",
+      "system_description": "Isolated protein crowder (Ppa/pyrophosphatase) simulated alone in a water box under dilute conditions.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "2018"
+      ],
+      "force_field": [
+        "Amber99SB-ws (modified Amber99SB)",
+        "TIP4P/2005 (water)"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello−Rahman (10.0 ps coupling during production steps)",
+      "thermostat": "v-rescale (0.5 ps coupling) at 310 K",
+      "long_range_electrostatics": "PME",
+      "independent_runs": 3,
+      "protocol_method": [
+        "Energy minimization (steepest-descent to machine precision).",
+        "Thermalization: 1 ns NVT (v-rescale, 310 K).",
+        "Equilibration: 10 ns NPT (barostat at 1 bar).",
+        "Production: 200 ns per replica.",
+        "Bonds constrained with LINCS; timestep 2 fs; PME electrostatics; dispersion long-range corrections applied to energy and pressure."
+      ],
+      "run_simulation_length_ns": 200,
+      "max_run_simulation_length_ns": 200,
+      "total_simulation_length_ns": 600,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "Stated that dilute crowder production runs are 200 ns and all systems have 3 replicas; total per system = 200 ns × 3 = 600 ns.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "The provided text does not report explicit atom counts, box volume, gyration radius, residue counts, or chemical composition for the isolated dilute Ppa system, so atom count cannot be computed confidently.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "2EIP59"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit atom count for the isolated Ppa dilute system is provided in the extracted text."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular formulas/atomic compositions for all components in the dilute Ppa system were provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit dilute-system box volume/side length was provided."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No Rg candidates were provided for this system."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No residue count for this dilute system was stated in the extracted text."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Residue counts from PDB were not stated in the extracted text."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "No alternate quantitative basis for estimating atom counts for this specific isolated dilute system was provided."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    },
+    {
+      "system_id": "dilute_GapA",
+      "system_name": "Dilute simulation of GapA crowder in water box, 3 replicas",
+      "system_role": "control",
+      "system_description": "Isolated protein crowder (GapA/glyceraldehyde 3-phosphate dehydrogenase A) simulated alone in a water box under dilute conditions.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "2018"
+      ],
+      "force_field": [
+        "Amber99SB-ws (modified Amber99SB)",
+        "TIP4P/2005 (water)"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello−Rahman (10.0 ps coupling during production steps)",
+      "thermostat": "v-rescale (0.5 ps coupling) at 310 K",
+      "long_range_electrostatics": "PME",
+      "independent_runs": 3,
+      "protocol_method": [
+        "Energy minimization (steepest-descent to machine precision).",
+        "Thermalization: 1 ns NVT (v-rescale, 310 K).",
+        "Equilibration: 10 ns NPT (barostat at 1 bar).",
+        "Production: 200 ns per replica.",
+        "Bonds constrained with LINCS; timestep 2 fs; PME electrostatics; dispersion long-range corrections applied to energy and pressure."
+      ],
+      "run_simulation_length_ns": 200,
+      "max_run_simulation_length_ns": 200,
+      "total_simulation_length_ns": 600,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "Stated that dilute crowder production runs are 200 ns and all systems have 3 replicas; total per system = 200 ns × 3 = 600 ns.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "The provided text does not report explicit atom counts, box volume, gyration radius, residue counts, or chemical composition for the isolated dilute GapA system, so atom count cannot be computed confidently.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "1S7C60"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit atom count for the isolated GapA dilute system is provided in the extracted text."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular formulas/atomic compositions for all components in the dilute GapA system were provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit dilute-system box volume/side length was provided."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No Rg candidates were provided for this system."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No residue count for this dilute system was stated in the extracted text."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Residue counts from PDB were not stated in the extracted text."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "No alternate quantitative basis for estimating atom counts for this specific isolated dilute system was provided."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    },
+    {
+      "system_id": "dilute_Eno",
+      "system_name": "Dilute simulation of Enolase (Eno) crowder in water box, 3 replicas",
+      "system_role": "control",
+      "system_description": "Isolated protein crowder (Eno/enolase) simulated alone in a water box under dilute conditions.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "2018"
+      ],
+      "force_field": [
+        "Amber99SB-ws (modified Amber99SB)",
+        "TIP4P/2005 (water)"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello−Rahman (10.0 ps coupling during production steps)",
+      "thermostat": "v-rescale (0.5 ps coupling) at 310 K",
+      "long_range_electrostatics": "PME",
+      "independent_runs": 3,
+      "protocol_method": [
+        "Energy minimization (steepest-descent to machine precision).",
+        "Thermalization: 1 ns NVT (v-rescale, 310 K).",
+        "Equilibration: 10 ns NPT (barostat at 1 bar).",
+        "Production: 200 ns per replica.",
+        "Bonds constrained with LINCS; timestep 2 fs; PME electrostatics; dispersion long-range corrections applied to energy and pressure."
+      ],
+      "run_simulation_length_ns": 200,
+      "max_run_simulation_length_ns": 200,
+      "total_simulation_length_ns": 600,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "Stated that dilute crowder production runs are 200 ns and all systems have 3 replicas; total per system = 200 ns × 3 = 600 ns.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "The provided text does not report explicit atom counts, box volume, gyration radius, residue counts, or chemical composition for the isolated dilute Eno system, so atom count cannot be computed confidently.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "1E9I61"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit atom count for the isolated Eno dilute system is provided in the extracted text."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular formulas/atomic compositions for all components in the dilute Eno system were provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit dilute-system box volume/side length was provided."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No Rg candidates were provided for this system."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No residue count for this dilute system was stated in the extracted text."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Residue counts from PDB were not stated in the extracted text."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "No alternate quantitative basis for estimating atom counts for this specific isolated dilute system was provided."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    },
+    {
+      "system_id": "dilute_tRNAPhe",
+      "system_name": "Dilute simulation of tRNA(Phe) crowder in water box, 3 replicas",
+      "system_role": "control",
+      "system_description": "Isolated RNA crowder (tRNA(Phe)) simulated alone in a water box under dilute conditions.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "2018"
+      ],
+      "force_field": [
+        "Amber99SB-ws (modified Amber99SB)",
+        "TIP4P/2005 (water)"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello−Rahman (10.0 ps coupling during production steps)",
+      "thermostat": "v-rescale (0.5 ps coupling) at 310 K",
+      "long_range_electrostatics": "PME",
+      "independent_runs": 3,
+      "protocol_method": [
+        "Energy minimization (steepest-descent to machine precision).",
+        "Thermalization: 1 ns NVT (v-rescale, 310 K).",
+        "Equilibration: 10 ns NPT (barostat at 1 bar).",
+        "Production: 200 ns per replica.",
+        "Bonds constrained with LINCS; timestep 2 fs; PME electrostatics; dispersion long-range corrections applied to energy and pressure."
+      ],
+      "run_simulation_length_ns": 200,
+      "max_run_simulation_length_ns": 200,
+      "total_simulation_length_ns": 600,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "Stated that dilute production runs are 200 ns and all systems have three replicas; total per system = 200 ns × 3 = 600 ns.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "No explicit atom count, box volume, gyration radius, residue count, or chemical composition is provided for the isolated dilute tRNA(Phe) simulations in the extracted text.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "4YCO"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit atom count for the isolated tRNA(Phe) dilute system is provided in the extracted text."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular formulas/atomic compositions for all components in the dilute tRNA(Phe) system were provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit dilute-system box volume/side length was provided."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No Rg candidates were provided for this system."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No residue count for this dilute system was stated in the extracted text."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Residue counts from PDB were not stated in the extracted text."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "No alternate quantitative basis for estimating atom counts for this specific isolated dilute system was provided."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    }
+  ],
+  "evidence": {
+    "field_evidence": [
+      {
+        "field_path": "paper.title",
+        "system_id": null,
+        "page": 1,
+        "section": "Abstract",
+        "snippet": "Making Soup: Preparing and Validating Models of the Bacterial Cytoplasm for Molecular Simulation"
+      },
+      {
+        "field_path": "paper.doi",
+        "system_id": null,
+        "page": 1,
+        "section": "Publication info",
+        "snippet": "DOI: 10.1021/acs.jcim.9b00971"
+      },
+      {
+        "field_path": "paper.year",
+        "system_id": null,
+        "page": 1,
+        "section": "Publication info",
+        "snippet": "J. Chem. Inf. Model. 2020, 60, 322−331"
+      },
+      {
+        "field_path": "screening.md_simulation_types",
+        "system_id": null,
+        "page": 1,
+        "section": "Abstract",
+        "snippet": "built an atomistic model of the cytoplasm of Escherichia coli composed of 1.5 million atoms and submitted it to a total of 3 μs of molecular dynamics simulations"
+      },
+      {
+        "field_path": "systems[0].atom_count",
+        "system_id": "cytoplasm_crowded_30pct",
+        "page": 1,
+        "section": "Abstract",
+        "snippet": "composed of 1.5 million atoms"
+      },
+      {
+        "field_path": "systems[0].total_simulation_length_ns",
+        "system_id": "cytoplasm_crowded_30pct",
+        "page": 1,
+        "section": "Abstract",
+        "snippet": "submitted it to a total of 3 μs of molecular dynamics simulations"
+      },
+      {
+        "field_path": "systems[0].box_side_lengths_nm",
+        "system_id": "cytoplasm_crowded_30pct",
+        "page": 4,
+        "section": "Building the Simulation Box",
+        "snippet": "simulation box shrank from the initial box size of L = 35 nm to L = 22.9 nm"
+      },
+      {
+        "field_path": "systems[0].atom_inference_debug.box_volume_nm3",
+        "system_id": "cytoplasm_crowded_30pct",
+        "page": 4,
+        "section": "Building the Simulation Box",
+        "snippet": "which corresponds to a volume change from 42 875 to 12 009 nm3"
+      },
+      {
+        "field_path": "summary_metrics.md_software_version",
+        "system_id": null,
+        "page": 2,
+        "section": "General Simulation Setup",
+        "snippet": "All of the simulations were performed with the GROMACS 2018 package"
+      },
+      {
+        "field_path": "summary_metrics.force_field",
+        "system_id": null,
+        "page": 2,
+        "section": "General Simulation Setup",
+        "snippet": "using the Amber99SB-ws force field ... in combination with the TIP4P/2005 water model"
+      },
+      {
+        "field_path": "summary_metrics.time_step_fs",
+        "system_id": null,
+        "page": 2,
+        "section": "General Simulation Setup",
+        "snippet": "allowing an integration time step of 2 fs"
+      },
+      {
+        "field_path": "systems[0].run_simulation_length_ns",
+        "system_id": "cytoplasm_crowded_30pct",
+        "page": 2,
+        "section": "General Simulation Setup",
+        "snippet": "The cytoplasm models were run for 1 μs."
+      },
+      {
+        "field_path": "systems[0].independent_runs",
+        "system_id": "cytoplasm_crowded_30pct",
+        "page": 2,
+        "section": "General Simulation Setup",
+        "snippet": "All of the systems were simulated in three replicas."
+      },
+      {
+        "field_path": "systems[1].run_simulation_length_ns",
+        "system_id": "dilute_TufA",
+        "page": 2,
+        "section": "General Simulation Setup",
+        "snippet": "Production runs for the dilute systems ... had a length of 200 ns."
+      },
+      {
+        "field_path": "systems[9].atom_inference_debug.pdb_code_candidates",
+        "system_id": "dilute_tRNAPhe",
+        "page": 3,
+        "section": "RNA Fraction",
+        "snippet": "the tRNA(Phe) molecule was used ... (PDB ID 4YCO)"
+      },
+      {
+        "field_path": "systems[2].atom_inference_debug.pdb_code_candidates",
+        "system_id": "dilute_IcdA",
+        "page": 2,
+        "section": "Table 1",
+        "snippet": "isocitrate dehydrogenase (IcdA) 1P8F56"
+      }
+    ]
+  }
+}

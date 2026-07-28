@@ -1,0 +1,960 @@
+{
+  "paper": {
+    "title": "The molecular mechanism behind the stabilization of insulin by choline and geranate (CAGE) ionic liquids – computational insights into oral insulin drug formulation†",
+    "year": 2021,
+    "doi": "10.1039/d1cp03349b"
+  },
+  "screening": {
+    "article_type": [
+      "Original Research"
+    ],
+    "md_simulation_types": [
+      "All-Atomic"
+    ],
+    "is_original_research": true,
+    "has_relevant_atomistic_md": true,
+    "eligible_for_full_extraction": true,
+    "extraction_status": "eligible_for_full_extraction",
+    "screening_reason": null
+  },
+  "summary_metrics": {
+    "md_focus": "Phenomena study",
+    "simulation_or_experiment": "Simulation",
+    "area": "Biomolecules",
+    "us_federal_funding_agencies": [],
+    "funding_award_ids": [],
+    "hpc_center": [
+      "SRM Institute of Science and Technology (SRM-IST) supercomputing facility"
+    ],
+    "access_teragrid_xsede_award_ids": [],
+    "access_teragrid_xsede_resources": [],
+    "md_software": [
+      "GROMACS"
+    ],
+    "md_software_version": [
+      "2016.3"
+    ],
+    "force_field": [
+      "ff14SB",
+      "GAFF",
+      "SPC/E"
+    ],
+    "time_step_fs": [
+      2
+    ],
+    "trajectory_recording_frequency_ps": [
+      2
+    ],
+    "production_ensemble": [
+      "NPT"
+    ],
+    "barostat": "Berendsen",
+    "thermostat": "V-rescale",
+    "long_range_electrostatics": "PME",
+    "number_of_simulated_systems": 7,
+    "total_independent_runs": 7,
+    "typical_number_of_repetitions": null,
+    "max_number_of_repetitions": null,
+    "typical_run_simulation_length_ns": 200,
+    "max_simulation_length_ns": 200,
+    "total_simulation_length_ns": 1400,
+    "typical_atoms_count": 26976,
+    "max_atoms_count": 26976,
+    "atoms_identification_method": "From Volume",
+    "protocol_method": [
+      "Retrieve insulin dimer structure (PDB 4INS), remove Zn2+ and water",
+      "Place in cubic box (6.44 nm per side) with SPC/E water and choline/geranate (CAGE) at specified mole fractions",
+      "Energy minimization using steepest descent algorithm",
+      "Equilibration with NPT and NVT ensembles for 10 ns at 300 K and 1 bar",
+      "Production run for 200 ns; save trajectories every 2 ps",
+      "Use Amber ff14SB (insulin) and GAFF (CAGE); RESP-derived partial charges for CAGE; PME for electrostatics; 12 Å cutoff; constrain H-bonds using LINCS"
+    ],
+    "can_atoms_be_inferred": true,
+    "can_simulation_length_be_inferred": true,
+    "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+    "simulation_length_identification_method": "Direct",
+    "simulation_length_reasoning_summary": "Each system’s production run length is explicitly stated as 200 ns; trajectories were saved every 2 ps. Total atomistic simulation length was computed as 7 systems × 200 ns.",
+    "summary_derivation_note": "Seven eligible atomistic (AA) systems correspond to the seven CAGE mole fractions in Table 1. The total simulation length uses the explicit 200 ns production duration per system (not including the stated 10 ns equilibration). Typical/max run lengths were taken from the primary emphasized system(s), with all production runs equal to 200 ns."
+  },
+  "systems": [
+    {
+      "system_id": "sys_xCAGE_0.00",
+      "system_name": "Insulin dimer + water (x(CAGE)=0.00)",
+      "system_role": "comparison",
+      "system_description": "Insulin dimer in a cubic box (6.44 nm per side) with SPC/E water only; Table 1 lists Water=8229, Choline=0, Geranate=0 (mole fraction of CAGE ILs = 0).",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "2016.3"
+      ],
+      "force_field": [
+        "ff14SB (insulin)",
+        "GAFF (CAGE, when present)",
+        "SPC/E (water)"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": 2,
+      "production_ensemble": "NPT",
+      "barostat": "Berendsen",
+      "thermostat": "V-rescale",
+      "long_range_electrostatics": "PME",
+      "independent_runs": 1,
+      "protocol_method": [
+        "Energy minimization using steepest descent",
+        "Equilibration for 10 ns using NPT then NVT at 300 K and 1 bar",
+        "Production run for 200 ns (trajectory saved every 2 ps)",
+        "12 Å cutoff for nonbonding interactions; PME for long-range electrostatics; LINCS constraints on bonds involving hydrogens"
+      ],
+      "run_simulation_length_ns": 200,
+      "max_run_simulation_length_ns": 200,
+      "total_simulation_length_ns": 200,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "The production run length is explicitly stated as 200 ns; no alternative per-system lengths or multiple runs are specified.",
+      "atom_count": 26976,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          6.44,
+          6.44,
+          6.44
+        ],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 51,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "4INS"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count for the full solvated system is reported in the provided text."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "Atom counts from molecular formulas for choline and geranate are not provided in the extracted text."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Box volume is not explicitly reported as a volume value (only side lengths are stated)."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No numeric gyration radius (Rg) candidates are reported in the extracted text."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "usable",
+            "reason": "The insulin residue count is stated (51 amino acids per insulin), and the simulated structure is an insulin dimer → residues for the simulated system can be inferred as 102."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Residue count from PDB is not explicitly stated in the extracted text."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "The text does not provide enough information to infer a direct atom total for the simulated system."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 267.0899840000001,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 26976
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "sys_xCAGE_0.05",
+      "system_name": "Insulin dimer + CAGE (x(CAGE)=0.05)",
+      "system_role": "secondary",
+      "system_description": "Insulin dimer with CAGE ILs at mole fraction 0.05 in SPC/E water; Table 1 lists Choline=32, Geranate=32, Water=600.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "2016.3"
+      ],
+      "force_field": [
+        "ff14SB (insulin)",
+        "GAFF (CAGE, when present)",
+        "SPC/E (water)"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": 2,
+      "production_ensemble": "NPT",
+      "barostat": "Berendsen",
+      "thermostat": "V-rescale",
+      "long_range_electrostatics": "PME",
+      "independent_runs": 1,
+      "protocol_method": [
+        "Energy minimization using steepest descent",
+        "Equilibration for 10 ns using NPT then NVT at 300 K and 1 bar",
+        "Production run for 200 ns (trajectory saved every 2 ps)",
+        "12 Å cutoff for nonbonding interactions; PME for long-range electrostatics; LINCS constraints on bonds involving hydrogens"
+      ],
+      "run_simulation_length_ns": 200,
+      "max_run_simulation_length_ns": 200,
+      "total_simulation_length_ns": 200,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "The production run length is explicitly stated as 200 ns; no alternative per-system lengths or multiple runs are specified.",
+      "atom_count": 26976,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          6.44,
+          6.44,
+          6.44
+        ],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 51,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "4INS"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count for the full solvated system is reported in the provided text."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "Atom counts from molecular formulas for choline and geranate are not provided in the extracted text."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Box volume is not explicitly reported as a volume value (only side lengths are stated)."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No numeric gyration radius (Rg) candidates are reported in the extracted text."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "usable",
+            "reason": "The insulin residue count is stated (51 amino acids per insulin), and the simulated structure is an insulin dimer → residues for the simulated system can be inferred as 102."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Residue count from PDB is not explicitly stated in the extracted text."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "The text does not provide enough information to infer a direct atom total for the simulated system."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 267.0899840000001,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 26976
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "sys_xCAGE_0.10",
+      "system_name": "Insulin dimer + CAGE (x(CAGE)=0.10)",
+      "system_role": "secondary",
+      "system_description": "Insulin dimer with CAGE ILs at mole fraction 0.10 in SPC/E water; Table 1 lists Choline=44, Geranate=44, Water=400.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "2016.3"
+      ],
+      "force_field": [
+        "ff14SB (insulin)",
+        "GAFF (CAGE, when present)",
+        "SPC/E (water)"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": 2,
+      "production_ensemble": "NPT",
+      "barostat": "Berendsen",
+      "thermostat": "V-rescale",
+      "long_range_electrostatics": "PME",
+      "independent_runs": 1,
+      "protocol_method": [
+        "Energy minimization using steepest descent",
+        "Equilibration for 10 ns using NPT then NVT at 300 K and 1 bar",
+        "Production run for 200 ns (trajectory saved every 2 ps)",
+        "12 Å cutoff for nonbonding interactions; PME for long-range electrostatics; LINCS constraints on bonds involving hydrogens"
+      ],
+      "run_simulation_length_ns": 200,
+      "max_run_simulation_length_ns": 200,
+      "total_simulation_length_ns": 200,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "The production run length is explicitly stated as 200 ns; no alternative per-system lengths or multiple runs are specified.",
+      "atom_count": 26976,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          6.44,
+          6.44,
+          6.44
+        ],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 51,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "4INS"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count for the full solvated system is reported in the provided text."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "Atom counts from molecular formulas for choline and geranate are not provided in the extracted text."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Box volume is not explicitly reported as a volume value (only side lengths are stated)."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No numeric gyration radius (Rg) candidates are reported in the extracted text."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "usable",
+            "reason": "The insulin residue count is stated (51 amino acids per insulin), and the simulated structure is an insulin dimer → residues for the simulated system can be inferred as 102."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Residue count from PDB is not explicitly stated in the extracted text."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "The text does not provide enough information to infer a direct atom total for the simulated system."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 267.0899840000001,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 26976
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "sys_xCAGE_0.30",
+      "system_name": "Insulin dimer + CAGE (x(CAGE)=0.30)",
+      "system_role": "secondary",
+      "system_description": "Insulin dimer with CAGE ILs at mole fraction 0.30 in SPC/E water; Table 1 lists Choline=108, Geranate=108, Water=250.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "2016.3"
+      ],
+      "force_field": [
+        "ff14SB (insulin)",
+        "GAFF (CAGE, when present)",
+        "SPC/E (water)"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": 2,
+      "production_ensemble": "NPT",
+      "barostat": "Berendsen",
+      "thermostat": "V-rescale",
+      "long_range_electrostatics": "PME",
+      "independent_runs": 1,
+      "protocol_method": [
+        "Energy minimization using steepest descent",
+        "Equilibration for 10 ns using NPT then NVT at 300 K and 1 bar",
+        "Production run for 200 ns (trajectory saved every 2 ps)",
+        "12 Å cutoff for nonbonding interactions; PME for long-range electrostatics; LINCS constraints on bonds involving hydrogens"
+      ],
+      "run_simulation_length_ns": 200,
+      "max_run_simulation_length_ns": 200,
+      "total_simulation_length_ns": 200,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "The production run length is explicitly stated as 200 ns; no alternative per-system lengths or multiple runs are specified.",
+      "atom_count": 26976,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          6.44,
+          6.44,
+          6.44
+        ],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 51,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "4INS"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count for the full solvated system is reported in the provided text."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "Atom counts from molecular formulas for choline and geranate are not provided in the extracted text."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Box volume is not explicitly reported as a volume value (only side lengths are stated)."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No numeric gyration radius (Rg) candidates are reported in the extracted text."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "usable",
+            "reason": "The insulin residue count is stated (51 amino acids per insulin), and the simulated structure is an insulin dimer → residues for the simulated system can be inferred as 102."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Residue count from PDB is not explicitly stated in the extracted text."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "The text does not provide enough information to infer a direct atom total for the simulated system."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 267.0899840000001,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 26976
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "sys_xCAGE_0.50",
+      "system_name": "Insulin dimer + CAGE (x(CAGE)=0.50)",
+      "system_role": "primary",
+      "system_description": "Insulin dimer with CAGE ILs at mole fraction 0.50 in SPC/E water; Table 1 lists Choline=150, Geranate=150, Water=150.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "2016.3"
+      ],
+      "force_field": [
+        "ff14SB (insulin)",
+        "GAFF (CAGE, when present)",
+        "SPC/E (water)"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": 2,
+      "production_ensemble": "NPT",
+      "barostat": "Berendsen",
+      "thermostat": "V-rescale",
+      "long_range_electrostatics": "PME",
+      "independent_runs": 1,
+      "protocol_method": [
+        "Energy minimization using steepest descent",
+        "Equilibration for 10 ns using NPT then NVT at 300 K and 1 bar",
+        "Production run for 200 ns (trajectory saved every 2 ps)",
+        "12 Å cutoff for nonbonding interactions; PME for long-range electrostatics; LINCS constraints on bonds involving hydrogens"
+      ],
+      "run_simulation_length_ns": 200,
+      "max_run_simulation_length_ns": 200,
+      "total_simulation_length_ns": 200,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "The production run length is explicitly stated as 200 ns; no alternative per-system lengths or multiple runs are specified.",
+      "atom_count": 26976,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          6.44,
+          6.44,
+          6.44
+        ],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 51,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "4INS"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count for the full solvated system is reported in the provided text."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "Atom counts from molecular formulas for choline and geranate are not provided in the extracted text."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Box volume is not explicitly reported as a volume value (only side lengths are stated)."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No numeric gyration radius (Rg) candidates are reported in the extracted text."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "usable",
+            "reason": "The insulin residue count is stated (51 amino acids per insulin), and the simulated structure is an insulin dimer → residues for the simulated system can be inferred as 102."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Residue count from PDB is not explicitly stated in the extracted text."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "The text does not provide enough information to infer a direct atom total for the simulated system."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 267.0899840000001,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 26976
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "sys_xCAGE_0.80",
+      "system_name": "Insulin dimer + CAGE (x(CAGE)=0.80)",
+      "system_role": "secondary",
+      "system_description": "Insulin dimer with CAGE ILs at mole fraction 0.80 in SPC/E water; Table 1 lists Choline=240, Geranate=240, Water=60.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "2016.3"
+      ],
+      "force_field": [
+        "ff14SB (insulin)",
+        "GAFF (CAGE, when present)",
+        "SPC/E (water)"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": 2,
+      "production_ensemble": "NPT",
+      "barostat": "Berendsen",
+      "thermostat": "V-rescale",
+      "long_range_electrostatics": "PME",
+      "independent_runs": 1,
+      "protocol_method": [
+        "Energy minimization using steepest descent",
+        "Equilibration for 10 ns using NPT then NVT at 300 K and 1 bar",
+        "Production run for 200 ns (trajectory saved every 2 ps)",
+        "12 Å cutoff for nonbonding interactions; PME for long-range electrostatics; LINCS constraints on bonds involving hydrogens"
+      ],
+      "run_simulation_length_ns": 200,
+      "max_run_simulation_length_ns": 200,
+      "total_simulation_length_ns": 200,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "The production run length is explicitly stated as 200 ns; no alternative per-system lengths or multiple runs are specified.",
+      "atom_count": 26976,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          6.44,
+          6.44,
+          6.44
+        ],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 51,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "4INS"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count for the full solvated system is reported in the provided text."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "Atom counts from molecular formulas for choline and geranate are not provided in the extracted text."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Box volume is not explicitly reported as a volume value (only side lengths are stated)."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No numeric gyration radius (Rg) candidates are reported in the extracted text."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "usable",
+            "reason": "The insulin residue count is stated (51 amino acids per insulin), and the simulated structure is an insulin dimer → residues for the simulated system can be inferred as 102."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Residue count from PDB is not explicitly stated in the extracted text."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "The text does not provide enough information to infer a direct atom total for the simulated system."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 267.0899840000001,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 26976
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "sys_xCAGE_1.00",
+      "system_name": "Insulin dimer + pure CAGE (x(CAGE)=1.00)",
+      "system_role": "control",
+      "system_description": "Insulin dimer with pure CAGE ILs (no water); Table 1 lists Choline=300, Geranate=300, Water=0.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "2016.3"
+      ],
+      "force_field": [
+        "ff14SB (insulin)",
+        "GAFF (CAGE, when present)",
+        "SPC/E (water)"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": 2,
+      "production_ensemble": "NPT",
+      "barostat": "Berendsen",
+      "thermostat": "V-rescale",
+      "long_range_electrostatics": "PME",
+      "independent_runs": 1,
+      "protocol_method": [
+        "Energy minimization using steepest descent",
+        "Equilibration for 10 ns using NPT then NVT at 300 K and 1 bar",
+        "Production run for 200 ns (trajectory saved every 2 ps)",
+        "12 Å cutoff for nonbonding interactions; PME for long-range electrostatics; LINCS constraints on bonds involving hydrogens"
+      ],
+      "run_simulation_length_ns": 200,
+      "max_run_simulation_length_ns": 200,
+      "total_simulation_length_ns": 200,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "The production run length is explicitly stated as 200 ns; no alternative per-system lengths or multiple runs are specified.",
+      "atom_count": 26976,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          6.44,
+          6.44,
+          6.44
+        ],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 51,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "4INS"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count for the full solvated system is reported in the provided text."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "Atom counts from molecular formulas for choline and geranate are not provided in the extracted text."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Box volume is not explicitly reported as a volume value (only side lengths are stated)."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No numeric gyration radius (Rg) candidates are reported in the extracted text."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "usable",
+            "reason": "The insulin residue count is stated (51 amino acids per insulin), and the simulated structure is an insulin dimer → residues for the simulated system can be inferred as 102."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Residue count from PDB is not explicitly stated in the extracted text."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "The text does not provide enough information to infer a direct atom total for the simulated system."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 267.0899840000001,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 26976
+          }
+        ],
+        "failure_reason": null
+      }
+    }
+  ],
+  "evidence": {
+    "field_evidence": [
+      {
+        "field_path": "paper.title",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "The molecular mechanism behind the stabilization of insulin by choline and geranate (CAGE) ionic liquids – computational insights into oral insulin drug formulation"
+      },
+      {
+        "field_path": "paper.year",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "Phys. Chem. Chem. Phys., 2021, 23, 25298–25307"
+      },
+      {
+        "field_path": "paper.doi",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "DOI: 10.1039/d1cp03349b"
+      },
+      {
+        "field_path": "screening.md_simulation_types",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "In the present work, the molecular-level understanding of CAGE ILs in insulin is scrutinized by employing atomistic molecular dynamics (MD) simulations."
+      },
+      {
+        "field_path": "systems[4].atom_inference_debug.pdb_code_candidates",
+        "system_id": "sys_xCAGE_0.50",
+        "page": 3,
+        "section": "2.1 Molecular dynamics simulations",
+        "snippet": "The crystal structure of the insulin dimer was retrieved from the Protein Data Bank (PDB ID: 4INS)"
+      },
+      {
+        "field_path": "systems[4].atom_inference_debug.box_side_lengths_nm",
+        "system_id": "sys_xCAGE_0.50",
+        "page": 3,
+        "section": "2.1 Molecular dynamics simulations",
+        "snippet": "The insulin dimer was placed in a cubic box with dimensions of 6.44 × 6.44 × 6.44 nm3."
+      },
+      {
+        "field_path": "systems[4].time_step_fs",
+        "system_id": "sys_xCAGE_0.50",
+        "page": 3,
+        "section": "2.1 Molecular dynamics simulations",
+        "snippet": "A time step of 2 fs was used to integrate the equation of motion"
+      },
+      {
+        "field_path": "systems[4].trajectory_recording_frequency_ps",
+        "system_id": "sys_xCAGE_0.50",
+        "page": 3,
+        "section": "2.1 Molecular dynamics simulations",
+        "snippet": "Finally, the production run was performed for 200 ns and their trajectories were saved for every 2 ps."
+      },
+      {
+        "field_path": "systems[4].run_simulation_length_ns",
+        "system_id": "sys_xCAGE_0.50",
+        "page": 3,
+        "section": "2.1 Molecular dynamics simulations",
+        "snippet": "Finally, the production run was performed for 200 ns"
+      },
+      {
+        "field_path": "systems[4].md_software_version",
+        "system_id": "sys_xCAGE_0.50",
+        "page": 3,
+        "section": "2.1 Molecular dynamics simulations",
+        "snippet": "All MD simulations were performed using the GROMACS 2016.3 package"
+      },
+      {
+        "field_path": "systems[4].atom_inference_debug.residue_count_from_text",
+        "system_id": "sys_xCAGE_0.50",
+        "page": 1,
+        "section": "Introduction",
+        "snippet": "Insulin contains 51 amino acids in two polypeptide chains, A and B"
+      },
+      {
+        "field_path": "systems[4].atom_inference_debug.pdb_code_candidates",
+        "system_id": "sys_xCAGE_0.50",
+        "page": 3,
+        "section": "2.1 Molecular dynamics simulations",
+        "snippet": "The crystal structure of the insulin dimer was retrieved from the Protein Data Bank (PDB ID: 4INS)"
+      },
+      {
+        "field_path": "systems[4].system_description",
+        "system_id": "sys_xCAGE_0.50",
+        "page": 3,
+        "section": "Table 1",
+        "snippet": "5  0.50  150  150  150"
+      },
+      {
+        "field_path": "summary_metrics.total_simulation_length_ns",
+        "system_id": null,
+        "page": 3,
+        "section": "2.1 Molecular dynamics simulations",
+        "snippet": "Production run was performed for 200 ns... Table 1 ... Systems 1–7"
+      }
+    ]
+  }
+}

@@ -1,0 +1,405 @@
+{
+  "paper": {
+    "title": "Gramicidin A Channel as a Test Ground for Molecular Dynamics Force Fields",
+    "year": 2003,
+    "doi": null
+  },
+  "screening": {
+    "article_type": [
+      "Original Research"
+    ],
+    "md_simulation_types": [
+      "United-Atom",
+      "All-Atomic"
+    ],
+    "is_original_research": true,
+    "has_relevant_atomistic_md": true,
+    "eligible_for_full_extraction": true,
+    "extraction_status": "eligible_for_full_extraction",
+    "screening_reason": "Original research comparing umbrella-sampling PMFs from atomistic MD using extended-atom (GROMACS) and all-hydrogen CHARMM PARAM27 force fields."
+  },
+  "summary_metrics": {
+    "md_focus": "Methods",
+    "simulation_or_experiment": "Simulation",
+    "area": "Biomolecules",
+    "us_federal_funding_agencies": [],
+    "funding_award_ids": [],
+    "hpc_center": [
+      "ANU Supercomputer Facility (Compaq Alphaserver)"
+    ],
+    "access_teragrid_xsede_award_ids": [],
+    "access_teragrid_xsede_resources": [],
+    "md_software": [
+      "GROMACS",
+      "CHARMM"
+    ],
+    "md_software_version": [
+      "3.0"
+    ],
+    "force_field": [
+      "GROMACS extended-atom force field",
+      "CHARMM PARAM27 (all-hydrogen)"
+    ],
+    "time_step_fs": [
+      2
+    ],
+    "trajectory_recording_frequency_ps": [
+      2,
+      0.02
+    ],
+    "production_ensemble": [],
+    "barostat": "Berendsen pressure coupling in z-direction (semi-isotropic; x/y fixed)",
+    "thermostat": "Berendsen temperature coupling (298 K)",
+    "long_range_electrostatics": "Particle-mesh Ewald (PME) without truncation (Fourier spacing 1.4 Å; cubic interpolation)",
+    "number_of_simulated_systems": 2,
+    "total_independent_runs": 17,
+    "typical_number_of_repetitions": null,
+    "max_number_of_repetitions": null,
+    "typical_run_simulation_length_ns": null,
+    "max_simulation_length_ns": null,
+    "total_simulation_length_ns": null,
+    "typical_atoms_count": 21471,
+    "max_atoms_count": 21471,
+    "atoms_identification_method": "Direct",
+    "protocol_method": [],
+    "can_atoms_be_inferred": true,
+    "can_simulation_length_be_inferred": false,
+    "atoms_reasoning_summary": "Directly reported atom count: 21471.",
+    "simulation_length_identification_method": null,
+    "simulation_length_reasoning_summary": "Although umbrella sampling uses ~100 windows with per-window times stated as 60–100 ps, the paper does not provide an exact single total duration per force-field system; therefore total simulation lengths are left null.",
+    "summary_derivation_note": "Atom-count summary uses the explicitly reported total system atom counts for the two eligible atomistic representations. Independent runs are taken from the number of separately averaged PMF profiles reported for each force field (CHARMM: 5 upper + 5 lower; GROMACS: 7 profiles). Total simulation duration is not computed because per-window times are given as a range (60–100 ps)."
+  },
+  "systems": [
+    {
+      "system_id": "sys_ua_gromacs_umbrella",
+      "system_name": null,
+      "system_role": "secondary",
+      "system_description": "Gramicidin A dimer (right-handed) embedded in a DMPC bilayer with electrolyte (created by replacing 18 reservoir waters by nine KCl pairs, ~150 mM) and a K+ ion used for umbrella-sampling PMF along the channel axis. United-atom/extended-atom representation using GROMACS 3.0 with SPC water.",
+      "md_simulation_type": "United-Atom",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "3.0"
+      ],
+      "force_field": [
+        "GROMACS extended-atom force field",
+        "SPC water",
+        "GROMACS ion parameters (Straatsma and Berendsen)"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": 0.02,
+      "production_ensemble": null,
+      "barostat": "Berendsen pressure coupling in z-direction; x/y fixed (semi-isotropic; membrane normal along GA axis)",
+      "thermostat": "Berendsen temperature coupling at 298 K",
+      "long_range_electrostatics": "PME (particle-mesh Ewald), no electrostatic truncation (Fourier spacing 1.4 Å; cubic interpolation)",
+      "independent_runs": 7,
+      "protocol_method": [
+        "Initial MD: steepest descent minimization (1000 steps), heating to 298 K over 50 ps, then equilibration with Berendsen temperature coupling (and pressure coupling as described).",
+        "Create electrolyte: after 2 ns equilibration, replace 18 reservoir waters with nine KCl ion pairs (~150 mM).",
+        "For the GROMACS-force-field starting point: interchange a K+ ion with a water molecule near the binding site (assumed z ≈ 10 Å from GA dimer COM).",
+        "Umbrella sampling: harmonic bias windows wi(z)=0.5*K*(z-zi)^2 with window size Dz=0.2 Å and force constant K=25 kT/Å^2; bin size 0.05 Å; windows constructed for ~100 z-windows per PMF profile; record the z-coordinate at every time step; each profile averaged to obtain the final PMF."
+      ],
+      "run_simulation_length_ns": null,
+      "max_run_simulation_length_ns": null,
+      "total_simulation_length_ns": null,
+      "simulation_length_identification_method": null,
+      "simulation_length_reasoning_summary": null,
+      "atom_count": 14323,
+      "atoms_identification_method": "Direct",
+      "atoms_reasoning_summary": "Directly reported atom count: 14323.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": false,
+      "atom_inference_debug": {
+        "direct_atom_count": 14323,
+        "box_side_lengths_nm": [
+          6.7,
+          5.15,
+          6.6
+        ],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "usable",
+            "reason": "Total atom count explicitly reported for the system before adding hydrogens: 14,323."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No full molecular formula / component list for the simulated system is provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Box volume is not explicitly given in nm^3 (only side lengths are stated)."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius (Rg) values are reported for this system."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No amino-acid residue count for the simulated protein system is explicitly stated."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code with residue count is provided in the article text."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "A direct atom count is available; no need to infer."
+          }
+        ],
+        "chosen_method": "Direct",
+        "chosen_inputs": {
+          "direct_atom_count": 14323,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "Direct",
+            "estimate": 14323
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "sys_aa_charmm_umbrella",
+      "system_name": null,
+      "system_role": "primary",
+      "system_description": "Gramicidin A dimer (right-handed) embedded in a DMPC bilayer with electrolyte created by nine KCl ion pairs (~150 mM) and a K+ ion used for umbrella-sampling PMF along the channel axis. All-hydrogen CHARMM PARAM27 force field.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "CHARMM"
+      ],
+      "md_software_version": [],
+      "force_field": [
+        "CHARMM PARAM27 (all-hydrogen)",
+        "TIP3P water",
+        "CHARMM PARAM27 bonded/nonbonded parameters"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": 0.02,
+      "production_ensemble": null,
+      "barostat": "Berendsen pressure coupling in z-direction; x/y fixed (semi-isotropic; membrane normal along GA axis)",
+      "thermostat": "Berendsen temperature coupling at 298 K",
+      "long_range_electrostatics": "PME (particle-mesh Ewald), no electrostatic truncation (Fourier spacing 1.4 Å; cubic interpolation)",
+      "independent_runs": 10,
+      "protocol_method": [
+        "Initial MD: steepest descent minimization (1000 steps), heating to 298 K over 50 ps, then equilibration with Berendsen temperature coupling (and pressure coupling as described).",
+        "Transform to all-hydrogen: after initial equilibration, add all hydrogen atoms on nonpolar groups using CHARMM bonded geometry for PARAM27.",
+        "Umbrella sampling: harmonic bias windows wi(z)=0.5*K*(z-zi)^2 with window size Dz=0.2 Å and force constant K=25 kT/Å^2; bin size 0.05 Å; each PMF profile built from ~100 windows; z-coordinate recorded at every time step; final PMF obtained by averaging separate profiles for upper and lower monomer orientations."
+      ],
+      "run_simulation_length_ns": null,
+      "max_run_simulation_length_ns": null,
+      "total_simulation_length_ns": null,
+      "simulation_length_identification_method": null,
+      "simulation_length_reasoning_summary": null,
+      "atom_count": 21471,
+      "atoms_identification_method": "Direct",
+      "atoms_reasoning_summary": "Directly reported atom count: 21471.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": false,
+      "atom_inference_debug": {
+        "direct_atom_count": 21471,
+        "box_side_lengths_nm": [
+          6.7,
+          5.15,
+          6.6
+        ],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "usable",
+            "reason": "Total atom count explicitly reported for the system after adding hydrogens for CHARMM PARAM27: 21,471."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No full molecular formula / component list for the simulated system is provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Box volume is not explicitly given in nm^3 (only side lengths are stated)."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius (Rg) values are reported for this system."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No amino-acid residue count for the simulated protein system is explicitly stated."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code with residue count is provided in the article text."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "A direct atom count is available; no need to infer."
+          }
+        ],
+        "chosen_method": "Direct",
+        "chosen_inputs": {
+          "direct_atom_count": 21471,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "Direct",
+            "estimate": 21471
+          }
+        ],
+        "failure_reason": null
+      }
+    }
+  ],
+  "evidence": {
+    "field_evidence": [
+      {
+        "field_path": "paper.title",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "“Gramicidin A Channel as a Test Ground for Molecular Dynamics Force Fields”"
+      },
+      {
+        "field_path": "paper.year",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "Biophysical Journal Volume 84 April 2003"
+      },
+      {
+        "field_path": "screening.article_type",
+        "system_id": null,
+        "page": 1,
+        "section": "Abstract/Introduction",
+        "snippet": "“We use the well-known structural and functional properties of the gramicidin A channel to test the ap- propriate-ness of force fields commonly used in molecular dynamics (MD) simulations…”"
+      },
+      {
+        "field_path": "screening.md_simulation_types",
+        "system_id": null,
+        "page": 3,
+        "section": "Molecular dynamics",
+        "snippet": "“We have employed both the extended-atom GROMACS … and the all-hydrogen CHARMM PARAM27 … force fields.”"
+      },
+      {
+        "field_path": "systems[0].md_simulation_type",
+        "system_id": "sys_ua_gromacs_umbrella",
+        "page": 3,
+        "section": "Molecular dynamics",
+        "snippet": "“extended-atom GROMACS”"
+      },
+      {
+        "field_path": "systems[0].atom_count",
+        "system_id": "sys_ua_gromacs_umbrella",
+        "page": 3,
+        "section": "Molecular dynamics",
+        "snippet": "“the number of atoms … increased from 14,323 to 21,471”"
+      },
+      {
+        "field_path": "systems[1].atom_count",
+        "system_id": "sys_aa_charmm_umbrella",
+        "page": 3,
+        "section": "Molecular dynamics",
+        "snippet": "“the number of atoms … increased from 14,323 to 21,471”"
+      },
+      {
+        "field_path": "systems[0].atom_inference_debug.box_side_lengths_nm",
+        "system_id": "sys_ua_gromacs_umbrella",
+        "page": 2,
+        "section": "Model system",
+        "snippet": "“The z-dimension of the box is 66 Å … x- and y-dimensions … 67 and 51.5 Å”"
+      },
+      {
+        "field_path": "systems[0].time_step_fs",
+        "system_id": "sys_ua_gromacs_umbrella",
+        "page": 3,
+        "section": "Molecular dynamics",
+        "snippet": "“A time-step of 2 fs is employed for all simulations”"
+      },
+      {
+        "field_path": "systems[0].trajectory_recording_frequency_ps",
+        "system_id": "sys_ua_gromacs_umbrella",
+        "page": 3,
+        "section": "Molecular dynamics",
+        "snippet": "“trajectory data is written at 2-ps intervals during equilibration, and at 20-fs intervals during analysis runs.”"
+      },
+      {
+        "field_path": "systems[0].long_range_electrostatics",
+        "system_id": "sys_ua_gromacs_umbrella",
+        "page": 3,
+        "section": "Molecular dynamics",
+        "snippet": "“Electrostatic interactions are computed without any truncation using the particle-mesh Ewald algorithm … A Fourier spacing of 1.4 Å is used …”"
+      },
+      {
+        "field_path": "systems[0].independent_runs",
+        "system_id": "sys_ua_gromacs_umbrella",
+        "page": 5,
+        "section": "Potential of mean force",
+        "snippet": "“The GROMACS PMF … is obtained from an average of seven profiles …”"
+      },
+      {
+        "field_path": "systems[1].independent_runs",
+        "system_id": "sys_aa_charmm_umbrella",
+        "page": 5,
+        "section": "Potential of mean force",
+        "snippet": "“CHARMM PMF … includes … an average of five profiles … dashed curve … and … another five profiles … dotted curve … The average of these two PMFs is drawn as a solid curve”"
+      },
+      {
+        "field_path": "systems[0].protocol_method",
+        "system_id": "sys_ua_gromacs_umbrella",
+        "page": 4,
+        "section": "Umbrella sampling",
+        "snippet": "“window size of Dz = 0.2 Å and a force constant of K = 25 kT/Å^2 … Simulation times of 60–100 ps for each window … roughly 2.5 million configurations …”"
+      },
+      {
+        "field_path": "summary_metrics.total_simulation_length_ns",
+        "system_id": null,
+        "page": 4,
+        "section": "Umbrella sampling",
+        "snippet": "“Simulation times of 60–100 ps for each window have been used.”"
+      },
+      {
+        "field_path": "summary_metrics.hpc_center",
+        "system_id": null,
+        "page": 9,
+        "section": "Conclusions/Acknowledgments",
+        "snippet": "“All calculations were carried out with the Compaq Alphaserver of the ANU Supercomputer Facility.”"
+      }
+    ]
+  }
+}

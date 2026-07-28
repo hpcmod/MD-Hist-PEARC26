@@ -1,0 +1,2575 @@
+{
+  "result": {
+    "paper": {
+      "title": "Separation of protein corona from nanoparticles under intracellular acidic conditions: effect of protonation on nanoparticle–protein and protein–protein interactions",
+      "year": 2024,
+      "doi": "10.1039/d3cp04887j"
+    },
+    "screening": {
+      "article_type": [
+        "Original Research"
+      ],
+      "md_simulation_types": [
+        "All-Atomic"
+      ],
+      "is_original_research": true,
+      "has_relevant_atomistic_md": true,
+      "eligible_for_full_extraction": true,
+      "extraction_status": "eligible_for_full_extraction",
+      "screening_reason": null
+    },
+    "summary_metrics": {
+      "md_focus": "Phenomena study",
+      "simulation_or_experiment": "Simulation",
+      "area": "Biomolecules",
+      "us_federal_funding_agencies": [
+        "No"
+      ],
+      "funding_award_ids": [],
+      "hpc_center": [],
+      "access_teragrid_xsede_award_ids": [],
+      "access_teragrid_xsede_resources": [],
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "GROMACS-2018.6"
+      ],
+      "force_field": [
+        "OPLS all-atom force field (OPLS)",
+        "TIP4P water model"
+      ],
+      "time_step_fs": [
+        2
+      ],
+      "trajectory_recording_frequency_ps": [],
+      "production_ensemble": [
+        "NPT"
+      ],
+      "barostat": "Parrinello–Rahman",
+      "thermostat": "velocity-rescale",
+      "long_range_electrostatics": "Particle Mesh Ewald (PME)",
+      "number_of_simulated_systems": 12,
+      "total_independent_runs": 24,
+      "typical_number_of_repetitions": 3,
+      "max_number_of_repetitions": 3,
+      "typical_run_simulation_length_ns": 200,
+      "max_simulation_length_ns": 1800,
+      "total_simulation_length_ns": 9600,
+      "typical_atoms_count": 1578125,
+      "max_atoms_count": 1578125,
+      "atoms_identification_method": "From Volume",
+      "protocol_method": [],
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atoms_reasoning_summary": "Total atoms estimated from provided periodic box dimensions using N_atoms = 101 * Volume_nm3 (box volume computed from reported box side lengths).",
+      "simulation_length_identification_method": "From steps and timestep",
+      "simulation_length_reasoning_summary": "Umbrella sampling: each window simulated for 20 ns and 30 windows per simulation system (600 ns per run); systems with three binding-direction simulations multiply this by 3. Unrestrained mixtures: three simulations per protonation state of 200 ns each (600 ns total per system).",
+      "summary_derivation_note": "Eligible systems include all-atom (OPLS/TIP4P) umbrella sampling and unrestrained mixture MD at different protonation states. Typical values are taken from the primary unrestrained mixture at pH 4-2 (6 SA + 3 IgG), while max atoms come from the largest box (25 nm cube). Total length sums all runs across eligible systems."
+    },
+    "systems": [
+      {
+        "system_id": "SA_umbrella_pH7",
+        "system_name": "Umbrella sampling: SA binding to 10 nm PS at pH 7 (3 SA binding directions)",
+        "system_role": "secondary",
+        "system_description": "All-atom umbrella sampling PMFs for human serum albumin (SA; PDB 1AO651) binding to a 10 nm carboxyl-terminated PS nanoparticle with pH 7-like charge state; three distinct SA initial binding arrangements (SA-1/SA-2/SA-3).",
+        "md_simulation_type": "All-Atomic",
+        "is_relevant_atomistic_md": true,
+        "md_software": [
+          "GROMACS"
+        ],
+        "md_software_version": [
+          "GROMACS-2018.6"
+        ],
+        "force_field": [
+          "OPLS all-atom force field (OPLS)",
+          "TIP4P water model"
+        ],
+        "time_step_fs": 2,
+        "trajectory_recording_frequency_ps": null,
+        "production_ensemble": "NPT",
+        "barostat": "Parrinello–Rahman",
+        "thermostat": "velocity-rescale",
+        "long_range_electrostatics": "Particle Mesh Ewald (PME)",
+        "independent_runs": 3,
+        "protocol_method": [
+          "NPT ensemble at 310 K and 1 bar (velocity-rescale thermostat; Parrinello–Rahman barostat), 2 fs timestep, 1 nm real-space cutoff with PME for electrostatics, LINCS bond constraints.",
+          "Umbrella sampling PMF: SA initially placed 2.5 nm from PS surface in a periodic box; SA pulled toward PS with harmonic force constant 1000 kJ mol−1 nm−2 across 30 windows (0.1 nm spacing); PS backbone position-restrained with force constant 1000 kJ mol−1 nm−2; window equilibration 0.1 ns and production 20 ns; unbiasing via WHAM using last 10 ns."
+        ],
+        "run_simulation_length_ns": 600,
+        "max_run_simulation_length_ns": 600,
+        "total_simulation_length_ns": 1800,
+        "simulation_length_identification_method": "From repetitions and per-run length",
+        "simulation_length_reasoning_summary": "Per umbrella simulation system: 30 windows × 20 ns = 600 ns (explicit). For pH 7 SA, three binding-direction simulations were performed, giving total 600 ns × 3 = 1800 ns.",
+        "atom_count": 456116,
+        "atoms_identification_method": "From Volume",
+        "atoms_reasoning_summary": "Periodic box dimensions were reported (14 × 14 × 23 nm); box volume computed and converted to atom count using N_atoms = 101 * Volume_nm3.",
+        "can_atoms_be_inferred": true,
+        "can_simulation_length_be_inferred": true,
+        "atom_inference_debug": {
+          "direct_atom_count": null,
+          "box_side_lengths_nm": [
+            14,
+            14,
+            23
+          ],
+          "box_volume_nm3": 4516,
+          "rg_candidates_nm": [],
+          "residue_count_from_text": null,
+          "residue_count_from_figures": null,
+          "pdb_code_candidates": [
+            "1AO651"
+          ],
+          "residue_count_from_pdb": null,
+          "chemical_formula_components": [],
+          "method_attempts": [
+            {
+              "method": "Direct",
+              "status": "rejected",
+              "reason": "No total atom count for the simulated system was reported in the provided text."
+            },
+            {
+              "method": "From Chemical Formula",
+              "status": "missing_inputs",
+              "reason": "Chemical formula components / molecular compositions for the entire simulated system (including PS assembly and ions) were not provided."
+            },
+            {
+              "method": "From Volume",
+              "status": "usable",
+              "reason": "Periodic box side lengths were reported; box volume can be computed."
+            },
+            {
+              "method": "Gyration Radius - From Volume",
+              "status": "missing_inputs",
+              "reason": "No gyration radius (Rg) values were reported."
+            },
+            {
+              "method": "Globular Model - From Volume",
+              "status": "missing_inputs",
+              "reason": "Number of amino-acid residues for SA was not explicitly provided."
+            },
+            {
+              "method": "From PDB-Bank - Globular Model - From Volume",
+              "status": "missing_inputs",
+              "reason": "Residue count from PDB was not provided in the article text."
+            },
+            {
+              "method": "Inferenced from text",
+              "status": "rejected",
+              "reason": "No atom count estimate was explicitly stated."
+            }
+          ],
+          "chosen_method": "From Volume",
+          "chosen_inputs": {
+            "direct_atom_count": null,
+            "box_volume_nm3": 4516,
+            "rg_nm": null,
+            "residues": null,
+            "chemical_formula_components_used": []
+          },
+          "candidate_atom_estimates": [
+            {
+              "method": "From Volume",
+              "estimate": 456116
+            }
+          ],
+          "failure_reason": null
+        }
+      },
+      {
+        "system_id": "SA_umbrella_pH6",
+        "system_name": "Umbrella sampling: SA binding to 10 nm PS at pH 6",
+        "system_role": "secondary",
+        "system_description": "All-atom umbrella sampling PMFs for SA (PDB 1AO651) binding to a pH 6 protonation state of the 10 nm carboxyl-terminated PS nanoparticle.",
+        "md_simulation_type": "All-Atomic",
+        "is_relevant_atomistic_md": true,
+        "md_software": [
+          "GROMACS"
+        ],
+        "md_software_version": [
+          "GROMACS-2018.6"
+        ],
+        "force_field": [
+          "OPLS all-atom force field (OPLS)",
+          "TIP4P water model"
+        ],
+        "time_step_fs": 2,
+        "trajectory_recording_frequency_ps": null,
+        "production_ensemble": "NPT",
+        "barostat": "Parrinello–Rahman",
+        "thermostat": "velocity-rescale",
+        "long_range_electrostatics": "Particle Mesh Ewald (PME)",
+        "independent_runs": 1,
+        "protocol_method": [
+          "NPT ensemble at 310 K and 1 bar (velocity-rescale thermostat; Parrinello–Rahman barostat), 2 fs timestep, 1 nm real-space cutoff with PME for electrostatics, LINCS bond constraints.",
+          "Umbrella sampling PMF with 30 windows (0.1 nm spacing); 20 ns per window; PS backbone position restrained; unbiasing via WHAM using last 10 ns."
+        ],
+        "run_simulation_length_ns": 600,
+        "max_run_simulation_length_ns": 600,
+        "total_simulation_length_ns": 600,
+        "simulation_length_identification_method": "Direct",
+        "simulation_length_reasoning_summary": "Explicitly stated: 30 windows × 20 ns = 600 ns per umbrella simulation system.",
+        "atom_count": 456116,
+        "atoms_identification_method": "From Volume",
+        "atoms_reasoning_summary": "Periodic box dimensions reported for umbrella sampling (14 × 14 × 23 nm); atom count estimated from N_atoms = 101 * Volume_nm3.",
+        "can_atoms_be_inferred": true,
+        "can_simulation_length_be_inferred": true,
+        "atom_inference_debug": {
+          "direct_atom_count": null,
+          "box_side_lengths_nm": [
+            14,
+            14,
+            23
+          ],
+          "box_volume_nm3": 4516,
+          "rg_candidates_nm": [],
+          "residue_count_from_text": null,
+          "residue_count_from_figures": null,
+          "pdb_code_candidates": [
+            "1AO651"
+          ],
+          "residue_count_from_pdb": null,
+          "chemical_formula_components": [],
+          "method_attempts": [
+            {
+              "method": "Direct",
+              "status": "rejected",
+              "reason": "No total atom count for the simulated system was reported in the provided text."
+            },
+            {
+              "method": "From Chemical Formula",
+              "status": "missing_inputs",
+              "reason": "Chemical formula components for the full simulated system were not provided."
+            },
+            {
+              "method": "From Volume",
+              "status": "usable",
+              "reason": "Periodic box side lengths were reported; box volume can be computed."
+            },
+            {
+              "method": "Gyration Radius - From Volume",
+              "status": "missing_inputs",
+              "reason": "No gyration radius (Rg) values were reported."
+            },
+            {
+              "method": "Globular Model - From Volume",
+              "status": "missing_inputs",
+              "reason": "Number of amino-acid residues for SA was not explicitly provided."
+            },
+            {
+              "method": "From PDB-Bank - Globular Model - From Volume",
+              "status": "missing_inputs",
+              "reason": "Residue count from PDB was not provided in the article text."
+            },
+            {
+              "method": "Inferenced from text",
+              "status": "rejected",
+              "reason": "No atom count estimate was explicitly stated."
+            }
+          ],
+          "chosen_method": "From Volume",
+          "chosen_inputs": {
+            "direct_atom_count": null,
+            "box_volume_nm3": 4516,
+            "rg_nm": null,
+            "residues": null,
+            "chemical_formula_components_used": []
+          },
+          "candidate_atom_estimates": [
+            {
+              "method": "From Volume",
+              "estimate": 456116
+            }
+          ],
+          "failure_reason": null
+        }
+      },
+      {
+        "system_id": "SA_umbrella_pH4-1",
+        "system_name": "Umbrella sampling: SA binding to 10 nm PS at pH 4-1",
+        "system_role": "secondary",
+        "system_description": "All-atom umbrella sampling PMFs for SA (PDB 1AO651) binding to the pH 4-1 protonation state (Asp/Glu/C-termini protonated/neutralized; PS carboxyl termini protonated/neutralized per Table 1) of the 10 nm PS nanoparticle.",
+        "md_simulation_type": "All-Atomic",
+        "is_relevant_atomistic_md": true,
+        "md_software": [
+          "GROMACS"
+        ],
+        "md_software_version": [
+          "GROMACS-2018.6"
+        ],
+        "force_field": [
+          "OPLS all-atom force field (OPLS)",
+          "TIP4P water model"
+        ],
+        "time_step_fs": 2,
+        "trajectory_recording_frequency_ps": null,
+        "production_ensemble": "NPT",
+        "barostat": "Parrinello–Rahman",
+        "thermostat": "velocity-rescale",
+        "long_range_electrostatics": "Particle Mesh Ewald (PME)",
+        "independent_runs": 1,
+        "protocol_method": [
+          "NPT ensemble at 310 K and 1 bar (velocity-rescale thermostat; Parrinello–Rahman barostat), 2 fs timestep, 1 nm real-space cutoff with PME for electrostatics, LINCS bond constraints.",
+          "Umbrella sampling PMF with 30 windows (0.1 nm spacing); 20 ns per window; PS backbone position restrained; unbiasing via WHAM using last 10 ns."
+        ],
+        "run_simulation_length_ns": 600,
+        "max_run_simulation_length_ns": 600,
+        "total_simulation_length_ns": 600,
+        "simulation_length_identification_method": "Direct",
+        "simulation_length_reasoning_summary": "Explicitly stated: 30 windows × 20 ns = 600 ns per umbrella simulation system.",
+        "atom_count": 456116,
+        "atoms_identification_method": "From Volume",
+        "atoms_reasoning_summary": "Umbrella sampling box dimensions (14 × 14 × 23 nm) were reported; estimated N_atoms using N_atoms = 101 * Volume_nm3.",
+        "can_atoms_be_inferred": true,
+        "can_simulation_length_be_inferred": true,
+        "atom_inference_debug": {
+          "direct_atom_count": null,
+          "box_side_lengths_nm": [
+            14,
+            14,
+            23
+          ],
+          "box_volume_nm3": 4516,
+          "rg_candidates_nm": [],
+          "residue_count_from_text": null,
+          "residue_count_from_figures": null,
+          "pdb_code_candidates": [
+            "1AO651"
+          ],
+          "residue_count_from_pdb": null,
+          "chemical_formula_components": [],
+          "method_attempts": [
+            {
+              "method": "Direct",
+              "status": "rejected",
+              "reason": "No total atom count for the simulated system was reported in the provided text."
+            },
+            {
+              "method": "From Chemical Formula",
+              "status": "missing_inputs",
+              "reason": "Chemical formula components for the full simulated system were not provided."
+            },
+            {
+              "method": "From Volume",
+              "status": "usable",
+              "reason": "Periodic box side lengths were reported; box volume can be computed."
+            },
+            {
+              "method": "Gyration Radius - From Volume",
+              "status": "missing_inputs",
+              "reason": "No gyration radius (Rg) values were reported."
+            },
+            {
+              "method": "Globular Model - From Volume",
+              "status": "missing_inputs",
+              "reason": "Number of amino-acid residues for SA was not explicitly provided."
+            },
+            {
+              "method": "From PDB-Bank - Globular Model - From Volume",
+              "status": "missing_inputs",
+              "reason": "Residue count from PDB was not provided in the article text."
+            },
+            {
+              "method": "Inferenced from text",
+              "status": "rejected",
+              "reason": "No atom count estimate was explicitly stated."
+            }
+          ],
+          "chosen_method": "From Volume",
+          "chosen_inputs": {
+            "direct_atom_count": null,
+            "box_volume_nm3": 4516,
+            "rg_nm": null,
+            "residues": null,
+            "chemical_formula_components_used": []
+          },
+          "candidate_atom_estimates": [
+            {
+              "method": "From Volume",
+              "estimate": 456116
+            }
+          ],
+          "failure_reason": null
+        }
+      },
+      {
+        "system_id": "SA_umbrella_pH4-2",
+        "system_name": "Umbrella sampling: SA binding to 10 nm PS at pH 4-2",
+        "system_role": "secondary",
+        "system_description": "All-atom umbrella sampling PMFs for SA (PDB 1AO651) binding to the pH 4-2 protonation state of the 10 nm PS nanoparticle.",
+        "md_simulation_type": "All-Atomic",
+        "is_relevant_atomistic_md": true,
+        "md_software": [
+          "GROMACS"
+        ],
+        "md_software_version": [
+          "GROMACS-2018.6"
+        ],
+        "force_field": [
+          "OPLS all-atom force field (OPLS)",
+          "TIP4P water model"
+        ],
+        "time_step_fs": 2,
+        "trajectory_recording_frequency_ps": null,
+        "production_ensemble": "NPT",
+        "barostat": "Parrinello–Rahman",
+        "thermostat": "velocity-rescale",
+        "long_range_electrostatics": "Particle Mesh Ewald (PME)",
+        "independent_runs": 1,
+        "protocol_method": [
+          "NPT ensemble at 310 K and 1 bar (velocity-rescale thermostat; Parrinello–Rahman barostat), 2 fs timestep, 1 nm real-space cutoff with PME for electrostatics, LINCS bond constraints.",
+          "Umbrella sampling PMF with 30 windows (0.1 nm spacing); 20 ns per window; PS backbone position restrained; unbiasing via WHAM using last 10 ns."
+        ],
+        "run_simulation_length_ns": 600,
+        "max_run_simulation_length_ns": 600,
+        "total_simulation_length_ns": 600,
+        "simulation_length_identification_method": "Direct",
+        "simulation_length_reasoning_summary": "Explicitly stated: 30 windows × 20 ns = 600 ns per umbrella simulation system.",
+        "atom_count": 456116,
+        "atoms_identification_method": "From Volume",
+        "atoms_reasoning_summary": "Umbrella sampling used the same periodic box dimensions (14 × 14 × 23 nm); atom estimate from N_atoms = 101 * Volume_nm3.",
+        "can_atoms_be_inferred": true,
+        "can_simulation_length_be_inferred": true,
+        "atom_inference_debug": {
+          "direct_atom_count": null,
+          "box_side_lengths_nm": [
+            14,
+            14,
+            23
+          ],
+          "box_volume_nm3": 4516,
+          "rg_candidates_nm": [],
+          "residue_count_from_text": null,
+          "residue_count_from_figures": null,
+          "pdb_code_candidates": [
+            "1AO651"
+          ],
+          "residue_count_from_pdb": null,
+          "chemical_formula_components": [],
+          "method_attempts": [
+            {
+              "method": "Direct",
+              "status": "rejected",
+              "reason": "No total atom count for the simulated system was reported in the provided text."
+            },
+            {
+              "method": "From Chemical Formula",
+              "status": "missing_inputs",
+              "reason": "Chemical formula components for the full simulated system were not provided."
+            },
+            {
+              "method": "From Volume",
+              "status": "usable",
+              "reason": "Periodic box side lengths were reported; box volume can be computed."
+            },
+            {
+              "method": "Gyration Radius - From Volume",
+              "status": "missing_inputs",
+              "reason": "No gyration radius (Rg) values were reported."
+            },
+            {
+              "method": "Globular Model - From Volume",
+              "status": "missing_inputs",
+              "reason": "Number of amino-acid residues for SA was not explicitly provided."
+            },
+            {
+              "method": "From PDB-Bank - Globular Model - From Volume",
+              "status": "missing_inputs",
+              "reason": "Residue count from PDB was not provided in the article text."
+            },
+            {
+              "method": "Inferenced from text",
+              "status": "rejected",
+              "reason": "No atom count estimate was explicitly stated."
+            }
+          ],
+          "chosen_method": "From Volume",
+          "chosen_inputs": {
+            "direct_atom_count": null,
+            "box_volume_nm3": 4516,
+            "rg_nm": null,
+            "residues": null,
+            "chemical_formula_components_used": []
+          },
+          "candidate_atom_estimates": [
+            {
+              "method": "From Volume",
+              "estimate": 456116
+            }
+          ],
+          "failure_reason": null
+        }
+      },
+      {
+        "system_id": "IgG_umbrella_pH7",
+        "system_name": "Umbrella sampling: IgG binding to 10 nm PS at pH 7 (3 IgG binding directions)",
+        "system_role": "secondary",
+        "system_description": "All-atom umbrella sampling PMFs for immunoglobulin gamma-1 chain C region (IgG; PDB 1HZH) binding to a 10 nm carboxyl-terminated PS nanoparticle at pH 7-like protonation; three IgG binding arrangements (IgG-1/IgG-2/IgG-3 for Fab/Fc regions).",
+        "md_simulation_type": "All-Atomic",
+        "is_relevant_atomistic_md": true,
+        "md_software": [
+          "GROMACS"
+        ],
+        "md_software_version": [
+          "GROMACS-2018.6"
+        ],
+        "force_field": [
+          "OPLS all-atom force field (OPLS)",
+          "TIP4P water model"
+        ],
+        "time_step_fs": 2,
+        "trajectory_recording_frequency_ps": null,
+        "production_ensemble": "NPT",
+        "barostat": "Parrinello–Rahman",
+        "thermostat": "velocity-rescale",
+        "long_range_electrostatics": "Particle Mesh Ewald (PME)",
+        "independent_runs": 3,
+        "protocol_method": [
+          "NPT ensemble at 310 K and 1 bar (velocity-rescale thermostat; Parrinello–Rahman barostat), 2 fs timestep, 1 nm real-space cutoff with PME for electrostatics, LINCS bond constraints.",
+          "Umbrella sampling PMF for IgG binding: harmonic pull toward PS across 30 windows (0.1 nm spacing); 20 ns per window; PS backbone position-restrained; unbiasing via WHAM using last 10 ns."
+        ],
+        "run_simulation_length_ns": 600,
+        "max_run_simulation_length_ns": 600,
+        "total_simulation_length_ns": 1800,
+        "simulation_length_identification_method": "From repetitions and per-run length",
+        "simulation_length_reasoning_summary": "Per umbrella simulation system: 30 windows × 20 ns = 600 ns (explicit). For pH 7 IgG, three simulations (IgG-1/IgG-2/IgG-3) were performed, giving total 600 ns × 3 = 1800 ns.",
+        "atom_count": 456116,
+        "atoms_identification_method": "From Volume",
+        "atoms_reasoning_summary": "Umbrella sampling box dimensions were reported (14 × 14 × 23 nm); atom estimate computed using N_atoms = 101 * Volume_nm3.",
+        "can_atoms_be_inferred": true,
+        "can_simulation_length_be_inferred": true,
+        "atom_inference_debug": {
+          "direct_atom_count": null,
+          "box_side_lengths_nm": [
+            14,
+            14,
+            23
+          ],
+          "box_volume_nm3": 4516,
+          "rg_candidates_nm": [],
+          "residue_count_from_text": null,
+          "residue_count_from_figures": null,
+          "pdb_code_candidates": [
+            "1HZH"
+          ],
+          "residue_count_from_pdb": null,
+          "chemical_formula_components": [],
+          "method_attempts": [
+            {
+              "method": "Direct",
+              "status": "rejected",
+              "reason": "No total atom count for the simulated system was reported in the provided text."
+            },
+            {
+              "method": "From Chemical Formula",
+              "status": "missing_inputs",
+              "reason": "Chemical formula components for the full simulated system were not provided."
+            },
+            {
+              "method": "From Volume",
+              "status": "usable",
+              "reason": "Periodic box side lengths were reported; box volume can be computed."
+            },
+            {
+              "method": "Gyration Radius - From Volume",
+              "status": "missing_inputs",
+              "reason": "No gyration radius (Rg) values were reported."
+            },
+            {
+              "method": "Globular Model - From Volume",
+              "status": "missing_inputs",
+              "reason": "Number of amino-acid residues for IgG was not explicitly provided."
+            },
+            {
+              "method": "From PDB-Bank - Globular Model - From Volume",
+              "status": "missing_inputs",
+              "reason": "Residue count from PDB was not provided in the article text."
+            },
+            {
+              "method": "Inferenced from text",
+              "status": "rejected",
+              "reason": "No atom count estimate was explicitly stated."
+            }
+          ],
+          "chosen_method": "From Volume",
+          "chosen_inputs": {
+            "direct_atom_count": null,
+            "box_volume_nm3": 4516,
+            "rg_nm": null,
+            "residues": null,
+            "chemical_formula_components_used": []
+          },
+          "candidate_atom_estimates": [
+            {
+              "method": "From Volume",
+              "estimate": 456116
+            }
+          ],
+          "failure_reason": null
+        }
+      },
+      {
+        "system_id": "IgG_umbrella_pH6",
+        "system_name": "Umbrella sampling: IgG binding to 10 nm PS at pH 6",
+        "system_role": "secondary",
+        "system_description": "All-atom umbrella sampling PMFs for IgG binding to the pH 6 protonation state of the 10 nm carboxyl-terminated PS nanoparticle.",
+        "md_simulation_type": "All-Atomic",
+        "is_relevant_atomistic_md": true,
+        "md_software": [
+          "GROMACS"
+        ],
+        "md_software_version": [
+          "GROMACS-2018.6"
+        ],
+        "force_field": [
+          "OPLS all-atom force field (OPLS)",
+          "TIP4P water model"
+        ],
+        "time_step_fs": 2,
+        "trajectory_recording_frequency_ps": null,
+        "production_ensemble": "NPT",
+        "barostat": "Parrinello–Rahman",
+        "thermostat": "velocity-rescale",
+        "long_range_electrostatics": "Particle Mesh Ewald (PME)",
+        "independent_runs": 1,
+        "protocol_method": [
+          "NPT ensemble at 310 K and 1 bar (velocity-rescale thermostat; Parrinello–Rahman barostat), 2 fs timestep, 1 nm real-space cutoff with PME for electrostatics, LINCS bond constraints.",
+          "Umbrella sampling PMF with 30 windows (0.1 nm spacing); 20 ns per window; PS backbone position-restrained; unbiasing via WHAM using last 10 ns."
+        ],
+        "run_simulation_length_ns": 600,
+        "max_run_simulation_length_ns": 600,
+        "total_simulation_length_ns": 600,
+        "simulation_length_identification_method": "Direct",
+        "simulation_length_reasoning_summary": "Explicitly stated: 30 windows × 20 ns = 600 ns per umbrella simulation system.",
+        "atom_count": 456116,
+        "atoms_identification_method": "From Volume",
+        "atoms_reasoning_summary": "Umbrella sampling box dimensions (14 × 14 × 23 nm) were used; atom estimate via N_atoms = 101 * Volume_nm3.",
+        "can_atoms_be_inferred": true,
+        "can_simulation_length_be_inferred": true,
+        "atom_inference_debug": {
+          "direct_atom_count": null,
+          "box_side_lengths_nm": [
+            14,
+            14,
+            23
+          ],
+          "box_volume_nm3": 4516,
+          "rg_candidates_nm": [],
+          "residue_count_from_text": null,
+          "residue_count_from_figures": null,
+          "pdb_code_candidates": [
+            "1HZH"
+          ],
+          "residue_count_from_pdb": null,
+          "chemical_formula_components": [],
+          "method_attempts": [
+            {
+              "method": "Direct",
+              "status": "rejected",
+              "reason": "No total atom count for the simulated system was reported in the provided text."
+            },
+            {
+              "method": "From Chemical Formula",
+              "status": "missing_inputs",
+              "reason": "Chemical formula components for the full simulated system were not provided."
+            },
+            {
+              "method": "From Volume",
+              "status": "usable",
+              "reason": "Periodic box side lengths were reported; box volume can be computed."
+            },
+            {
+              "method": "Gyration Radius - From Volume",
+              "status": "missing_inputs",
+              "reason": "No gyration radius (Rg) values were reported."
+            },
+            {
+              "method": "Globular Model - From Volume",
+              "status": "missing_inputs",
+              "reason": "Number of amino-acid residues for IgG was not explicitly provided."
+            },
+            {
+              "method": "From PDB-Bank - Globular Model - From Volume",
+              "status": "missing_inputs",
+              "reason": "Residue count from PDB was not provided in the article text."
+            },
+            {
+              "method": "Inferenced from text",
+              "status": "rejected",
+              "reason": "No atom count estimate was explicitly stated."
+            }
+          ],
+          "chosen_method": "From Volume",
+          "chosen_inputs": {
+            "direct_atom_count": null,
+            "box_volume_nm3": 4516,
+            "rg_nm": null,
+            "residues": null,
+            "chemical_formula_components_used": []
+          },
+          "candidate_atom_estimates": [
+            {
+              "method": "From Volume",
+              "estimate": 456116
+            }
+          ],
+          "failure_reason": null
+        }
+      },
+      {
+        "system_id": "IgG_umbrella_pH4-1",
+        "system_name": "Umbrella sampling: IgG binding to 10 nm PS at pH 4-1",
+        "system_role": "secondary",
+        "system_description": "All-atom umbrella sampling PMFs for IgG binding to the pH 4-1 protonation state of the 10 nm carboxyl-terminated PS nanoparticle.",
+        "md_simulation_type": "All-Atomic",
+        "is_relevant_atomistic_md": true,
+        "md_software": [
+          "GROMACS"
+        ],
+        "md_software_version": [
+          "GROMACS-2018.6"
+        ],
+        "force_field": [
+          "OPLS all-atom force field (OPLS)",
+          "TIP4P water model"
+        ],
+        "time_step_fs": 2,
+        "trajectory_recording_frequency_ps": null,
+        "production_ensemble": "NPT",
+        "barostat": "Parrinello–Rahman",
+        "thermostat": "velocity-rescale",
+        "long_range_electrostatics": "Particle Mesh Ewald (PME)",
+        "independent_runs": 1,
+        "protocol_method": [
+          "NPT ensemble at 310 K and 1 bar (velocity-rescale thermostat; Parrinello–Rahman barostat), 2 fs timestep, 1 nm real-space cutoff with PME for electrostatics, LINCS bond constraints.",
+          "Umbrella sampling PMF with 30 windows (0.1 nm spacing); 20 ns per window; PS backbone position-restrained; unbiasing via WHAM using last 10 ns."
+        ],
+        "run_simulation_length_ns": 600,
+        "max_run_simulation_length_ns": 600,
+        "total_simulation_length_ns": 600,
+        "simulation_length_identification_method": "Direct",
+        "simulation_length_reasoning_summary": "Explicitly stated: 30 windows × 20 ns = 600 ns per umbrella simulation system.",
+        "atom_count": 456116,
+        "atoms_identification_method": "From Volume",
+        "atoms_reasoning_summary": "Umbrella sampling used the periodic box (14 × 14 × 23 nm); atom estimate via N_atoms = 101 * Volume_nm3.",
+        "can_atoms_be_inferred": true,
+        "can_simulation_length_be_inferred": true,
+        "atom_inference_debug": {
+          "direct_atom_count": null,
+          "box_side_lengths_nm": [
+            14,
+            14,
+            23
+          ],
+          "box_volume_nm3": 4516,
+          "rg_candidates_nm": [],
+          "residue_count_from_text": null,
+          "residue_count_from_figures": null,
+          "pdb_code_candidates": [
+            "1HZH"
+          ],
+          "residue_count_from_pdb": null,
+          "chemical_formula_components": [],
+          "method_attempts": [
+            {
+              "method": "Direct",
+              "status": "rejected",
+              "reason": "No total atom count for the simulated system was reported in the provided text."
+            },
+            {
+              "method": "From Chemical Formula",
+              "status": "missing_inputs",
+              "reason": "Chemical formula components for the full simulated system were not provided."
+            },
+            {
+              "method": "From Volume",
+              "status": "usable",
+              "reason": "Periodic box side lengths were reported; box volume can be computed."
+            },
+            {
+              "method": "Gyration Radius - From Volume",
+              "status": "missing_inputs",
+              "reason": "No gyration radius (Rg) values were reported."
+            },
+            {
+              "method": "Globular Model - From Volume",
+              "status": "missing_inputs",
+              "reason": "Number of amino-acid residues for IgG was not explicitly provided."
+            },
+            {
+              "method": "From PDB-Bank - Globular Model - From Volume",
+              "status": "missing_inputs",
+              "reason": "Residue count from PDB was not provided in the article text."
+            },
+            {
+              "method": "Inferenced from text",
+              "status": "rejected",
+              "reason": "No atom count estimate was explicitly stated."
+            }
+          ],
+          "chosen_method": "From Volume",
+          "chosen_inputs": {
+            "direct_atom_count": null,
+            "box_volume_nm3": 4516,
+            "rg_nm": null,
+            "residues": null,
+            "chemical_formula_components_used": []
+          },
+          "candidate_atom_estimates": [
+            {
+              "method": "From Volume",
+              "estimate": 456116
+            }
+          ],
+          "failure_reason": null
+        }
+      },
+      {
+        "system_id": "IgG_umbrella_pH4-2",
+        "system_name": "Umbrella sampling: IgG binding to 10 nm PS at pH 4-2",
+        "system_role": "secondary",
+        "system_description": "All-atom umbrella sampling PMFs for IgG binding to the pH 4-2 protonation state of the 10 nm carboxyl-terminated PS nanoparticle.",
+        "md_simulation_type": "All-Atomic",
+        "is_relevant_atomistic_md": true,
+        "md_software": [
+          "GROMACS"
+        ],
+        "md_software_version": [
+          "GROMACS-2018.6"
+        ],
+        "force_field": [
+          "OPLS all-atom force field (OPLS)",
+          "TIP4P water model"
+        ],
+        "time_step_fs": 2,
+        "trajectory_recording_frequency_ps": null,
+        "production_ensemble": "NPT",
+        "barostat": "Parrinello–Rahman",
+        "thermostat": "velocity-rescale",
+        "long_range_electrostatics": "Particle Mesh Ewald (PME)",
+        "independent_runs": 1,
+        "protocol_method": [
+          "NPT ensemble at 310 K and 1 bar (velocity-rescale thermostat; Parrinello–Rahman barostat), 2 fs timestep, 1 nm real-space cutoff with PME for electrostatics, LINCS bond constraints.",
+          "Umbrella sampling PMF with 30 windows (0.1 nm spacing); 20 ns per window; PS backbone position-restrained; unbiasing via WHAM using last 10 ns."
+        ],
+        "run_simulation_length_ns": 600,
+        "max_run_simulation_length_ns": 600,
+        "total_simulation_length_ns": 600,
+        "simulation_length_identification_method": "Direct",
+        "simulation_length_reasoning_summary": "Explicitly stated: 30 windows × 20 ns = 600 ns per umbrella simulation system.",
+        "atom_count": 456116,
+        "atoms_identification_method": "From Volume",
+        "atoms_reasoning_summary": "Umbrella sampling periodic box (14 × 14 × 23 nm) yields estimated atom count via N_atoms = 101 * Volume_nm3.",
+        "can_atoms_be_inferred": true,
+        "can_simulation_length_be_inferred": true,
+        "atom_inference_debug": {
+          "direct_atom_count": null,
+          "box_side_lengths_nm": [
+            14,
+            14,
+            23
+          ],
+          "box_volume_nm3": 4516,
+          "rg_candidates_nm": [],
+          "residue_count_from_text": null,
+          "residue_count_from_figures": null,
+          "pdb_code_candidates": [
+            "1HZH"
+          ],
+          "residue_count_from_pdb": null,
+          "chemical_formula_components": [],
+          "method_attempts": [
+            {
+              "method": "Direct",
+              "status": "rejected",
+              "reason": "No total atom count for the simulated system was reported in the provided text."
+            },
+            {
+              "method": "From Chemical Formula",
+              "status": "missing_inputs",
+              "reason": "Chemical formula components for the full simulated system were not provided."
+            },
+            {
+              "method": "From Volume",
+              "status": "usable",
+              "reason": "Periodic box side lengths were reported; box volume can be computed."
+            },
+            {
+              "method": "Gyration Radius - From Volume",
+              "status": "missing_inputs",
+              "reason": "No gyration radius (Rg) values were reported."
+            },
+            {
+              "method": "Globular Model - From Volume",
+              "status": "missing_inputs",
+              "reason": "Number of amino-acid residues for IgG was not explicitly provided."
+            },
+            {
+              "method": "From PDB-Bank - Globular Model - From Volume",
+              "status": "missing_inputs",
+              "reason": "Residue count from PDB was not provided in the article text."
+            },
+            {
+              "method": "Inferenced from text",
+              "status": "rejected",
+              "reason": "No atom count estimate was explicitly stated."
+            }
+          ],
+          "chosen_method": "From Volume",
+          "chosen_inputs": {
+            "direct_atom_count": null,
+            "box_volume_nm3": 4516,
+            "rg_nm": null,
+            "residues": null,
+            "chemical_formula_components_used": []
+          },
+          "candidate_atom_estimates": [
+            {
+              "method": "From Volume",
+              "estimate": 456116
+            }
+          ],
+          "failure_reason": null
+        }
+      },
+      {
+        "system_id": "Mixture_unrestrained_pH7",
+        "system_name": "Unrestrained mixture: 6 SA + 3 IgG around PS at pH 7 (3 replicas)",
+        "system_role": "comparison",
+        "system_description": "All-atom unrestrained self-assembly simulations of a mixture of 6 SA (PDB 1AO651) and 3 IgG (PDB 1HZH) around a 10 nm carboxyl-terminated PS nanoparticle at pH 7-like protonation; three independent unrestrained simulations were performed.",
+        "md_simulation_type": "All-Atomic",
+        "is_relevant_atomistic_md": true,
+        "md_software": [
+          "GROMACS"
+        ],
+        "md_software_version": [
+          "GROMACS-2018.6"
+        ],
+        "force_field": [
+          "OPLS all-atom force field (OPLS)",
+          "TIP4P water model"
+        ],
+        "time_step_fs": 2,
+        "trajectory_recording_frequency_ps": null,
+        "production_ensemble": "NPT",
+        "barostat": "Parrinello–Rahman",
+        "thermostat": "velocity-rescale",
+        "long_range_electrostatics": "Particle Mesh Ewald (PME)",
+        "independent_runs": 3,
+        "protocol_method": [
+          "NPT ensemble at 310 K and 1 bar (velocity-rescale thermostat; Parrinello–Rahman barostat), 2 fs timestep, 1 nm real-space cutoff with PME for electrostatics, LINCS bond constraints.",
+          "Unrestrained mixture: 6 SA and 3 IgG proteins randomly positioned around PS with minimum distance 2 nm in a periodic box; solvent and ions added to reach specified ionic strength.",
+          "For each protonation state, three simulations were performed without restraints for 200 ns; analyses used trajectories averaged over the last 50 ns."
+        ],
+        "run_simulation_length_ns": 200,
+        "max_run_simulation_length_ns": 200,
+        "total_simulation_length_ns": 600,
+        "simulation_length_identification_method": "From repetitions and per-run length",
+        "simulation_length_reasoning_summary": "Explicitly: 3 replicas × 200 ns each for each protonation state (unrestrained). Total per system = 200 ns × 3 = 600 ns.",
+        "atom_count": 1578125,
+        "atoms_identification_method": "From Volume",
+        "atoms_reasoning_summary": "Unrestrained simulations used a cubic periodic box of 25 nm per side; atom estimate from N_atoms = 101 * Volume_nm3 with Volume = 25^3 nm^3.",
+        "can_atoms_be_inferred": true,
+        "can_simulation_length_be_inferred": true,
+        "atom_inference_debug": {
+          "direct_atom_count": null,
+          "box_side_lengths_nm": [
+            25,
+            25,
+            25
+          ],
+          "box_volume_nm3": 15625,
+          "rg_candidates_nm": [],
+          "residue_count_from_text": null,
+          "residue_count_from_figures": null,
+          "pdb_code_candidates": [
+            "1AO651",
+            "1HZH"
+          ],
+          "residue_count_from_pdb": null,
+          "chemical_formula_components": [],
+          "method_attempts": [
+            {
+              "method": "Direct",
+              "status": "rejected",
+              "reason": "No total atom count for the simulated system was reported in the provided text."
+            },
+            {
+              "method": "From Chemical Formula",
+              "status": "missing_inputs",
+              "reason": "Chemical formula components for the full simulated system (including PS assembly and ions) were not provided."
+            },
+            {
+              "method": "From Volume",
+              "status": "usable",
+              "reason": "Periodic box side length was reported; box volume can be computed."
+            },
+            {
+              "method": "Gyration Radius - From Volume",
+              "status": "missing_inputs",
+              "reason": "No gyration radius (Rg) values were reported."
+            },
+            {
+              "method": "Globular Model - From Volume",
+              "status": "missing_inputs",
+              "reason": "Number of amino-acid residues for SA/IgG was not explicitly provided."
+            },
+            {
+              "method": "From PDB-Bank - Globular Model - From Volume",
+              "status": "missing_inputs",
+              "reason": "Residue count from PDB was not provided in the article text."
+            },
+            {
+              "method": "Inferenced from text",
+              "status": "rejected",
+              "reason": "No atom count estimate was explicitly stated."
+            }
+          ],
+          "chosen_method": "From Volume",
+          "chosen_inputs": {
+            "direct_atom_count": null,
+            "box_volume_nm3": 15625,
+            "rg_nm": null,
+            "residues": null,
+            "chemical_formula_components_used": []
+          },
+          "candidate_atom_estimates": [
+            {
+              "method": "From Volume",
+              "estimate": 1578125
+            }
+          ],
+          "failure_reason": null
+        }
+      },
+      {
+        "system_id": "Mixture_unrestrained_pH6",
+        "system_name": "Unrestrained mixture: 6 SA + 3 IgG around PS at pH 6 (3 replicas)",
+        "system_role": "secondary",
+        "system_description": "All-atom unrestrained mixture simulations of 6 SA and 3 IgG around PS at pH 6-like protonation; three independent 200 ns replicas.",
+        "md_simulation_type": "All-Atomic",
+        "is_relevant_atomistic_md": true,
+        "md_software": [
+          "GROMACS"
+        ],
+        "md_software_version": [
+          "GROMACS-2018.6"
+        ],
+        "force_field": [
+          "OPLS all-atom force field (OPLS)",
+          "TIP4P water model"
+        ],
+        "time_step_fs": 2,
+        "trajectory_recording_frequency_ps": null,
+        "production_ensemble": "NPT",
+        "barostat": "Parrinello–Rahman",
+        "thermostat": "velocity-rescale",
+        "long_range_electrostatics": "Particle Mesh Ewald (PME)",
+        "independent_runs": 3,
+        "protocol_method": [
+          "NPT ensemble at 310 K and 1 bar (velocity-rescale thermostat; Parrinello–Rahman barostat), 2 fs timestep, 1 nm real-space cutoff with PME for electrostatics, LINCS bond constraints.",
+          "Unrestrained mixture with minimum 2 nm initial protein–PS separation in a cubic periodic box; analyses averaged over the last 50 ns of each 200 ns run."
+        ],
+        "run_simulation_length_ns": 200,
+        "max_run_simulation_length_ns": 200,
+        "total_simulation_length_ns": 600,
+        "simulation_length_identification_method": "From repetitions and per-run length",
+        "simulation_length_reasoning_summary": "Three simulations performed for this protonation state, each 200 ns (explicit), giving total 200 ns × 3 = 600 ns.",
+        "atom_count": 1578125,
+        "atoms_identification_method": "From Volume",
+        "atoms_reasoning_summary": "Cubic periodic box of 25 nm per side (Volume = 25^3 nm^3) used; atom estimate via N_atoms = 101 * Volume_nm3.",
+        "can_atoms_be_inferred": true,
+        "can_simulation_length_be_inferred": true,
+        "atom_inference_debug": {
+          "direct_atom_count": null,
+          "box_side_lengths_nm": [
+            25,
+            25,
+            25
+          ],
+          "box_volume_nm3": 15625,
+          "rg_candidates_nm": [],
+          "residue_count_from_text": null,
+          "residue_count_from_figures": null,
+          "pdb_code_candidates": [
+            "1AO651",
+            "1HZH"
+          ],
+          "residue_count_from_pdb": null,
+          "chemical_formula_components": [],
+          "method_attempts": [
+            {
+              "method": "Direct",
+              "status": "rejected",
+              "reason": "No total atom count for the simulated system was reported in the provided text."
+            },
+            {
+              "method": "From Chemical Formula",
+              "status": "missing_inputs",
+              "reason": "Chemical formula components for the full simulated system were not provided."
+            },
+            {
+              "method": "From Volume",
+              "status": "usable",
+              "reason": "Periodic box side length was reported; box volume can be computed."
+            },
+            {
+              "method": "Gyration Radius - From Volume",
+              "status": "missing_inputs",
+              "reason": "No gyration radius (Rg) values were reported."
+            },
+            {
+              "method": "Globular Model - From Volume",
+              "status": "missing_inputs",
+              "reason": "Number of amino-acid residues for SA/IgG was not explicitly provided."
+            },
+            {
+              "method": "From PDB-Bank - Globular Model - From Volume",
+              "status": "missing_inputs",
+              "reason": "Residue count from PDB was not provided in the article text."
+            },
+            {
+              "method": "Inferenced from text",
+              "status": "rejected",
+              "reason": "No atom count estimate was explicitly stated."
+            }
+          ],
+          "chosen_method": "From Volume",
+          "chosen_inputs": {
+            "direct_atom_count": null,
+            "box_volume_nm3": 15625,
+            "rg_nm": null,
+            "residues": null,
+            "chemical_formula_components_used": []
+          },
+          "candidate_atom_estimates": [
+            {
+              "method": "From Volume",
+              "estimate": 1578125
+            }
+          ],
+          "failure_reason": null
+        }
+      },
+      {
+        "system_id": "Mixture_unrestrained_pH4-1",
+        "system_name": "Unrestrained mixture: 6 SA + 3 IgG around PS at pH 4-1 (3 replicas)",
+        "system_role": "secondary",
+        "system_description": "All-atom unrestrained mixture simulations of 6 SA and 3 IgG around PS at pH 4-1 protonation; three independent 200 ns replicas.",
+        "md_simulation_type": "All-Atomic",
+        "is_relevant_atomistic_md": true,
+        "md_software": [
+          "GROMACS"
+        ],
+        "md_software_version": [
+          "GROMACS-2018.6"
+        ],
+        "force_field": [
+          "OPLS all-atom force field (OPLS)",
+          "TIP4P water model"
+        ],
+        "time_step_fs": 2,
+        "trajectory_recording_frequency_ps": null,
+        "production_ensemble": "NPT",
+        "barostat": "Parrinello–Rahman",
+        "thermostat": "velocity-rescale",
+        "long_range_electrostatics": "Particle Mesh Ewald (PME)",
+        "independent_runs": 3,
+        "protocol_method": [
+          "NPT ensemble at 310 K and 1 bar (velocity-rescale thermostat; Parrinello–Rahman barostat), 2 fs timestep, 1 nm real-space cutoff with PME for electrostatics, LINCS bond constraints.",
+          "Unrestrained mixture in 25 nm cubic periodic box; three 200 ns replicas; cluster formation and diffusion/hydrodynamic radii analyses using trajectories over the last 50 ns."
+        ],
+        "run_simulation_length_ns": 200,
+        "max_run_simulation_length_ns": 200,
+        "total_simulation_length_ns": 600,
+        "simulation_length_identification_method": "From repetitions and per-run length",
+        "simulation_length_reasoning_summary": "Three simulations × 200 ns each for this protonation state (explicit), totaling 600 ns per system.",
+        "atom_count": 1578125,
+        "atoms_identification_method": "From Volume",
+        "atoms_reasoning_summary": "Atom count estimated from reported 25 nm cubic box: N_atoms = 101 * (25^3) = 1,578,125.",
+        "can_atoms_be_inferred": true,
+        "can_simulation_length_be_inferred": true,
+        "atom_inference_debug": {
+          "direct_atom_count": null,
+          "box_side_lengths_nm": [
+            25,
+            25,
+            25
+          ],
+          "box_volume_nm3": 15625,
+          "rg_candidates_nm": [],
+          "residue_count_from_text": null,
+          "residue_count_from_figures": null,
+          "pdb_code_candidates": [
+            "1AO651",
+            "1HZH"
+          ],
+          "residue_count_from_pdb": null,
+          "chemical_formula_components": [],
+          "method_attempts": [
+            {
+              "method": "Direct",
+              "status": "rejected",
+              "reason": "No total atom count for the simulated system was reported in the provided text."
+            },
+            {
+              "method": "From Chemical Formula",
+              "status": "missing_inputs",
+              "reason": "Chemical formula components for the full simulated system were not provided."
+            },
+            {
+              "method": "From Volume",
+              "status": "usable",
+              "reason": "Periodic box side length was reported; box volume can be computed."
+            },
+            {
+              "method": "Gyration Radius - From Volume",
+              "status": "missing_inputs",
+              "reason": "No gyration radius (Rg) values were reported."
+            },
+            {
+              "method": "Globular Model - From Volume",
+              "status": "missing_inputs",
+              "reason": "Number of amino-acid residues for SA/IgG was not explicitly provided."
+            },
+            {
+              "method": "From PDB-Bank - Globular Model - From Volume",
+              "status": "missing_inputs",
+              "reason": "Residue count from PDB was not provided in the article text."
+            },
+            {
+              "method": "Inferenced from text",
+              "status": "rejected",
+              "reason": "No atom count estimate was explicitly stated."
+            }
+          ],
+          "chosen_method": "From Volume",
+          "chosen_inputs": {
+            "direct_atom_count": null,
+            "box_volume_nm3": 15625,
+            "rg_nm": null,
+            "residues": null,
+            "chemical_formula_components_used": []
+          },
+          "candidate_atom_estimates": [
+            {
+              "method": "From Volume",
+              "estimate": 1578125
+            }
+          ],
+          "failure_reason": null
+        }
+      },
+      {
+        "system_id": "Mixture_unrestrained_pH4-2",
+        "system_name": "Unrestrained mixture: 6 SA + 3 IgG around PS at pH 4-2 (3 replicas)",
+        "system_role": "primary",
+        "system_description": "All-atom unrestrained self-assembly simulations of 6 SA and 3 IgG around a 10 nm carboxyl-terminated PS nanoparticle under the pH 4.5-mimicking protonation state (pH 4-2) corresponding to the strongest corona separation conditions; three independent 200 ns replicas.",
+        "md_simulation_type": "All-Atomic",
+        "is_relevant_atomistic_md": true,
+        "md_software": [
+          "GROMACS"
+        ],
+        "md_software_version": [
+          "GROMACS-2018.6"
+        ],
+        "force_field": [
+          "OPLS all-atom force field (OPLS)",
+          "TIP4P water model"
+        ],
+        "time_step_fs": 2,
+        "trajectory_recording_frequency_ps": null,
+        "production_ensemble": "NPT",
+        "barostat": "Parrinello–Rahman",
+        "thermostat": "velocity-rescale",
+        "long_range_electrostatics": "Particle Mesh Ewald (PME)",
+        "independent_runs": 3,
+        "protocol_method": [
+          "NPT ensemble at 310 K and 1 bar (velocity-rescale thermostat; Parrinello–Rahman barostat), 2 fs timestep, 1 nm real-space cutoff with PME for electrostatics, LINCS bond constraints.",
+          "Unrestrained mixture of 6 SA and 3 IgG randomly positioned around the PS particle (minimum 2 nm separation) in a 25 nm cubic periodic box; solvent/ions added for the specified ionic strength.",
+          "Three independent simulations without restraints for 200 ns each; analyses averaged over last 50 ns."
+        ],
+        "run_simulation_length_ns": 200,
+        "max_run_simulation_length_ns": 200,
+        "total_simulation_length_ns": 600,
+        "simulation_length_identification_method": "From repetitions and per-run length",
+        "simulation_length_reasoning_summary": "Three replicas for this protonation state were simulated without restraints for 200 ns each; total system length = 200 ns × 3 = 600 ns.",
+        "atom_count": 1578125,
+        "atoms_identification_method": "From Volume",
+        "atoms_reasoning_summary": "Cubic box size 25 nm per side was reported; estimated N_atoms via N_atoms = 101 * Volume_nm3 = 101 * (25^3).",
+        "can_atoms_be_inferred": true,
+        "can_simulation_length_be_inferred": true,
+        "atom_inference_debug": {
+          "direct_atom_count": null,
+          "box_side_lengths_nm": [
+            25,
+            25,
+            25
+          ],
+          "box_volume_nm3": 15625,
+          "rg_candidates_nm": [],
+          "residue_count_from_text": null,
+          "residue_count_from_figures": null,
+          "pdb_code_candidates": [
+            "1AO651",
+            "1HZH"
+          ],
+          "residue_count_from_pdb": null,
+          "chemical_formula_components": [],
+          "method_attempts": [
+            {
+              "method": "Direct",
+              "status": "rejected",
+              "reason": "No total atom count for the simulated system was reported in the provided text."
+            },
+            {
+              "method": "From Chemical Formula",
+              "status": "missing_inputs",
+              "reason": "Chemical formula components for the full simulated system were not provided."
+            },
+            {
+              "method": "From Volume",
+              "status": "usable",
+              "reason": "Periodic box side length was reported; box volume can be computed."
+            },
+            {
+              "method": "Gyration Radius - From Volume",
+              "status": "missing_inputs",
+              "reason": "No gyration radius (Rg) values were reported."
+            },
+            {
+              "method": "Globular Model - From Volume",
+              "status": "missing_inputs",
+              "reason": "Number of amino-acid residues for SA/IgG was not explicitly provided."
+            },
+            {
+              "method": "From PDB-Bank - Globular Model - From Volume",
+              "status": "missing_inputs",
+              "reason": "Residue count from PDB was not provided in the article text."
+            },
+            {
+              "method": "Inferenced from text",
+              "status": "rejected",
+              "reason": "No atom count estimate was explicitly stated."
+            }
+          ],
+          "chosen_method": "From Volume",
+          "chosen_inputs": {
+            "direct_atom_count": null,
+            "box_volume_nm3": 15625,
+            "rg_nm": null,
+            "residues": null,
+            "chemical_formula_components_used": []
+          },
+          "candidate_atom_estimates": [
+            {
+              "method": "From Volume",
+              "estimate": 1578125
+            }
+          ],
+          "failure_reason": null
+        }
+      }
+    ],
+    "evidence": {
+      "field_evidence": [
+        {
+          "field_path": "paper.title",
+          "system_id": null,
+          "page": 1,
+          "section": null,
+          "snippet": "“Separation of protein corona from nanoparticles under intracellular acidic conditions: effect of protonation on nanoparticle–protein and protein–protein interactions”"
+        },
+        {
+          "field_path": "paper.year",
+          "system_id": null,
+          "page": 1,
+          "section": null,
+          "snippet": "“Phys. Chem. Chem. Phys., 2024, 26, 4000–4010”"
+        },
+        {
+          "field_path": "paper.doi",
+          "system_id": null,
+          "page": 1,
+          "section": null,
+          "snippet": "“DOI: 10.1039/d3cp04887j”"
+        },
+        {
+          "field_path": "screening.md_simulation_types",
+          "system_id": null,
+          "page": 1,
+          "section": null,
+          "snippet": "“Herein, we report all-atom molecular dynamics simulations of plasma proteins … adsorbed to 10 nm-sized carboxyl-terminated polystyrene (PS) nanoparticles”"
+        },
+        {
+          "field_path": "systems[0].md_software",
+          "system_id": "SA_umbrella_pH7",
+          "page": 2,
+          "section": "Methods",
+          "snippet": "“All simulations and analyses were performed using the GROMACS-2018.6 simulation package”"
+        },
+        {
+          "field_path": "systems[0].force_field",
+          "system_id": "SA_umbrella_pH7",
+          "page": 2,
+          "section": "Methods",
+          "snippet": "“with the optimized potential for the liquid simulation (OPLS) all-atom force field (FF) and TIP4P water model.”"
+        },
+        {
+          "field_path": "systems[0].time_step_fs",
+          "system_id": "SA_umbrella_pH7",
+          "page": 2,
+          "section": "Methods",
+          "snippet": "“Simulations were carried out with a time step of 2 fs”"
+        },
+        {
+          "field_path": "systems[0].production_ensemble",
+          "system_id": "SA_umbrella_pH7",
+          "page": 2,
+          "section": "Methods",
+          "snippet": "“maintained … in an NPT ensemble”"
+        },
+        {
+          "field_path": "systems[0].barostat",
+          "system_id": "SA_umbrella_pH7",
+          "page": 2,
+          "section": "Methods",
+          "snippet": "“velocity-rescale thermostat … and Parrinello–Rahman barostat”"
+        },
+        {
+          "field_path": "systems[0].long_range_electrostatics",
+          "system_id": "SA_umbrella_pH7",
+          "page": 2,
+          "section": "Methods",
+          "snippet": "“with the inclusion of the particle mesh Ewald summation for long-range electrostatics.”"
+        },
+        {
+          "field_path": "systems[0].atom_inference_debug.box_side_lengths_nm",
+          "system_id": "SA_umbrella_pH7",
+          "page": 3,
+          "section": "Umbrella sampling simulations",
+          "snippet": "“solvated with … water molecules in a periodic box of size 14  14  23 nm3.”"
+        },
+        {
+          "field_path": "systems[0].atom_inference_debug.box_volume_nm3",
+          "system_id": "SA_umbrella_pH7",
+          "page": 3,
+          "section": "Umbrella sampling simulations",
+          "snippet": "“periodic box of size 14  14  23 nm3”"
+        },
+        {
+          "field_path": "systems[0].atom_inference_debug.pdb_code_candidates",
+          "system_id": "SA_umbrella_pH7",
+          "page": 2,
+          "section": "Methods",
+          "snippet": "“Coordinates for SA and IgG were downloaded from the Protein Data Bank (PDB codes: 1AO651 and 1HZH)”"
+        },
+        {
+          "field_path": "systems[0].run_simulation_length_ns",
+          "system_id": "SA_umbrella_pH7",
+          "page": 3,
+          "section": "Umbrella sampling simulations",
+          "snippet": "“Each window was simulated for 20 ns, leading to a total of 600 ns for 30 windows for each simulation system.”"
+        },
+        {
+          "field_path": "systems[0].independent_runs",
+          "system_id": "SA_umbrella_pH7",
+          "page": 3,
+          "section": "Table 1",
+          "snippet": "Table 1 shows HSA at pH 7 listed as three separate entries (each with “30” windows for PMF)."
+        },
+        {
+          "field_path": "systems[9].atom_inference_debug.box_side_lengths_nm",
+          "system_id": "Mixture_unrestrained_pH7",
+          "page": 4,
+          "section": "Unrestrained simulations",
+          "snippet": "“solvated with … water molecules in a periodic box of size 25 nm per side.”"
+        },
+        {
+          "field_path": "systems[9].run_simulation_length_ns",
+          "system_id": "Mixture_unrestrained_pH7",
+          "page": 4,
+          "section": "Unrestrained simulations",
+          "snippet": "“three simulations were performed for each system … for 200 ns, and the trajectories for the last 50 ns were averaged for analyses.”"
+        },
+        {
+          "field_path": "systems[9].independent_runs",
+          "system_id": "Mixture_unrestrained_pH7",
+          "page": 3,
+          "section": "Table 1",
+          "snippet": "Table 1 indicates unrestrained simulation replicas (“No. of simulations … 3”) for HSA+3 IgG at each protonation state."
+        },
+        {
+          "field_path": "summary_metrics.total_simulation_length_ns",
+          "system_id": null,
+          "page": 3,
+          "section": "Umbrella sampling simulations / Table 1",
+          "snippet": "Umbrella sampling: “Each window was simulated for 20 ns, leading to a total of 600 ns for 30 windows for each simulation system.” Table 1 lists multiple simulation entries (e.g., pH 7 has three entries)."
+        },
+        {
+          "field_path": "summary_metrics.total_simulation_length_ns",
+          "system_id": null,
+          "page": 4,
+          "section": "Unrestrained simulations",
+          "snippet": "Unrestrained simulations: “three simulations … for 200 ns” (with last 50 ns used for analyses)."
+        }
+      ]
+    }
+  },
+  "metrics": {
+    "input_tokens": 23953,
+    "cached_input_tokens": 3840,
+    "output_tokens": 26112,
+    "reasoning_tokens": 11042,
+    "total_tokens": 50065,
+    "response_id": "resp_06073654f157fdee0169c096c5860c8193bc7b183cf35971ab",
+    "status": "completed",
+    "model": "gpt-5.4-nano-2026-03-17",
+    "wall_seconds": 131.80542840389535
+  },
+  "uploaded_file_id": "file-MxUbGnstLbuJ4B661T6zGn",
+  "raw_response": {
+    "id": "resp_06073654f157fdee0169c096c5860c8193bc7b183cf35971ab",
+    "created_at": 1774229190.0,
+    "error": null,
+    "incomplete_details": null,
+    "instructions": null,
+    "metadata": {},
+    "model": "gpt-5.4-nano-2026-03-17",
+    "object": "response",
+    "output": [
+      {
+        "id": "rs_06073654f157fdee0169c096c791548193aac145b004b242e9",
+        "summary": [],
+        "type": "reasoning",
+        "content": null,
+        "encrypted_content": null,
+        "status": null
+      },
+      {
+        "id": "msg_06073654f157fdee0169c096fef6008193a6ec60996c953cc0",
+        "content": [
+          {
+            "annotations": [],
+            "text": "{\n  \"paper\": {\n    \"title\": \"Separation of protein corona from nanoparticles under intracellular acidic conditions: effect of protonation on nanoparticle–protein and protein–protein interactions\",\n    \"year\": 2024,\n    \"doi\": \"10.1039/d3cp04887j\"\n  },\n  \"screening\": {\n    \"article_type\": [\n      \"Original Research\"\n    ],\n    \"md_simulation_types\": [\n      \"All-Atomic\"\n    ],\n    \"is_original_research\": true,\n    \"has_relevant_atomistic_md\": true,\n    \"eligible_for_full_extraction\": true,\n    \"extraction_status\": \"eligible_for_full_extraction\",\n    \"screening_reason\": null\n  },\n  \"summary_metrics\": {\n    \"md_focus\": \"Phenomena study\",\n    \"simulation_or_experiment\": \"Simulation\",\n    \"area\": \"Biomolecules\",\n    \"us_federal_funding_agencies\": [\n      \"No\"\n    ],\n    \"funding_award_ids\": [],\n    \"hpc_center\": [],\n    \"access_teragrid_xsede_award_ids\": [],\n    \"access_teragrid_xsede_resources\": [],\n    \"md_software\": [\n      \"GROMACS\"\n    ],\n    \"md_software_version\": [\n      \"GROMACS-2018.6\"\n    ],\n    \"force_field\": [\n      \"OPLS all-atom force field (OPLS)\",\n      \"TIP4P water model\"\n    ],\n    \"time_step_fs\": [\n      2\n    ],\n    \"trajectory_recording_frequency_ps\": [],\n    \"production_ensemble\": [\n      \"NPT\"\n    ],\n    \"barostat\": \"Parrinello–Rahman\",\n    \"thermostat\": \"velocity-rescale\",\n    \"long_range_electrostatics\": \"Particle Mesh Ewald (PME)\",\n    \"number_of_simulated_systems\": 12,\n    \"total_independent_runs\": 24,\n    \"typical_number_of_repetitions\": 3,\n    \"max_number_of_repetitions\": 3,\n    \"typical_run_simulation_length_ns\": 200,\n    \"max_simulation_length_ns\": 1800,\n    \"total_simulation_length_ns\": 9600,\n    \"typical_atoms_count\": 1578125,\n    \"max_atoms_count\": 1578125,\n    \"atoms_identification_method\": \"From Volume\",\n    \"protocol_method\": [],\n    \"can_atoms_be_inferred\": true,\n    \"can_simulation_length_be_inferred\": true,\n    \"atoms_reasoning_summary\": \"Total atoms estimated from provided periodic box dimensions using N_atoms = 101 * Volume_nm3 (box volume computed from reported box side lengths).\",\n    \"simulation_length_identification_method\": \"From steps and timestep\",\n    \"simulation_length_reasoning_summary\": \"Umbrella sampling: each window simulated for 20 ns and 30 windows per simulation system (600 ns per run); systems with three binding-direction simulations multiply this by 3. Unrestrained mixtures: three simulations per protonation state of 200 ns each (600 ns total per system).\",\n    \"summary_derivation_note\": \"Eligible systems include all-atom (OPLS/TIP4P) umbrella sampling and unrestrained mixture MD at different protonation states. Typical values are taken from the primary unrestrained mixture at pH 4-2 (6 SA + 3 IgG), while max atoms come from the largest box (25 nm cube). Total length sums all runs across eligible systems.\"\n  },\n  \"systems\": [\n    {\n      \"system_id\": \"SA_umbrella_pH7\",\n      \"system_name\": \"Umbrella sampling: SA binding to 10 nm PS at pH 7 (3 SA binding directions)\",\n      \"system_role\": \"secondary\",\n      \"system_description\": \"All-atom umbrella sampling PMFs for human serum albumin (SA; PDB 1AO651) binding to a 10 nm carboxyl-terminated PS nanoparticle with pH 7-like charge state; three distinct SA initial binding arrangements (SA-1/SA-2/SA-3).\",\n      \"md_simulation_type\": \"All-Atomic\",\n      \"is_relevant_atomistic_md\": true,\n      \"md_software\": [\n        \"GROMACS\"\n      ],\n      \"md_software_version\": [\n        \"GROMACS-2018.6\"\n      ],\n      \"force_field\": [\n        \"OPLS all-atom force field (OPLS)\",\n        \"TIP4P water model\"\n      ],\n      \"time_step_fs\": 2,\n      \"trajectory_recording_frequency_ps\": null,\n      \"production_ensemble\": \"NPT\",\n      \"barostat\": \"Parrinello–Rahman\",\n      \"thermostat\": \"velocity-rescale\",\n      \"long_range_electrostatics\": \"Particle Mesh Ewald (PME)\",\n      \"independent_runs\": 3,\n      \"protocol_method\": [\n        \"NPT ensemble at 310 K and 1 bar (velocity-rescale thermostat; Parrinello–Rahman barostat), 2 fs timestep, 1 nm real-space cutoff with PME for electrostatics, LINCS bond constraints.\",\n        \"Umbrella sampling PMF: SA initially placed 2.5 nm from PS surface in a periodic box; SA pulled toward PS with harmonic force constant 1000 kJ mol−1 nm−2 across 30 windows (0.1 nm spacing); PS backbone position-restrained with force constant 1000 kJ mol−1 nm−2; window equilibration 0.1 ns and production 20 ns; unbiasing via WHAM using last 10 ns.\"\n      ],\n      \"run_simulation_length_ns\": 600,\n      \"max_run_simulation_length_ns\": 600,\n      \"total_simulation_length_ns\": 1800,\n      \"simulation_length_identification_method\": \"From repetitions and per-run length\",\n      \"simulation_length_reasoning_summary\": \"Per umbrella simulation system: 30 windows × 20 ns = 600 ns (explicit). For pH 7 SA, three binding-direction simulations were performed, giving total 600 ns × 3 = 1800 ns.\",\n      \"atom_count\": 456116,\n      \"atoms_identification_method\": \"From Volume\",\n      \"atoms_reasoning_summary\": \"Periodic box dimensions were reported (14 × 14 × 23 nm); box volume computed and converted to atom count using N_atoms = 101 * Volume_nm3.\",\n      \"can_atoms_be_inferred\": true,\n      \"can_simulation_length_be_inferred\": true,\n      \"atom_inference_debug\": {\n        \"direct_atom_count\": null,\n        \"box_side_lengths_nm\": [\n          14,\n          14,\n          23\n        ],\n        \"box_volume_nm3\": 4516,\n        \"rg_candidates_nm\": [],\n        \"residue_count_from_text\": null,\n        \"residue_count_from_figures\": null,\n        \"pdb_code_candidates\": [\n          \"1AO651\"\n        ],\n        \"residue_count_from_pdb\": null,\n        \"chemical_formula_components\": [],\n        \"method_attempts\": [\n          {\n            \"method\": \"Direct\",\n            \"status\": \"rejected\",\n            \"reason\": \"No total atom count for the simulated system was reported in the provided text.\"\n          },\n          {\n            \"method\": \"From Chemical Formula\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"Chemical formula components / molecular compositions for the entire simulated system (including PS assembly and ions) were not provided.\"\n          },\n          {\n            \"method\": \"From Volume\",\n            \"status\": \"usable\",\n            \"reason\": \"Periodic box side lengths were reported; box volume can be computed.\"\n          },\n          {\n            \"method\": \"Gyration Radius - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No gyration radius (Rg) values were reported.\"\n          },\n          {\n            \"method\": \"Globular Model - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"Number of amino-acid residues for SA was not explicitly provided.\"\n          },\n          {\n            \"method\": \"From PDB-Bank - Globular Model - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"Residue count from PDB was not provided in the article text.\"\n          },\n          {\n            \"method\": \"Inferenced from text\",\n            \"status\": \"rejected\",\n            \"reason\": \"No atom count estimate was explicitly stated.\"\n          }\n        ],\n        \"chosen_method\": \"From Volume\",\n        \"chosen_inputs\": {\n          \"direct_atom_count\": null,\n          \"box_volume_nm3\": 4516,\n          \"rg_nm\": null,\n          \"residues\": null,\n          \"chemical_formula_components_used\": []\n        },\n        \"candidate_atom_estimates\": [\n          {\n            \"method\": \"From Volume\",\n            \"estimate\": 456116\n          }\n        ],\n        \"failure_reason\": null\n      }\n    },\n    {\n      \"system_id\": \"SA_umbrella_pH6\",\n      \"system_name\": \"Umbrella sampling: SA binding to 10 nm PS at pH 6\",\n      \"system_role\": \"secondary\",\n      \"system_description\": \"All-atom umbrella sampling PMFs for SA (PDB 1AO651) binding to a pH 6 protonation state of the 10 nm carboxyl-terminated PS nanoparticle.\",\n      \"md_simulation_type\": \"All-Atomic\",\n      \"is_relevant_atomistic_md\": true,\n      \"md_software\": [\n        \"GROMACS\"\n      ],\n      \"md_software_version\": [\n        \"GROMACS-2018.6\"\n      ],\n      \"force_field\": [\n        \"OPLS all-atom force field (OPLS)\",\n        \"TIP4P water model\"\n      ],\n      \"time_step_fs\": 2,\n      \"trajectory_recording_frequency_ps\": null,\n      \"production_ensemble\": \"NPT\",\n      \"barostat\": \"Parrinello–Rahman\",\n      \"thermostat\": \"velocity-rescale\",\n      \"long_range_electrostatics\": \"Particle Mesh Ewald (PME)\",\n      \"independent_runs\": 1,\n      \"protocol_method\": [\n        \"NPT ensemble at 310 K and 1 bar (velocity-rescale thermostat; Parrinello–Rahman barostat), 2 fs timestep, 1 nm real-space cutoff with PME for electrostatics, LINCS bond constraints.\",\n        \"Umbrella sampling PMF with 30 windows (0.1 nm spacing); 20 ns per window; PS backbone position restrained; unbiasing via WHAM using last 10 ns.\"\n      ],\n      \"run_simulation_length_ns\": 600,\n      \"max_run_simulation_length_ns\": 600,\n      \"total_simulation_length_ns\": 600,\n      \"simulation_length_identification_method\": \"Direct\",\n      \"simulation_length_reasoning_summary\": \"Explicitly stated: 30 windows × 20 ns = 600 ns per umbrella simulation system.\",\n      \"atom_count\": 456116,\n      \"atoms_identification_method\": \"From Volume\",\n      \"atoms_reasoning_summary\": \"Periodic box dimensions reported for umbrella sampling (14 × 14 × 23 nm); atom count estimated from N_atoms = 101 * Volume_nm3.\",\n      \"can_atoms_be_inferred\": true,\n      \"can_simulation_length_be_inferred\": true,\n      \"atom_inference_debug\": {\n        \"direct_atom_count\": null,\n        \"box_side_lengths_nm\": [\n          14,\n          14,\n          23\n        ],\n        \"box_volume_nm3\": 4516,\n        \"rg_candidates_nm\": [],\n        \"residue_count_from_text\": null,\n        \"residue_count_from_figures\": null,\n        \"pdb_code_candidates\": [\n          \"1AO651\"\n        ],\n        \"residue_count_from_pdb\": null,\n        \"chemical_formula_components\": [],\n        \"method_attempts\": [\n          {\n            \"method\": \"Direct\",\n            \"status\": \"rejected\",\n            \"reason\": \"No total atom count for the simulated system was reported in the provided text.\"\n          },\n          {\n            \"method\": \"From Chemical Formula\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"Chemical formula components for the full simulated system were not provided.\"\n          },\n          {\n            \"method\": \"From Volume\",\n            \"status\": \"usable\",\n            \"reason\": \"Periodic box side lengths were reported; box volume can be computed.\"\n          },\n          {\n            \"method\": \"Gyration Radius - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No gyration radius (Rg) values were reported.\"\n          },\n          {\n            \"method\": \"Globular Model - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"Number of amino-acid residues for SA was not explicitly provided.\"\n          },\n          {\n            \"method\": \"From PDB-Bank - Globular Model - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"Residue count from PDB was not provided in the article text.\"\n          },\n          {\n            \"method\": \"Inferenced from text\",\n            \"status\": \"rejected\",\n            \"reason\": \"No atom count estimate was explicitly stated.\"\n          }\n        ],\n        \"chosen_method\": \"From Volume\",\n        \"chosen_inputs\": {\n          \"direct_atom_count\": null,\n          \"box_volume_nm3\": 4516,\n          \"rg_nm\": null,\n          \"residues\": null,\n          \"chemical_formula_components_used\": []\n        },\n        \"candidate_atom_estimates\": [\n          {\n            \"method\": \"From Volume\",\n            \"estimate\": 456116\n          }\n        ],\n        \"failure_reason\": null\n      }\n    },\n    {\n      \"system_id\": \"SA_umbrella_pH4-1\",\n      \"system_name\": \"Umbrella sampling: SA binding to 10 nm PS at pH 4-1\",\n      \"system_role\": \"secondary\",\n      \"system_description\": \"All-atom umbrella sampling PMFs for SA (PDB 1AO651) binding to the pH 4-1 protonation state (Asp/Glu/C-termini protonated/neutralized; PS carboxyl termini protonated/neutralized per Table 1) of the 10 nm PS nanoparticle.\",\n      \"md_simulation_type\": \"All-Atomic\",\n      \"is_relevant_atomistic_md\": true,\n      \"md_software\": [\n        \"GROMACS\"\n      ],\n      \"md_software_version\": [\n        \"GROMACS-2018.6\"\n      ],\n      \"force_field\": [\n        \"OPLS all-atom force field (OPLS)\",\n        \"TIP4P water model\"\n      ],\n      \"time_step_fs\": 2,\n      \"trajectory_recording_frequency_ps\": null,\n      \"production_ensemble\": \"NPT\",\n      \"barostat\": \"Parrinello–Rahman\",\n      \"thermostat\": \"velocity-rescale\",\n      \"long_range_electrostatics\": \"Particle Mesh Ewald (PME)\",\n      \"independent_runs\": 1,\n      \"protocol_method\": [\n        \"NPT ensemble at 310 K and 1 bar (velocity-rescale thermostat; Parrinello–Rahman barostat), 2 fs timestep, 1 nm real-space cutoff with PME for electrostatics, LINCS bond constraints.\",\n        \"Umbrella sampling PMF with 30 windows (0.1 nm spacing); 20 ns per window; PS backbone position restrained; unbiasing via WHAM using last 10 ns.\"\n      ],\n      \"run_simulation_length_ns\": 600,\n      \"max_run_simulation_length_ns\": 600,\n      \"total_simulation_length_ns\": 600,\n      \"simulation_length_identification_method\": \"Direct\",\n      \"simulation_length_reasoning_summary\": \"Explicitly stated: 30 windows × 20 ns = 600 ns per umbrella simulation system.\",\n      \"atom_count\": 456116,\n      \"atoms_identification_method\": \"From Volume\",\n      \"atoms_reasoning_summary\": \"Umbrella sampling box dimensions (14 × 14 × 23 nm) were reported; estimated N_atoms using N_atoms = 101 * Volume_nm3.\",\n      \"can_atoms_be_inferred\": true,\n      \"can_simulation_length_be_inferred\": true,\n      \"atom_inference_debug\": {\n        \"direct_atom_count\": null,\n        \"box_side_lengths_nm\": [\n          14,\n          14,\n          23\n        ],\n        \"box_volume_nm3\": 4516,\n        \"rg_candidates_nm\": [],\n        \"residue_count_from_text\": null,\n        \"residue_count_from_figures\": null,\n        \"pdb_code_candidates\": [\n          \"1AO651\"\n        ],\n        \"residue_count_from_pdb\": null,\n        \"chemical_formula_components\": [],\n        \"method_attempts\": [\n          {\n            \"method\": \"Direct\",\n            \"status\": \"rejected\",\n            \"reason\": \"No total atom count for the simulated system was reported in the provided text.\"\n          },\n          {\n            \"method\": \"From Chemical Formula\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"Chemical formula components for the full simulated system were not provided.\"\n          },\n          {\n            \"method\": \"From Volume\",\n            \"status\": \"usable\",\n            \"reason\": \"Periodic box side lengths were reported; box volume can be computed.\"\n          },\n          {\n            \"method\": \"Gyration Radius - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No gyration radius (Rg) values were reported.\"\n          },\n          {\n            \"method\": \"Globular Model - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"Number of amino-acid residues for SA was not explicitly provided.\"\n          },\n          {\n            \"method\": \"From PDB-Bank - Globular Model - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"Residue count from PDB was not provided in the article text.\"\n          },\n          {\n            \"method\": \"Inferenced from text\",\n            \"status\": \"rejected\",\n            \"reason\": \"No atom count estimate was explicitly stated.\"\n          }\n        ],\n        \"chosen_method\": \"From Volume\",\n        \"chosen_inputs\": {\n          \"direct_atom_count\": null,\n          \"box_volume_nm3\": 4516,\n          \"rg_nm\": null,\n          \"residues\": null,\n          \"chemical_formula_components_used\": []\n        },\n        \"candidate_atom_estimates\": [\n          {\n            \"method\": \"From Volume\",\n            \"estimate\": 456116\n          }\n        ],\n        \"failure_reason\": null\n      }\n    },\n    {\n      \"system_id\": \"SA_umbrella_pH4-2\",\n      \"system_name\": \"Umbrella sampling: SA binding to 10 nm PS at pH 4-2\",\n      \"system_role\": \"secondary\",\n      \"system_description\": \"All-atom umbrella sampling PMFs for SA (PDB 1AO651) binding to the pH 4-2 protonation state of the 10 nm PS nanoparticle.\",\n      \"md_simulation_type\": \"All-Atomic\",\n      \"is_relevant_atomistic_md\": true,\n      \"md_software\": [\n        \"GROMACS\"\n      ],\n      \"md_software_version\": [\n        \"GROMACS-2018.6\"\n      ],\n      \"force_field\": [\n        \"OPLS all-atom force field (OPLS)\",\n        \"TIP4P water model\"\n      ],\n      \"time_step_fs\": 2,\n      \"trajectory_recording_frequency_ps\": null,\n      \"production_ensemble\": \"NPT\",\n      \"barostat\": \"Parrinello–Rahman\",\n      \"thermostat\": \"velocity-rescale\",\n      \"long_range_electrostatics\": \"Particle Mesh Ewald (PME)\",\n      \"independent_runs\": 1,\n      \"protocol_method\": [\n        \"NPT ensemble at 310 K and 1 bar (velocity-rescale thermostat; Parrinello–Rahman barostat), 2 fs timestep, 1 nm real-space cutoff with PME for electrostatics, LINCS bond constraints.\",\n        \"Umbrella sampling PMF with 30 windows (0.1 nm spacing); 20 ns per window; PS backbone position restrained; unbiasing via WHAM using last 10 ns.\"\n      ],\n      \"run_simulation_length_ns\": 600,\n      \"max_run_simulation_length_ns\": 600,\n      \"total_simulation_length_ns\": 600,\n      \"simulation_length_identification_method\": \"Direct\",\n      \"simulation_length_reasoning_summary\": \"Explicitly stated: 30 windows × 20 ns = 600 ns per umbrella simulation system.\",\n      \"atom_count\": 456116,\n      \"atoms_identification_method\": \"From Volume\",\n      \"atoms_reasoning_summary\": \"Umbrella sampling used the same periodic box dimensions (14 × 14 × 23 nm); atom estimate from N_atoms = 101 * Volume_nm3.\",\n      \"can_atoms_be_inferred\": true,\n      \"can_simulation_length_be_inferred\": true,\n      \"atom_inference_debug\": {\n        \"direct_atom_count\": null,\n        \"box_side_lengths_nm\": [\n          14,\n          14,\n          23\n        ],\n        \"box_volume_nm3\": 4516,\n        \"rg_candidates_nm\": [],\n        \"residue_count_from_text\": null,\n        \"residue_count_from_figures\": null,\n        \"pdb_code_candidates\": [\n          \"1AO651\"\n        ],\n        \"residue_count_from_pdb\": null,\n        \"chemical_formula_components\": [],\n        \"method_attempts\": [\n          {\n            \"method\": \"Direct\",\n            \"status\": \"rejected\",\n            \"reason\": \"No total atom count for the simulated system was reported in the provided text.\"\n          },\n          {\n            \"method\": \"From Chemical Formula\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"Chemical formula components for the full simulated system were not provided.\"\n          },\n          {\n            \"method\": \"From Volume\",\n            \"status\": \"usable\",\n            \"reason\": \"Periodic box side lengths were reported; box volume can be computed.\"\n          },\n          {\n            \"method\": \"Gyration Radius - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No gyration radius (Rg) values were reported.\"\n          },\n          {\n            \"method\": \"Globular Model - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"Number of amino-acid residues for SA was not explicitly provided.\"\n          },\n          {\n            \"method\": \"From PDB-Bank - Globular Model - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"Residue count from PDB was not provided in the article text.\"\n          },\n          {\n            \"method\": \"Inferenced from text\",\n            \"status\": \"rejected\",\n            \"reason\": \"No atom count estimate was explicitly stated.\"\n          }\n        ],\n        \"chosen_method\": \"From Volume\",\n        \"chosen_inputs\": {\n          \"direct_atom_count\": null,\n          \"box_volume_nm3\": 4516,\n          \"rg_nm\": null,\n          \"residues\": null,\n          \"chemical_formula_components_used\": []\n        },\n        \"candidate_atom_estimates\": [\n          {\n            \"method\": \"From Volume\",\n            \"estimate\": 456116\n          }\n        ],\n        \"failure_reason\": null\n      }\n    },\n    {\n      \"system_id\": \"IgG_umbrella_pH7\",\n      \"system_name\": \"Umbrella sampling: IgG binding to 10 nm PS at pH 7 (3 IgG binding directions)\",\n      \"system_role\": \"secondary\",\n      \"system_description\": \"All-atom umbrella sampling PMFs for immunoglobulin gamma-1 chain C region (IgG; PDB 1HZH) binding to a 10 nm carboxyl-terminated PS nanoparticle at pH 7-like protonation; three IgG binding arrangements (IgG-1/IgG-2/IgG-3 for Fab/Fc regions).\",\n      \"md_simulation_type\": \"All-Atomic\",\n      \"is_relevant_atomistic_md\": true,\n      \"md_software\": [\n        \"GROMACS\"\n      ],\n      \"md_software_version\": [\n        \"GROMACS-2018.6\"\n      ],\n      \"force_field\": [\n        \"OPLS all-atom force field (OPLS)\",\n        \"TIP4P water model\"\n      ],\n      \"time_step_fs\": 2,\n      \"trajectory_recording_frequency_ps\": null,\n      \"production_ensemble\": \"NPT\",\n      \"barostat\": \"Parrinello–Rahman\",\n      \"thermostat\": \"velocity-rescale\",\n      \"long_range_electrostatics\": \"Particle Mesh Ewald (PME)\",\n      \"independent_runs\": 3,\n      \"protocol_method\": [\n        \"NPT ensemble at 310 K and 1 bar (velocity-rescale thermostat; Parrinello–Rahman barostat), 2 fs timestep, 1 nm real-space cutoff with PME for electrostatics, LINCS bond constraints.\",\n        \"Umbrella sampling PMF for IgG binding: harmonic pull toward PS across 30 windows (0.1 nm spacing); 20 ns per window; PS backbone position-restrained; unbiasing via WHAM using last 10 ns.\"\n      ],\n      \"run_simulation_length_ns\": 600,\n      \"max_run_simulation_length_ns\": 600,\n      \"total_simulation_length_ns\": 1800,\n      \"simulation_length_identification_method\": \"From repetitions and per-run length\",\n      \"simulation_length_reasoning_summary\": \"Per umbrella simulation system: 30 windows × 20 ns = 600 ns (explicit). For pH 7 IgG, three simulations (IgG-1/IgG-2/IgG-3) were performed, giving total 600 ns × 3 = 1800 ns.\",\n      \"atom_count\": 456116,\n      \"atoms_identification_method\": \"From Volume\",\n      \"atoms_reasoning_summary\": \"Umbrella sampling box dimensions were reported (14 × 14 × 23 nm); atom estimate computed using N_atoms = 101 * Volume_nm3.\",\n      \"can_atoms_be_inferred\": true,\n      \"can_simulation_length_be_inferred\": true,\n      \"atom_inference_debug\": {\n        \"direct_atom_count\": null,\n        \"box_side_lengths_nm\": [\n          14,\n          14,\n          23\n        ],\n        \"box_volume_nm3\": 4516,\n        \"rg_candidates_nm\": [],\n        \"residue_count_from_text\": null,\n        \"residue_count_from_figures\": null,\n        \"pdb_code_candidates\": [\n          \"1HZH\"\n        ],\n        \"residue_count_from_pdb\": null,\n        \"chemical_formula_components\": [],\n        \"method_attempts\": [\n          {\n            \"method\": \"Direct\",\n            \"status\": \"rejected\",\n            \"reason\": \"No total atom count for the simulated system was reported in the provided text.\"\n          },\n          {\n            \"method\": \"From Chemical Formula\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"Chemical formula components for the full simulated system were not provided.\"\n          },\n          {\n            \"method\": \"From Volume\",\n            \"status\": \"usable\",\n            \"reason\": \"Periodic box side lengths were reported; box volume can be computed.\"\n          },\n          {\n            \"method\": \"Gyration Radius - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No gyration radius (Rg) values were reported.\"\n          },\n          {\n            \"method\": \"Globular Model - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"Number of amino-acid residues for IgG was not explicitly provided.\"\n          },\n          {\n            \"method\": \"From PDB-Bank - Globular Model - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"Residue count from PDB was not provided in the article text.\"\n          },\n          {\n            \"method\": \"Inferenced from text\",\n            \"status\": \"rejected\",\n            \"reason\": \"No atom count estimate was explicitly stated.\"\n          }\n        ],\n        \"chosen_method\": \"From Volume\",\n        \"chosen_inputs\": {\n          \"direct_atom_count\": null,\n          \"box_volume_nm3\": 4516,\n          \"rg_nm\": null,\n          \"residues\": null,\n          \"chemical_formula_components_used\": []\n        },\n        \"candidate_atom_estimates\": [\n          {\n            \"method\": \"From Volume\",\n            \"estimate\": 456116\n          }\n        ],\n        \"failure_reason\": null\n      }\n    },\n    {\n      \"system_id\": \"IgG_umbrella_pH6\",\n      \"system_name\": \"Umbrella sampling: IgG binding to 10 nm PS at pH 6\",\n      \"system_role\": \"secondary\",\n      \"system_description\": \"All-atom umbrella sampling PMFs for IgG binding to the pH 6 protonation state of the 10 nm carboxyl-terminated PS nanoparticle.\",\n      \"md_simulation_type\": \"All-Atomic\",\n      \"is_relevant_atomistic_md\": true,\n      \"md_software\": [\n        \"GROMACS\"\n      ],\n      \"md_software_version\": [\n        \"GROMACS-2018.6\"\n      ],\n      \"force_field\": [\n        \"OPLS all-atom force field (OPLS)\",\n        \"TIP4P water model\"\n      ],\n      \"time_step_fs\": 2,\n      \"trajectory_recording_frequency_ps\": null,\n      \"production_ensemble\": \"NPT\",\n      \"barostat\": \"Parrinello–Rahman\",\n      \"thermostat\": \"velocity-rescale\",\n      \"long_range_electrostatics\": \"Particle Mesh Ewald (PME)\",\n      \"independent_runs\": 1,\n      \"protocol_method\": [\n        \"NPT ensemble at 310 K and 1 bar (velocity-rescale thermostat; Parrinello–Rahman barostat), 2 fs timestep, 1 nm real-space cutoff with PME for electrostatics, LINCS bond constraints.\",\n        \"Umbrella sampling PMF with 30 windows (0.1 nm spacing); 20 ns per window; PS backbone position-restrained; unbiasing via WHAM using last 10 ns.\"\n      ],\n      \"run_simulation_length_ns\": 600,\n      \"max_run_simulation_length_ns\": 600,\n      \"total_simulation_length_ns\": 600,\n      \"simulation_length_identification_method\": \"Direct\",\n      \"simulation_length_reasoning_summary\": \"Explicitly stated: 30 windows × 20 ns = 600 ns per umbrella simulation system.\",\n      \"atom_count\": 456116,\n      \"atoms_identification_method\": \"From Volume\",\n      \"atoms_reasoning_summary\": \"Umbrella sampling box dimensions (14 × 14 × 23 nm) were used; atom estimate via N_atoms = 101 * Volume_nm3.\",\n      \"can_atoms_be_inferred\": true,\n      \"can_simulation_length_be_inferred\": true,\n      \"atom_inference_debug\": {\n        \"direct_atom_count\": null,\n        \"box_side_lengths_nm\": [\n          14,\n          14,\n          23\n        ],\n        \"box_volume_nm3\": 4516,\n        \"rg_candidates_nm\": [],\n        \"residue_count_from_text\": null,\n        \"residue_count_from_figures\": null,\n        \"pdb_code_candidates\": [\n          \"1HZH\"\n        ],\n        \"residue_count_from_pdb\": null,\n        \"chemical_formula_components\": [],\n        \"method_attempts\": [\n          {\n            \"method\": \"Direct\",\n            \"status\": \"rejected\",\n            \"reason\": \"No total atom count for the simulated system was reported in the provided text.\"\n          },\n          {\n            \"method\": \"From Chemical Formula\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"Chemical formula components for the full simulated system were not provided.\"\n          },\n          {\n            \"method\": \"From Volume\",\n            \"status\": \"usable\",\n            \"reason\": \"Periodic box side lengths were reported; box volume can be computed.\"\n          },\n          {\n            \"method\": \"Gyration Radius - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No gyration radius (Rg) values were reported.\"\n          },\n          {\n            \"method\": \"Globular Model - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"Number of amino-acid residues for IgG was not explicitly provided.\"\n          },\n          {\n            \"method\": \"From PDB-Bank - Globular Model - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"Residue count from PDB was not provided in the article text.\"\n          },\n          {\n            \"method\": \"Inferenced from text\",\n            \"status\": \"rejected\",\n            \"reason\": \"No atom count estimate was explicitly stated.\"\n          }\n        ],\n        \"chosen_method\": \"From Volume\",\n        \"chosen_inputs\": {\n          \"direct_atom_count\": null,\n          \"box_volume_nm3\": 4516,\n          \"rg_nm\": null,\n          \"residues\": null,\n          \"chemical_formula_components_used\": []\n        },\n        \"candidate_atom_estimates\": [\n          {\n            \"method\": \"From Volume\",\n            \"estimate\": 456116\n          }\n        ],\n        \"failure_reason\": null\n      }\n    },\n    {\n      \"system_id\": \"IgG_umbrella_pH4-1\",\n      \"system_name\": \"Umbrella sampling: IgG binding to 10 nm PS at pH 4-1\",\n      \"system_role\": \"secondary\",\n      \"system_description\": \"All-atom umbrella sampling PMFs for IgG binding to the pH 4-1 protonation state of the 10 nm carboxyl-terminated PS nanoparticle.\",\n      \"md_simulation_type\": \"All-Atomic\",\n      \"is_relevant_atomistic_md\": true,\n      \"md_software\": [\n        \"GROMACS\"\n      ],\n      \"md_software_version\": [\n        \"GROMACS-2018.6\"\n      ],\n      \"force_field\": [\n        \"OPLS all-atom force field (OPLS)\",\n        \"TIP4P water model\"\n      ],\n      \"time_step_fs\": 2,\n      \"trajectory_recording_frequency_ps\": null,\n      \"production_ensemble\": \"NPT\",\n      \"barostat\": \"Parrinello–Rahman\",\n      \"thermostat\": \"velocity-rescale\",\n      \"long_range_electrostatics\": \"Particle Mesh Ewald (PME)\",\n      \"independent_runs\": 1,\n      \"protocol_method\": [\n        \"NPT ensemble at 310 K and 1 bar (velocity-rescale thermostat; Parrinello–Rahman barostat), 2 fs timestep, 1 nm real-space cutoff with PME for electrostatics, LINCS bond constraints.\",\n        \"Umbrella sampling PMF with 30 windows (0.1 nm spacing); 20 ns per window; PS backbone position-restrained; unbiasing via WHAM using last 10 ns.\"\n      ],\n      \"run_simulation_length_ns\": 600,\n      \"max_run_simulation_length_ns\": 600,\n      \"total_simulation_length_ns\": 600,\n      \"simulation_length_identification_method\": \"Direct\",\n      \"simulation_length_reasoning_summary\": \"Explicitly stated: 30 windows × 20 ns = 600 ns per umbrella simulation system.\",\n      \"atom_count\": 456116,\n      \"atoms_identification_method\": \"From Volume\",\n      \"atoms_reasoning_summary\": \"Umbrella sampling used the periodic box (14 × 14 × 23 nm); atom estimate via N_atoms = 101 * Volume_nm3.\",\n      \"can_atoms_be_inferred\": true,\n      \"can_simulation_length_be_inferred\": true,\n      \"atom_inference_debug\": {\n        \"direct_atom_count\": null,\n        \"box_side_lengths_nm\": [\n          14,\n          14,\n          23\n        ],\n        \"box_volume_nm3\": 4516,\n        \"rg_candidates_nm\": [],\n        \"residue_count_from_text\": null,\n        \"residue_count_from_figures\": null,\n        \"pdb_code_candidates\": [\n          \"1HZH\"\n        ],\n        \"residue_count_from_pdb\": null,\n        \"chemical_formula_components\": [],\n        \"method_attempts\": [\n          {\n            \"method\": \"Direct\",\n            \"status\": \"rejected\",\n            \"reason\": \"No total atom count for the simulated system was reported in the provided text.\"\n          },\n          {\n            \"method\": \"From Chemical Formula\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"Chemical formula components for the full simulated system were not provided.\"\n          },\n          {\n            \"method\": \"From Volume\",\n            \"status\": \"usable\",\n            \"reason\": \"Periodic box side lengths were reported; box volume can be computed.\"\n          },\n          {\n            \"method\": \"Gyration Radius - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No gyration radius (Rg) values were reported.\"\n          },\n          {\n            \"method\": \"Globular Model - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"Number of amino-acid residues for IgG was not explicitly provided.\"\n          },\n          {\n            \"method\": \"From PDB-Bank - Globular Model - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"Residue count from PDB was not provided in the article text.\"\n          },\n          {\n            \"method\": \"Inferenced from text\",\n            \"status\": \"rejected\",\n            \"reason\": \"No atom count estimate was explicitly stated.\"\n          }\n        ],\n        \"chosen_method\": \"From Volume\",\n        \"chosen_inputs\": {\n          \"direct_atom_count\": null,\n          \"box_volume_nm3\": 4516,\n          \"rg_nm\": null,\n          \"residues\": null,\n          \"chemical_formula_components_used\": []\n        },\n        \"candidate_atom_estimates\": [\n          {\n            \"method\": \"From Volume\",\n            \"estimate\": 456116\n          }\n        ],\n        \"failure_reason\": null\n      }\n    },\n    {\n      \"system_id\": \"IgG_umbrella_pH4-2\",\n      \"system_name\": \"Umbrella sampling: IgG binding to 10 nm PS at pH 4-2\",\n      \"system_role\": \"secondary\",\n      \"system_description\": \"All-atom umbrella sampling PMFs for IgG binding to the pH 4-2 protonation state of the 10 nm carboxyl-terminated PS nanoparticle.\",\n      \"md_simulation_type\": \"All-Atomic\",\n      \"is_relevant_atomistic_md\": true,\n      \"md_software\": [\n        \"GROMACS\"\n      ],\n      \"md_software_version\": [\n        \"GROMACS-2018.6\"\n      ],\n      \"force_field\": [\n        \"OPLS all-atom force field (OPLS)\",\n        \"TIP4P water model\"\n      ],\n      \"time_step_fs\": 2,\n      \"trajectory_recording_frequency_ps\": null,\n      \"production_ensemble\": \"NPT\",\n      \"barostat\": \"Parrinello–Rahman\",\n      \"thermostat\": \"velocity-rescale\",\n      \"long_range_electrostatics\": \"Particle Mesh Ewald (PME)\",\n      \"independent_runs\": 1,\n      \"protocol_method\": [\n        \"NPT ensemble at 310 K and 1 bar (velocity-rescale thermostat; Parrinello–Rahman barostat), 2 fs timestep, 1 nm real-space cutoff with PME for electrostatics, LINCS bond constraints.\",\n        \"Umbrella sampling PMF with 30 windows (0.1 nm spacing); 20 ns per window; PS backbone position-restrained; unbiasing via WHAM using last 10 ns.\"\n      ],\n      \"run_simulation_length_ns\": 600,\n      \"max_run_simulation_length_ns\": 600,\n      \"total_simulation_length_ns\": 600,\n      \"simulation_length_identification_method\": \"Direct\",\n      \"simulation_length_reasoning_summary\": \"Explicitly stated: 30 windows × 20 ns = 600 ns per umbrella simulation system.\",\n      \"atom_count\": 456116,\n      \"atoms_identification_method\": \"From Volume\",\n      \"atoms_reasoning_summary\": \"Umbrella sampling periodic box (14 × 14 × 23 nm) yields estimated atom count via N_atoms = 101 * Volume_nm3.\",\n      \"can_atoms_be_inferred\": true,\n      \"can_simulation_length_be_inferred\": true,\n      \"atom_inference_debug\": {\n        \"direct_atom_count\": null,\n        \"box_side_lengths_nm\": [\n          14,\n          14,\n          23\n        ],\n        \"box_volume_nm3\": 4516,\n        \"rg_candidates_nm\": [],\n        \"residue_count_from_text\": null,\n        \"residue_count_from_figures\": null,\n        \"pdb_code_candidates\": [\n          \"1HZH\"\n        ],\n        \"residue_count_from_pdb\": null,\n        \"chemical_formula_components\": [],\n        \"method_attempts\": [\n          {\n            \"method\": \"Direct\",\n            \"status\": \"rejected\",\n            \"reason\": \"No total atom count for the simulated system was reported in the provided text.\"\n          },\n          {\n            \"method\": \"From Chemical Formula\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"Chemical formula components for the full simulated system were not provided.\"\n          },\n          {\n            \"method\": \"From Volume\",\n            \"status\": \"usable\",\n            \"reason\": \"Periodic box side lengths were reported; box volume can be computed.\"\n          },\n          {\n            \"method\": \"Gyration Radius - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No gyration radius (Rg) values were reported.\"\n          },\n          {\n            \"method\": \"Globular Model - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"Number of amino-acid residues for IgG was not explicitly provided.\"\n          },\n          {\n            \"method\": \"From PDB-Bank - Globular Model - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"Residue count from PDB was not provided in the article text.\"\n          },\n          {\n            \"method\": \"Inferenced from text\",\n            \"status\": \"rejected\",\n            \"reason\": \"No atom count estimate was explicitly stated.\"\n          }\n        ],\n        \"chosen_method\": \"From Volume\",\n        \"chosen_inputs\": {\n          \"direct_atom_count\": null,\n          \"box_volume_nm3\": 4516,\n          \"rg_nm\": null,\n          \"residues\": null,\n          \"chemical_formula_components_used\": []\n        },\n        \"candidate_atom_estimates\": [\n          {\n            \"method\": \"From Volume\",\n            \"estimate\": 456116\n          }\n        ],\n        \"failure_reason\": null\n      }\n    },\n    {\n      \"system_id\": \"Mixture_unrestrained_pH7\",\n      \"system_name\": \"Unrestrained mixture: 6 SA + 3 IgG around PS at pH 7 (3 replicas)\",\n      \"system_role\": \"comparison\",\n      \"system_description\": \"All-atom unrestrained self-assembly simulations of a mixture of 6 SA (PDB 1AO651) and 3 IgG (PDB 1HZH) around a 10 nm carboxyl-terminated PS nanoparticle at pH 7-like protonation; three independent unrestrained simulations were performed.\",\n      \"md_simulation_type\": \"All-Atomic\",\n      \"is_relevant_atomistic_md\": true,\n      \"md_software\": [\n        \"GROMACS\"\n      ],\n      \"md_software_version\": [\n        \"GROMACS-2018.6\"\n      ],\n      \"force_field\": [\n        \"OPLS all-atom force field (OPLS)\",\n        \"TIP4P water model\"\n      ],\n      \"time_step_fs\": 2,\n      \"trajectory_recording_frequency_ps\": null,\n      \"production_ensemble\": \"NPT\",\n      \"barostat\": \"Parrinello–Rahman\",\n      \"thermostat\": \"velocity-rescale\",\n      \"long_range_electrostatics\": \"Particle Mesh Ewald (PME)\",\n      \"independent_runs\": 3,\n      \"protocol_method\": [\n        \"NPT ensemble at 310 K and 1 bar (velocity-rescale thermostat; Parrinello–Rahman barostat), 2 fs timestep, 1 nm real-space cutoff with PME for electrostatics, LINCS bond constraints.\",\n        \"Unrestrained mixture: 6 SA and 3 IgG proteins randomly positioned around PS with minimum distance 2 nm in a periodic box; solvent and ions added to reach specified ionic strength.\",\n        \"For each protonation state, three simulations were performed without restraints for 200 ns; analyses used trajectories averaged over the last 50 ns.\"\n      ],\n      \"run_simulation_length_ns\": 200,\n      \"max_run_simulation_length_ns\": 200,\n      \"total_simulation_length_ns\": 600,\n      \"simulation_length_identification_method\": \"From repetitions and per-run length\",\n      \"simulation_length_reasoning_summary\": \"Explicitly: 3 replicas × 200 ns each for each protonation state (unrestrained). Total per system = 200 ns × 3 = 600 ns.\",\n      \"atom_count\": 1578125,\n      \"atoms_identification_method\": \"From Volume\",\n      \"atoms_reasoning_summary\": \"Unrestrained simulations used a cubic periodic box of 25 nm per side; atom estimate from N_atoms = 101 * Volume_nm3 with Volume = 25^3 nm^3.\",\n      \"can_atoms_be_inferred\": true,\n      \"can_simulation_length_be_inferred\": true,\n      \"atom_inference_debug\": {\n        \"direct_atom_count\": null,\n        \"box_side_lengths_nm\": [\n          25,\n          25,\n          25\n        ],\n        \"box_volume_nm3\": 15625,\n        \"rg_candidates_nm\": [],\n        \"residue_count_from_text\": null,\n        \"residue_count_from_figures\": null,\n        \"pdb_code_candidates\": [\n          \"1AO651\",\n          \"1HZH\"\n        ],\n        \"residue_count_from_pdb\": null,\n        \"chemical_formula_components\": [],\n        \"method_attempts\": [\n          {\n            \"method\": \"Direct\",\n            \"status\": \"rejected\",\n            \"reason\": \"No total atom count for the simulated system was reported in the provided text.\"\n          },\n          {\n            \"method\": \"From Chemical Formula\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"Chemical formula components for the full simulated system (including PS assembly and ions) were not provided.\"\n          },\n          {\n            \"method\": \"From Volume\",\n            \"status\": \"usable\",\n            \"reason\": \"Periodic box side length was reported; box volume can be computed.\"\n          },\n          {\n            \"method\": \"Gyration Radius - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No gyration radius (Rg) values were reported.\"\n          },\n          {\n            \"method\": \"Globular Model - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"Number of amino-acid residues for SA/IgG was not explicitly provided.\"\n          },\n          {\n            \"method\": \"From PDB-Bank - Globular Model - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"Residue count from PDB was not provided in the article text.\"\n          },\n          {\n            \"method\": \"Inferenced from text\",\n            \"status\": \"rejected\",\n            \"reason\": \"No atom count estimate was explicitly stated.\"\n          }\n        ],\n        \"chosen_method\": \"From Volume\",\n        \"chosen_inputs\": {\n          \"direct_atom_count\": null,\n          \"box_volume_nm3\": 15625,\n          \"rg_nm\": null,\n          \"residues\": null,\n          \"chemical_formula_components_used\": []\n        },\n        \"candidate_atom_estimates\": [\n          {\n            \"method\": \"From Volume\",\n            \"estimate\": 1578125\n          }\n        ],\n        \"failure_reason\": null\n      }\n    },\n    {\n      \"system_id\": \"Mixture_unrestrained_pH6\",\n      \"system_name\": \"Unrestrained mixture: 6 SA + 3 IgG around PS at pH 6 (3 replicas)\",\n      \"system_role\": \"secondary\",\n      \"system_description\": \"All-atom unrestrained mixture simulations of 6 SA and 3 IgG around PS at pH 6-like protonation; three independent 200 ns replicas.\",\n      \"md_simulation_type\": \"All-Atomic\",\n      \"is_relevant_atomistic_md\": true,\n      \"md_software\": [\n        \"GROMACS\"\n      ],\n      \"md_software_version\": [\n        \"GROMACS-2018.6\"\n      ],\n      \"force_field\": [\n        \"OPLS all-atom force field (OPLS)\",\n        \"TIP4P water model\"\n      ],\n      \"time_step_fs\": 2,\n      \"trajectory_recording_frequency_ps\": null,\n      \"production_ensemble\": \"NPT\",\n      \"barostat\": \"Parrinello–Rahman\",\n      \"thermostat\": \"velocity-rescale\",\n      \"long_range_electrostatics\": \"Particle Mesh Ewald (PME)\",\n      \"independent_runs\": 3,\n      \"protocol_method\": [\n        \"NPT ensemble at 310 K and 1 bar (velocity-rescale thermostat; Parrinello–Rahman barostat), 2 fs timestep, 1 nm real-space cutoff with PME for electrostatics, LINCS bond constraints.\",\n        \"Unrestrained mixture with minimum 2 nm initial protein–PS separation in a cubic periodic box; analyses averaged over the last 50 ns of each 200 ns run.\"\n      ],\n      \"run_simulation_length_ns\": 200,\n      \"max_run_simulation_length_ns\": 200,\n      \"total_simulation_length_ns\": 600,\n      \"simulation_length_identification_method\": \"From repetitions and per-run length\",\n      \"simulation_length_reasoning_summary\": \"Three simulations performed for this protonation state, each 200 ns (explicit), giving total 200 ns × 3 = 600 ns.\",\n      \"atom_count\": 1578125,\n      \"atoms_identification_method\": \"From Volume\",\n      \"atoms_reasoning_summary\": \"Cubic periodic box of 25 nm per side (Volume = 25^3 nm^3) used; atom estimate via N_atoms = 101 * Volume_nm3.\",\n      \"can_atoms_be_inferred\": true,\n      \"can_simulation_length_be_inferred\": true,\n      \"atom_inference_debug\": {\n        \"direct_atom_count\": null,\n        \"box_side_lengths_nm\": [\n          25,\n          25,\n          25\n        ],\n        \"box_volume_nm3\": 15625,\n        \"rg_candidates_nm\": [],\n        \"residue_count_from_text\": null,\n        \"residue_count_from_figures\": null,\n        \"pdb_code_candidates\": [\n          \"1AO651\",\n          \"1HZH\"\n        ],\n        \"residue_count_from_pdb\": null,\n        \"chemical_formula_components\": [],\n        \"method_attempts\": [\n          {\n            \"method\": \"Direct\",\n            \"status\": \"rejected\",\n            \"reason\": \"No total atom count for the simulated system was reported in the provided text.\"\n          },\n          {\n            \"method\": \"From Chemical Formula\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"Chemical formula components for the full simulated system were not provided.\"\n          },\n          {\n            \"method\": \"From Volume\",\n            \"status\": \"usable\",\n            \"reason\": \"Periodic box side length was reported; box volume can be computed.\"\n          },\n          {\n            \"method\": \"Gyration Radius - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No gyration radius (Rg) values were reported.\"\n          },\n          {\n            \"method\": \"Globular Model - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"Number of amino-acid residues for SA/IgG was not explicitly provided.\"\n          },\n          {\n            \"method\": \"From PDB-Bank - Globular Model - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"Residue count from PDB was not provided in the article text.\"\n          },\n          {\n            \"method\": \"Inferenced from text\",\n            \"status\": \"rejected\",\n            \"reason\": \"No atom count estimate was explicitly stated.\"\n          }\n        ],\n        \"chosen_method\": \"From Volume\",\n        \"chosen_inputs\": {\n          \"direct_atom_count\": null,\n          \"box_volume_nm3\": 15625,\n          \"rg_nm\": null,\n          \"residues\": null,\n          \"chemical_formula_components_used\": []\n        },\n        \"candidate_atom_estimates\": [\n          {\n            \"method\": \"From Volume\",\n            \"estimate\": 1578125\n          }\n        ],\n        \"failure_reason\": null\n      }\n    },\n    {\n      \"system_id\": \"Mixture_unrestrained_pH4-1\",\n      \"system_name\": \"Unrestrained mixture: 6 SA + 3 IgG around PS at pH 4-1 (3 replicas)\",\n      \"system_role\": \"secondary\",\n      \"system_description\": \"All-atom unrestrained mixture simulations of 6 SA and 3 IgG around PS at pH 4-1 protonation; three independent 200 ns replicas.\",\n      \"md_simulation_type\": \"All-Atomic\",\n      \"is_relevant_atomistic_md\": true,\n      \"md_software\": [\n        \"GROMACS\"\n      ],\n      \"md_software_version\": [\n        \"GROMACS-2018.6\"\n      ],\n      \"force_field\": [\n        \"OPLS all-atom force field (OPLS)\",\n        \"TIP4P water model\"\n      ],\n      \"time_step_fs\": 2,\n      \"trajectory_recording_frequency_ps\": null,\n      \"production_ensemble\": \"NPT\",\n      \"barostat\": \"Parrinello–Rahman\",\n      \"thermostat\": \"velocity-rescale\",\n      \"long_range_electrostatics\": \"Particle Mesh Ewald (PME)\",\n      \"independent_runs\": 3,\n      \"protocol_method\": [\n        \"NPT ensemble at 310 K and 1 bar (velocity-rescale thermostat; Parrinello–Rahman barostat), 2 fs timestep, 1 nm real-space cutoff with PME for electrostatics, LINCS bond constraints.\",\n        \"Unrestrained mixture in 25 nm cubic periodic box; three 200 ns replicas; cluster formation and diffusion/hydrodynamic radii analyses using trajectories over the last 50 ns.\"\n      ],\n      \"run_simulation_length_ns\": 200,\n      \"max_run_simulation_length_ns\": 200,\n      \"total_simulation_length_ns\": 600,\n      \"simulation_length_identification_method\": \"From repetitions and per-run length\",\n      \"simulation_length_reasoning_summary\": \"Three simulations × 200 ns each for this protonation state (explicit), totaling 600 ns per system.\",\n      \"atom_count\": 1578125,\n      \"atoms_identification_method\": \"From Volume\",\n      \"atoms_reasoning_summary\": \"Atom count estimated from reported 25 nm cubic box: N_atoms = 101 * (25^3) = 1,578,125.\",\n      \"can_atoms_be_inferred\": true,\n      \"can_simulation_length_be_inferred\": true,\n      \"atom_inference_debug\": {\n        \"direct_atom_count\": null,\n        \"box_side_lengths_nm\": [\n          25,\n          25,\n          25\n        ],\n        \"box_volume_nm3\": 15625,\n        \"rg_candidates_nm\": [],\n        \"residue_count_from_text\": null,\n        \"residue_count_from_figures\": null,\n        \"pdb_code_candidates\": [\n          \"1AO651\",\n          \"1HZH\"\n        ],\n        \"residue_count_from_pdb\": null,\n        \"chemical_formula_components\": [],\n        \"method_attempts\": [\n          {\n            \"method\": \"Direct\",\n            \"status\": \"rejected\",\n            \"reason\": \"No total atom count for the simulated system was reported in the provided text.\"\n          },\n          {\n            \"method\": \"From Chemical Formula\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"Chemical formula components for the full simulated system were not provided.\"\n          },\n          {\n            \"method\": \"From Volume\",\n            \"status\": \"usable\",\n            \"reason\": \"Periodic box side length was reported; box volume can be computed.\"\n          },\n          {\n            \"method\": \"Gyration Radius - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No gyration radius (Rg) values were reported.\"\n          },\n          {\n            \"method\": \"Globular Model - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"Number of amino-acid residues for SA/IgG was not explicitly provided.\"\n          },\n          {\n            \"method\": \"From PDB-Bank - Globular Model - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"Residue count from PDB was not provided in the article text.\"\n          },\n          {\n            \"method\": \"Inferenced from text\",\n            \"status\": \"rejected\",\n            \"reason\": \"No atom count estimate was explicitly stated.\"\n          }\n        ],\n        \"chosen_method\": \"From Volume\",\n        \"chosen_inputs\": {\n          \"direct_atom_count\": null,\n          \"box_volume_nm3\": 15625,\n          \"rg_nm\": null,\n          \"residues\": null,\n          \"chemical_formula_components_used\": []\n        },\n        \"candidate_atom_estimates\": [\n          {\n            \"method\": \"From Volume\",\n            \"estimate\": 1578125\n          }\n        ],\n        \"failure_reason\": null\n      }\n    },\n    {\n      \"system_id\": \"Mixture_unrestrained_pH4-2\",\n      \"system_name\": \"Unrestrained mixture: 6 SA + 3 IgG around PS at pH 4-2 (3 replicas)\",\n      \"system_role\": \"primary\",\n      \"system_description\": \"All-atom unrestrained self-assembly simulations of 6 SA and 3 IgG around a 10 nm carboxyl-terminated PS nanoparticle under the pH 4.5-mimicking protonation state (pH 4-2) corresponding to the strongest corona separation conditions; three independent 200 ns replicas.\",\n      \"md_simulation_type\": \"All-Atomic\",\n      \"is_relevant_atomistic_md\": true,\n      \"md_software\": [\n        \"GROMACS\"\n      ],\n      \"md_software_version\": [\n        \"GROMACS-2018.6\"\n      ],\n      \"force_field\": [\n        \"OPLS all-atom force field (OPLS)\",\n        \"TIP4P water model\"\n      ],\n      \"time_step_fs\": 2,\n      \"trajectory_recording_frequency_ps\": null,\n      \"production_ensemble\": \"NPT\",\n      \"barostat\": \"Parrinello–Rahman\",\n      \"thermostat\": \"velocity-rescale\",\n      \"long_range_electrostatics\": \"Particle Mesh Ewald (PME)\",\n      \"independent_runs\": 3,\n      \"protocol_method\": [\n        \"NPT ensemble at 310 K and 1 bar (velocity-rescale thermostat; Parrinello–Rahman barostat), 2 fs timestep, 1 nm real-space cutoff with PME for electrostatics, LINCS bond constraints.\",\n        \"Unrestrained mixture of 6 SA and 3 IgG randomly positioned around the PS particle (minimum 2 nm separation) in a 25 nm cubic periodic box; solvent/ions added for the specified ionic strength.\",\n        \"Three independent simulations without restraints for 200 ns each; analyses averaged over last 50 ns.\"\n      ],\n      \"run_simulation_length_ns\": 200,\n      \"max_run_simulation_length_ns\": 200,\n      \"total_simulation_length_ns\": 600,\n      \"simulation_length_identification_method\": \"From repetitions and per-run length\",\n      \"simulation_length_reasoning_summary\": \"Three replicas for this protonation state were simulated without restraints for 200 ns each; total system length = 200 ns × 3 = 600 ns.\",\n      \"atom_count\": 1578125,\n      \"atoms_identification_method\": \"From Volume\",\n      \"atoms_reasoning_summary\": \"Cubic box size 25 nm per side was reported; estimated N_atoms via N_atoms = 101 * Volume_nm3 = 101 * (25^3).\",\n      \"can_atoms_be_inferred\": true,\n      \"can_simulation_length_be_inferred\": true,\n      \"atom_inference_debug\": {\n        \"direct_atom_count\": null,\n        \"box_side_lengths_nm\": [\n          25,\n          25,\n          25\n        ],\n        \"box_volume_nm3\": 15625,\n        \"rg_candidates_nm\": [],\n        \"residue_count_from_text\": null,\n        \"residue_count_from_figures\": null,\n        \"pdb_code_candidates\": [\n          \"1AO651\",\n          \"1HZH\"\n        ],\n        \"residue_count_from_pdb\": null,\n        \"chemical_formula_components\": [],\n        \"method_attempts\": [\n          {\n            \"method\": \"Direct\",\n            \"status\": \"rejected\",\n            \"reason\": \"No total atom count for the simulated system was reported in the provided text.\"\n          },\n          {\n            \"method\": \"From Chemical Formula\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"Chemical formula components for the full simulated system were not provided.\"\n          },\n          {\n            \"method\": \"From Volume\",\n            \"status\": \"usable\",\n            \"reason\": \"Periodic box side length was reported; box volume can be computed.\"\n          },\n          {\n            \"method\": \"Gyration Radius - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No gyration radius (Rg) values were reported.\"\n          },\n          {\n            \"method\": \"Globular Model - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"Number of amino-acid residues for SA/IgG was not explicitly provided.\"\n          },\n          {\n            \"method\": \"From PDB-Bank - Globular Model - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"Residue count from PDB was not provided in the article text.\"\n          },\n          {\n            \"method\": \"Inferenced from text\",\n            \"status\": \"rejected\",\n            \"reason\": \"No atom count estimate was explicitly stated.\"\n          }\n        ],\n        \"chosen_method\": \"From Volume\",\n        \"chosen_inputs\": {\n          \"direct_atom_count\": null,\n          \"box_volume_nm3\": 15625,\n          \"rg_nm\": null,\n          \"residues\": null,\n          \"chemical_formula_components_used\": []\n        },\n        \"candidate_atom_estimates\": [\n          {\n            \"method\": \"From Volume\",\n            \"estimate\": 1578125\n          }\n        ],\n        \"failure_reason\": null\n      }\n    }\n  ],\n  \"evidence\": {\n    \"field_evidence\": [\n      {\n        \"field_path\": \"paper.title\",\n        \"system_id\": null,\n        \"page\": 1,\n        \"section\": null,\n        \"snippet\": \"“Separation of protein corona from nanoparticles under intracellular acidic conditions: effect of protonation on nanoparticle–protein and protein–protein interactions”\"\n      },\n      {\n        \"field_path\": \"paper.year\",\n        \"system_id\": null,\n        \"page\": 1,\n        \"section\": null,\n        \"snippet\": \"“Phys. Chem. Chem. Phys., 2024, 26, 4000–4010”\"\n      },\n      {\n        \"field_path\": \"paper.doi\",\n        \"system_id\": null,\n        \"page\": 1,\n        \"section\": null,\n        \"snippet\": \"“DOI: 10.1039/d3cp04887j”\"\n      },\n      {\n        \"field_path\": \"screening.md_simulation_types\",\n        \"system_id\": null,\n        \"page\": 1,\n        \"section\": null,\n        \"snippet\": \"“Herein, we report all-atom molecular dynamics simulations of plasma proteins … adsorbed to 10 nm-sized carboxyl-terminated polystyrene (PS) nanoparticles”\"\n      },\n      {\n        \"field_path\": \"systems[0].md_software\",\n        \"system_id\": \"SA_umbrella_pH7\",\n        \"page\": 2,\n        \"section\": \"Methods\",\n        \"snippet\": \"“All simulations and analyses were performed using the GROMACS-2018.6 simulation package”\"\n      },\n      {\n        \"field_path\": \"systems[0].force_field\",\n        \"system_id\": \"SA_umbrella_pH7\",\n        \"page\": 2,\n        \"section\": \"Methods\",\n        \"snippet\": \"“with the optimized potential for the liquid simulation (OPLS) all-atom force field (FF) and TIP4P water model.”\"\n      },\n      {\n        \"field_path\": \"systems[0].time_step_fs\",\n        \"system_id\": \"SA_umbrella_pH7\",\n        \"page\": 2,\n        \"section\": \"Methods\",\n        \"snippet\": \"“Simulations were carried out with a time step of 2 fs”\"\n      },\n      {\n        \"field_path\": \"systems[0].production_ensemble\",\n        \"system_id\": \"SA_umbrella_pH7\",\n        \"page\": 2,\n        \"section\": \"Methods\",\n        \"snippet\": \"“maintained … in an NPT ensemble”\"\n      },\n      {\n        \"field_path\": \"systems[0].barostat\",\n        \"system_id\": \"SA_umbrella_pH7\",\n        \"page\": 2,\n        \"section\": \"Methods\",\n        \"snippet\": \"“velocity-rescale thermostat … and Parrinello–Rahman barostat”\"\n      },\n      {\n        \"field_path\": \"systems[0].long_range_electrostatics\",\n        \"system_id\": \"SA_umbrella_pH7\",\n        \"page\": 2,\n        \"section\": \"Methods\",\n        \"snippet\": \"“with the inclusion of the particle mesh Ewald summation for long-range electrostatics.”\"\n      },\n      {\n        \"field_path\": \"systems[0].atom_inference_debug.box_side_lengths_nm\",\n        \"system_id\": \"SA_umbrella_pH7\",\n        \"page\": 3,\n        \"section\": \"Umbrella sampling simulations\",\n        \"snippet\": \"“solvated with … water molecules in a periodic box of size 14  14  23 nm3.”\"\n      },\n      {\n        \"field_path\": \"systems[0].atom_inference_debug.box_volume_nm3\",\n        \"system_id\": \"SA_umbrella_pH7\",\n        \"page\": 3,\n        \"section\": \"Umbrella sampling simulations\",\n        \"snippet\": \"“periodic box of size 14  14  23 nm3”\"\n      },\n      {\n        \"field_path\": \"systems[0].atom_inference_debug.pdb_code_candidates\",\n        \"system_id\": \"SA_umbrella_pH7\",\n        \"page\": 2,\n        \"section\": \"Methods\",\n        \"snippet\": \"“Coordinates for SA and IgG were downloaded from the Protein Data Bank (PDB codes: 1AO651 and 1HZH)”\"\n      },\n      {\n        \"field_path\": \"systems[0].run_simulation_length_ns\",\n        \"system_id\": \"SA_umbrella_pH7\",\n        \"page\": 3,\n        \"section\": \"Umbrella sampling simulations\",\n        \"snippet\": \"“Each window was simulated for 20 ns, leading to a total of 600 ns for 30 windows for each simulation system.”\"\n      },\n      {\n        \"field_path\": \"systems[0].independent_runs\",\n        \"system_id\": \"SA_umbrella_pH7\",\n        \"page\": 3,\n        \"section\": \"Table 1\",\n        \"snippet\": \"Table 1 shows HSA at pH 7 listed as three separate entries (each with “30” windows for PMF).\"\n      },\n      {\n        \"field_path\": \"systems[9].atom_inference_debug.box_side_lengths_nm\",\n        \"system_id\": \"Mixture_unrestrained_pH7\",\n        \"page\": 4,\n        \"section\": \"Unrestrained simulations\",\n        \"snippet\": \"“solvated with … water molecules in a periodic box of size 25 nm per side.”\"\n      },\n      {\n        \"field_path\": \"systems[9].run_simulation_length_ns\",\n        \"system_id\": \"Mixture_unrestrained_pH7\",\n        \"page\": 4,\n        \"section\": \"Unrestrained simulations\",\n        \"snippet\": \"“three simulations were performed for each system … for 200 ns, and the trajectories for the last 50 ns were averaged for analyses.”\"\n      },\n      {\n        \"field_path\": \"systems[9].independent_runs\",\n        \"system_id\": \"Mixture_unrestrained_pH7\",\n        \"page\": 3,\n        \"section\": \"Table 1\",\n        \"snippet\": \"Table 1 indicates unrestrained simulation replicas (“No. of simulations … 3”) for HSA+3 IgG at each protonation state.\"\n      },\n      {\n        \"field_path\": \"summary_metrics.total_simulation_length_ns\",\n        \"system_id\": null,\n        \"page\": 3,\n        \"section\": \"Umbrella sampling simulations / Table 1\",\n        \"snippet\": \"Umbrella sampling: “Each window was simulated for 20 ns, leading to a total of 600 ns for 30 windows for each simulation system.” Table 1 lists multiple simulation entries (e.g., pH 7 has three entries).\"\n      },\n      {\n        \"field_path\": \"summary_metrics.total_simulation_length_ns\",\n        \"system_id\": null,\n        \"page\": 4,\n        \"section\": \"Unrestrained simulations\",\n        \"snippet\": \"Unrestrained simulations: “three simulations … for 200 ns” (with last 50 ns used for analyses).\"\n      }\n    ]\n  }\n}",
+            "type": "output_text",
+            "logprobs": []
+          }
+        ],
+        "role": "assistant",
+        "status": "completed",
+        "type": "message",
+        "phase": "final_answer"
+      }
+    ],
+    "parallel_tool_calls": true,
+    "temperature": 1.0,
+    "tool_choice": "auto",
+    "tools": [],
+    "top_p": 0.98,
+    "background": false,
+    "completed_at": 1774229320.0,
+    "conversation": null,
+    "max_output_tokens": null,
+    "max_tool_calls": null,
+    "previous_response_id": null,
+    "prompt": null,
+    "prompt_cache_key": null,
+    "prompt_cache_retention": null,
+    "reasoning": {
+      "effort": "high",
+      "generate_summary": null,
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "status": "completed",
+    "text": {
+      "format": {
+        "name": "md_simulation_characteristics",
+        "schema_": {
+          "title": "md_simulation_characteristics",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "paper",
+            "screening",
+            "summary_metrics",
+            "systems",
+            "evidence"
+          ],
+          "properties": {
+            "paper": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "title",
+                "year",
+                "doi"
+              ],
+              "properties": {
+                "title": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "year": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "doi": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            },
+            "screening": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "article_type",
+                "md_simulation_types",
+                "is_original_research",
+                "has_relevant_atomistic_md",
+                "eligible_for_full_extraction",
+                "extraction_status",
+                "screening_reason"
+              ],
+              "properties": {
+                "article_type": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "Original Research",
+                      "Review",
+                      "Book"
+                    ]
+                  }
+                },
+                "md_simulation_types": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "No",
+                      "All-Atomic",
+                      "United-Atom",
+                      "CG",
+                      "QCMM"
+                    ]
+                  }
+                },
+                "is_original_research": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "has_relevant_atomistic_md": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "eligible_for_full_extraction": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "extraction_status": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "enum": [
+                    "eligible_for_full_extraction",
+                    "stop_review_article",
+                    "stop_not_original_research",
+                    "stop_no_relevant_md",
+                    "stop_only_non_atomistic_md",
+                    "stop_insufficient_evidence",
+                    null
+                  ]
+                },
+                "screening_reason": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            },
+            "summary_metrics": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "additionalProperties": false,
+              "required": [
+                "md_focus",
+                "simulation_or_experiment",
+                "area",
+                "us_federal_funding_agencies",
+                "funding_award_ids",
+                "hpc_center",
+                "access_teragrid_xsede_award_ids",
+                "access_teragrid_xsede_resources",
+                "md_software",
+                "md_software_version",
+                "force_field",
+                "time_step_fs",
+                "trajectory_recording_frequency_ps",
+                "production_ensemble",
+                "barostat",
+                "thermostat",
+                "long_range_electrostatics",
+                "number_of_simulated_systems",
+                "total_independent_runs",
+                "typical_number_of_repetitions",
+                "max_number_of_repetitions",
+                "typical_run_simulation_length_ns",
+                "max_simulation_length_ns",
+                "total_simulation_length_ns",
+                "typical_atoms_count",
+                "max_atoms_count",
+                "atoms_identification_method",
+                "protocol_method",
+                "can_atoms_be_inferred",
+                "can_simulation_length_be_inferred",
+                "atoms_reasoning_summary",
+                "simulation_length_identification_method",
+                "simulation_length_reasoning_summary",
+                "summary_derivation_note"
+              ],
+              "properties": {
+                "md_focus": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "enum": [
+                    "Phenomena study",
+                    "Methods",
+                    "Software",
+                    null
+                  ]
+                },
+                "simulation_or_experiment": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "enum": [
+                    "Simulation",
+                    "Experiment",
+                    "Both",
+                    "Unknown",
+                    null
+                  ]
+                },
+                "area": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "enum": [
+                    "Biomolecules",
+                    "Chemistry",
+                    "Materials Science",
+                    null
+                  ]
+                },
+                "us_federal_funding_agencies": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "NSF",
+                      "NIH",
+                      "DoE",
+                      "No"
+                    ]
+                  }
+                },
+                "funding_award_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "hpc_center": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "access_teragrid_xsede_award_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "access_teragrid_xsede_resources": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "md_software": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "md_software_version": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "force_field": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "time_step_fs": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  }
+                },
+                "trajectory_recording_frequency_ps": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  }
+                },
+                "production_ensemble": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "NPT",
+                      "NVT",
+                      "NVE"
+                    ]
+                  }
+                },
+                "barostat": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "thermostat": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "long_range_electrostatics": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "number_of_simulated_systems": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "total_independent_runs": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "typical_number_of_repetitions": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "max_number_of_repetitions": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "typical_run_simulation_length_ns": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "max_simulation_length_ns": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "total_simulation_length_ns": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "typical_atoms_count": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "max_atoms_count": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "atoms_identification_method": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "enum": [
+                    "Direct",
+                    "From Volume",
+                    "Gyration Radius - From Volume",
+                    "Globular Model - From Volume",
+                    "From Chemical Formula",
+                    "From PDB-Bank - Globular Model - From Volume",
+                    "Inferenced from text",
+                    "Unknown",
+                    null
+                  ]
+                },
+                "protocol_method": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "can_atoms_be_inferred": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "can_simulation_length_be_inferred": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "atoms_reasoning_summary": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "simulation_length_identification_method": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "enum": [
+                    "Direct",
+                    "From steps and timestep",
+                    "From repetitions and per-run length",
+                    "Summed over segments",
+                    "Inferenced from text",
+                    "Unknown",
+                    null
+                  ]
+                },
+                "simulation_length_reasoning_summary": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "summary_derivation_note": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            },
+            "systems": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "system_id",
+                  "system_name",
+                  "system_role",
+                  "system_description",
+                  "md_simulation_type",
+                  "is_relevant_atomistic_md",
+                  "md_software",
+                  "md_software_version",
+                  "force_field",
+                  "time_step_fs",
+                  "trajectory_recording_frequency_ps",
+                  "production_ensemble",
+                  "barostat",
+                  "thermostat",
+                  "long_range_electrostatics",
+                  "independent_runs",
+                  "protocol_method",
+                  "run_simulation_length_ns",
+                  "max_run_simulation_length_ns",
+                  "total_simulation_length_ns",
+                  "simulation_length_identification_method",
+                  "simulation_length_reasoning_summary",
+                  "atom_count",
+                  "atoms_identification_method",
+                  "atoms_reasoning_summary",
+                  "can_atoms_be_inferred",
+                  "can_simulation_length_be_inferred",
+                  "atom_inference_debug"
+                ],
+                "properties": {
+                  "system_id": {
+                    "type": "string"
+                  },
+                  "system_name": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "system_role": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "enum": [
+                      "primary",
+                      "secondary",
+                      "control",
+                      "comparison",
+                      null
+                    ]
+                  },
+                  "system_description": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "md_simulation_type": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "enum": [
+                      "All-Atomic",
+                      "United-Atom",
+                      null
+                    ]
+                  },
+                  "is_relevant_atomistic_md": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  },
+                  "md_software": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "md_software_version": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "force_field": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "time_step_fs": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "trajectory_recording_frequency_ps": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "production_ensemble": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "enum": [
+                      "NPT",
+                      "NVT",
+                      "NVE",
+                      null
+                    ]
+                  },
+                  "barostat": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "thermostat": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "long_range_electrostatics": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "independent_runs": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "protocol_method": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "run_simulation_length_ns": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "max_run_simulation_length_ns": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "total_simulation_length_ns": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "simulation_length_identification_method": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "enum": [
+                      "Direct",
+                      "From steps and timestep",
+                      "From repetitions and per-run length",
+                      "Summed over segments",
+                      "Inferenced from text",
+                      "Unknown",
+                      null
+                    ]
+                  },
+                  "simulation_length_reasoning_summary": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "atom_count": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "atoms_identification_method": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "enum": [
+                      "Direct",
+                      "From Volume",
+                      "Gyration Radius - From Volume",
+                      "Globular Model - From Volume",
+                      "From PDB-Bank - Globular Model - From Volume",
+                      "From Chemical Formula",
+                      "Inferenced from text",
+                      "Unknown",
+                      null
+                    ]
+                  },
+                  "atoms_reasoning_summary": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "can_atoms_be_inferred": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  },
+                  "can_simulation_length_be_inferred": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  },
+                  "atom_inference_debug": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "direct_atom_count",
+                      "box_side_lengths_nm",
+                      "box_volume_nm3",
+                      "rg_candidates_nm",
+                      "residue_count_from_text",
+                      "residue_count_from_figures",
+                      "pdb_code_candidates",
+                      "residue_count_from_pdb",
+                      "chemical_formula_components",
+                      "method_attempts",
+                      "chosen_method",
+                      "chosen_inputs",
+                      "candidate_atom_estimates",
+                      "failure_reason"
+                    ],
+                    "properties": {
+                      "direct_atom_count": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "box_side_lengths_nm": {
+                        "type": "array",
+                        "items": {
+                          "type": "number"
+                        }
+                      },
+                      "box_volume_nm3": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "rg_candidates_nm": {
+                        "type": "array",
+                        "items": {
+                          "type": "number"
+                        }
+                      },
+                      "residue_count_from_text": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "residue_count_from_figures": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "pdb_code_candidates": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "residue_count_from_pdb": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "chemical_formula_components": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "name",
+                            "count",
+                            "atoms_per_molecule"
+                          ],
+                          "properties": {
+                            "name": {
+                              "type": "string"
+                            },
+                            "count": {
+                              "type": [
+                                "integer",
+                                "null"
+                              ]
+                            },
+                            "atoms_per_molecule": {
+                              "type": [
+                                "integer",
+                                "null"
+                              ]
+                            }
+                          }
+                        }
+                      },
+                      "method_attempts": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "method",
+                            "status",
+                            "reason"
+                          ],
+                          "properties": {
+                            "method": {
+                              "type": "string",
+                              "enum": [
+                                "Direct",
+                                "From Chemical Formula",
+                                "From Volume",
+                                "Gyration Radius - From Volume",
+                                "Globular Model - From Volume",
+                                "From PDB-Bank - Globular Model - From Volume",
+                                "Inferenced from text"
+                              ]
+                            },
+                            "status": {
+                              "type": "string",
+                              "enum": [
+                                "usable",
+                                "missing_inputs",
+                                "rejected"
+                              ]
+                            },
+                            "reason": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            }
+                          }
+                        }
+                      },
+                      "chosen_method": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "enum": [
+                          "Direct",
+                          "From Chemical Formula",
+                          "From Volume",
+                          "Gyration Radius - From Volume",
+                          "Globular Model - From Volume",
+                          "From PDB-Bank - Globular Model - From Volume",
+                          "Inferenced from text",
+                          "Unknown",
+                          null
+                        ]
+                      },
+                      "chosen_inputs": {
+                        "type": [
+                          "object",
+                          "null"
+                        ],
+                        "additionalProperties": false,
+                        "required": [
+                          "direct_atom_count",
+                          "box_volume_nm3",
+                          "rg_nm",
+                          "residues",
+                          "chemical_formula_components_used"
+                        ],
+                        "properties": {
+                          "direct_atom_count": {
+                            "type": [
+                              "integer",
+                              "null"
+                            ]
+                          },
+                          "box_volume_nm3": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "rg_nm": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "residues": {
+                            "type": [
+                              "integer",
+                              "null"
+                            ]
+                          },
+                          "chemical_formula_components_used": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "required": [
+                                "name",
+                                "count",
+                                "atoms_per_molecule"
+                              ],
+                              "properties": {
+                                "name": {
+                                  "type": "string"
+                                },
+                                "count": {
+                                  "type": [
+                                    "integer",
+                                    "null"
+                                  ]
+                                },
+                                "atoms_per_molecule": {
+                                  "type": [
+                                    "integer",
+                                    "null"
+                                  ]
+                                }
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "candidate_atom_estimates": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "method",
+                            "estimate"
+                          ],
+                          "properties": {
+                            "method": {
+                              "type": "string"
+                            },
+                            "estimate": {
+                              "type": [
+                                "integer",
+                                "null"
+                              ]
+                            }
+                          }
+                        }
+                      },
+                      "failure_reason": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "evidence": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "field_evidence"
+              ],
+              "properties": {
+                "field_evidence": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "field_path",
+                      "system_id",
+                      "page",
+                      "section",
+                      "snippet"
+                    ],
+                    "properties": {
+                      "field_path": {
+                        "type": "string"
+                      },
+                      "system_id": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "page": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "section": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "snippet": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "type": "json_schema",
+        "description": null,
+        "strict": true
+      },
+      "verbosity": "medium"
+    },
+    "top_logprobs": 0,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 23953,
+      "input_tokens_details": {
+        "cached_tokens": 3840
+      },
+      "output_tokens": 26112,
+      "output_tokens_details": {
+        "reasoning_tokens": 11042
+      },
+      "total_tokens": 50065
+    },
+    "user": null,
+    "billing": {
+      "payer": "developer"
+    },
+    "frequency_penalty": 0.0,
+    "presence_penalty": 0.0,
+    "store": false
+  }
+}

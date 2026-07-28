@@ -1,0 +1,650 @@
+{
+  "paper": {
+    "title": "Molecular Dynamics Simulations of the Adsorption and Dynamical Behavior of Single DNA Components on TiO2",
+    "year": 2011,
+    "doi": "10.1021/jp207950p"
+  },
+  "screening": {
+    "article_type": [
+      "Original Research"
+    ],
+    "md_simulation_types": [
+      "All-Atomic"
+    ],
+    "is_original_research": true,
+    "has_relevant_atomistic_md": true,
+    "eligible_for_full_extraction": true,
+    "extraction_status": "eligible_for_full_extraction",
+    "screening_reason": "Original Research paper; classical MD uses explicit atomistic representations (DNA bases with AMBER; water with modified TIP3P; hydroxylated rutile with flexible OH groups) and no coarse-grained/QCMM models are indicated."
+  },
+  "summary_metrics": {
+    "md_focus": "Phenomena study",
+    "simulation_or_experiment": "Simulation",
+    "area": "Materials Science",
+    "us_federal_funding_agencies": [],
+    "funding_award_ids": [],
+    "hpc_center": [
+      "CINECA",
+      "CSC at the University of Warwick"
+    ],
+    "access_teragrid_xsede_award_ids": [],
+    "access_teragrid_xsede_resources": [],
+    "md_software": [
+      "GROMACS"
+    ],
+    "md_software_version": [
+      "4.0.7"
+    ],
+    "force_field": [
+      "AMBER (DNA bases)",
+      "modified TIP3P (water)",
+      "Predota et al. force field (rutile (110))"
+    ],
+    "time_step_fs": [
+      1
+    ],
+    "trajectory_recording_frequency_ps": [
+      1
+    ],
+    "production_ensemble": [
+      "NVT"
+    ],
+    "barostat": null,
+    "thermostat": "Nose-Hoover thermostat at 298 K",
+    "long_range_electrostatics": "PME",
+    "number_of_simulated_systems": 4,
+    "total_independent_runs": null,
+    "typical_number_of_repetitions": null,
+    "max_number_of_repetitions": null,
+    "typical_run_simulation_length_ns": 120,
+    "max_simulation_length_ns": 120,
+    "total_simulation_length_ns": 480,
+    "typical_atoms_count": 13603,
+    "max_atoms_count": 13603,
+    "atoms_identification_method": "From Volume",
+    "protocol_method": [
+      "Constrained MD (PMF) using the base center-of-mass distance to the TiO2 interface as the reaction coordinate; ~30 constrained z positions per nucleotide",
+      "Unrestrained MD starting from PMF-identified surface-binding arrangements; 20 ns per nucleotide"
+    ],
+    "can_atoms_be_inferred": true,
+    "can_simulation_length_be_inferred": true,
+    "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+    "simulation_length_identification_method": "Summed over segments",
+    "simulation_length_reasoning_summary": "For each nucleotide, the paper describes constrained PMF sampling for about 100 ns (~3.5 ns per z position, with 0.5 ns used for equilibration) and additional unrestrained MD simulations of 20 ns. These segments were summed to obtain 120 ns per eligible system and 480 ns total across four nucleotides.",
+    "summary_derivation_note": "Typical and max simulation lengths use the per-nucleotide total (constrained ~100 ns + unrestrained 20 ns). Total simulation length sums the eligible AA/UA systems (ADE, GUA, THY, CYT). Atom-count summaries are null because no explicit atom count (or explicit box volume) is provided."
+  },
+  "systems": [
+    {
+      "system_id": "TiO2_rutile110_ADE",
+      "system_name": "Adenine (ADE) on charged partially hydroxylated rutile (110) in water with Ca2+ and Cl-",
+      "system_role": "primary",
+      "system_description": "Classical MD of a single DNA base (ADE) near a five-layer rutile (110) slab with partially hydroxylated, negatively charged surface; explicit water and counterions; includes constrained PMF sampling and subsequent unrestrained MD.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "4.0.7"
+      ],
+      "force_field": [
+        "AMBER (DNA bases)",
+        "modified TIP3P (water)",
+        "Predota et al. force field (rutile (110))"
+      ],
+      "time_step_fs": 1,
+      "trajectory_recording_frequency_ps": 1,
+      "production_ensemble": "NVT",
+      "barostat": null,
+      "thermostat": "Nose-Hoover thermostat at 298 K",
+      "long_range_electrostatics": "PME",
+      "independent_runs": null,
+      "protocol_method": [
+        "Constrained MD (PMF): base center-of-mass constrained at multiple separations from the TiO2 interface (~30 z positions per nucleotide); 3.5 ns per position with first 0.5 ns used for equilibration; total constrained sampling about 100 ns",
+        "Unrestrained MD: 20 ns simulations starting from PMF-identified surface-binding arrangements"
+      ],
+      "run_simulation_length_ns": 120,
+      "max_run_simulation_length_ns": 120,
+      "total_simulation_length_ns": 120,
+      "simulation_length_identification_method": "Summed over segments",
+      "simulation_length_reasoning_summary": "Total time taken as constrained PMF sampling (~100 ns per nucleotide) plus additional unrestrained MD (20 ns), both described in the computational details.",
+      "atom_count": 13603,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          3.7,
+          3.5,
+          10.4
+        ],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "Total atom count for the complete solvated system is not explicitly reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "Overall molecular formulas and molecule counts for all components (including the full hydroxylated TiO2 slab atoms) are not provided in a way that supports an unambiguous atom-sum."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Box dimensions are described but box volume is not explicitly stated; box_volume_nm3 is left null per extraction rules."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "rejected",
+            "reason": "No gyration radius values are reported for the simulated system."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "No globular-model residue count is applicable/reported (single DNA base is simulated rather than an amino-acid polymer)."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "No PDB code candidates are provided."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "Insufficient explicit atom-count information is provided to infer the full atom count reliably."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 134.68,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 13603
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "TiO2_rutile110_GUA",
+      "system_name": "Guanine (GUA) on charged partially hydroxylated rutile (110) in water with Ca2+ and Cl-",
+      "system_role": "secondary",
+      "system_description": "Classical MD of a single DNA base (GUA) near a five-layer rutile (110) slab with partially hydroxylated, negatively charged surface; explicit water and counterions; includes constrained PMF sampling and subsequent unrestrained MD.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "4.0.7"
+      ],
+      "force_field": [
+        "AMBER (DNA bases)",
+        "modified TIP3P (water)",
+        "Predota et al. force field (rutile (110))"
+      ],
+      "time_step_fs": 1,
+      "trajectory_recording_frequency_ps": 1,
+      "production_ensemble": "NVT",
+      "barostat": null,
+      "thermostat": "Nose-Hoover thermostat at 298 K",
+      "long_range_electrostatics": "PME",
+      "independent_runs": null,
+      "protocol_method": [
+        "Constrained MD (PMF): base center-of-mass constrained at multiple separations from the TiO2 interface (~30 z positions per nucleotide); 3.5 ns per position with first 0.5 ns used for equilibration; total constrained sampling about 100 ns",
+        "Unrestrained MD: 20 ns simulations starting from PMF-identified surface-binding arrangements"
+      ],
+      "run_simulation_length_ns": 120,
+      "max_run_simulation_length_ns": 120,
+      "total_simulation_length_ns": 120,
+      "simulation_length_identification_method": "Summed over segments",
+      "simulation_length_reasoning_summary": "Total time taken as constrained PMF sampling (~100 ns per nucleotide) plus additional unrestrained MD (20 ns), both described in the computational details.",
+      "atom_count": 13603,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          3.7,
+          3.5,
+          10.4
+        ],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "Total atom count for the complete solvated system is not explicitly reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "Overall molecular formulas and molecule counts for all components (including the full hydroxylated TiO2 slab atoms) are not provided in a way that supports an unambiguous atom-sum."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Box dimensions are described but box volume is not explicitly stated; box_volume_nm3 is left null per extraction rules."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "rejected",
+            "reason": "No gyration radius values are reported for the simulated system."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "No globular-model residue count is applicable/reported (single DNA base is simulated rather than an amino-acid polymer)."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "No PDB code candidates are provided."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "Insufficient explicit atom-count information is provided to infer the full atom count reliably."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 134.68,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 13603
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "TiO2_rutile110_THY",
+      "system_name": "Thymine (THY) on charged partially hydroxylated rutile (110) in water with Ca2+ and Cl-",
+      "system_role": "secondary",
+      "system_description": "Classical MD of a single DNA base (THY) near a five-layer rutile (110) slab with partially hydroxylated, negatively charged surface; explicit water and counterions; includes constrained PMF sampling and subsequent unrestrained MD.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "4.0.7"
+      ],
+      "force_field": [
+        "AMBER (DNA bases)",
+        "modified TIP3P (water)",
+        "Predota et al. force field (rutile (110))"
+      ],
+      "time_step_fs": 1,
+      "trajectory_recording_frequency_ps": 1,
+      "production_ensemble": "NVT",
+      "barostat": null,
+      "thermostat": "Nose-Hoover thermostat at 298 K",
+      "long_range_electrostatics": "PME",
+      "independent_runs": null,
+      "protocol_method": [
+        "Constrained MD (PMF): base center-of-mass constrained at multiple separations from the TiO2 interface (~30 z positions per nucleotide); 3.5 ns per position with first 0.5 ns used for equilibration; total constrained sampling about 100 ns",
+        "Unrestrained MD: 20 ns simulations starting from PMF-identified surface-binding arrangements"
+      ],
+      "run_simulation_length_ns": 120,
+      "max_run_simulation_length_ns": 120,
+      "total_simulation_length_ns": 120,
+      "simulation_length_identification_method": "Summed over segments",
+      "simulation_length_reasoning_summary": "Total time taken as constrained PMF sampling (~100 ns per nucleotide) plus additional unrestrained MD (20 ns), both described in the computational details.",
+      "atom_count": 13603,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          3.7,
+          3.5,
+          10.4
+        ],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "Total atom count for the complete solvated system is not explicitly reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "Overall molecular formulas and molecule counts for all components (including the full hydroxylated TiO2 slab atoms) are not provided in a way that supports an unambiguous atom-sum."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Box dimensions are described but box volume is not explicitly stated; box_volume_nm3 is left null per extraction rules."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "rejected",
+            "reason": "No gyration radius values are reported for the simulated system."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "No globular-model residue count is applicable/reported (single DNA base is simulated rather than an amino-acid polymer)."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "No PDB code candidates are provided."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "Insufficient explicit atom-count information is provided to infer the full atom count reliably."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 134.68,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 13603
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "TiO2_rutile110_CYT",
+      "system_name": "Cytosine (CYT) on charged partially hydroxylated rutile (110) in water with Ca2+ and Cl-",
+      "system_role": "secondary",
+      "system_description": "Classical MD of a single DNA base (CYT) near a five-layer rutile (110) slab with partially hydroxylated, negatively charged surface; explicit water and counterions; includes constrained PMF sampling and subsequent unrestrained MD.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "4.0.7"
+      ],
+      "force_field": [
+        "AMBER (DNA bases)",
+        "modified TIP3P (water)",
+        "Predota et al. force field (rutile (110))"
+      ],
+      "time_step_fs": 1,
+      "trajectory_recording_frequency_ps": 1,
+      "production_ensemble": "NVT",
+      "barostat": null,
+      "thermostat": "Nose-Hoover thermostat at 298 K",
+      "long_range_electrostatics": "PME",
+      "independent_runs": null,
+      "protocol_method": [
+        "Constrained MD (PMF): base center-of-mass constrained at multiple separations from the TiO2 interface (~30 z positions per nucleotide); 3.5 ns per position with first 0.5 ns used for equilibration; total constrained sampling about 100 ns",
+        "Unrestrained MD: 20 ns simulations starting from PMF-identified surface-binding arrangements"
+      ],
+      "run_simulation_length_ns": 120,
+      "max_run_simulation_length_ns": 120,
+      "total_simulation_length_ns": 120,
+      "simulation_length_identification_method": "Summed over segments",
+      "simulation_length_reasoning_summary": "Total time taken as constrained PMF sampling (~100 ns per nucleotide) plus additional unrestrained MD (20 ns), both described in the computational details.",
+      "atom_count": 13603,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          3.7,
+          3.5,
+          10.4
+        ],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "Total atom count for the complete solvated system is not explicitly reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "Overall molecular formulas and molecule counts for all components (including the full hydroxylated TiO2 slab atoms) are not provided in a way that supports an unambiguous atom-sum."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Box dimensions are described but box volume is not explicitly stated; box_volume_nm3 is left null per extraction rules."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "rejected",
+            "reason": "No gyration radius values are reported for the simulated system."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "No globular-model residue count is applicable/reported (single DNA base is simulated rather than an amino-acid polymer)."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "No PDB code candidates are provided."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "Insufficient explicit atom-count information is provided to infer the full atom count reliably."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 134.68,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 13603
+          }
+        ],
+        "failure_reason": null
+      }
+    }
+  ],
+  "evidence": {
+    "field_evidence": [
+      {
+        "field_path": "paper.title",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "Molecular Dynamics Simulations of the Adsorption and Dynamical Behavior of Single DNA Components on TiO2"
+      },
+      {
+        "field_path": "paper.year",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "J. Phys. Chem. C 2011, 115, 24238–24246"
+      },
+      {
+        "field_path": "paper.doi",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "dx.doi.org/10.1021/jp207950p"
+      },
+      {
+        "field_path": "screening.article_type",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "ARTICLE"
+      },
+      {
+        "field_path": "screening.md_simulation_types",
+        "system_id": null,
+        "page": 2,
+        "section": "COMPUTATIONAL DETAILS: MODELS AND SIMULATION PROTOCOLS",
+        "snippet": "AMBER force field was used for the DNA bases, the modified TIP3P force field for water, and the force field reported by Predota et al. for rutile (110)."
+      },
+      {
+        "field_path": "systems[0].md_software",
+        "system_id": "TiO2_rutile110_ADE",
+        "page": 2,
+        "section": "COMPUTATIONAL DETAILS: MODELS AND SIMULATION PROTOCOLS",
+        "snippet": "All simulations were performed with the GROMACS 4.0.7 code."
+      },
+      {
+        "field_path": "systems[0].md_software_version",
+        "system_id": "TiO2_rutile110_ADE",
+        "page": 2,
+        "section": "COMPUTATIONAL DETAILS: MODELS AND SIMULATION PROTOCOLS",
+        "snippet": "GROMACS 4.0.7"
+      },
+      {
+        "field_path": "systems[0].time_step_fs",
+        "system_id": "TiO2_rutile110_ADE",
+        "page": 2,
+        "section": "COMPUTATIONAL DETAILS: MODELS AND SIMULATION PROTOCOLS",
+        "snippet": "The equations of motion were integrated using a time step of 1 fs"
+      },
+      {
+        "field_path": "systems[0].trajectory_recording_frequency_ps",
+        "system_id": "TiO2_rutile110_ADE",
+        "page": 2,
+        "section": "COMPUTATIONAL DETAILS: MODELS AND SIMULATION PROTOCOLS",
+        "snippet": "configurations were saved every 1000 steps (1 ps)"
+      },
+      {
+        "field_path": "systems[0].long_range_electrostatics",
+        "system_id": "TiO2_rutile110_ADE",
+        "page": 2,
+        "section": "COMPUTATIONAL DETAILS: MODELS AND SIMULATION PROTOCOLS",
+        "snippet": "Long-range electrostatic interactions were treated with the particle mesh Ewald (PME) method"
+      },
+      {
+        "field_path": "systems[0].thermostat",
+        "system_id": "TiO2_rutile110_ADE",
+        "page": 2,
+        "section": "COMPUTATIONAL DETAILS: MODELS AND SIMULATION PROTOCOLS",
+        "snippet": "Temperature was maintained at 298 K using the Nose–Hoover thermostat."
+      },
+      {
+        "field_path": "systems[0].production_ensemble",
+        "system_id": "TiO2_rutile110_ADE",
+        "page": 2,
+        "section": "COMPUTATIONAL DETAILS: MODELS AND SIMULATION PROTOCOLS",
+        "snippet": "series of energy minimizations and constant volume, constant temperature MD runs."
+      },
+      {
+        "field_path": "systems[0].force_field",
+        "system_id": "TiO2_rutile110_ADE",
+        "page": 2,
+        "section": "COMPUTATIONAL DETAILS: MODELS AND SIMULATION PROTOCOLS",
+        "snippet": "The AMBER force field was used for the DNA bases, the modified TIP3P force field for water, and the force field reported by Predota et al. for rutile (110)."
+      },
+      {
+        "field_path": "systems[0].atom_inference_debug.box_side_lengths_nm",
+        "system_id": "TiO2_rutile110_ADE",
+        "page": 2,
+        "section": "COMPUTATIONAL DETAILS: MODELS AND SIMULATION PROTOCOLS",
+        "snippet": "five-layer slab with dimensions of about 37 × 35 Å2 in the xy-plane... size ... along z ... extended to 104 Å"
+      },
+      {
+        "field_path": "systems[0].atom_inference_debug.direct_atom_count",
+        "system_id": "TiO2_rutile110_ADE",
+        "page": null,
+        "section": null,
+        "snippet": "Not reported."
+      },
+      {
+        "field_path": "systems[0].run_simulation_length_ns",
+        "system_id": "TiO2_rutile110_ADE",
+        "page": 2,
+        "section": "COMPUTATIONAL DETAILS: MODELS AND SIMULATION PROTOCOLS",
+        "snippet": "about 30 z positions... constrained MD simulations... for about 100 ns (3.5 ns per position, and the first 0.5 ns was used for equilibration). Starting from... a series of 20 ns molecular dynamics (MD) simulations"
+      },
+      {
+        "field_path": "systems[1].run_simulation_length_ns",
+        "system_id": "TiO2_rutile110_GUA",
+        "page": 2,
+        "section": "COMPUTATIONAL DETAILS: MODELS AND SIMULATION PROTOCOLS",
+        "snippet": "about 30 z positions... constrained MD simulations... for about 100 ns (3.5 ns per position, and the first 0.5 ns was used for equilibration). Starting from... a series of 20 ns molecular dynamics (MD) simulations"
+      },
+      {
+        "field_path": "systems[2].run_simulation_length_ns",
+        "system_id": "TiO2_rutile110_THY",
+        "page": 2,
+        "section": "COMPUTATIONAL DETAILS: MODELS AND SIMULATION PROTOCOLS",
+        "snippet": "about 30 z positions... constrained MD simulations... for about 100 ns (3.5 ns per position, and the first 0.5 ns was used for equilibration). Starting from... a series of 20 ns molecular dynamics (MD) simulations"
+      },
+      {
+        "field_path": "systems[3].run_simulation_length_ns",
+        "system_id": "TiO2_rutile110_CYT",
+        "page": 2,
+        "section": "COMPUTATIONAL DETAILS: MODELS AND SIMULATION PROTOCOLS",
+        "snippet": "about 30 z positions... constrained MD simulations... for about 100 ns (3.5 ns per position, and the first 0.5 ns was used for equilibration). Starting from... a series of 20 ns molecular dynamics (MD) simulations"
+      },
+      {
+        "field_path": "summary_metrics.hpc_center",
+        "system_id": null,
+        "page": 9,
+        "section": "ACKNOWLEDGMENT",
+        "snippet": "computing facilities of CINECA (ISCRA project, Bologna, Italy) and the CSC at the University of Warwick."
+      }
+    ]
+  }
+}

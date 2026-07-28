@@ -1,0 +1,1634 @@
+{
+  "result": {
+    "paper": {
+      "title": "OmpT: Molecular Dynamics Simulations of an Outer Membrane Enzyme",
+      "year": 2004,
+      "doi": "10.1529/biophysj.104.046987"
+    },
+    "screening": {
+      "article_type": [
+        "Original Research"
+      ],
+      "md_simulation_types": [
+        "United-Atom"
+      ],
+      "is_original_research": true,
+      "has_relevant_atomistic_md": true,
+      "eligible_for_full_extraction": true,
+      "extraction_status": "eligible_for_full_extraction",
+      "screening_reason": null
+    },
+    "summary_metrics": {
+      "md_focus": "Phenomena study",
+      "simulation_or_experiment": "Simulation",
+      "area": "Biomolecules",
+      "us_federal_funding_agencies": [
+        "No"
+      ],
+      "funding_award_ids": [],
+      "hpc_center": [
+        "Oxford Supercomputing Centre"
+      ],
+      "access_teragrid_xsede_award_ids": [],
+      "access_teragrid_xsede_resources": [],
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "3.1.4"
+      ],
+      "force_field": [
+        "GROMOS-87"
+      ],
+      "time_step_fs": [
+        2
+      ],
+      "trajectory_recording_frequency_ps": [
+        1
+      ],
+      "production_ensemble": [
+        "NPT"
+      ],
+      "barostat": "Berendsen barostat (anisotropic coupling) with tau = 1.0 ps; compressibility = 4.5e-5 bar^-1",
+      "thermostat": "Berendsen thermostat with tau = 0.1 ps (310 K)",
+      "long_range_electrostatics": "PME (OMPT1) or cutoff with vdW truncated (OMPT2/OMPT3)",
+      "number_of_simulated_systems": 3,
+      "total_independent_runs": 5,
+      "typical_number_of_repetitions": null,
+      "max_number_of_repetitions": 3,
+      "typical_run_simulation_length_ns": 10,
+      "max_simulation_length_ns": 10,
+      "total_simulation_length_ns": 27.5,
+      "typical_atoms_count": 63205,
+      "max_atoms_count": 63205,
+      "atoms_identification_method": "Direct",
+      "protocol_method": [
+        "Repair missing side-chain atoms (rotamer library) from PDB 1i78 and reverse crystallization mutations (A99S, K216G, G217K)",
+        "Assign protonation states using pKA calculations in WHATIF with OmpT embedded in a methane slab",
+        "Insert the monomer into a hydrated DMPC bilayer (65 waters per lipid) and add Na+ and Cl- to ~0.1 M",
+        "Run atomistic MD with GROMACS 3.1.4 using GROMOS-87 and SPC water in the NPT ensemble",
+        "Berendsen thermostat (tau=0.1 ps) and Berendsen anisotropic barostat (tau=1.0 ps)",
+        "Integration timestep = 2 fs with LINCS constraints; electrostatics via either PME or cutoff (vdW truncated) and coordinates saved every 1 ps",
+        "Equilibration after insertion: 0.6 ns with gradually released protein restraints; production simulations then run for the Table 1 durations"
+      ],
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atoms_reasoning_summary": "Directly reported in Table 1: each simulation system consisted of 63,205 atoms (OmpT monomer + waters/ions/DMPC/lipid waters).",
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "Simulation durations are given directly in Table 1: OMPT2 = 10 ns, OMPT1 = 10 ns, and OMPT3a–c reruns each = 2.5 ns (3 independent runs). Total = 10 + 10 + 3*2.5 = 27.5 ns across eligible systems.",
+      "summary_derivation_note": "Typical values (atoms count, run length) are taken from the primary system OMPT2; totals sum eligible atomistic production durations from Table 1, grouping OMPT3a–c as three independent runs under one eligible system."
+    },
+    "systems": [
+      {
+        "system_id": "OMPT2",
+        "system_name": "OMPT2 (cutoff electrostatics)",
+        "system_role": "primary",
+        "system_description": "OmpT monomer embedded in a hydrated DMPC lipid bilayer; PME not used (electrostatics approximated with a cutoff).",
+        "md_simulation_type": "United-Atom",
+        "is_relevant_atomistic_md": true,
+        "md_software": [
+          "GROMACS 3.1.4"
+        ],
+        "md_software_version": [
+          "3.1.4"
+        ],
+        "force_field": [
+          "GROMOS-87"
+        ],
+        "time_step_fs": 2,
+        "trajectory_recording_frequency_ps": 1,
+        "production_ensemble": "NPT",
+        "barostat": "Berendsen barostat (anisotropic coupling x, y, z) with tau = 1.0 ps; compressibility = 4.5e-5 bar^-1",
+        "thermostat": "Berendsen thermostat with tau = 0.1 ps (310 K)",
+        "long_range_electrostatics": "Cutoff (electrostatics via cutoff; vdW truncated at 14 Å; cutoff = 18 Å)",
+        "independent_runs": 1,
+        "protocol_method": [
+          "Insert OmpT into a pre-equilibrated, hydrated DMPC bilayer (65 waters per lipid) and add Na+ and Cl- to ~0.1 M",
+          "Use GROMACS 3.1.4 with GROMOS-87 and SPC water in NPT",
+          "Berendsen thermostat (tau=0.1 ps) at 310 K and Berendsen anisotropic barostat (tau=1.0 ps)",
+          "Integration timestep = 2 fs; LINCS constrains all bond lengths",
+          "Electrostatics using cutoff electrostatics with vdW truncated at 14 Å (cutoff 18 Å)",
+          "Save coordinates every 1 ps",
+          "Equilibration after insertion: 0.6 ns with gradually released protein restraints; then production run for the Table 1 duration"
+        ],
+        "run_simulation_length_ns": 10,
+        "max_run_simulation_length_ns": 10,
+        "total_simulation_length_ns": 10,
+        "simulation_length_identification_method": "Direct",
+        "simulation_length_reasoning_summary": "Table 1 lists OMPT2 duration as 10 ns.",
+        "atom_count": 63205,
+        "atoms_identification_method": "Direct",
+        "atoms_reasoning_summary": "Table 1 reports each simulation system consisted of 63,205 atoms.",
+        "can_atoms_be_inferred": true,
+        "can_simulation_length_be_inferred": true,
+        "atom_inference_debug": {
+          "direct_atom_count": 63205,
+          "box_side_lengths_nm": [],
+          "box_volume_nm3": null,
+          "rg_candidates_nm": [],
+          "residue_count_from_text": 297,
+          "residue_count_from_figures": null,
+          "pdb_code_candidates": [
+            "1i78"
+          ],
+          "residue_count_from_pdb": null,
+          "chemical_formula_components": [],
+          "method_attempts": [
+            {
+              "method": "Direct",
+              "status": "usable",
+              "reason": "Atom count explicitly reported as 63,205 atoms in Table 1."
+            },
+            {
+              "method": "From Chemical Formula",
+              "status": "missing_inputs",
+              "reason": "No full chemical composition/formula for the full solvated+lipid+ion system provided."
+            },
+            {
+              "method": "From Volume",
+              "status": "missing_inputs",
+              "reason": "No simulation box volume (nm^3) reported."
+            },
+            {
+              "method": "Gyration Radius - From Volume",
+              "status": "missing_inputs",
+              "reason": "No explicit Rg values (nm) reported for the system."
+            },
+            {
+              "method": "Globular Model - From Volume",
+              "status": "usable",
+              "reason": "Residue count is reported; however the method is not needed because direct atom count is available."
+            },
+            {
+              "method": "From PDB-Bank - Globular Model - From Volume",
+              "status": "rejected",
+              "reason": "Requires explicit residue count from PDB (not provided as a separate extracted value for this pass)."
+            },
+            {
+              "method": "Inferenced from text",
+              "status": "missing_inputs",
+              "reason": "No direct atom-count breakdown beyond Table 1 total; inferencing not required."
+            }
+          ],
+          "chosen_method": "Direct",
+          "chosen_inputs": {
+            "direct_atom_count": 63205,
+            "box_volume_nm3": null,
+            "rg_nm": null,
+            "residues": null,
+            "chemical_formula_components_used": []
+          },
+          "candidate_atom_estimates": [],
+          "failure_reason": null
+        }
+      },
+      {
+        "system_id": "OMPT1",
+        "system_name": "OMPT1 (PME electrostatics)",
+        "system_role": "comparison",
+        "system_description": "OmpT monomer embedded in a hydrated DMPC lipid bilayer; PME used for long-range electrostatics instead of a cutoff.",
+        "md_simulation_type": "United-Atom",
+        "is_relevant_atomistic_md": true,
+        "md_software": [
+          "GROMACS 3.1.4"
+        ],
+        "md_software_version": [
+          "3.1.4"
+        ],
+        "force_field": [
+          "GROMOS-87"
+        ],
+        "time_step_fs": 2,
+        "trajectory_recording_frequency_ps": 1,
+        "production_ensemble": "NPT",
+        "barostat": "Berendsen barostat (anisotropic coupling x, y, z) with tau = 1.0 ps; compressibility = 4.5e-5 bar^-1",
+        "thermostat": "Berendsen thermostat with tau = 0.1 ps (310 K)",
+        "long_range_electrostatics": "PME (particle-mesh Ewald) with 10 Å cutoff for both real-space and vdW interactions",
+        "independent_runs": 1,
+        "protocol_method": [
+          "Insert OmpT into a pre-equilibrated, hydrated DMPC bilayer (65 waters per lipid) and add Na+ and Cl- to ~0.1 M",
+          "Use GROMACS 3.1.4 with GROMOS-87 and SPC water in NPT",
+          "Berendsen thermostat (tau=0.1 ps) at 310 K and Berendsen anisotropic barostat (tau=1.0 ps)",
+          "Integration timestep = 2 fs; LINCS constrains all bond lengths",
+          "Electrostatics using PME with 10 Å cutoff for both real-space and vdW interactions",
+          "Save coordinates every 1 ps",
+          "Equilibration after insertion: 0.6 ns with gradually released protein restraints; then production run for the Table 1 duration"
+        ],
+        "run_simulation_length_ns": 10,
+        "max_run_simulation_length_ns": 10,
+        "total_simulation_length_ns": 10,
+        "simulation_length_identification_method": "Direct",
+        "simulation_length_reasoning_summary": "Table 1 lists OMPT1 duration as 10 ns.",
+        "atom_count": 63205,
+        "atoms_identification_method": "Direct",
+        "atoms_reasoning_summary": "Table 1 reports each simulation system consisted of 63,205 atoms.",
+        "can_atoms_be_inferred": true,
+        "can_simulation_length_be_inferred": true,
+        "atom_inference_debug": {
+          "direct_atom_count": 63205,
+          "box_side_lengths_nm": [],
+          "box_volume_nm3": null,
+          "rg_candidates_nm": [],
+          "residue_count_from_text": 297,
+          "residue_count_from_figures": null,
+          "pdb_code_candidates": [
+            "1i78"
+          ],
+          "residue_count_from_pdb": null,
+          "chemical_formula_components": [],
+          "method_attempts": [
+            {
+              "method": "Direct",
+              "status": "usable",
+              "reason": "Atom count explicitly reported as 63,205 atoms in Table 1."
+            },
+            {
+              "method": "From Chemical Formula",
+              "status": "missing_inputs",
+              "reason": "No full chemical composition/formula for the full solvated+lipid+ion system provided."
+            },
+            {
+              "method": "From Volume",
+              "status": "missing_inputs",
+              "reason": "No simulation box volume (nm^3) reported."
+            },
+            {
+              "method": "Gyration Radius - From Volume",
+              "status": "missing_inputs",
+              "reason": "No explicit Rg values (nm) reported for the system."
+            },
+            {
+              "method": "Globular Model - From Volume",
+              "status": "usable",
+              "reason": "Residue count is reported; however the method is not needed because direct atom count is available."
+            },
+            {
+              "method": "From PDB-Bank - Globular Model - From Volume",
+              "status": "rejected",
+              "reason": "Requires explicit residue count from PDB (not provided as a separate extracted value for this pass)."
+            },
+            {
+              "method": "Inferenced from text",
+              "status": "missing_inputs",
+              "reason": "No direct atom-count breakdown beyond Table 1 total; inferencing not required."
+            }
+          ],
+          "chosen_method": "Direct",
+          "chosen_inputs": {
+            "direct_atom_count": 63205,
+            "box_volume_nm3": null,
+            "rg_nm": null,
+            "residues": null,
+            "chemical_formula_components_used": []
+          },
+          "candidate_atom_estimates": [],
+          "failure_reason": null
+        }
+      },
+      {
+        "system_id": "OMPT3",
+        "system_name": "OMPT3a–c (reruns of OMPT2; cutoff electrostatics)",
+        "system_role": "secondary",
+        "system_description": "Three short reruns (OMPT3a, OMPT3b, OMPT3c) derived from OMPT2 with different random seeds/starting conformations; electrostatics are cutoff (not PME).",
+        "md_simulation_type": "United-Atom",
+        "is_relevant_atomistic_md": true,
+        "md_software": [
+          "GROMACS 3.1.4"
+        ],
+        "md_software_version": [
+          "3.1.4"
+        ],
+        "force_field": [
+          "GROMOS-87"
+        ],
+        "time_step_fs": 2,
+        "trajectory_recording_frequency_ps": 1,
+        "production_ensemble": "NPT",
+        "barostat": "Berendsen barostat (anisotropic coupling x, y, z) with tau = 1.0 ps; compressibility = 4.5e-5 bar^-1",
+        "thermostat": "Berendsen thermostat with tau = 0.1 ps (310 K)",
+        "long_range_electrostatics": "Cutoff (electrostatics via cutoff; vdW truncated at 14 Å; cutoff = 18 Å)",
+        "independent_runs": 3,
+        "protocol_method": [
+          "Run three independent reruns (OMPT3a–c) based on OMPT2 protocol with different random seeds and starting conformations",
+          "Use GROMACS 3.1.4 with GROMOS-87 and SPC water in NPT",
+          "Berendsen thermostat (tau=0.1 ps) at 310 K and Berendsen anisotropic barostat (tau=1.0 ps)",
+          "Integration timestep = 2 fs; LINCS constrains all bond lengths",
+          "Electrostatics using cutoff electrostatics with vdW truncated at 14 Å (cutoff 18 Å)",
+          "Save coordinates every 1 ps"
+        ],
+        "run_simulation_length_ns": 2.5,
+        "max_run_simulation_length_ns": 2.5,
+        "total_simulation_length_ns": 7.5,
+        "simulation_length_identification_method": "Direct",
+        "simulation_length_reasoning_summary": "Table 1 lists OMPT3a, OMPT3b, and OMPT3c as 2.5 ns each; grouped here as 3 independent reruns.",
+        "atom_count": 63205,
+        "atoms_identification_method": "Direct",
+        "atoms_reasoning_summary": "Table 1 states each simulation system consisted of 63,205 atoms.",
+        "can_atoms_be_inferred": true,
+        "can_simulation_length_be_inferred": true,
+        "atom_inference_debug": {
+          "direct_atom_count": 63205,
+          "box_side_lengths_nm": [],
+          "box_volume_nm3": null,
+          "rg_candidates_nm": [],
+          "residue_count_from_text": 297,
+          "residue_count_from_figures": null,
+          "pdb_code_candidates": [
+            "1i78"
+          ],
+          "residue_count_from_pdb": null,
+          "chemical_formula_components": [],
+          "method_attempts": [
+            {
+              "method": "Direct",
+              "status": "usable",
+              "reason": "Atom count explicitly reported as 63,205 atoms in Table 1."
+            },
+            {
+              "method": "From Chemical Formula",
+              "status": "missing_inputs",
+              "reason": "No full chemical composition/formula for the full solvated+lipid+ion system provided."
+            },
+            {
+              "method": "From Volume",
+              "status": "missing_inputs",
+              "reason": "No simulation box volume (nm^3) reported."
+            },
+            {
+              "method": "Gyration Radius - From Volume",
+              "status": "missing_inputs",
+              "reason": "No explicit Rg values (nm) reported for the system."
+            },
+            {
+              "method": "Globular Model - From Volume",
+              "status": "usable",
+              "reason": "Residue count is reported; however the method is not needed because direct atom count is available."
+            },
+            {
+              "method": "From PDB-Bank - Globular Model - From Volume",
+              "status": "rejected",
+              "reason": "Requires explicit residue count from PDB (not provided as a separate extracted value for this pass)."
+            },
+            {
+              "method": "Inferenced from text",
+              "status": "missing_inputs",
+              "reason": "No direct atom-count breakdown beyond Table 1 total; inferencing not required."
+            }
+          ],
+          "chosen_method": "Direct",
+          "chosen_inputs": {
+            "direct_atom_count": 63205,
+            "box_volume_nm3": null,
+            "rg_nm": null,
+            "residues": null,
+            "chemical_formula_components_used": []
+          },
+          "candidate_atom_estimates": [],
+          "failure_reason": null
+        }
+      }
+    ],
+    "evidence": {
+      "field_evidence": [
+        {
+          "field_path": "paper.title",
+          "system_id": null,
+          "page": 1,
+          "section": null,
+          "snippet": "OmpT: Molecular Dynamics Simulations of an Outer Membrane Enzyme"
+        },
+        {
+          "field_path": "paper.doi",
+          "system_id": null,
+          "page": 1,
+          "section": null,
+          "snippet": "doi: 10.1529/biophysj.104.046987"
+        },
+        {
+          "field_path": "paper.year",
+          "system_id": null,
+          "page": 1,
+          "section": null,
+          "snippet": "2004 by the Biophysical Society"
+        },
+        {
+          "field_path": "screening.article_type",
+          "system_id": null,
+          "page": 1,
+          "section": "ABSTRACT",
+          "snippet": "Five molecular dynamics simulations ... have been performed"
+        },
+        {
+          "field_path": "screening.md_simulation_types",
+          "system_id": null,
+          "page": 2,
+          "section": "Simulations",
+          "snippet": "All simulations were performed using GROMACS 3.1.4 ... The force field used was GROMOS-87."
+        },
+        {
+          "field_path": "systems[0].md_software",
+          "system_id": "OMPT2",
+          "page": 2,
+          "section": "Simulations",
+          "snippet": "All simulations were performed using GROMACS 3.1.4."
+        },
+        {
+          "field_path": "systems[0].md_software_version",
+          "system_id": "OMPT2",
+          "page": 2,
+          "section": "Simulations",
+          "snippet": "All simulations were performed using GROMACS 3.1.4."
+        },
+        {
+          "field_path": "systems[0].force_field",
+          "system_id": "OMPT2",
+          "page": 2,
+          "section": "Simulations",
+          "snippet": "The force field used was GROMOS-87."
+        },
+        {
+          "field_path": "systems[0].time_step_fs",
+          "system_id": "OMPT2",
+          "page": 2,
+          "section": "Simulations",
+          "snippet": "The time step for integration was 2 fs, and coordinates were saved every 1 ps for subsequent analysis."
+        },
+        {
+          "field_path": "systems[0].trajectory_recording_frequency_ps",
+          "system_id": "OMPT2",
+          "page": 2,
+          "section": "Simulations",
+          "snippet": "coordinates were saved every 1 ps for subsequent analysis."
+        },
+        {
+          "field_path": "systems[0].production_ensemble",
+          "system_id": "OMPT2",
+          "page": 2,
+          "section": "Simulations",
+          "snippet": "The simulations were run in the NPT ensemble."
+        },
+        {
+          "field_path": "systems[0].thermostat",
+          "system_id": "OMPT2",
+          "page": 2,
+          "section": "Simulations",
+          "snippet": "The temperature was maintained at 310 K using a Berendsen thermostat ... t = 0.1 ps."
+        },
+        {
+          "field_path": "systems[0].barostat",
+          "system_id": "OMPT2",
+          "page": 2,
+          "section": "Simulations",
+          "snippet": "The pressure was maintained at 1 bar by anisotropically coupling x, y, and z components to a Berendsen barostat ... t = 1.0 ps."
+        },
+        {
+          "field_path": "systems[0].long_range_electrostatics",
+          "system_id": "OMPT2",
+          "page": 2,
+          "section": "Simulations",
+          "snippet": "electrostatic interactions ... either a cutoff of 18 Å, with van der Waals interactions truncated at 14 Å, or with particle-mesh Ewald (PME)..."
+        },
+        {
+          "field_path": "systems[0].simulation_length_identification_method",
+          "system_id": "OMPT2",
+          "page": 3,
+          "section": "Table 1",
+          "snippet": "Table 1 Summary of simulations ... OMPT2 Cutoff Duration 10 ns"
+        },
+        {
+          "field_path": "systems[0].atom_count",
+          "system_id": "OMPT2",
+          "page": 3,
+          "section": "Table 1",
+          "snippet": "Each simulation system consisted of 63,205 atoms"
+        },
+        {
+          "field_path": "systems[0].atom_inference_debug.direct_atom_count",
+          "system_id": "OMPT2",
+          "page": 3,
+          "section": "Table 1",
+          "snippet": "Each simulation system consisted of 63,205 atoms"
+        },
+        {
+          "field_path": "systems[0].atom_inference_debug.residue_count_from_text",
+          "system_id": "OMPT2",
+          "page": 1,
+          "section": "INTRODUCTION",
+          "snippet": "The OmpT crystal structure comprises 297 amino acids"
+        },
+        {
+          "field_path": "systems[0].atom_inference_debug.pdb_code_candidates",
+          "system_id": "OMPT2",
+          "page": 2,
+          "section": "Repair of protein structures",
+          "snippet": "We started from chain A of the 2.6 Å crystal structure (PDB code 1i78)"
+        },
+        {
+          "field_path": "systems[1].long_range_electrostatics",
+          "system_id": "OMPT1",
+          "page": 2,
+          "section": "Simulations",
+          "snippet": "or with particle-mesh Ewald (PME; Darden et al., 1993) using a 10 Å cutoff for both the real-space calculation and the van der Waals interactions."
+        },
+        {
+          "field_path": "systems[1].simulation_length_identification_method",
+          "system_id": "OMPT1",
+          "page": 3,
+          "section": "Table 1",
+          "snippet": "Table 1 ... OMPT1 PME Duration 10 ns"
+        },
+        {
+          "field_path": "systems[2].independent_runs",
+          "system_id": "OMPT3",
+          "page": 4,
+          "section": "RESULTS - Simulations and stability",
+          "snippet": "OMPT3a–c were short (2.5 ns) reruns of the OMPT2 simulation using different random seeds and starting conformations."
+        },
+        {
+          "field_path": "systems[2].run_simulation_length_ns",
+          "system_id": "OMPT3",
+          "page": 3,
+          "section": "Table 1",
+          "snippet": "OMPT3a Cutoff Duration 2.5 ns ... OMPT3b Cutoff 2.5 ns ... OMPT3c Cutoff 2.5 ns"
+        },
+        {
+          "field_path": "summary_metrics.total_simulation_length_ns",
+          "system_id": null,
+          "page": 3,
+          "section": "Table 1",
+          "snippet": "OMPT1 ... Duration 10 ns; OMPT2 ... Duration 10 ns; OMPT3a–c ... Duration 2.5 ns (each)."
+        },
+        {
+          "field_path": "summary_metrics.typical_atoms_count",
+          "system_id": null,
+          "page": 3,
+          "section": "Table 1",
+          "snippet": "Each simulation system consisted of 63,205 atoms"
+        },
+        {
+          "field_path": "summary_metrics.hpc_center",
+          "system_id": null,
+          "page": 11,
+          "section": "ACKNOWLEDGMENTS",
+          "snippet": "We thank the Oxford Supercomputing Centre for access to resources."
+        }
+      ]
+    }
+  },
+  "metrics": {
+    "input_tokens": 28468,
+    "cached_input_tokens": 3840,
+    "output_tokens": 12995,
+    "reasoning_tokens": 6909,
+    "total_tokens": 41463,
+    "response_id": "resp_0a81eac6d00fe0a00169c03e79cde08195bac33db989cbbf13",
+    "status": "completed",
+    "model": "gpt-5.4-nano-2026-03-17",
+    "wall_seconds": 67.43060261709616
+  },
+  "uploaded_file_id": "file-4aQkGMzTg9YuikM5q7TBbm",
+  "raw_response": {
+    "id": "resp_0a81eac6d00fe0a00169c03e79cde08195bac33db989cbbf13",
+    "created_at": 1774206586.0,
+    "error": null,
+    "incomplete_details": null,
+    "instructions": null,
+    "metadata": {},
+    "model": "gpt-5.4-nano-2026-03-17",
+    "object": "response",
+    "output": [
+      {
+        "id": "rs_0a81eac6d00fe0a00169c03e7b28f88195bcd5f0bb19e201ab",
+        "summary": [],
+        "type": "reasoning",
+        "content": null,
+        "encrypted_content": null,
+        "status": null
+      },
+      {
+        "id": "msg_0a81eac6d00fe0a00169c03e9d9a7081958f6b444004f5e33a",
+        "content": [
+          {
+            "annotations": [],
+            "text": "{\n  \"paper\": {\n    \"title\": \"OmpT: Molecular Dynamics Simulations of an Outer Membrane Enzyme\",\n    \"year\": 2004,\n    \"doi\": \"10.1529/biophysj.104.046987\"\n  },\n  \"screening\": {\n    \"article_type\": [\n      \"Original Research\"\n    ],\n    \"md_simulation_types\": [\n      \"United-Atom\"\n    ],\n    \"is_original_research\": true,\n    \"has_relevant_atomistic_md\": true,\n    \"eligible_for_full_extraction\": true,\n    \"extraction_status\": \"eligible_for_full_extraction\",\n    \"screening_reason\": null\n  },\n  \"summary_metrics\": {\n    \"md_focus\": \"Phenomena study\",\n    \"simulation_or_experiment\": \"Simulation\",\n    \"area\": \"Biomolecules\",\n    \"us_federal_funding_agencies\": [\n      \"No\"\n    ],\n    \"funding_award_ids\": [],\n    \"hpc_center\": [\n      \"Oxford Supercomputing Centre\"\n    ],\n    \"access_teragrid_xsede_award_ids\": [],\n    \"access_teragrid_xsede_resources\": [],\n    \"md_software\": [\n      \"GROMACS\"\n    ],\n    \"md_software_version\": [\n      \"3.1.4\"\n    ],\n    \"force_field\": [\n      \"GROMOS-87\"\n    ],\n    \"time_step_fs\": [\n      2\n    ],\n    \"trajectory_recording_frequency_ps\": [\n      1\n    ],\n    \"production_ensemble\": [\n      \"NPT\"\n    ],\n    \"barostat\": \"Berendsen barostat (anisotropic coupling) with tau = 1.0 ps; compressibility = 4.5e-5 bar^-1\",\n    \"thermostat\": \"Berendsen thermostat with tau = 0.1 ps (310 K)\",\n    \"long_range_electrostatics\": \"PME (OMPT1) or cutoff with vdW truncated (OMPT2/OMPT3)\",\n    \"number_of_simulated_systems\": 3,\n    \"total_independent_runs\": 5,\n    \"typical_number_of_repetitions\": null,\n    \"max_number_of_repetitions\": 3,\n    \"typical_run_simulation_length_ns\": 10,\n    \"max_simulation_length_ns\": 10,\n    \"total_simulation_length_ns\": 27.5,\n    \"typical_atoms_count\": 63205,\n    \"max_atoms_count\": 63205,\n    \"atoms_identification_method\": \"Direct\",\n    \"protocol_method\": [\n      \"Repair missing side-chain atoms (rotamer library) from PDB 1i78 and reverse crystallization mutations (A99S, K216G, G217K)\",\n      \"Assign protonation states using pKA calculations in WHATIF with OmpT embedded in a methane slab\",\n      \"Insert the monomer into a hydrated DMPC bilayer (65 waters per lipid) and add Na+ and Cl- to ~0.1 M\",\n      \"Run atomistic MD with GROMACS 3.1.4 using GROMOS-87 and SPC water in the NPT ensemble\",\n      \"Berendsen thermostat (tau=0.1 ps) and Berendsen anisotropic barostat (tau=1.0 ps)\",\n      \"Integration timestep = 2 fs with LINCS constraints; electrostatics via either PME or cutoff (vdW truncated) and coordinates saved every 1 ps\",\n      \"Equilibration after insertion: 0.6 ns with gradually released protein restraints; production simulations then run for the Table 1 durations\"\n    ],\n    \"can_atoms_be_inferred\": true,\n    \"can_simulation_length_be_inferred\": true,\n    \"atoms_reasoning_summary\": \"Directly reported in Table 1: each simulation system consisted of 63,205 atoms (OmpT monomer + waters/ions/DMPC/lipid waters).\",\n    \"simulation_length_identification_method\": \"Direct\",\n    \"simulation_length_reasoning_summary\": \"Simulation durations are given directly in Table 1: OMPT2 = 10 ns, OMPT1 = 10 ns, and OMPT3a–c reruns each = 2.5 ns (3 independent runs). Total = 10 + 10 + 3*2.5 = 27.5 ns across eligible systems.\",\n    \"summary_derivation_note\": \"Typical values (atoms count, run length) are taken from the primary system OMPT2; totals sum eligible atomistic production durations from Table 1, grouping OMPT3a–c as three independent runs under one eligible system.\"\n  },\n  \"systems\": [\n    {\n      \"system_id\": \"OMPT2\",\n      \"system_name\": \"OMPT2 (cutoff electrostatics)\",\n      \"system_role\": \"primary\",\n      \"system_description\": \"OmpT monomer embedded in a hydrated DMPC lipid bilayer; PME not used (electrostatics approximated with a cutoff).\",\n      \"md_simulation_type\": \"United-Atom\",\n      \"is_relevant_atomistic_md\": true,\n      \"md_software\": [\n        \"GROMACS 3.1.4\"\n      ],\n      \"md_software_version\": [\n        \"3.1.4\"\n      ],\n      \"force_field\": [\n        \"GROMOS-87\"\n      ],\n      \"time_step_fs\": 2,\n      \"trajectory_recording_frequency_ps\": 1,\n      \"production_ensemble\": \"NPT\",\n      \"barostat\": \"Berendsen barostat (anisotropic coupling x, y, z) with tau = 1.0 ps; compressibility = 4.5e-5 bar^-1\",\n      \"thermostat\": \"Berendsen thermostat with tau = 0.1 ps (310 K)\",\n      \"long_range_electrostatics\": \"Cutoff (electrostatics via cutoff; vdW truncated at 14 Å; cutoff = 18 Å)\",\n      \"independent_runs\": 1,\n      \"protocol_method\": [\n        \"Insert OmpT into a pre-equilibrated, hydrated DMPC bilayer (65 waters per lipid) and add Na+ and Cl- to ~0.1 M\",\n        \"Use GROMACS 3.1.4 with GROMOS-87 and SPC water in NPT\",\n        \"Berendsen thermostat (tau=0.1 ps) at 310 K and Berendsen anisotropic barostat (tau=1.0 ps)\",\n        \"Integration timestep = 2 fs; LINCS constrains all bond lengths\",\n        \"Electrostatics using cutoff electrostatics with vdW truncated at 14 Å (cutoff 18 Å)\",\n        \"Save coordinates every 1 ps\",\n        \"Equilibration after insertion: 0.6 ns with gradually released protein restraints; then production run for the Table 1 duration\"\n      ],\n      \"run_simulation_length_ns\": 10,\n      \"max_run_simulation_length_ns\": 10,\n      \"total_simulation_length_ns\": 10,\n      \"simulation_length_identification_method\": \"Direct\",\n      \"simulation_length_reasoning_summary\": \"Table 1 lists OMPT2 duration as 10 ns.\",\n      \"atom_count\": 63205,\n      \"atoms_identification_method\": \"Direct\",\n      \"atoms_reasoning_summary\": \"Table 1 reports each simulation system consisted of 63,205 atoms.\",\n      \"can_atoms_be_inferred\": true,\n      \"can_simulation_length_be_inferred\": true,\n      \"atom_inference_debug\": {\n        \"direct_atom_count\": 63205,\n        \"box_side_lengths_nm\": [],\n        \"box_volume_nm3\": null,\n        \"rg_candidates_nm\": [],\n        \"residue_count_from_text\": 297,\n        \"residue_count_from_figures\": null,\n        \"pdb_code_candidates\": [\n          \"1i78\"\n        ],\n        \"residue_count_from_pdb\": null,\n        \"chemical_formula_components\": [],\n        \"method_attempts\": [\n          {\n            \"method\": \"Direct\",\n            \"status\": \"usable\",\n            \"reason\": \"Atom count explicitly reported as 63,205 atoms in Table 1.\"\n          },\n          {\n            \"method\": \"From Chemical Formula\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No full chemical composition/formula for the full solvated+lipid+ion system provided.\"\n          },\n          {\n            \"method\": \"From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No simulation box volume (nm^3) reported.\"\n          },\n          {\n            \"method\": \"Gyration Radius - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No explicit Rg values (nm) reported for the system.\"\n          },\n          {\n            \"method\": \"Globular Model - From Volume\",\n            \"status\": \"usable\",\n            \"reason\": \"Residue count is reported; however the method is not needed because direct atom count is available.\"\n          },\n          {\n            \"method\": \"From PDB-Bank - Globular Model - From Volume\",\n            \"status\": \"rejected\",\n            \"reason\": \"Requires explicit residue count from PDB (not provided as a separate extracted value for this pass).\"\n          },\n          {\n            \"method\": \"Inferenced from text\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No direct atom-count breakdown beyond Table 1 total; inferencing not required.\"\n          }\n        ],\n        \"chosen_method\": \"Direct\",\n        \"chosen_inputs\": {\n          \"direct_atom_count\": 63205,\n          \"box_volume_nm3\": null,\n          \"rg_nm\": null,\n          \"residues\": null,\n          \"chemical_formula_components_used\": []\n        },\n        \"candidate_atom_estimates\": [],\n        \"failure_reason\": null\n      }\n    },\n    {\n      \"system_id\": \"OMPT1\",\n      \"system_name\": \"OMPT1 (PME electrostatics)\",\n      \"system_role\": \"comparison\",\n      \"system_description\": \"OmpT monomer embedded in a hydrated DMPC lipid bilayer; PME used for long-range electrostatics instead of a cutoff.\",\n      \"md_simulation_type\": \"United-Atom\",\n      \"is_relevant_atomistic_md\": true,\n      \"md_software\": [\n        \"GROMACS 3.1.4\"\n      ],\n      \"md_software_version\": [\n        \"3.1.4\"\n      ],\n      \"force_field\": [\n        \"GROMOS-87\"\n      ],\n      \"time_step_fs\": 2,\n      \"trajectory_recording_frequency_ps\": 1,\n      \"production_ensemble\": \"NPT\",\n      \"barostat\": \"Berendsen barostat (anisotropic coupling x, y, z) with tau = 1.0 ps; compressibility = 4.5e-5 bar^-1\",\n      \"thermostat\": \"Berendsen thermostat with tau = 0.1 ps (310 K)\",\n      \"long_range_electrostatics\": \"PME (particle-mesh Ewald) with 10 Å cutoff for both real-space and vdW interactions\",\n      \"independent_runs\": 1,\n      \"protocol_method\": [\n        \"Insert OmpT into a pre-equilibrated, hydrated DMPC bilayer (65 waters per lipid) and add Na+ and Cl- to ~0.1 M\",\n        \"Use GROMACS 3.1.4 with GROMOS-87 and SPC water in NPT\",\n        \"Berendsen thermostat (tau=0.1 ps) at 310 K and Berendsen anisotropic barostat (tau=1.0 ps)\",\n        \"Integration timestep = 2 fs; LINCS constrains all bond lengths\",\n        \"Electrostatics using PME with 10 Å cutoff for both real-space and vdW interactions\",\n        \"Save coordinates every 1 ps\",\n        \"Equilibration after insertion: 0.6 ns with gradually released protein restraints; then production run for the Table 1 duration\"\n      ],\n      \"run_simulation_length_ns\": 10,\n      \"max_run_simulation_length_ns\": 10,\n      \"total_simulation_length_ns\": 10,\n      \"simulation_length_identification_method\": \"Direct\",\n      \"simulation_length_reasoning_summary\": \"Table 1 lists OMPT1 duration as 10 ns.\",\n      \"atom_count\": 63205,\n      \"atoms_identification_method\": \"Direct\",\n      \"atoms_reasoning_summary\": \"Table 1 reports each simulation system consisted of 63,205 atoms.\",\n      \"can_atoms_be_inferred\": true,\n      \"can_simulation_length_be_inferred\": true,\n      \"atom_inference_debug\": {\n        \"direct_atom_count\": 63205,\n        \"box_side_lengths_nm\": [],\n        \"box_volume_nm3\": null,\n        \"rg_candidates_nm\": [],\n        \"residue_count_from_text\": 297,\n        \"residue_count_from_figures\": null,\n        \"pdb_code_candidates\": [\n          \"1i78\"\n        ],\n        \"residue_count_from_pdb\": null,\n        \"chemical_formula_components\": [],\n        \"method_attempts\": [\n          {\n            \"method\": \"Direct\",\n            \"status\": \"usable\",\n            \"reason\": \"Atom count explicitly reported as 63,205 atoms in Table 1.\"\n          },\n          {\n            \"method\": \"From Chemical Formula\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No full chemical composition/formula for the full solvated+lipid+ion system provided.\"\n          },\n          {\n            \"method\": \"From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No simulation box volume (nm^3) reported.\"\n          },\n          {\n            \"method\": \"Gyration Radius - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No explicit Rg values (nm) reported for the system.\"\n          },\n          {\n            \"method\": \"Globular Model - From Volume\",\n            \"status\": \"usable\",\n            \"reason\": \"Residue count is reported; however the method is not needed because direct atom count is available.\"\n          },\n          {\n            \"method\": \"From PDB-Bank - Globular Model - From Volume\",\n            \"status\": \"rejected\",\n            \"reason\": \"Requires explicit residue count from PDB (not provided as a separate extracted value for this pass).\"\n          },\n          {\n            \"method\": \"Inferenced from text\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No direct atom-count breakdown beyond Table 1 total; inferencing not required.\"\n          }\n        ],\n        \"chosen_method\": \"Direct\",\n        \"chosen_inputs\": {\n          \"direct_atom_count\": 63205,\n          \"box_volume_nm3\": null,\n          \"rg_nm\": null,\n          \"residues\": null,\n          \"chemical_formula_components_used\": []\n        },\n        \"candidate_atom_estimates\": [],\n        \"failure_reason\": null\n      }\n    },\n    {\n      \"system_id\": \"OMPT3\",\n      \"system_name\": \"OMPT3a–c (reruns of OMPT2; cutoff electrostatics)\",\n      \"system_role\": \"secondary\",\n      \"system_description\": \"Three short reruns (OMPT3a, OMPT3b, OMPT3c) derived from OMPT2 with different random seeds/starting conformations; electrostatics are cutoff (not PME).\",\n      \"md_simulation_type\": \"United-Atom\",\n      \"is_relevant_atomistic_md\": true,\n      \"md_software\": [\n        \"GROMACS 3.1.4\"\n      ],\n      \"md_software_version\": [\n        \"3.1.4\"\n      ],\n      \"force_field\": [\n        \"GROMOS-87\"\n      ],\n      \"time_step_fs\": 2,\n      \"trajectory_recording_frequency_ps\": 1,\n      \"production_ensemble\": \"NPT\",\n      \"barostat\": \"Berendsen barostat (anisotropic coupling x, y, z) with tau = 1.0 ps; compressibility = 4.5e-5 bar^-1\",\n      \"thermostat\": \"Berendsen thermostat with tau = 0.1 ps (310 K)\",\n      \"long_range_electrostatics\": \"Cutoff (electrostatics via cutoff; vdW truncated at 14 Å; cutoff = 18 Å)\",\n      \"independent_runs\": 3,\n      \"protocol_method\": [\n        \"Run three independent reruns (OMPT3a–c) based on OMPT2 protocol with different random seeds and starting conformations\",\n        \"Use GROMACS 3.1.4 with GROMOS-87 and SPC water in NPT\",\n        \"Berendsen thermostat (tau=0.1 ps) at 310 K and Berendsen anisotropic barostat (tau=1.0 ps)\",\n        \"Integration timestep = 2 fs; LINCS constrains all bond lengths\",\n        \"Electrostatics using cutoff electrostatics with vdW truncated at 14 Å (cutoff 18 Å)\",\n        \"Save coordinates every 1 ps\"\n      ],\n      \"run_simulation_length_ns\": 2.5,\n      \"max_run_simulation_length_ns\": 2.5,\n      \"total_simulation_length_ns\": 7.5,\n      \"simulation_length_identification_method\": \"Direct\",\n      \"simulation_length_reasoning_summary\": \"Table 1 lists OMPT3a, OMPT3b, and OMPT3c as 2.5 ns each; grouped here as 3 independent reruns.\",\n      \"atom_count\": 63205,\n      \"atoms_identification_method\": \"Direct\",\n      \"atoms_reasoning_summary\": \"Table 1 states each simulation system consisted of 63,205 atoms.\",\n      \"can_atoms_be_inferred\": true,\n      \"can_simulation_length_be_inferred\": true,\n      \"atom_inference_debug\": {\n        \"direct_atom_count\": 63205,\n        \"box_side_lengths_nm\": [],\n        \"box_volume_nm3\": null,\n        \"rg_candidates_nm\": [],\n        \"residue_count_from_text\": 297,\n        \"residue_count_from_figures\": null,\n        \"pdb_code_candidates\": [\n          \"1i78\"\n        ],\n        \"residue_count_from_pdb\": null,\n        \"chemical_formula_components\": [],\n        \"method_attempts\": [\n          {\n            \"method\": \"Direct\",\n            \"status\": \"usable\",\n            \"reason\": \"Atom count explicitly reported as 63,205 atoms in Table 1.\"\n          },\n          {\n            \"method\": \"From Chemical Formula\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No full chemical composition/formula for the full solvated+lipid+ion system provided.\"\n          },\n          {\n            \"method\": \"From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No simulation box volume (nm^3) reported.\"\n          },\n          {\n            \"method\": \"Gyration Radius - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No explicit Rg values (nm) reported for the system.\"\n          },\n          {\n            \"method\": \"Globular Model - From Volume\",\n            \"status\": \"usable\",\n            \"reason\": \"Residue count is reported; however the method is not needed because direct atom count is available.\"\n          },\n          {\n            \"method\": \"From PDB-Bank - Globular Model - From Volume\",\n            \"status\": \"rejected\",\n            \"reason\": \"Requires explicit residue count from PDB (not provided as a separate extracted value for this pass).\"\n          },\n          {\n            \"method\": \"Inferenced from text\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No direct atom-count breakdown beyond Table 1 total; inferencing not required.\"\n          }\n        ],\n        \"chosen_method\": \"Direct\",\n        \"chosen_inputs\": {\n          \"direct_atom_count\": 63205,\n          \"box_volume_nm3\": null,\n          \"rg_nm\": null,\n          \"residues\": null,\n          \"chemical_formula_components_used\": []\n        },\n        \"candidate_atom_estimates\": [],\n        \"failure_reason\": null\n      }\n    }\n  ],\n  \"evidence\": {\n    \"field_evidence\": [\n      {\n        \"field_path\": \"paper.title\",\n        \"system_id\": null,\n        \"page\": 1,\n        \"section\": null,\n        \"snippet\": \"OmpT: Molecular Dynamics Simulations of an Outer Membrane Enzyme\"\n      },\n      {\n        \"field_path\": \"paper.doi\",\n        \"system_id\": null,\n        \"page\": 1,\n        \"section\": null,\n        \"snippet\": \"doi: 10.1529/biophysj.104.046987\"\n      },\n      {\n        \"field_path\": \"paper.year\",\n        \"system_id\": null,\n        \"page\": 1,\n        \"section\": null,\n        \"snippet\": \"2004 by the Biophysical Society\"\n      },\n      {\n        \"field_path\": \"screening.article_type\",\n        \"system_id\": null,\n        \"page\": 1,\n        \"section\": \"ABSTRACT\",\n        \"snippet\": \"Five molecular dynamics simulations ... have been performed\"\n      },\n      {\n        \"field_path\": \"screening.md_simulation_types\",\n        \"system_id\": null,\n        \"page\": 2,\n        \"section\": \"Simulations\",\n        \"snippet\": \"All simulations were performed using GROMACS 3.1.4 ... The force field used was GROMOS-87.\"\n      },\n      {\n        \"field_path\": \"systems[0].md_software\",\n        \"system_id\": \"OMPT2\",\n        \"page\": 2,\n        \"section\": \"Simulations\",\n        \"snippet\": \"All simulations were performed using GROMACS 3.1.4.\"\n      },\n      {\n        \"field_path\": \"systems[0].md_software_version\",\n        \"system_id\": \"OMPT2\",\n        \"page\": 2,\n        \"section\": \"Simulations\",\n        \"snippet\": \"All simulations were performed using GROMACS 3.1.4.\"\n      },\n      {\n        \"field_path\": \"systems[0].force_field\",\n        \"system_id\": \"OMPT2\",\n        \"page\": 2,\n        \"section\": \"Simulations\",\n        \"snippet\": \"The force field used was GROMOS-87.\"\n      },\n      {\n        \"field_path\": \"systems[0].time_step_fs\",\n        \"system_id\": \"OMPT2\",\n        \"page\": 2,\n        \"section\": \"Simulations\",\n        \"snippet\": \"The time step for integration was 2 fs, and coordinates were saved every 1 ps for subsequent analysis.\"\n      },\n      {\n        \"field_path\": \"systems[0].trajectory_recording_frequency_ps\",\n        \"system_id\": \"OMPT2\",\n        \"page\": 2,\n        \"section\": \"Simulations\",\n        \"snippet\": \"coordinates were saved every 1 ps for subsequent analysis.\"\n      },\n      {\n        \"field_path\": \"systems[0].production_ensemble\",\n        \"system_id\": \"OMPT2\",\n        \"page\": 2,\n        \"section\": \"Simulations\",\n        \"snippet\": \"The simulations were run in the NPT ensemble.\"\n      },\n      {\n        \"field_path\": \"systems[0].thermostat\",\n        \"system_id\": \"OMPT2\",\n        \"page\": 2,\n        \"section\": \"Simulations\",\n        \"snippet\": \"The temperature was maintained at 310 K using a Berendsen thermostat ... t = 0.1 ps.\"\n      },\n      {\n        \"field_path\": \"systems[0].barostat\",\n        \"system_id\": \"OMPT2\",\n        \"page\": 2,\n        \"section\": \"Simulations\",\n        \"snippet\": \"The pressure was maintained at 1 bar by anisotropically coupling x, y, and z components to a Berendsen barostat ... t = 1.0 ps.\"\n      },\n      {\n        \"field_path\": \"systems[0].long_range_electrostatics\",\n        \"system_id\": \"OMPT2\",\n        \"page\": 2,\n        \"section\": \"Simulations\",\n        \"snippet\": \"electrostatic interactions ... either a cutoff of 18 Å, with van der Waals interactions truncated at 14 Å, or with particle-mesh Ewald (PME)...\"\n      },\n      {\n        \"field_path\": \"systems[0].simulation_length_identification_method\",\n        \"system_id\": \"OMPT2\",\n        \"page\": 3,\n        \"section\": \"Table 1\",\n        \"snippet\": \"Table 1 Summary of simulations ... OMPT2 Cutoff Duration 10 ns\"\n      },\n      {\n        \"field_path\": \"systems[0].atom_count\",\n        \"system_id\": \"OMPT2\",\n        \"page\": 3,\n        \"section\": \"Table 1\",\n        \"snippet\": \"Each simulation system consisted of 63,205 atoms\"\n      },\n      {\n        \"field_path\": \"systems[0].atom_inference_debug.direct_atom_count\",\n        \"system_id\": \"OMPT2\",\n        \"page\": 3,\n        \"section\": \"Table 1\",\n        \"snippet\": \"Each simulation system consisted of 63,205 atoms\"\n      },\n      {\n        \"field_path\": \"systems[0].atom_inference_debug.residue_count_from_text\",\n        \"system_id\": \"OMPT2\",\n        \"page\": 1,\n        \"section\": \"INTRODUCTION\",\n        \"snippet\": \"The OmpT crystal structure comprises 297 amino acids\"\n      },\n      {\n        \"field_path\": \"systems[0].atom_inference_debug.pdb_code_candidates\",\n        \"system_id\": \"OMPT2\",\n        \"page\": 2,\n        \"section\": \"Repair of protein structures\",\n        \"snippet\": \"We started from chain A of the 2.6 Å crystal structure (PDB code 1i78)\"\n      },\n      {\n        \"field_path\": \"systems[1].long_range_electrostatics\",\n        \"system_id\": \"OMPT1\",\n        \"page\": 2,\n        \"section\": \"Simulations\",\n        \"snippet\": \"or with particle-mesh Ewald (PME; Darden et al., 1993) using a 10 Å cutoff for both the real-space calculation and the van der Waals interactions.\"\n      },\n      {\n        \"field_path\": \"systems[1].simulation_length_identification_method\",\n        \"system_id\": \"OMPT1\",\n        \"page\": 3,\n        \"section\": \"Table 1\",\n        \"snippet\": \"Table 1 ... OMPT1 PME Duration 10 ns\"\n      },\n      {\n        \"field_path\": \"systems[2].independent_runs\",\n        \"system_id\": \"OMPT3\",\n        \"page\": 4,\n        \"section\": \"RESULTS - Simulations and stability\",\n        \"snippet\": \"OMPT3a–c were short (2.5 ns) reruns of the OMPT2 simulation using different random seeds and starting conformations.\"\n      },\n      {\n        \"field_path\": \"systems[2].run_simulation_length_ns\",\n        \"system_id\": \"OMPT3\",\n        \"page\": 3,\n        \"section\": \"Table 1\",\n        \"snippet\": \"OMPT3a Cutoff Duration 2.5 ns ... OMPT3b Cutoff 2.5 ns ... OMPT3c Cutoff 2.5 ns\"\n      },\n      {\n        \"field_path\": \"summary_metrics.total_simulation_length_ns\",\n        \"system_id\": null,\n        \"page\": 3,\n        \"section\": \"Table 1\",\n        \"snippet\": \"OMPT1 ... Duration 10 ns; OMPT2 ... Duration 10 ns; OMPT3a–c ... Duration 2.5 ns (each).\"\n      },\n      {\n        \"field_path\": \"summary_metrics.typical_atoms_count\",\n        \"system_id\": null,\n        \"page\": 3,\n        \"section\": \"Table 1\",\n        \"snippet\": \"Each simulation system consisted of 63,205 atoms\"\n      },\n      {\n        \"field_path\": \"summary_metrics.hpc_center\",\n        \"system_id\": null,\n        \"page\": 11,\n        \"section\": \"ACKNOWLEDGMENTS\",\n        \"snippet\": \"We thank the Oxford Supercomputing Centre for access to resources.\"\n      }\n    ]\n  }\n}",
+            "type": "output_text",
+            "logprobs": []
+          }
+        ],
+        "role": "assistant",
+        "status": "completed",
+        "type": "message",
+        "phase": "final_answer"
+      }
+    ],
+    "parallel_tool_calls": true,
+    "temperature": 1.0,
+    "tool_choice": "auto",
+    "tools": [],
+    "top_p": 0.98,
+    "background": false,
+    "completed_at": 1774206652.0,
+    "conversation": null,
+    "max_output_tokens": null,
+    "max_tool_calls": null,
+    "previous_response_id": null,
+    "prompt": null,
+    "prompt_cache_key": null,
+    "prompt_cache_retention": null,
+    "reasoning": {
+      "effort": "high",
+      "generate_summary": null,
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "status": "completed",
+    "text": {
+      "format": {
+        "name": "md_simulation_characteristics",
+        "schema_": {
+          "title": "md_simulation_characteristics",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "paper",
+            "screening",
+            "summary_metrics",
+            "systems",
+            "evidence"
+          ],
+          "properties": {
+            "paper": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "title",
+                "year",
+                "doi"
+              ],
+              "properties": {
+                "title": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "year": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "doi": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            },
+            "screening": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "article_type",
+                "md_simulation_types",
+                "is_original_research",
+                "has_relevant_atomistic_md",
+                "eligible_for_full_extraction",
+                "extraction_status",
+                "screening_reason"
+              ],
+              "properties": {
+                "article_type": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "Original Research",
+                      "Review",
+                      "Book"
+                    ]
+                  }
+                },
+                "md_simulation_types": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "No",
+                      "All-Atomic",
+                      "United-Atom",
+                      "CG",
+                      "QCMM"
+                    ]
+                  }
+                },
+                "is_original_research": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "has_relevant_atomistic_md": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "eligible_for_full_extraction": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "extraction_status": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "enum": [
+                    "eligible_for_full_extraction",
+                    "stop_review_article",
+                    "stop_not_original_research",
+                    "stop_no_relevant_md",
+                    "stop_only_non_atomistic_md",
+                    "stop_insufficient_evidence",
+                    null
+                  ]
+                },
+                "screening_reason": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            },
+            "summary_metrics": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "additionalProperties": false,
+              "required": [
+                "md_focus",
+                "simulation_or_experiment",
+                "area",
+                "us_federal_funding_agencies",
+                "funding_award_ids",
+                "hpc_center",
+                "access_teragrid_xsede_award_ids",
+                "access_teragrid_xsede_resources",
+                "md_software",
+                "md_software_version",
+                "force_field",
+                "time_step_fs",
+                "trajectory_recording_frequency_ps",
+                "production_ensemble",
+                "barostat",
+                "thermostat",
+                "long_range_electrostatics",
+                "number_of_simulated_systems",
+                "total_independent_runs",
+                "typical_number_of_repetitions",
+                "max_number_of_repetitions",
+                "typical_run_simulation_length_ns",
+                "max_simulation_length_ns",
+                "total_simulation_length_ns",
+                "typical_atoms_count",
+                "max_atoms_count",
+                "atoms_identification_method",
+                "protocol_method",
+                "can_atoms_be_inferred",
+                "can_simulation_length_be_inferred",
+                "atoms_reasoning_summary",
+                "simulation_length_identification_method",
+                "simulation_length_reasoning_summary",
+                "summary_derivation_note"
+              ],
+              "properties": {
+                "md_focus": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "enum": [
+                    "Phenomena study",
+                    "Methods",
+                    "Software",
+                    null
+                  ]
+                },
+                "simulation_or_experiment": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "enum": [
+                    "Simulation",
+                    "Experiment",
+                    "Both",
+                    "Unknown",
+                    null
+                  ]
+                },
+                "area": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "enum": [
+                    "Biomolecules",
+                    "Chemistry",
+                    "Materials Science",
+                    null
+                  ]
+                },
+                "us_federal_funding_agencies": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "NSF",
+                      "NIH",
+                      "DoE",
+                      "No"
+                    ]
+                  }
+                },
+                "funding_award_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "hpc_center": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "access_teragrid_xsede_award_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "access_teragrid_xsede_resources": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "md_software": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "md_software_version": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "force_field": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "time_step_fs": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  }
+                },
+                "trajectory_recording_frequency_ps": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  }
+                },
+                "production_ensemble": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "NPT",
+                      "NVT",
+                      "NVE"
+                    ]
+                  }
+                },
+                "barostat": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "thermostat": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "long_range_electrostatics": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "number_of_simulated_systems": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "total_independent_runs": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "typical_number_of_repetitions": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "max_number_of_repetitions": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "typical_run_simulation_length_ns": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "max_simulation_length_ns": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "total_simulation_length_ns": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "typical_atoms_count": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "max_atoms_count": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "atoms_identification_method": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "enum": [
+                    "Direct",
+                    "From Volume",
+                    "Gyration Radius - From Volume",
+                    "Globular Model - From Volume",
+                    "From Chemical Formula",
+                    "From PDB-Bank - Globular Model - From Volume",
+                    "Inferenced from text",
+                    "Unknown",
+                    null
+                  ]
+                },
+                "protocol_method": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "can_atoms_be_inferred": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "can_simulation_length_be_inferred": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "atoms_reasoning_summary": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "simulation_length_identification_method": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "enum": [
+                    "Direct",
+                    "From steps and timestep",
+                    "From repetitions and per-run length",
+                    "Summed over segments",
+                    "Inferenced from text",
+                    "Unknown",
+                    null
+                  ]
+                },
+                "simulation_length_reasoning_summary": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "summary_derivation_note": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            },
+            "systems": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "system_id",
+                  "system_name",
+                  "system_role",
+                  "system_description",
+                  "md_simulation_type",
+                  "is_relevant_atomistic_md",
+                  "md_software",
+                  "md_software_version",
+                  "force_field",
+                  "time_step_fs",
+                  "trajectory_recording_frequency_ps",
+                  "production_ensemble",
+                  "barostat",
+                  "thermostat",
+                  "long_range_electrostatics",
+                  "independent_runs",
+                  "protocol_method",
+                  "run_simulation_length_ns",
+                  "max_run_simulation_length_ns",
+                  "total_simulation_length_ns",
+                  "simulation_length_identification_method",
+                  "simulation_length_reasoning_summary",
+                  "atom_count",
+                  "atoms_identification_method",
+                  "atoms_reasoning_summary",
+                  "can_atoms_be_inferred",
+                  "can_simulation_length_be_inferred",
+                  "atom_inference_debug"
+                ],
+                "properties": {
+                  "system_id": {
+                    "type": "string"
+                  },
+                  "system_name": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "system_role": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "enum": [
+                      "primary",
+                      "secondary",
+                      "control",
+                      "comparison",
+                      null
+                    ]
+                  },
+                  "system_description": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "md_simulation_type": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "enum": [
+                      "All-Atomic",
+                      "United-Atom",
+                      null
+                    ]
+                  },
+                  "is_relevant_atomistic_md": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  },
+                  "md_software": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "md_software_version": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "force_field": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "time_step_fs": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "trajectory_recording_frequency_ps": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "production_ensemble": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "enum": [
+                      "NPT",
+                      "NVT",
+                      "NVE",
+                      null
+                    ]
+                  },
+                  "barostat": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "thermostat": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "long_range_electrostatics": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "independent_runs": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "protocol_method": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "run_simulation_length_ns": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "max_run_simulation_length_ns": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "total_simulation_length_ns": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "simulation_length_identification_method": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "enum": [
+                      "Direct",
+                      "From steps and timestep",
+                      "From repetitions and per-run length",
+                      "Summed over segments",
+                      "Inferenced from text",
+                      "Unknown",
+                      null
+                    ]
+                  },
+                  "simulation_length_reasoning_summary": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "atom_count": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "atoms_identification_method": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "enum": [
+                      "Direct",
+                      "From Volume",
+                      "Gyration Radius - From Volume",
+                      "Globular Model - From Volume",
+                      "From PDB-Bank - Globular Model - From Volume",
+                      "From Chemical Formula",
+                      "Inferenced from text",
+                      "Unknown",
+                      null
+                    ]
+                  },
+                  "atoms_reasoning_summary": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "can_atoms_be_inferred": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  },
+                  "can_simulation_length_be_inferred": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  },
+                  "atom_inference_debug": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "direct_atom_count",
+                      "box_side_lengths_nm",
+                      "box_volume_nm3",
+                      "rg_candidates_nm",
+                      "residue_count_from_text",
+                      "residue_count_from_figures",
+                      "pdb_code_candidates",
+                      "residue_count_from_pdb",
+                      "chemical_formula_components",
+                      "method_attempts",
+                      "chosen_method",
+                      "chosen_inputs",
+                      "candidate_atom_estimates",
+                      "failure_reason"
+                    ],
+                    "properties": {
+                      "direct_atom_count": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "box_side_lengths_nm": {
+                        "type": "array",
+                        "items": {
+                          "type": "number"
+                        }
+                      },
+                      "box_volume_nm3": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "rg_candidates_nm": {
+                        "type": "array",
+                        "items": {
+                          "type": "number"
+                        }
+                      },
+                      "residue_count_from_text": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "residue_count_from_figures": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "pdb_code_candidates": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "residue_count_from_pdb": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "chemical_formula_components": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "name",
+                            "count",
+                            "atoms_per_molecule"
+                          ],
+                          "properties": {
+                            "name": {
+                              "type": "string"
+                            },
+                            "count": {
+                              "type": [
+                                "integer",
+                                "null"
+                              ]
+                            },
+                            "atoms_per_molecule": {
+                              "type": [
+                                "integer",
+                                "null"
+                              ]
+                            }
+                          }
+                        }
+                      },
+                      "method_attempts": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "method",
+                            "status",
+                            "reason"
+                          ],
+                          "properties": {
+                            "method": {
+                              "type": "string",
+                              "enum": [
+                                "Direct",
+                                "From Chemical Formula",
+                                "From Volume",
+                                "Gyration Radius - From Volume",
+                                "Globular Model - From Volume",
+                                "From PDB-Bank - Globular Model - From Volume",
+                                "Inferenced from text"
+                              ]
+                            },
+                            "status": {
+                              "type": "string",
+                              "enum": [
+                                "usable",
+                                "missing_inputs",
+                                "rejected"
+                              ]
+                            },
+                            "reason": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            }
+                          }
+                        }
+                      },
+                      "chosen_method": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "enum": [
+                          "Direct",
+                          "From Chemical Formula",
+                          "From Volume",
+                          "Gyration Radius - From Volume",
+                          "Globular Model - From Volume",
+                          "From PDB-Bank - Globular Model - From Volume",
+                          "Inferenced from text",
+                          "Unknown",
+                          null
+                        ]
+                      },
+                      "chosen_inputs": {
+                        "type": [
+                          "object",
+                          "null"
+                        ],
+                        "additionalProperties": false,
+                        "required": [
+                          "direct_atom_count",
+                          "box_volume_nm3",
+                          "rg_nm",
+                          "residues",
+                          "chemical_formula_components_used"
+                        ],
+                        "properties": {
+                          "direct_atom_count": {
+                            "type": [
+                              "integer",
+                              "null"
+                            ]
+                          },
+                          "box_volume_nm3": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "rg_nm": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "residues": {
+                            "type": [
+                              "integer",
+                              "null"
+                            ]
+                          },
+                          "chemical_formula_components_used": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "required": [
+                                "name",
+                                "count",
+                                "atoms_per_molecule"
+                              ],
+                              "properties": {
+                                "name": {
+                                  "type": "string"
+                                },
+                                "count": {
+                                  "type": [
+                                    "integer",
+                                    "null"
+                                  ]
+                                },
+                                "atoms_per_molecule": {
+                                  "type": [
+                                    "integer",
+                                    "null"
+                                  ]
+                                }
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "candidate_atom_estimates": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "method",
+                            "estimate"
+                          ],
+                          "properties": {
+                            "method": {
+                              "type": "string"
+                            },
+                            "estimate": {
+                              "type": [
+                                "integer",
+                                "null"
+                              ]
+                            }
+                          }
+                        }
+                      },
+                      "failure_reason": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "evidence": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "field_evidence"
+              ],
+              "properties": {
+                "field_evidence": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "field_path",
+                      "system_id",
+                      "page",
+                      "section",
+                      "snippet"
+                    ],
+                    "properties": {
+                      "field_path": {
+                        "type": "string"
+                      },
+                      "system_id": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "page": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "section": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "snippet": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "type": "json_schema",
+        "description": null,
+        "strict": true
+      },
+      "verbosity": "medium"
+    },
+    "top_logprobs": 0,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 28468,
+      "input_tokens_details": {
+        "cached_tokens": 3840
+      },
+      "output_tokens": 12995,
+      "output_tokens_details": {
+        "reasoning_tokens": 6909
+      },
+      "total_tokens": 41463
+    },
+    "user": null,
+    "billing": {
+      "payer": "developer"
+    },
+    "frequency_penalty": 0.0,
+    "presence_penalty": 0.0,
+    "store": false
+  }
+}

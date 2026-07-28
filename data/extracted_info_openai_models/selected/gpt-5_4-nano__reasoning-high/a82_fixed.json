@@ -1,0 +1,708 @@
+{
+  "paper": {
+    "title": "Encapsulation and Release of Drug Molecule Pregabalin Based on Ultrashort Single-Walled Carbon Nanotubes",
+    "year": 2019,
+    "doi": "10.1021/acs.jpcc.9b00675"
+  },
+  "screening": {
+    "article_type": [
+      "Original Research"
+    ],
+    "md_simulation_types": [
+      "All-Atomic"
+    ],
+    "is_original_research": true,
+    "has_relevant_atomistic_md": true,
+    "eligible_for_full_extraction": true,
+    "extraction_status": "eligible_for_full_extraction",
+    "screening_reason": "The paper reports atomistic molecular dynamics (force-field based MD with GROMACS, constrained bonds, PME electrostatics) and presents original simulation studies of pregabalin loading/unloading in CNTs and a lipid bilayer."
+  },
+  "summary_metrics": {
+    "md_focus": "Phenomena study",
+    "simulation_or_experiment": "Simulation",
+    "area": "Materials Science",
+    "us_federal_funding_agencies": [],
+    "funding_award_ids": [],
+    "hpc_center": [],
+    "access_teragrid_xsede_award_ids": [],
+    "access_teragrid_xsede_resources": [],
+    "md_software": [
+      "GROMACS"
+    ],
+    "md_software_version": [
+      "4.5.6"
+    ],
+    "force_field": [
+      "Berger (DPPC lipids)",
+      "Hummer (CNT LJ carbon model)",
+      "ATB/GROMOS (pregabalin)"
+    ],
+    "time_step_fs": [
+      2
+    ],
+    "trajectory_recording_frequency_ps": [],
+    "production_ensemble": [
+      "NPT"
+    ],
+    "barostat": "Berendsen barostat (semi-isotropic)",
+    "thermostat": "V-rescale thermostat at 323 K",
+    "long_range_electrostatics": "Particle-mesh Ewald (PME)",
+    "number_of_simulated_systems": 5,
+    "total_independent_runs": 40,
+    "typical_number_of_repetitions": 1,
+    "max_number_of_repetitions": 35,
+    "typical_run_simulation_length_ns": 200,
+    "max_simulation_length_ns": 200,
+    "total_simulation_length_ns": 850,
+    "typical_atoms_count": null,
+    "max_atoms_count": null,
+    "atoms_identification_method": "Unknown",
+    "protocol_method": [
+      "Umbrella sampling / PMF via WHAM (g_wham)",
+      "Steered MD (steering PRE along z)",
+      "NPT molecular dynamics (loading, permeation, release)"
+    ],
+    "can_atoms_be_inferred": false,
+    "can_simulation_length_be_inferred": true,
+    "atoms_reasoning_summary": "The extracted text provides MD methodology and key events in time (e.g., t = 38.4–38.8 ns, end at 200 ns) but does not provide explicit atom count, box dimensions/volume, gyration radius values, PDB codes, or complete molecular formulas; atom count cannot be computed here.",
+    "simulation_length_identification_method": "From repetitions and per-run length",
+    "simulation_length_reasoning_summary": "Simulation durations were taken directly from the text when provided (e.g., 35 umbrella windows × 10 ns; 50 ns MD; end time at t = 200 ns). Where only a release time was given (e.g., 28.9 ns), total run length was not assigned.",
+    "summary_derivation_note": "Eligible systems were counted across the main membrane-release process and explicitly stated PMF/stability/robustness simulations. Total simulation length (850 ns) sums the systems with explicit total durations: PMF (35×10 ns = 350 ns), CNT stability (2×50 ns = 100 ns), membrane release (200 ns), and robustness with one PRE (200 ns). Typical run length (200 ns) and max run length (200 ns) come from the primary membrane-release system."
+  },
+  "systems": [
+    {
+      "system_id": "S1_pmf_PRE_across_bilayer",
+      "system_name": "PMF of PRE across hydrated lipid bilayer (umbrella sampling)",
+      "system_role": "secondary",
+      "system_description": "Fully hydrated DPPC bilayer (128 DPPC, about 4000 water molecules) with a PRE molecule; PMF computed across the bilayer via umbrella sampling along the z-axis.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "4.5.6"
+      ],
+      "force_field": [
+        "Berger (DPPC lipids)",
+        "SPC water",
+        "ATB/GROMOS (pregabalin)"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Berendsen barostat (semi-isotropic)",
+      "thermostat": "V-rescale thermostat at 323 K",
+      "long_range_electrostatics": "Particle-mesh Ewald (PME)",
+      "independent_runs": 35,
+      "protocol_method": [
+        "Steered MD to generate initial umbrella-sampling windows along z",
+        "Umbrella sampling (35 windows) and PMF reconstruction using g_wham (WHAM)"
+      ],
+      "run_simulation_length_ns": 10,
+      "max_run_simulation_length_ns": 10,
+      "total_simulation_length_ns": 350,
+      "simulation_length_identification_method": "From repetitions and per-run length",
+      "simulation_length_reasoning_summary": "Text states: 35 configurations/windows along z; each window run for 10 ns (last 5 ns used for sampling). Total MD time across windows = 35×10 ns = 350 ns.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "No explicit total atom count, box side lengths/volume, gyration radius values, PDB codes, or component molecular formulas were provided in the extracted text; therefore atom count cannot be determined reliably here.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "The extracted text does not report a total atom count."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "Molecular formulas for all simulated components (e.g., DPPC and pregabalin) are not provided in the extracted text."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Box volume is not provided in the extracted text."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius values are provided for the simulated system."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No amino-acid residue count is provided (not applicable to this small-molecule/ligand system from extracted text)."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code is provided in the extracted text."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "missing_inputs",
+            "reason": "While component counts are described (e.g., 128 DPPC and ~4000 waters), the extracted text does not provide enough information (e.g., atoms per molecule) to compute total atom count without using external chemical compositions."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    },
+    {
+      "system_id": "S2_stability_3PRE_in_7_7_CNT_water",
+      "system_name": "Stability of 3 PREs in (7,7) SWCNT in water",
+      "system_role": "secondary",
+      "system_description": "(7,7) SWCNT with length 2.4 nm in water solution, loaded with 3 PRE molecules in two different orientations (water solution stability test).",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "4.5.6"
+      ],
+      "force_field": [
+        "Hummer (CNT LJ carbon model)",
+        "SPC water",
+        "ATB/GROMOS (pregabalin)"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Berendsen barostat (semi-isotropic)",
+      "thermostat": "V-rescale thermostat at 323 K",
+      "long_range_electrostatics": "Particle-mesh Ewald (PME)",
+      "independent_runs": 2,
+      "protocol_method": [
+        "NPT MD stability simulation of PRE molecules inside (7,7) CNT in water"
+      ],
+      "run_simulation_length_ns": 50,
+      "max_run_simulation_length_ns": 50,
+      "total_simulation_length_ns": 100,
+      "simulation_length_identification_method": "From repetitions and per-run length",
+      "simulation_length_reasoning_summary": "Text states two separate simulations with three PRE molecules; 'Only half of the PRE molecule at the end left the CNT for the 50 ns MD simulation.' Total = 2×50 ns = 100 ns.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "No explicit atom count, box dimensions/volume, gyration radius values, PDB codes, or complete molecular formulas for all components are provided in the extracted text; therefore atom count cannot be determined reliably here.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "The extracted text does not report a total atom count."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "Molecular formulas for all simulated components are not provided in the extracted text."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Box volume is not provided in the extracted text."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius values are provided for the simulated system."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No amino-acid residue count is provided in the extracted text."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code is provided in the extracted text."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "missing_inputs",
+            "reason": "Component counts are described (e.g., 3 PREs), but the extracted text does not provide atoms per molecule or box volume to compute total atom count."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    },
+    {
+      "system_id": "S3_PRE_CNT_complex_release_in_membrane",
+      "system_name": "Insertion and stepwise release of PRE from (7,7) CNT into DPPC membrane",
+      "system_role": "primary",
+      "system_description": "PRE–CNT complex inserted into a fully hydrated DPPC lipid bilayer; CNT is (7,7) with length 2.4 nm loaded with 3 PRE molecules. PRE release observed after insertion.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "4.5.6"
+      ],
+      "force_field": [
+        "Berger (DPPC lipids)",
+        "Hummer (CNT LJ carbon model)",
+        "SPC water",
+        "ATB/GROMOS (pregabalin)"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Berendsen barostat (semi-isotropic)",
+      "thermostat": "V-rescale thermostat at 323 K",
+      "long_range_electrostatics": "Particle-mesh Ewald (PME)",
+      "independent_runs": 1,
+      "protocol_method": [
+        "NPT MD: passive penetration of PRE–CNT complex into membrane",
+        "NPT MD: PRE release monitoring (COM vs time, snapshots at critical times)"
+      ],
+      "run_simulation_length_ns": 200,
+      "max_run_simulation_length_ns": 200,
+      "total_simulation_length_ns": 200,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "The text notes the last PRE remained in the CNT 'till the end of simulation' and references snapshots at t = 200 ns; thus run length = 200 ns.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "The extracted text provides MD methodology and key events in time (e.g., t = 38.4–38.8 ns, end at 200 ns) but does not provide explicit atom count, box dimensions/volume, gyration radius values, PDB codes, or complete molecular formulas; atom count cannot be computed here.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "The extracted text does not report a total atom count."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "Molecular formulas for all simulated components are not provided in the extracted text."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Box volume is not provided in the extracted text."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius values are provided for the simulated system."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No amino-acid residue count is provided in the extracted text."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code is provided in the extracted text."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "missing_inputs",
+            "reason": "Although counts of lipid molecules and solvent are described, the extracted text does not provide enough information (e.g., atoms per molecule and box volume) to compute total atom count without external chemical composition."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    },
+    {
+      "system_id": "S4_one_PRE_trapped_in_CNT_in_membrane",
+      "system_name": "Robustness test: CNT loaded with one PRE in membrane (trapping)",
+      "system_role": "control",
+      "system_description": "Same membrane environment and CNT insertion/release protocol as the main complex, but CNT is loaded with one PRE molecule; PRE remains trapped during the full simulation.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "4.5.6"
+      ],
+      "force_field": [
+        "Berger (DPPC lipids)",
+        "Hummer (CNT LJ carbon model)",
+        "SPC water",
+        "ATB/GROMOS (pregabalin)"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Berendsen barostat (semi-isotropic)",
+      "thermostat": "V-rescale thermostat at 323 K",
+      "long_range_electrostatics": "Particle-mesh Ewald (PME)",
+      "independent_runs": 1,
+      "protocol_method": [
+        "NPT robustness simulation for CNT loaded with one PRE in the membrane"
+      ],
+      "run_simulation_length_ns": 200,
+      "max_run_simulation_length_ns": 200,
+      "total_simulation_length_ns": 200,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "Text states for the 'one PRE molecule' case it 'cannot break away ... during the whole simulation (Figure S5B, snapshot at 200 ns)'.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "The extracted text does not provide explicit atom counts, box dimensions/volume, gyration radius values, PDB identifiers, or full molecular formulas; therefore atom count cannot be computed reliably here.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "The extracted text does not report a total atom count."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "Molecular formulas for all simulated components are not provided in the extracted text."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Box volume is not provided in the extracted text."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius values are provided for the simulated system."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No amino-acid residue count is provided in the extracted text."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code is provided in the extracted text."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "missing_inputs",
+            "reason": "Component counts are described, but the extracted text does not provide enough information to compute total atom count without external chemical compositions/box volume."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    },
+    {
+      "system_id": "S5_shorter_1_6nm_CNT_two_PRE_release",
+      "system_name": "Release improvement with shorter CNT (1.6 nm) carrying two PREs",
+      "system_role": "comparison",
+      "system_description": "Shorter CNT with length 1.6 nm carrying two PRE molecules; used to improve drug release rate. Both PRE molecules leave the CNT by t = 28.9 ns.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "4.5.6"
+      ],
+      "force_field": [
+        "Berger (DPPC lipids)",
+        "Hummer (CNT LJ carbon model)",
+        "SPC water",
+        "ATB/GROMOS (pregabalin)"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Berendsen barostat (semi-isotropic)",
+      "thermostat": "V-rescale thermostat at 323 K",
+      "long_range_electrostatics": "Particle-mesh Ewald (PME)",
+      "independent_runs": 1,
+      "protocol_method": [
+        "NPT MD for shorter CNT loading/unloading of two PRE molecules in membrane"
+      ],
+      "run_simulation_length_ns": null,
+      "max_run_simulation_length_ns": null,
+      "total_simulation_length_ns": null,
+      "simulation_length_identification_method": "Unknown",
+      "simulation_length_reasoning_summary": "The extracted text specifies the release time (t = 28.9 ns) but does not state the total simulation end time; total run length therefore cannot be assigned confidently.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "Atom count cannot be determined because the extracted text does not provide explicit atom counts, box dimensions/volume, gyration radii, PDB codes, or molecular formulas needed for atom-count estimation.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": false,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "The extracted text does not report a total atom count."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "Molecular formulas for all simulated components are not provided in the extracted text."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Box volume is not provided in the extracted text."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius values are provided for the simulated system."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No amino-acid residue count is provided in the extracted text."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code is provided in the extracted text."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "missing_inputs",
+            "reason": "The extracted text does not include atoms-per-molecule or box volume needed to compute total atom count from component counts."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    }
+  ],
+  "evidence": {
+    "field_evidence": [
+      {
+        "field_path": "paper.title",
+        "system_id": null,
+        "page": 1,
+        "section": "Title",
+        "snippet": "Encapsulation and Release of Drug Molecule Pregabalin Based on Ultrashort Single-Walled Carbon Nanotubes"
+      },
+      {
+        "field_path": "paper.year",
+        "system_id": null,
+        "page": 1,
+        "section": "Publication info",
+        "snippet": "Published: March 13, 2019"
+      },
+      {
+        "field_path": "paper.doi",
+        "system_id": null,
+        "page": 1,
+        "section": "DOI",
+        "snippet": "DOI: 10.1021/acs.jpcc.9b00675"
+      },
+      {
+        "field_path": "screening.article_type",
+        "system_id": null,
+        "page": 1,
+        "section": "Abstract",
+        "snippet": "In this work, we performed molecular dynamics simulations to investigate the potential application of CNTs as a nanocarrier to transport and deliver drug molecules."
+      },
+      {
+        "field_path": "screening.md_simulation_types",
+        "system_id": null,
+        "page": 2,
+        "section": "COMPUTATIONAL METHODS",
+        "snippet": "All simulations were performed under the isothermal-isobaric (NPT) ensemble ... integration step of 2 fs."
+      },
+      {
+        "field_path": "summary_metrics.total_simulation_length_ns",
+        "system_id": null,
+        "page": 2,
+        "section": "COMPUTATIONAL METHODS",
+        "snippet": "Each window was run for 10 ns ... Eventually, the PMF profile was obtained ..."
+      },
+      {
+        "field_path": "summary_metrics.total_simulation_length_ns",
+        "system_id": null,
+        "page": 4,
+        "section": "3.4. Stability of 3 PREs in (7, 7) CNT.",
+        "snippet": "Only half of the PRE molecule at the end left the CNT for the 50 ns MD simulation."
+      },
+      {
+        "field_path": "summary_metrics.total_simulation_length_ns",
+        "system_id": null,
+        "page": 5,
+        "section": "3.6. PRE Release from CNT into the Membrane.",
+        "snippet": "However, the last one remained in the CNT till the end of simulation ... (see Figure 7A, snapshots at t = 200 ns)."
+      },
+      {
+        "field_path": "systems[0].md_software",
+        "system_id": "S1_pmf_PRE_across_bilayer",
+        "page": 2,
+        "section": "COMPUTATIONAL METHODS",
+        "snippet": "Gromacs package 4.5.6"
+      },
+      {
+        "field_path": "systems[0].md_software_version",
+        "system_id": "S1_pmf_PRE_across_bilayer",
+        "page": 2,
+        "section": "COMPUTATIONAL METHODS",
+        "snippet": "Gromacs package 4.5.6"
+      },
+      {
+        "field_path": "systems[0].force_field",
+        "system_id": "S1_pmf_PRE_across_bilayer",
+        "page": 2,
+        "section": "COMPUTATIONAL METHODS",
+        "snippet": "Water was represented by the SPC model. ... force field parameters for PRE ... compatible with those of DPPC lipids."
+      },
+      {
+        "field_path": "systems[0].total_simulation_length_ns",
+        "system_id": "S1_pmf_PRE_across_bilayer",
+        "page": 2,
+        "section": "COMPUTATIONAL METHODS",
+        "snippet": "35 configurations were generated along the z-axis direction ... Each window was run for 10 ns ..."
+      },
+      {
+        "field_path": "systems[1].md_software",
+        "system_id": "S2_stability_3PRE_in_7_7_CNT_water",
+        "page": 2,
+        "section": "COMPUTATIONAL METHODS",
+        "snippet": "All simulations were performed ... by using the Gromacs package 4.5.6"
+      },
+      {
+        "field_path": "systems[1].force_field",
+        "system_id": "S2_stability_3PRE_in_7_7_CNT_water",
+        "page": 2,
+        "section": "COMPUTATIONAL METHODS",
+        "snippet": "The carbon atoms in CNTs were treated as uncharged Lennard-Jones (LJ) spheres..."
+      },
+      {
+        "field_path": "systems[1].total_simulation_length_ns",
+        "system_id": "S2_stability_3PRE_in_7_7_CNT_water",
+        "page": 4,
+        "section": "3.4. Stability of 3 PREs in (7, 7) CNT.",
+        "snippet": "Two separate simulations were conducted ... Only half of the PRE molecule ... for the 50 ns MD simulation."
+      },
+      {
+        "field_path": "systems[2].md_software",
+        "system_id": "S3_PRE_CNT_complex_release_in_membrane",
+        "page": 2,
+        "section": "COMPUTATIONAL METHODS",
+        "snippet": "All simulations were performed ... by using the Gromacs package 4.5.6."
+      },
+      {
+        "field_path": "systems[2].force_field",
+        "system_id": "S3_PRE_CNT_complex_release_in_membrane",
+        "page": 2,
+        "section": "COMPUTATIONAL METHODS",
+        "snippet": "force field parameters for CNTs and DPPC lipids were taken from Hummer et al. and Berger et al., respectively."
+      },
+      {
+        "field_path": "systems[2].total_simulation_length_ns",
+        "system_id": "S3_PRE_CNT_complex_release_in_membrane",
+        "page": 5,
+        "section": "3.6. PRE Release from CNT into the Membrane.",
+        "snippet": "the last one remained in the CNT till the end of simulation ... (see Figure 7A, snapshots at t = 200 ns)."
+      },
+      {
+        "field_path": "systems[3].total_simulation_length_ns",
+        "system_id": "S4_one_PRE_trapped_in_CNT_in_membrane",
+        "page": 6,
+        "section": "3.6. PRE Release from CNT into the Membrane.",
+        "snippet": "When CNT loading one PRE molecule, it cannot break away from the CNT during the whole simulation (Figure S5B, snapshot at 200 ns)."
+      },
+      {
+        "field_path": "systems[4].run_simulation_length_ns",
+        "system_id": "S5_shorter_1_6nm_CNT_two_PRE_release",
+        "page": 6,
+        "section": "3.6. PRE Release from CNT into the Membrane.",
+        "snippet": "At t = 28.9 ns, two PRE molecules both leave the CNT"
+      }
+    ]
+  }
+}

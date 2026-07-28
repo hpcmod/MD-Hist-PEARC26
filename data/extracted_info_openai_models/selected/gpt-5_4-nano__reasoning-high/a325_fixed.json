@@ -1,0 +1,425 @@
+{
+  "paper": {
+    "title": "Landscape of ROD9 Island: Functional annotations and biological network of hypothetical proteins in Salmonella enterica",
+    "year": 2019,
+    "doi": "10.1016/j.compbiolchem.2019.107110"
+  },
+  "screening": {
+    "article_type": [
+      "Original Research"
+    ],
+    "md_simulation_types": [
+      "All-Atomic"
+    ],
+    "is_original_research": true,
+    "has_relevant_atomistic_md": true,
+    "eligible_for_full_extraction": true,
+    "extraction_status": "eligible_for_full_extraction",
+    "screening_reason": null
+  },
+  "summary_metrics": {
+    "md_focus": "Methods",
+    "simulation_or_experiment": "Simulation",
+    "area": "Biomolecules",
+    "us_federal_funding_agencies": [],
+    "funding_award_ids": [],
+    "hpc_center": [],
+    "access_teragrid_xsede_award_ids": [],
+    "access_teragrid_xsede_resources": [],
+    "md_software": [
+      "GROMACS"
+    ],
+    "md_software_version": [
+      "5.1.2"
+    ],
+    "force_field": [
+      "OPLS"
+    ],
+    "time_step_fs": [
+      2
+    ],
+    "trajectory_recording_frequency_ps": [
+      2
+    ],
+    "production_ensemble": [],
+    "barostat": "Parrinello-Rahman pressure coupling",
+    "thermostat": "modified Berendsen thermostat",
+    "long_range_electrostatics": "Particle-Mesh Ewald (PME) with 14 Å r-space cutoff",
+    "number_of_simulated_systems": 2,
+    "total_independent_runs": 2,
+    "typical_number_of_repetitions": null,
+    "max_number_of_repetitions": null,
+    "typical_run_simulation_length_ns": 10.05,
+    "max_simulation_length_ns": 10.05,
+    "total_simulation_length_ns": 20.1,
+    "typical_atoms_count": 101000,
+    "max_atoms_count": 101000,
+    "atoms_identification_method": "From Volume",
+    "protocol_method": [
+      "Assign protonation states using PROPKA for specified pH values (pH 4 and pH 7) and add protons accordingly; generate PQR and AMBER-compatible topology/coordinate files.",
+      "Build two simulation systems by placing each SEN1005 structure into a cubic box (100 Å × 100 Å × 100 Å) filled with SPCE water; add counterions to achieve electroneutrality.",
+      "Use OPLS force field; treat long-range electrostatics with PME (14 Å cutoff).",
+      "Perform energy minimization (25,000 steps; 50 ps) with steepest descent until max force < 10.0 kJ/mol.",
+      "Run equilibration with LINCS constraints, modified Berendsen thermostat, and Parrinello-Rahman pressure coupling (Verlet cut-off scheme).",
+      "Run production MD using a 2 fs timestep; write trajectories every 2 ps for 10 ns."
+    ],
+    "can_atoms_be_inferred": true,
+    "can_simulation_length_be_inferred": true,
+    "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+    "simulation_length_identification_method": "Summed over segments",
+    "simulation_length_reasoning_summary": "Total run length per system was computed from explicitly stated segments: production MD of 10 ns plus energy minimization of 25,000 steps (50 ps = 0.05 ns). Equilibration duration was not specified, so it is not included.",
+    "summary_derivation_note": "Two eligible All-Atomic MD systems correspond to SEN1005 at pH 7 and pH 4. Typical and maximum durations were taken from the primary (pH 7) system; total simulation length is the sum over both systems (2 × 10.05 ns = 20.1 ns). Atom counts remain null due to insufficient reported inputs."
+  },
+  "systems": [
+    {
+      "system_id": "SEN1005_pH7",
+      "system_name": "SEN1005 in protonated state at pH 7",
+      "system_role": "primary",
+      "system_description": "All-atomic MD of SEN1005 protonation state at pH 7 (PROPKA-derived), solvated in SPCE water inside a 100 Å cubic box; OPLS force field; PME electrostatics; energy minimization followed by equilibration and 10 ns production MD with trajectories saved every 2 ps.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "5.1.2"
+      ],
+      "force_field": [
+        "OPLS"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": 2,
+      "production_ensemble": null,
+      "barostat": "Parrinello-Rahman pressure coupling",
+      "thermostat": "modified Berendsen thermostat",
+      "long_range_electrostatics": "PME with r-space cutoff of 14 Å",
+      "independent_runs": 1,
+      "protocol_method": [
+        "Assign protonation states with PROPKA for pH 7 and add protons accordingly.",
+        "Convert to PQR format and generate coordinate/topology files for AMBER-supported formats.",
+        "Take SEN1005 structure with modified pKa and prepare MD input.",
+        "Place the protein in a cubic box (100 Å × 100 Å × 100 Å) containing SPCE water molecules and add counterions for electroneutrality.",
+        "Apply OPLS force field; treat long-range electrostatics with PME (14 Å cutoff).",
+        "Use LEAP-FROG for integration; constrain protein covalent bonds with LINCS; apply specified cut-off scheme (Verlet cut-off scheme).",
+        "Energy minimization: 25,000 steps (50 ps) with steepest descent until potential energy is stabilized and max force < 10.0 kJ/mol.",
+        "Equilibration: LINCS constraints, modified Berendsen thermostat, Parrinello-Rahman pressure coupling (periodic boundary conditions).",
+        "Production: 10 ns; write trajectories every 2 ps with a 2 fs timestep."
+      ],
+      "run_simulation_length_ns": 10.05,
+      "max_run_simulation_length_ns": 10.05,
+      "total_simulation_length_ns": 10.05,
+      "simulation_length_identification_method": "Summed over segments",
+      "simulation_length_reasoning_summary": "Production length is stated directly as 10 ns. Energy minimization is also explicitly stated as 25,000 steps (50 ps = 0.05 ns). The total run length used here is 10.05 ns; equilibration duration is not provided.",
+      "atom_count": 101000,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          10
+        ],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count for the solvated system is reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No chemical formula (protein composition and number of water/counterions) is provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Box volume is not explicitly stated in the text (only box side length is given)."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No numerical radius of gyration (Rg) candidates are provided."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No amino-acid residue count for SEN1005 is provided."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code candidate for the modeled SEN1005 structure is given."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "Text provides box dimensions and simulation setup, but not enough explicit information to compute an atom count deterministically."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 1000.0,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 101000
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "SEN1005_pH4",
+      "system_name": "SEN1005 in protonated state at pH 4",
+      "system_role": "secondary",
+      "system_description": "All-atomic MD of SEN1005 protonation state at pH 4 (PROPKA-derived), solvated in SPCE water inside a 100 Å cubic box; OPLS force field; PME electrostatics; energy minimization followed by equilibration and 10 ns production MD with trajectories saved every 2 ps.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "5.1.2"
+      ],
+      "force_field": [
+        "OPLS"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": 2,
+      "production_ensemble": null,
+      "barostat": "Parrinello-Rahman pressure coupling",
+      "thermostat": "modified Berendsen thermostat",
+      "long_range_electrostatics": "PME with r-space cutoff of 14 Å",
+      "independent_runs": 1,
+      "protocol_method": [
+        "Assign protonation states with PROPKA for pH 4 and add protons accordingly.",
+        "Convert to PQR format and generate coordinate/topology files for AMBER-supported formats.",
+        "Take SEN1005 structure with modified pKa and prepare MD input.",
+        "Place the protein in a cubic box (100 Å × 100 Å × 100 Å) containing SPCE water molecules and add counterions for electroneutrality.",
+        "Apply OPLS force field; treat long-range electrostatics with PME (14 Å cutoff).",
+        "Use LEAP-FROG for integration; constrain protein covalent bonds with LINCS; apply specified cut-off scheme (Verlet cut-off scheme).",
+        "Energy minimization: 25,000 steps (50 ps) with steepest descent until potential energy is stabilized and max force < 10.0 kJ/mol.",
+        "Equilibration: LINCS constraints, modified Berendsen thermostat, Parrinello-Rahman pressure coupling (periodic boundary conditions).",
+        "Production: 10 ns; write trajectories every 2 ps with a 2 fs timestep."
+      ],
+      "run_simulation_length_ns": 10.05,
+      "max_run_simulation_length_ns": 10.05,
+      "total_simulation_length_ns": 10.05,
+      "simulation_length_identification_method": "Summed over segments",
+      "simulation_length_reasoning_summary": "Production length is stated directly as 10 ns. Energy minimization is also explicitly stated as 25,000 steps (50 ps = 0.05 ns). The total run length used here is 10.05 ns; equilibration duration is not provided.",
+      "atom_count": 101000,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          10
+        ],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count for the solvated system is reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No chemical formula (protein composition and number of water/counterions) is provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Box volume is not explicitly stated in the text (only box side length is given)."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No numerical radius of gyration (Rg) candidates are provided."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No amino-acid residue count for SEN1005 is provided."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code candidate for the modeled SEN1005 structure is given."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "Text provides box dimensions and simulation setup, but not enough explicit information to compute an atom count deterministically."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 1000.0,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 101000
+          }
+        ],
+        "failure_reason": null
+      }
+    }
+  ],
+  "evidence": {
+    "field_evidence": [
+      {
+        "field_path": "paper.title",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "Landscape of ROD9 Island: Functional annotations and biological network of hypothetical proteins in Salmonella enterica"
+      },
+      {
+        "field_path": "paper.year",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "Computational Biology and Chemistry 83 (2019) 107110"
+      },
+      {
+        "field_path": "paper.doi",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "https://doi.org/10.1016/j.compbiolchem.2019.107110"
+      },
+      {
+        "field_path": "screening.article_type",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "Research Article"
+      },
+      {
+        "field_path": "screening.md_simulation_types",
+        "system_id": null,
+        "page": 6,
+        "section": "2.3.7 Molecular dynamics simulation",
+        "snippet": "Molecular dynamics simulation ... using Gromacs 5.1.2 ... both structures ... containing SPCE water molecules ... OPLS force field was applied"
+      },
+      {
+        "field_path": "systems[SEN1005_pH7].md_software_version",
+        "system_id": "SEN1005_pH7",
+        "page": 6,
+        "section": "2.3.7 Molecular dynamics simulation",
+        "snippet": "SEN1005 structure with modified pKa was taken as an input for MD simulation using Gromacs 5.1.2"
+      },
+      {
+        "field_path": "systems[SEN1005_pH7].force_field",
+        "system_id": "SEN1005_pH7",
+        "page": 6,
+        "section": "2.3.7 Molecular dynamics simulation",
+        "snippet": "OPLS (Jorgensen and Tirado-Rives, 1988) force field was applied to both systems to obtain topology."
+      },
+      {
+        "field_path": "systems[SEN1005_pH7].time_step_fs",
+        "system_id": "SEN1005_pH7",
+        "page": 6,
+        "section": "2.3.7 Molecular dynamics simulation",
+        "snippet": "A timestep was set to 2 fs."
+      },
+      {
+        "field_path": "systems[SEN1005_pH7].trajectory_recording_frequency_ps",
+        "system_id": "SEN1005_pH7",
+        "page": 6,
+        "section": "2.3.7 Molecular dynamics simulation",
+        "snippet": "trajectories written every 2 ps."
+      },
+      {
+        "field_path": "systems[SEN1005_pH7].run_simulation_length_ns",
+        "system_id": "SEN1005_pH7",
+        "page": 6,
+        "section": "2.3.7 Molecular dynamics simulation",
+        "snippet": "production dynamics were performed for 10 ns ... energy minimization ... 25,000 steps (50 ps)"
+      },
+      {
+        "field_path": "systems[SEN1005_pH7].protocol_method",
+        "system_id": "SEN1005_pH7",
+        "page": 6,
+        "section": "2.3.7 Molecular dynamics simulation",
+        "snippet": "cubic box with dimensions 100 Å - 100 Å - 100 Å containing SPCE water molecules ... Long-range electrostatics was handled using particle-mesh Ewald method (PME) with r-space cutoff of 14 angstroms ... modified Berendsen thermostat, Pressure coupling Parrinello-Rahman"
+      },
+      {
+        "field_path": "systems[SEN1005_pH7].atom_inference_debug.box_side_lengths_nm",
+        "system_id": "SEN1005_pH7",
+        "page": 6,
+        "section": "2.3.7 Molecular dynamics simulation",
+        "snippet": "placed in a cubic box with dimensions 100 Å - 100 Å - 100 Å containing SPCE water molecules."
+      },
+      {
+        "field_path": "systems[SEN1005_pH4].run_simulation_length_ns",
+        "system_id": "SEN1005_pH4",
+        "page": 6,
+        "section": "2.3.7 Molecular dynamics simulation",
+        "snippet": "protons were added to the specified conditional state of the proteins i.e. pH 4 and pH 7 ... energy minimization ... (50 ps) ... production dynamics ... for 10 ns ... trajectories written every 2 ps."
+      },
+      {
+        "field_path": "systems[SEN1005_pH4].atom_inference_debug.box_side_lengths_nm",
+        "system_id": "SEN1005_pH4",
+        "page": 6,
+        "section": "2.3.7 Molecular dynamics simulation",
+        "snippet": "Both the structures were placed in a cubic box with dimensions 100 Å - 100 Å - 100 Å containing SPCE water molecules."
+      },
+      {
+        "field_path": "systems[SEN1005_pH4].thermostat",
+        "system_id": "SEN1005_pH4",
+        "page": 6,
+        "section": "2.3.7 Molecular dynamics simulation",
+        "snippet": "equilibration ... modified Berendsen thermostat"
+      },
+      {
+        "field_path": "systems[SEN1005_pH4].barostat",
+        "system_id": "SEN1005_pH4",
+        "page": 6,
+        "section": "2.3.7 Molecular dynamics simulation",
+        "snippet": "Pressure coupling Parrinello-Rahman algorithm"
+      },
+      {
+        "field_path": "summary_metrics.total_simulation_length_ns",
+        "system_id": null,
+        "page": 6,
+        "section": "2.3.7 Molecular dynamics simulation",
+        "snippet": "production dynamics were performed for 10 ns ... energy minimization was performed for 25,000 steps (50 ps)"
+      },
+      {
+        "field_path": "systems[SEN1005_pH4].system_name",
+        "system_id": "SEN1005_pH4",
+        "page": 8,
+        "section": null,
+        "snippet": "Molecular dynamics simulation of SEN1005 under two different pH values i.e. pH 7 (black color), pH 4 (red color)."
+      }
+    ]
+  }
+}

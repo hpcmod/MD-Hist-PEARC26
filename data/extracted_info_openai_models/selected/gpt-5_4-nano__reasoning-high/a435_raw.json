@@ -1,0 +1,1809 @@
+{
+  "result": {
+    "paper": {
+      "title": "Calculation of molecular free energies in classical potentials",
+      "year": 2016,
+      "doi": "10.1088/1367-2630/18/2/023039"
+    },
+    "screening": {
+      "article_type": [
+        "Original Research"
+      ],
+      "md_simulation_types": [
+        "United-Atom"
+      ],
+      "is_original_research": true,
+      "has_relevant_atomistic_md": true,
+      "eligible_for_full_extraction": true,
+      "extraction_status": "eligible_for_full_extraction",
+      "screening_reason": "Original research paper that performs atomistic molecular dynamics (GROMACS) with the GROMOS53a7 force-field (ATB parameters) and runs MD simulations at multiple alchemical intermediate states (TI/BAR) for methanethiol and butane in vacuum and water."
+    },
+    "summary_metrics": {
+      "md_focus": "Methods",
+      "simulation_or_experiment": "Simulation",
+      "area": "Chemistry",
+      "us_federal_funding_agencies": [],
+      "funding_award_ids": [],
+      "hpc_center": [],
+      "access_teragrid_xsede_award_ids": [],
+      "access_teragrid_xsede_resources": [],
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [],
+      "force_field": [
+        "GROMOS53a7 (ATB parameters)"
+      ],
+      "time_step_fs": [
+        2
+      ],
+      "trajectory_recording_frequency_ps": [],
+      "production_ensemble": [
+        "NPT",
+        "NVT"
+      ],
+      "barostat": null,
+      "thermostat": null,
+      "long_range_electrostatics": null,
+      "number_of_simulated_systems": 5,
+      "total_independent_runs": 105,
+      "typical_number_of_repetitions": null,
+      "max_number_of_repetitions": null,
+      "typical_run_simulation_length_ns": 1,
+      "max_simulation_length_ns": 20,
+      "total_simulation_length_ns": 1491,
+      "typical_atoms_count": null,
+      "max_atoms_count": null,
+      "atoms_identification_method": "Unknown",
+      "protocol_method": [
+        "Alchemical transformations using thermodynamic integration (TI) over 21 equi-spaced lambda intermediate states",
+        "Free energy estimation with Bennett acceptance ratio (BAR)",
+        "Production MD in NPT ensemble except for butane water bond-angle transformation which used NVT"
+      ],
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atoms_reasoning_summary": "The paper provides molecule identities (CH3SH and C4H10) and solvation environment, but does not report box dimensions or the number of solvent molecules, so the total atom count for the full solvated simulation systems cannot be determined reliably from the provided text.",
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "Simulation length per alchemical intermediate state is given in Appendix D (20 ns in vacuum; 1 ns for CH3SH in water; 10 ns for C4H10 in water; additionally CH3 bond-angle transformation in CH3SH(aq) uses 20 ns at each intermediate state). The paper states simulations were run at 21 equi-spaced intermediate states, so total duration per system is 21 × (per-run length).",
+      "summary_derivation_note": "Typical and maximum per-run lengths were taken from the Appendix D protocol for the primary emphasized CH3SH-in-water MD case (1 ns per intermediate). Total simulation length sums 21 intermediate-state trajectories per eligible system, using the per-run lengths explicitly stated for each environment/transformation."
+    },
+    "systems": [
+      {
+        "system_id": "sys_ch3sh_vac_dihedral",
+        "system_name": "Methanethiol (CH3SH) in vacuum (dihedral-term interpolation; validation MD)",
+        "system_role": "secondary",
+        "system_description": "Atomistic MD simulations in vacuum for methanethiol (CH3SH), using alchemical intermediate states (lambda) to interpolate between systems with/without a dihedral term; used for validating the analytic decomposition against MD-derived free-energy differences.",
+        "md_simulation_type": "United-Atom",
+        "is_relevant_atomistic_md": true,
+        "md_software": [
+          "GROMACS"
+        ],
+        "md_software_version": [],
+        "force_field": [
+          "GROMOS53a7 (ATB parameters)"
+        ],
+        "time_step_fs": 2,
+        "trajectory_recording_frequency_ps": null,
+        "production_ensemble": null,
+        "barostat": null,
+        "thermostat": null,
+        "long_range_electrostatics": null,
+        "independent_runs": 21,
+        "protocol_method": [
+          "Thermodynamic integration (TI) across 21 equi-spaced lambda intermediate states (including l=0 and l=1)",
+          "Free energy estimation using Bennett acceptance ratio (BAR)",
+          "Interpolate and sample intermediate systems with MD (vacuum case)"
+        ],
+        "run_simulation_length_ns": 20,
+        "max_run_simulation_length_ns": 20,
+        "total_simulation_length_ns": 420,
+        "simulation_length_identification_method": "Direct",
+        "simulation_length_reasoning_summary": "Appendix D states 20 ns per intermediate state in vacuum and that both vacuum and water simulations were performed at 21 equi-spaced intermediate lambda states; total = 21 × 20 ns.",
+        "atom_count": null,
+        "atoms_identification_method": "Unknown",
+        "atoms_reasoning_summary": "No explicit total atom count, box size, or number of solvent molecules is provided; therefore the total atoms in the simulation system cannot be determined from the text.",
+        "can_atoms_be_inferred": false,
+        "can_simulation_length_be_inferred": true,
+        "atom_inference_debug": {
+          "direct_atom_count": null,
+          "box_side_lengths_nm": [],
+          "box_volume_nm3": null,
+          "rg_candidates_nm": [],
+          "residue_count_from_text": null,
+          "residue_count_from_figures": null,
+          "pdb_code_candidates": [],
+          "residue_count_from_pdb": null,
+          "chemical_formula_components": [
+            {
+              "name": "CH3SH",
+              "count": 1,
+              "atoms_per_molecule": 6
+            }
+          ],
+          "method_attempts": [
+            {
+              "method": "Direct",
+              "status": "missing_inputs",
+              "reason": "No explicit total atom count (including any solvent/ions) is reported."
+            },
+            {
+              "method": "From Chemical Formula",
+              "status": "missing_inputs",
+              "reason": "While CH3SH provides 6 atoms per solute molecule, the text does not provide the full system composition needed for atom count (e.g., number of solvent molecules for solvated cases; and a precise UA/all-atom mapping for total site count)."
+            },
+            {
+              "method": "From Volume",
+              "status": "missing_inputs",
+              "reason": "Box volume is not reported."
+            },
+            {
+              "method": "Gyration Radius - From Volume",
+              "status": "missing_inputs",
+              "reason": "No gyration radius candidates are provided."
+            },
+            {
+              "method": "Globular Model - From Volume",
+              "status": "rejected",
+              "reason": "System is a small molecule; no residue count or globular model inputs are provided."
+            },
+            {
+              "method": "From PDB-Bank - Globular Model - From Volume",
+              "status": "rejected",
+              "reason": "No PDB code or residue information is provided."
+            },
+            {
+              "method": "Inferenced from text",
+              "status": "missing_inputs",
+              "reason": "The text does not include sufficient details (e.g., total topology/site count) to infer total atom count."
+            }
+          ],
+          "chosen_method": "Unknown",
+          "chosen_inputs": null,
+          "candidate_atom_estimates": [
+            {
+              "method": "From Chemical Formula (solute only)",
+              "estimate": 6
+            }
+          ],
+          "failure_reason": "Total system atom count cannot be determined because the paper does not provide box dimensions/volume or the number of solvent molecules for the MD setups, and the exact UA/all-atom site counting is not specified."
+        }
+      },
+      {
+        "system_id": "sys_ch3sh_water_dihedral",
+        "system_name": "Methanethiol (CH3SH) in water (dihedral-term interpolation; validation MD)",
+        "system_role": "primary",
+        "system_description": "Atomistic MD simulations in explicit water for methanethiol (CH3SH), using 21 equi-spaced lambda intermediate states to interpolate between systems with/without a dihedral term; used to validate the analytic method against MD-derived free-energy differences.",
+        "md_simulation_type": "United-Atom",
+        "is_relevant_atomistic_md": true,
+        "md_software": [
+          "GROMACS"
+        ],
+        "md_software_version": [],
+        "force_field": [
+          "GROMOS53a7 (ATB parameters)"
+        ],
+        "time_step_fs": 2,
+        "trajectory_recording_frequency_ps": null,
+        "production_ensemble": "NPT",
+        "barostat": null,
+        "thermostat": null,
+        "long_range_electrostatics": null,
+        "independent_runs": 21,
+        "protocol_method": [
+          "Thermodynamic integration (TI) across 21 equi-spaced lambda intermediate states (including l=0 and l=1)",
+          "Free energy estimation using Bennett acceptance ratio (BAR)",
+          "Production MD performed under NPT for water cases (per protocol)"
+        ],
+        "run_simulation_length_ns": 1,
+        "max_run_simulation_length_ns": 1,
+        "total_simulation_length_ns": 21,
+        "simulation_length_identification_method": "Direct",
+        "simulation_length_reasoning_summary": "Appendix D states CH3SH in water uses 1 ns per intermediate state, and simulations are performed at 21 equi-spaced lambda states; total = 21 × 1 ns.",
+        "atom_count": null,
+        "atoms_identification_method": "Unknown",
+        "atoms_reasoning_summary": "The paper does not report the simulation box size or the number of water molecules (or ions) for the solvated system, so total atom/site count cannot be computed from the provided text.",
+        "can_atoms_be_inferred": false,
+        "can_simulation_length_be_inferred": true,
+        "atom_inference_debug": {
+          "direct_atom_count": null,
+          "box_side_lengths_nm": [],
+          "box_volume_nm3": null,
+          "rg_candidates_nm": [],
+          "residue_count_from_text": null,
+          "residue_count_from_figures": null,
+          "pdb_code_candidates": [],
+          "residue_count_from_pdb": null,
+          "chemical_formula_components": [
+            {
+              "name": "CH3SH",
+              "count": 1,
+              "atoms_per_molecule": 6
+            },
+            {
+              "name": "H2O (SPC)",
+              "count": null,
+              "atoms_per_molecule": 3
+            }
+          ],
+          "method_attempts": [
+            {
+              "method": "Direct",
+              "status": "missing_inputs",
+              "reason": "No explicit total atom count (solvated system) is provided."
+            },
+            {
+              "method": "From Chemical Formula",
+              "status": "missing_inputs",
+              "reason": "Solute atom count per molecule can be computed from CH3SH, but the number of water molecules is not stated; also UA/all-atom site mapping for total site count is not explicitly given."
+            },
+            {
+              "method": "From Volume",
+              "status": "missing_inputs",
+              "reason": "Box dimensions/volume for the solvated box are not reported."
+            },
+            {
+              "method": "Gyration Radius - From Volume",
+              "status": "missing_inputs",
+              "reason": "No gyration radii are reported."
+            },
+            {
+              "method": "Globular Model - From Volume",
+              "status": "rejected",
+              "reason": "No residue-based globular model inputs are applicable."
+            },
+            {
+              "method": "From PDB-Bank - Globular Model - From Volume",
+              "status": "rejected",
+              "reason": "No PDB code or residue count is provided."
+            },
+            {
+              "method": "Inferenced from text",
+              "status": "missing_inputs",
+              "reason": "Insufficient detail to infer full solvated topology/site count."
+            }
+          ],
+          "chosen_method": "Unknown",
+          "chosen_inputs": null,
+          "candidate_atom_estimates": [
+            {
+              "method": "From Chemical Formula (solute only)",
+              "estimate": 6
+            }
+          ],
+          "failure_reason": "Total system atom/site count cannot be determined because the number of water molecules (and thus total atoms) and box dimensions/volume are not given."
+        }
+      },
+      {
+        "system_id": "sys_ch3sh_water_ch3_bond_angle",
+        "system_name": "Methanethiol (CH3SH) in water (CH3 bond angle transformation; extended sampling)",
+        "system_role": "comparison",
+        "system_description": "Additional water-case MD sampling for methanethiol focusing on CH3 bond-angle transformation; protocol specifies longer simulation length at each intermediate state for this transformation.",
+        "md_simulation_type": "United-Atom",
+        "is_relevant_atomistic_md": true,
+        "md_software": [
+          "GROMACS"
+        ],
+        "md_software_version": [],
+        "force_field": [
+          "GROMOS53a7 (ATB parameters)"
+        ],
+        "time_step_fs": 2,
+        "trajectory_recording_frequency_ps": null,
+        "production_ensemble": "NPT",
+        "barostat": null,
+        "thermostat": null,
+        "long_range_electrostatics": null,
+        "independent_runs": 21,
+        "protocol_method": [
+          "Thermodynamic integration (TI) across 21 equi-spaced lambda intermediate states (including l=0 and l=1)",
+          "Free energy estimation using Bennett acceptance ratio (BAR)",
+          "Production MD in NPT (bond-angle transformation length extended per protocol)"
+        ],
+        "run_simulation_length_ns": 20,
+        "max_run_simulation_length_ns": 20,
+        "total_simulation_length_ns": 420,
+        "simulation_length_identification_method": "Direct",
+        "simulation_length_reasoning_summary": "Appendix D states that for the CH3 bond-angle transformation in water (in CH3SH), the simulation length is 20 ns at each intermediate state; with 21 intermediate lambda states, total = 21 × 20 ns.",
+        "atom_count": null,
+        "atoms_identification_method": "Unknown",
+        "atoms_reasoning_summary": "Total atom/site count for the solvated MD setup is not computable from the text because the number of water molecules and/or box volume is not reported.",
+        "can_atoms_be_inferred": false,
+        "can_simulation_length_be_inferred": true,
+        "atom_inference_debug": {
+          "direct_atom_count": null,
+          "box_side_lengths_nm": [],
+          "box_volume_nm3": null,
+          "rg_candidates_nm": [],
+          "residue_count_from_text": null,
+          "residue_count_from_figures": null,
+          "pdb_code_candidates": [],
+          "residue_count_from_pdb": null,
+          "chemical_formula_components": [
+            {
+              "name": "CH3SH",
+              "count": 1,
+              "atoms_per_molecule": 6
+            },
+            {
+              "name": "H2O (SPC)",
+              "count": null,
+              "atoms_per_molecule": 3
+            }
+          ],
+          "method_attempts": [
+            {
+              "method": "Direct",
+              "status": "missing_inputs",
+              "reason": "No explicit total atom count for the solvated transformation MD is given."
+            },
+            {
+              "method": "From Chemical Formula",
+              "status": "missing_inputs",
+              "reason": "Only solute atom count is computable from CH3SH; the number of SPC water molecules is not specified."
+            },
+            {
+              "method": "From Volume",
+              "status": "missing_inputs",
+              "reason": "Box dimensions/volume are not provided."
+            },
+            {
+              "method": "Gyration Radius - From Volume",
+              "status": "missing_inputs",
+              "reason": "No gyration radius values are given."
+            },
+            {
+              "method": "Globular Model - From Volume",
+              "status": "rejected",
+              "reason": "No residue count is applicable."
+            },
+            {
+              "method": "From PDB-Bank - Globular Model - From Volume",
+              "status": "rejected",
+              "reason": "No PDB codes/residue count are provided."
+            },
+            {
+              "method": "Inferenced from text",
+              "status": "missing_inputs",
+              "reason": "No topology/site count for the solvated simulation is provided."
+            }
+          ],
+          "chosen_method": "Unknown",
+          "chosen_inputs": null,
+          "candidate_atom_estimates": [
+            {
+              "method": "From Chemical Formula (solute only)",
+              "estimate": 6
+            }
+          ],
+          "failure_reason": "Total system atom/site count cannot be computed because the solvated system composition (number of water molecules) and box volume/dimensions are not stated."
+        }
+      },
+      {
+        "system_id": "sys_butane_vac",
+        "system_name": "Butane (C4H10) in vacuum",
+        "system_role": "secondary",
+        "system_description": "Atomistic MD simulations in vacuum for butane (C4H10), used in the alchemical free-energy calculations for bond-junction/dihedral-related transformations (validation/derivation comparisons).",
+        "md_simulation_type": "United-Atom",
+        "is_relevant_atomistic_md": true,
+        "md_software": [
+          "GROMACS"
+        ],
+        "md_software_version": [],
+        "force_field": [
+          "GROMOS53a7 (ATB parameters)"
+        ],
+        "time_step_fs": 2,
+        "trajectory_recording_frequency_ps": null,
+        "production_ensemble": null,
+        "barostat": null,
+        "thermostat": null,
+        "long_range_electrostatics": null,
+        "independent_runs": 21,
+        "protocol_method": [
+          "Thermodynamic integration (TI) across 21 equi-spaced lambda intermediate states (including l=0 and l=1)",
+          "Free energy estimation using Bennett acceptance ratio (BAR)",
+          "Vacuum case MD as specified in Appendix D"
+        ],
+        "run_simulation_length_ns": 20,
+        "max_run_simulation_length_ns": 20,
+        "total_simulation_length_ns": 420,
+        "simulation_length_identification_method": "Direct",
+        "simulation_length_reasoning_summary": "Appendix D states the vacuum simulation length is 20 ns per intermediate state; with 21 intermediate lambda states, total = 21 × 20 ns.",
+        "atom_count": null,
+        "atoms_identification_method": "Unknown",
+        "atoms_reasoning_summary": "The paper does not report the full vacuum-system atom/site count (e.g., whether any extra particles are present), nor any box dimensions, so a confident total atom count cannot be derived from the text alone.",
+        "can_atoms_be_inferred": false,
+        "can_simulation_length_be_inferred": true,
+        "atom_inference_debug": {
+          "direct_atom_count": null,
+          "box_side_lengths_nm": [],
+          "box_volume_nm3": null,
+          "rg_candidates_nm": [],
+          "residue_count_from_text": null,
+          "residue_count_from_figures": null,
+          "pdb_code_candidates": [],
+          "residue_count_from_pdb": null,
+          "chemical_formula_components": [
+            {
+              "name": "C4H10",
+              "count": 1,
+              "atoms_per_molecule": 14
+            }
+          ],
+          "method_attempts": [
+            {
+              "method": "Direct",
+              "status": "missing_inputs",
+              "reason": "No explicit total atom count for the MD system is provided."
+            },
+            {
+              "method": "From Chemical Formula",
+              "status": "missing_inputs",
+              "reason": "C4H10 provides 14 atoms per solute, but the paper does not state any additional particles or the precise UA/site mapping relevant to total atom count."
+            },
+            {
+              "method": "From Volume",
+              "status": "missing_inputs",
+              "reason": "Box volume is not given."
+            },
+            {
+              "method": "Gyration Radius - From Volume",
+              "status": "missing_inputs",
+              "reason": "No gyration radii are provided."
+            },
+            {
+              "method": "Globular Model - From Volume",
+              "status": "rejected",
+              "reason": "Residue-based globular modeling does not apply."
+            },
+            {
+              "method": "From PDB-Bank - Globular Model - From Volume",
+              "status": "rejected",
+              "reason": "No PDB code/residue count is provided."
+            },
+            {
+              "method": "Inferenced from text",
+              "status": "missing_inputs",
+              "reason": "Text does not include enough information for system topology/site count."
+            }
+          ],
+          "chosen_method": "Unknown",
+          "chosen_inputs": null,
+          "candidate_atom_estimates": [
+            {
+              "method": "From Chemical Formula (solute only)",
+              "estimate": 14
+            }
+          ],
+          "failure_reason": "Total system atom/site count is not computable from the provided text because system composition and/or box information required to count total atoms/sites are not stated."
+        }
+      },
+      {
+        "system_id": "sys_butane_water_bond_angle",
+        "system_name": "Butane (C4H10) in water (bond angle transformation; NVT production)",
+        "system_role": "comparison",
+        "system_description": "Water-case MD for butane focusing on the bond-angle transformation, where Appendix D specifies NVT ensemble for production (as an exception to the default NPT protocol).",
+        "md_simulation_type": "United-Atom",
+        "is_relevant_atomistic_md": true,
+        "md_software": [
+          "GROMACS"
+        ],
+        "md_software_version": [],
+        "force_field": [
+          "GROMOS53a7 (ATB parameters)"
+        ],
+        "time_step_fs": 2,
+        "trajectory_recording_frequency_ps": null,
+        "production_ensemble": "NVT",
+        "barostat": null,
+        "thermostat": null,
+        "long_range_electrostatics": null,
+        "independent_runs": 21,
+        "protocol_method": [
+          "Thermodynamic integration (TI) across 21 equi-spaced lambda intermediate states (including l=0 and l=1)",
+          "Free energy estimation using Bennett acceptance ratio (BAR)",
+          "Production MD in NVT for butane bond-angle transformation in water (exception per protocol)"
+        ],
+        "run_simulation_length_ns": 10,
+        "max_run_simulation_length_ns": 10,
+        "total_simulation_length_ns": 210,
+        "simulation_length_identification_method": "Direct",
+        "simulation_length_reasoning_summary": "Appendix D states the water simulation length for C4H10 is 10 ns per intermediate state; with 21 intermediate lambda states, total = 21 × 10 ns. NVT is used for the bond-angle transformation in water per protocol.",
+        "atom_count": null,
+        "atoms_identification_method": "Unknown",
+        "atoms_reasoning_summary": "Total atom/site count for the solvated system is not provided because box dimensions/volume and number of water molecules are missing from the text.",
+        "can_atoms_be_inferred": false,
+        "can_simulation_length_be_inferred": true,
+        "atom_inference_debug": {
+          "direct_atom_count": null,
+          "box_side_lengths_nm": [],
+          "box_volume_nm3": null,
+          "rg_candidates_nm": [],
+          "residue_count_from_text": null,
+          "residue_count_from_figures": null,
+          "pdb_code_candidates": [],
+          "residue_count_from_pdb": null,
+          "chemical_formula_components": [
+            {
+              "name": "C4H10",
+              "count": 1,
+              "atoms_per_molecule": 14
+            },
+            {
+              "name": "H2O (SPC)",
+              "count": null,
+              "atoms_per_molecule": 3
+            }
+          ],
+          "method_attempts": [
+            {
+              "method": "Direct",
+              "status": "missing_inputs",
+              "reason": "No explicit total atom count for the solvated butane system is reported."
+            },
+            {
+              "method": "From Chemical Formula",
+              "status": "missing_inputs",
+              "reason": "C4H10 provides 14 atoms per solute, but the number of SPC water molecules is not stated; UA site count is also not explicitly specified."
+            },
+            {
+              "method": "From Volume",
+              "status": "missing_inputs",
+              "reason": "Box volume/dimensions are not given."
+            },
+            {
+              "method": "Gyration Radius - From Volume",
+              "status": "missing_inputs",
+              "reason": "No gyration radii are reported."
+            },
+            {
+              "method": "Globular Model - From Volume",
+              "status": "rejected",
+              "reason": "Residue-based globular model inputs are not available."
+            },
+            {
+              "method": "From PDB-Bank - Globular Model - From Volume",
+              "status": "rejected",
+              "reason": "No PDB codes/residue counts are provided."
+            },
+            {
+              "method": "Inferenced from text",
+              "status": "missing_inputs",
+              "reason": "No system topology or total particle/site count is provided."
+            }
+          ],
+          "chosen_method": "Unknown",
+          "chosen_inputs": null,
+          "candidate_atom_estimates": [
+            {
+              "method": "From Chemical Formula (solute only)",
+              "estimate": 14
+            }
+          ],
+          "failure_reason": "Total system atom/site count cannot be determined because the paper does not report solvated box dimensions/volume or the number of water molecules (and thus total atoms/sites)."
+        }
+      }
+    ],
+    "evidence": {
+      "field_evidence": [
+        {
+          "field_path": "paper.title",
+          "system_id": null,
+          "page": 2,
+          "section": null,
+          "snippet": "New J. Phys. 18 (2016) 023039 ... Calculation of molecular free energies in classical potentials"
+        },
+        {
+          "field_path": "paper.year",
+          "system_id": null,
+          "page": 2,
+          "section": null,
+          "snippet": "New J. Phys. 18 (2016) 023039"
+        },
+        {
+          "field_path": "paper.doi",
+          "system_id": null,
+          "page": 2,
+          "section": null,
+          "snippet": "doi:10.1088/1367-2630/18/2/023039"
+        },
+        {
+          "field_path": "screening.article_type",
+          "system_id": null,
+          "page": 2,
+          "section": null,
+          "snippet": "PAPER"
+        },
+        {
+          "field_path": "systems[0].md_software",
+          "system_id": "sys_ch3sh_vac_dihedral",
+          "page": 13,
+          "section": "Appendix D. Simulation protocol",
+          "snippet": "We have used Gromacs simulation package [38]..."
+        },
+        {
+          "field_path": "systems[0].force_field",
+          "system_id": "sys_ch3sh_vac_dihedral",
+          "page": 13,
+          "section": "Appendix D. Simulation protocol",
+          "snippet": "...and Gromos53a7 force field parameters(from ATB server[17]) along with spc water model..."
+        },
+        {
+          "field_path": "systems[0].time_step_fs",
+          "system_id": "sys_ch3sh_vac_dihedral",
+          "page": 13,
+          "section": "Appendix D. Simulation protocol",
+          "snippet": "For all the simulations a time step of 2 fs was used."
+        },
+        {
+          "field_path": "systems[0].independent_runs",
+          "system_id": "sys_ch3sh_vac_dihedral",
+          "page": 8,
+          "section": "3.1.1. Results",
+          "snippet": "We first performed 21 MD simulations of intermediate systems which interpolate between the molecule with the dihedral term and without the dihedral term associated with f1234 both in vacuum/dilute gas and in solvent."
+        },
+        {
+          "field_path": "systems[0].run_simulation_length_ns",
+          "system_id": "sys_ch3sh_vac_dihedral",
+          "page": 13,
+          "section": "Appendix D. Simulation protocol",
+          "snippet": "The length of simulation was 20 ns in vacuum..."
+        },
+        {
+          "field_path": "systems[0].total_simulation_length_ns",
+          "system_id": "sys_ch3sh_vac_dihedral",
+          "page": 13,
+          "section": "Appendix D. Simulation protocol",
+          "snippet": "In both vacuum and water, the systems were simulated at each of the 21 equi-spaced intermediate states... The length of simulation was 20 ns in vacuum..."
+        },
+        {
+          "field_path": "systems[1].run_simulation_length_ns",
+          "system_id": "sys_ch3sh_water_dihedral",
+          "page": 13,
+          "section": "Appendix D. Simulation protocol",
+          "snippet": "...1 ns for CH3SH in water..."
+        },
+        {
+          "field_path": "systems[1].production_ensemble",
+          "system_id": "sys_ch3sh_water_dihedral",
+          "page": 13,
+          "section": "Appendix D. Simulation protocol",
+          "snippet": "All the production simulations were performed under NPT ensemble, except the bond angle transformation for C4H10 in water..."
+        },
+        {
+          "field_path": "systems[1].independent_runs",
+          "system_id": "sys_ch3sh_water_dihedral",
+          "page": 8,
+          "section": "3.1.1. Results",
+          "snippet": "We first performed 21 MD simulations of intermediate systems... both in vacuum/dilute gas and in solvent."
+        },
+        {
+          "field_path": "systems[1].total_simulation_length_ns",
+          "system_id": "sys_ch3sh_water_dihedral",
+          "page": 13,
+          "section": "Appendix D. Simulation protocol",
+          "snippet": "In both vacuum and water, the systems were simulated at each of the 21 equi-spaced intermediate states... The length of simulation was ... 1 ns for CH3SH in water."
+        },
+        {
+          "field_path": "systems[2].run_simulation_length_ns",
+          "system_id": "sys_ch3sh_water_ch3_bond_angle",
+          "page": 13,
+          "section": "Appendix D. Simulation protocol",
+          "snippet": "However, in the case of the CH3 bond angle transformation in water(in CH3SH), the length of the simulation was 20 ns at each intermediate state."
+        },
+        {
+          "field_path": "systems[2].total_simulation_length_ns",
+          "system_id": "sys_ch3sh_water_ch3_bond_angle",
+          "page": 13,
+          "section": "Appendix D. Simulation protocol",
+          "snippet": "In both vacuum and water, the systems were simulated at each of the 21 equi-spaced intermediate states including the initial (l = 0) and final states (l = 1). ... the length of the simulation was 20 ns at each intermediate state."
+        },
+        {
+          "field_path": "systems[4].production_ensemble",
+          "system_id": "sys_butane_water_bond_angle",
+          "page": 13,
+          "section": "Appendix D. Simulation protocol",
+          "snippet": "All the production simulations were performed under NPT ensemble, except the bond angle transformation for C4H10 in water, where NVT ensemble was also used..."
+        },
+        {
+          "field_path": "systems[4].run_simulation_length_ns",
+          "system_id": "sys_butane_water_bond_angle",
+          "page": 13,
+          "section": "Appendix D. Simulation protocol",
+          "snippet": "The length of simulation was ... 10 ns for C4H10 in water."
+        },
+        {
+          "field_path": "summary_metrics.total_simulation_length_ns",
+          "system_id": null,
+          "page": 13,
+          "section": "Appendix D. Simulation protocol",
+          "snippet": "In both vacuum and water, the systems were simulated at each of the 21 equi-spaced intermediate states... The length of simulation was 20 ns in vacuum, 1 ns for CH3SH in water and 10 ns for C4H10 in water. ... the length ... was 20 ns at each intermediate state (CH3 bond angle transformation in water)."
+        },
+        {
+          "field_path": "systems[1].protocol_method",
+          "system_id": "sys_ch3sh_water_dihedral",
+          "page": 13,
+          "section": "Appendix D. Simulation protocol",
+          "snippet": "We have computed the free energy change using the Bennett’s acceptance ratio method..."
+        },
+        {
+          "field_path": "systems[3].run_simulation_length_ns",
+          "system_id": "sys_butane_vac",
+          "page": 13,
+          "section": "Appendix D. Simulation protocol",
+          "snippet": "The length of simulation was 20 ns in vacuum..."
+        },
+        {
+          "field_path": "systems[0].atom_inference_debug.chemical_formula_components",
+          "system_id": "sys_ch3sh_vac_dihedral",
+          "page": 7,
+          "section": "3.1. Free energy calculations for methanethiol (CH3SH)",
+          "snippet": "We ... calculated the free energies for methanethiol (CH3SH) ... molecules were calculated in vacuum and water environments."
+        },
+        {
+          "field_path": "systems[3].atom_inference_debug.chemical_formula_components",
+          "system_id": "sys_butane_vac",
+          "page": 9,
+          "section": "3.2. Free energy calculations for butane (C4H10)",
+          "snippet": "We performed free energy calculations for butane in vacuum and water at T = 300 K..."
+        }
+      ]
+    }
+  },
+  "metrics": {
+    "input_tokens": 26102,
+    "cached_input_tokens": 3840,
+    "output_tokens": 16222,
+    "reasoning_tokens": 8497,
+    "total_tokens": 42324,
+    "response_id": "resp_0c7d9102b64bbe540169c1d4e1734c8194a8c44f669c00be55",
+    "status": "completed",
+    "model": "gpt-5.4-nano-2026-03-17",
+    "wall_seconds": 86.81319703813642
+  },
+  "uploaded_file_id": "file-1QFGv72QFr6XUHMEnuzQ3q",
+  "raw_response": {
+    "id": "resp_0c7d9102b64bbe540169c1d4e1734c8194a8c44f669c00be55",
+    "created_at": 1774310626.0,
+    "error": null,
+    "incomplete_details": null,
+    "instructions": null,
+    "metadata": {},
+    "model": "gpt-5.4-nano-2026-03-17",
+    "object": "response",
+    "output": [
+      {
+        "id": "rs_0c7d9102b64bbe540169c1d4e2d08c819487a48edeeb06e7c1",
+        "summary": [],
+        "type": "reasoning",
+        "content": null,
+        "encrypted_content": null,
+        "status": null
+      },
+      {
+        "id": "msg_0c7d9102b64bbe540169c1d50ecc108194bc6b2480f36a08c5",
+        "content": [
+          {
+            "annotations": [],
+            "text": "{\n  \"paper\": {\n    \"title\": \"Calculation of molecular free energies in classical potentials\",\n    \"year\": 2016,\n    \"doi\": \"10.1088/1367-2630/18/2/023039\"\n  },\n  \"screening\": {\n    \"article_type\": [\n      \"Original Research\"\n    ],\n    \"md_simulation_types\": [\n      \"United-Atom\"\n    ],\n    \"is_original_research\": true,\n    \"has_relevant_atomistic_md\": true,\n    \"eligible_for_full_extraction\": true,\n    \"extraction_status\": \"eligible_for_full_extraction\",\n    \"screening_reason\": \"Original research paper that performs atomistic molecular dynamics (GROMACS) with the GROMOS53a7 force-field (ATB parameters) and runs MD simulations at multiple alchemical intermediate states (TI/BAR) for methanethiol and butane in vacuum and water.\"\n  },\n  \"summary_metrics\": {\n    \"md_focus\": \"Methods\",\n    \"simulation_or_experiment\": \"Simulation\",\n    \"area\": \"Chemistry\",\n    \"us_federal_funding_agencies\": [],\n    \"funding_award_ids\": [],\n    \"hpc_center\": [],\n    \"access_teragrid_xsede_award_ids\": [],\n    \"access_teragrid_xsede_resources\": [],\n    \"md_software\": [\n      \"GROMACS\"\n    ],\n    \"md_software_version\": [],\n    \"force_field\": [\n      \"GROMOS53a7 (ATB parameters)\"\n    ],\n    \"time_step_fs\": [\n      2\n    ],\n    \"trajectory_recording_frequency_ps\": [],\n    \"production_ensemble\": [\n      \"NPT\",\n      \"NVT\"\n    ],\n    \"barostat\": null,\n    \"thermostat\": null,\n    \"long_range_electrostatics\": null,\n    \"number_of_simulated_systems\": 5,\n    \"total_independent_runs\": 105,\n    \"typical_number_of_repetitions\": null,\n    \"max_number_of_repetitions\": null,\n    \"typical_run_simulation_length_ns\": 1,\n    \"max_simulation_length_ns\": 20,\n    \"total_simulation_length_ns\": 1491,\n    \"typical_atoms_count\": null,\n    \"max_atoms_count\": null,\n    \"atoms_identification_method\": \"Unknown\",\n    \"protocol_method\": [\n      \"Alchemical transformations using thermodynamic integration (TI) over 21 equi-spaced lambda intermediate states\",\n      \"Free energy estimation with Bennett acceptance ratio (BAR)\",\n      \"Production MD in NPT ensemble except for butane water bond-angle transformation which used NVT\"\n    ],\n    \"can_atoms_be_inferred\": false,\n    \"can_simulation_length_be_inferred\": true,\n    \"atoms_reasoning_summary\": \"The paper provides molecule identities (CH3SH and C4H10) and solvation environment, but does not report box dimensions or the number of solvent molecules, so the total atom count for the full solvated simulation systems cannot be determined reliably from the provided text.\",\n    \"simulation_length_identification_method\": \"Direct\",\n    \"simulation_length_reasoning_summary\": \"Simulation length per alchemical intermediate state is given in Appendix D (20 ns in vacuum; 1 ns for CH3SH in water; 10 ns for C4H10 in water; additionally CH3 bond-angle transformation in CH3SH(aq) uses 20 ns at each intermediate state). The paper states simulations were run at 21 equi-spaced intermediate states, so total duration per system is 21 × (per-run length).\",\n    \"summary_derivation_note\": \"Typical and maximum per-run lengths were taken from the Appendix D protocol for the primary emphasized CH3SH-in-water MD case (1 ns per intermediate). Total simulation length sums 21 intermediate-state trajectories per eligible system, using the per-run lengths explicitly stated for each environment/transformation.\"\n  },\n  \"systems\": [\n    {\n      \"system_id\": \"sys_ch3sh_vac_dihedral\",\n      \"system_name\": \"Methanethiol (CH3SH) in vacuum (dihedral-term interpolation; validation MD)\",\n      \"system_role\": \"secondary\",\n      \"system_description\": \"Atomistic MD simulations in vacuum for methanethiol (CH3SH), using alchemical intermediate states (lambda) to interpolate between systems with/without a dihedral term; used for validating the analytic decomposition against MD-derived free-energy differences.\",\n      \"md_simulation_type\": \"United-Atom\",\n      \"is_relevant_atomistic_md\": true,\n      \"md_software\": [\n        \"GROMACS\"\n      ],\n      \"md_software_version\": [],\n      \"force_field\": [\n        \"GROMOS53a7 (ATB parameters)\"\n      ],\n      \"time_step_fs\": 2,\n      \"trajectory_recording_frequency_ps\": null,\n      \"production_ensemble\": null,\n      \"barostat\": null,\n      \"thermostat\": null,\n      \"long_range_electrostatics\": null,\n      \"independent_runs\": 21,\n      \"protocol_method\": [\n        \"Thermodynamic integration (TI) across 21 equi-spaced lambda intermediate states (including l=0 and l=1)\",\n        \"Free energy estimation using Bennett acceptance ratio (BAR)\",\n        \"Interpolate and sample intermediate systems with MD (vacuum case)\"\n      ],\n      \"run_simulation_length_ns\": 20,\n      \"max_run_simulation_length_ns\": 20,\n      \"total_simulation_length_ns\": 420,\n      \"simulation_length_identification_method\": \"Direct\",\n      \"simulation_length_reasoning_summary\": \"Appendix D states 20 ns per intermediate state in vacuum and that both vacuum and water simulations were performed at 21 equi-spaced intermediate lambda states; total = 21 × 20 ns.\",\n      \"atom_count\": null,\n      \"atoms_identification_method\": \"Unknown\",\n      \"atoms_reasoning_summary\": \"No explicit total atom count, box size, or number of solvent molecules is provided; therefore the total atoms in the simulation system cannot be determined from the text.\",\n      \"can_atoms_be_inferred\": false,\n      \"can_simulation_length_be_inferred\": true,\n      \"atom_inference_debug\": {\n        \"direct_atom_count\": null,\n        \"box_side_lengths_nm\": [],\n        \"box_volume_nm3\": null,\n        \"rg_candidates_nm\": [],\n        \"residue_count_from_text\": null,\n        \"residue_count_from_figures\": null,\n        \"pdb_code_candidates\": [],\n        \"residue_count_from_pdb\": null,\n        \"chemical_formula_components\": [\n          {\n            \"name\": \"CH3SH\",\n            \"count\": 1,\n            \"atoms_per_molecule\": 6\n          }\n        ],\n        \"method_attempts\": [\n          {\n            \"method\": \"Direct\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No explicit total atom count (including any solvent/ions) is reported.\"\n          },\n          {\n            \"method\": \"From Chemical Formula\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"While CH3SH provides 6 atoms per solute molecule, the text does not provide the full system composition needed for atom count (e.g., number of solvent molecules for solvated cases; and a precise UA/all-atom mapping for total site count).\"\n          },\n          {\n            \"method\": \"From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"Box volume is not reported.\"\n          },\n          {\n            \"method\": \"Gyration Radius - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No gyration radius candidates are provided.\"\n          },\n          {\n            \"method\": \"Globular Model - From Volume\",\n            \"status\": \"rejected\",\n            \"reason\": \"System is a small molecule; no residue count or globular model inputs are provided.\"\n          },\n          {\n            \"method\": \"From PDB-Bank - Globular Model - From Volume\",\n            \"status\": \"rejected\",\n            \"reason\": \"No PDB code or residue information is provided.\"\n          },\n          {\n            \"method\": \"Inferenced from text\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"The text does not include sufficient details (e.g., total topology/site count) to infer total atom count.\"\n          }\n        ],\n        \"chosen_method\": \"Unknown\",\n        \"chosen_inputs\": null,\n        \"candidate_atom_estimates\": [\n          {\n            \"method\": \"From Chemical Formula (solute only)\",\n            \"estimate\": 6\n          }\n        ],\n        \"failure_reason\": \"Total system atom count cannot be determined because the paper does not provide box dimensions/volume or the number of solvent molecules for the MD setups, and the exact UA/all-atom site counting is not specified.\"\n      }\n    },\n    {\n      \"system_id\": \"sys_ch3sh_water_dihedral\",\n      \"system_name\": \"Methanethiol (CH3SH) in water (dihedral-term interpolation; validation MD)\",\n      \"system_role\": \"primary\",\n      \"system_description\": \"Atomistic MD simulations in explicit water for methanethiol (CH3SH), using 21 equi-spaced lambda intermediate states to interpolate between systems with/without a dihedral term; used to validate the analytic method against MD-derived free-energy differences.\",\n      \"md_simulation_type\": \"United-Atom\",\n      \"is_relevant_atomistic_md\": true,\n      \"md_software\": [\n        \"GROMACS\"\n      ],\n      \"md_software_version\": [],\n      \"force_field\": [\n        \"GROMOS53a7 (ATB parameters)\"\n      ],\n      \"time_step_fs\": 2,\n      \"trajectory_recording_frequency_ps\": null,\n      \"production_ensemble\": \"NPT\",\n      \"barostat\": null,\n      \"thermostat\": null,\n      \"long_range_electrostatics\": null,\n      \"independent_runs\": 21,\n      \"protocol_method\": [\n        \"Thermodynamic integration (TI) across 21 equi-spaced lambda intermediate states (including l=0 and l=1)\",\n        \"Free energy estimation using Bennett acceptance ratio (BAR)\",\n        \"Production MD performed under NPT for water cases (per protocol)\"\n      ],\n      \"run_simulation_length_ns\": 1,\n      \"max_run_simulation_length_ns\": 1,\n      \"total_simulation_length_ns\": 21,\n      \"simulation_length_identification_method\": \"Direct\",\n      \"simulation_length_reasoning_summary\": \"Appendix D states CH3SH in water uses 1 ns per intermediate state, and simulations are performed at 21 equi-spaced lambda states; total = 21 × 1 ns.\",\n      \"atom_count\": null,\n      \"atoms_identification_method\": \"Unknown\",\n      \"atoms_reasoning_summary\": \"The paper does not report the simulation box size or the number of water molecules (or ions) for the solvated system, so total atom/site count cannot be computed from the provided text.\",\n      \"can_atoms_be_inferred\": false,\n      \"can_simulation_length_be_inferred\": true,\n      \"atom_inference_debug\": {\n        \"direct_atom_count\": null,\n        \"box_side_lengths_nm\": [],\n        \"box_volume_nm3\": null,\n        \"rg_candidates_nm\": [],\n        \"residue_count_from_text\": null,\n        \"residue_count_from_figures\": null,\n        \"pdb_code_candidates\": [],\n        \"residue_count_from_pdb\": null,\n        \"chemical_formula_components\": [\n          {\n            \"name\": \"CH3SH\",\n            \"count\": 1,\n            \"atoms_per_molecule\": 6\n          },\n          {\n            \"name\": \"H2O (SPC)\",\n            \"count\": null,\n            \"atoms_per_molecule\": 3\n          }\n        ],\n        \"method_attempts\": [\n          {\n            \"method\": \"Direct\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No explicit total atom count (solvated system) is provided.\"\n          },\n          {\n            \"method\": \"From Chemical Formula\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"Solute atom count per molecule can be computed from CH3SH, but the number of water molecules is not stated; also UA/all-atom site mapping for total site count is not explicitly given.\"\n          },\n          {\n            \"method\": \"From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"Box dimensions/volume for the solvated box are not reported.\"\n          },\n          {\n            \"method\": \"Gyration Radius - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No gyration radii are reported.\"\n          },\n          {\n            \"method\": \"Globular Model - From Volume\",\n            \"status\": \"rejected\",\n            \"reason\": \"No residue-based globular model inputs are applicable.\"\n          },\n          {\n            \"method\": \"From PDB-Bank - Globular Model - From Volume\",\n            \"status\": \"rejected\",\n            \"reason\": \"No PDB code or residue count is provided.\"\n          },\n          {\n            \"method\": \"Inferenced from text\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"Insufficient detail to infer full solvated topology/site count.\"\n          }\n        ],\n        \"chosen_method\": \"Unknown\",\n        \"chosen_inputs\": null,\n        \"candidate_atom_estimates\": [\n          {\n            \"method\": \"From Chemical Formula (solute only)\",\n            \"estimate\": 6\n          }\n        ],\n        \"failure_reason\": \"Total system atom/site count cannot be determined because the number of water molecules (and thus total atoms) and box dimensions/volume are not given.\"\n      }\n    },\n    {\n      \"system_id\": \"sys_ch3sh_water_ch3_bond_angle\",\n      \"system_name\": \"Methanethiol (CH3SH) in water (CH3 bond angle transformation; extended sampling)\",\n      \"system_role\": \"comparison\",\n      \"system_description\": \"Additional water-case MD sampling for methanethiol focusing on CH3 bond-angle transformation; protocol specifies longer simulation length at each intermediate state for this transformation.\",\n      \"md_simulation_type\": \"United-Atom\",\n      \"is_relevant_atomistic_md\": true,\n      \"md_software\": [\n        \"GROMACS\"\n      ],\n      \"md_software_version\": [],\n      \"force_field\": [\n        \"GROMOS53a7 (ATB parameters)\"\n      ],\n      \"time_step_fs\": 2,\n      \"trajectory_recording_frequency_ps\": null,\n      \"production_ensemble\": \"NPT\",\n      \"barostat\": null,\n      \"thermostat\": null,\n      \"long_range_electrostatics\": null,\n      \"independent_runs\": 21,\n      \"protocol_method\": [\n        \"Thermodynamic integration (TI) across 21 equi-spaced lambda intermediate states (including l=0 and l=1)\",\n        \"Free energy estimation using Bennett acceptance ratio (BAR)\",\n        \"Production MD in NPT (bond-angle transformation length extended per protocol)\"\n      ],\n      \"run_simulation_length_ns\": 20,\n      \"max_run_simulation_length_ns\": 20,\n      \"total_simulation_length_ns\": 420,\n      \"simulation_length_identification_method\": \"Direct\",\n      \"simulation_length_reasoning_summary\": \"Appendix D states that for the CH3 bond-angle transformation in water (in CH3SH), the simulation length is 20 ns at each intermediate state; with 21 intermediate lambda states, total = 21 × 20 ns.\",\n      \"atom_count\": null,\n      \"atoms_identification_method\": \"Unknown\",\n      \"atoms_reasoning_summary\": \"Total atom/site count for the solvated MD setup is not computable from the text because the number of water molecules and/or box volume is not reported.\",\n      \"can_atoms_be_inferred\": false,\n      \"can_simulation_length_be_inferred\": true,\n      \"atom_inference_debug\": {\n        \"direct_atom_count\": null,\n        \"box_side_lengths_nm\": [],\n        \"box_volume_nm3\": null,\n        \"rg_candidates_nm\": [],\n        \"residue_count_from_text\": null,\n        \"residue_count_from_figures\": null,\n        \"pdb_code_candidates\": [],\n        \"residue_count_from_pdb\": null,\n        \"chemical_formula_components\": [\n          {\n            \"name\": \"CH3SH\",\n            \"count\": 1,\n            \"atoms_per_molecule\": 6\n          },\n          {\n            \"name\": \"H2O (SPC)\",\n            \"count\": null,\n            \"atoms_per_molecule\": 3\n          }\n        ],\n        \"method_attempts\": [\n          {\n            \"method\": \"Direct\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No explicit total atom count for the solvated transformation MD is given.\"\n          },\n          {\n            \"method\": \"From Chemical Formula\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"Only solute atom count is computable from CH3SH; the number of SPC water molecules is not specified.\"\n          },\n          {\n            \"method\": \"From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"Box dimensions/volume are not provided.\"\n          },\n          {\n            \"method\": \"Gyration Radius - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No gyration radius values are given.\"\n          },\n          {\n            \"method\": \"Globular Model - From Volume\",\n            \"status\": \"rejected\",\n            \"reason\": \"No residue count is applicable.\"\n          },\n          {\n            \"method\": \"From PDB-Bank - Globular Model - From Volume\",\n            \"status\": \"rejected\",\n            \"reason\": \"No PDB codes/residue count are provided.\"\n          },\n          {\n            \"method\": \"Inferenced from text\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No topology/site count for the solvated simulation is provided.\"\n          }\n        ],\n        \"chosen_method\": \"Unknown\",\n        \"chosen_inputs\": null,\n        \"candidate_atom_estimates\": [\n          {\n            \"method\": \"From Chemical Formula (solute only)\",\n            \"estimate\": 6\n          }\n        ],\n        \"failure_reason\": \"Total system atom/site count cannot be computed because the solvated system composition (number of water molecules) and box volume/dimensions are not stated.\"\n      }\n    },\n    {\n      \"system_id\": \"sys_butane_vac\",\n      \"system_name\": \"Butane (C4H10) in vacuum\",\n      \"system_role\": \"secondary\",\n      \"system_description\": \"Atomistic MD simulations in vacuum for butane (C4H10), used in the alchemical free-energy calculations for bond-junction/dihedral-related transformations (validation/derivation comparisons).\",\n      \"md_simulation_type\": \"United-Atom\",\n      \"is_relevant_atomistic_md\": true,\n      \"md_software\": [\n        \"GROMACS\"\n      ],\n      \"md_software_version\": [],\n      \"force_field\": [\n        \"GROMOS53a7 (ATB parameters)\"\n      ],\n      \"time_step_fs\": 2,\n      \"trajectory_recording_frequency_ps\": null,\n      \"production_ensemble\": null,\n      \"barostat\": null,\n      \"thermostat\": null,\n      \"long_range_electrostatics\": null,\n      \"independent_runs\": 21,\n      \"protocol_method\": [\n        \"Thermodynamic integration (TI) across 21 equi-spaced lambda intermediate states (including l=0 and l=1)\",\n        \"Free energy estimation using Bennett acceptance ratio (BAR)\",\n        \"Vacuum case MD as specified in Appendix D\"\n      ],\n      \"run_simulation_length_ns\": 20,\n      \"max_run_simulation_length_ns\": 20,\n      \"total_simulation_length_ns\": 420,\n      \"simulation_length_identification_method\": \"Direct\",\n      \"simulation_length_reasoning_summary\": \"Appendix D states the vacuum simulation length is 20 ns per intermediate state; with 21 intermediate lambda states, total = 21 × 20 ns.\",\n      \"atom_count\": null,\n      \"atoms_identification_method\": \"Unknown\",\n      \"atoms_reasoning_summary\": \"The paper does not report the full vacuum-system atom/site count (e.g., whether any extra particles are present), nor any box dimensions, so a confident total atom count cannot be derived from the text alone.\",\n      \"can_atoms_be_inferred\": false,\n      \"can_simulation_length_be_inferred\": true,\n      \"atom_inference_debug\": {\n        \"direct_atom_count\": null,\n        \"box_side_lengths_nm\": [],\n        \"box_volume_nm3\": null,\n        \"rg_candidates_nm\": [],\n        \"residue_count_from_text\": null,\n        \"residue_count_from_figures\": null,\n        \"pdb_code_candidates\": [],\n        \"residue_count_from_pdb\": null,\n        \"chemical_formula_components\": [\n          {\n            \"name\": \"C4H10\",\n            \"count\": 1,\n            \"atoms_per_molecule\": 14\n          }\n        ],\n        \"method_attempts\": [\n          {\n            \"method\": \"Direct\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No explicit total atom count for the MD system is provided.\"\n          },\n          {\n            \"method\": \"From Chemical Formula\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"C4H10 provides 14 atoms per solute, but the paper does not state any additional particles or the precise UA/site mapping relevant to total atom count.\"\n          },\n          {\n            \"method\": \"From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"Box volume is not given.\"\n          },\n          {\n            \"method\": \"Gyration Radius - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No gyration radii are provided.\"\n          },\n          {\n            \"method\": \"Globular Model - From Volume\",\n            \"status\": \"rejected\",\n            \"reason\": \"Residue-based globular modeling does not apply.\"\n          },\n          {\n            \"method\": \"From PDB-Bank - Globular Model - From Volume\",\n            \"status\": \"rejected\",\n            \"reason\": \"No PDB code/residue count is provided.\"\n          },\n          {\n            \"method\": \"Inferenced from text\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"Text does not include enough information for system topology/site count.\"\n          }\n        ],\n        \"chosen_method\": \"Unknown\",\n        \"chosen_inputs\": null,\n        \"candidate_atom_estimates\": [\n          {\n            \"method\": \"From Chemical Formula (solute only)\",\n            \"estimate\": 14\n          }\n        ],\n        \"failure_reason\": \"Total system atom/site count is not computable from the provided text because system composition and/or box information required to count total atoms/sites are not stated.\"\n      }\n    },\n    {\n      \"system_id\": \"sys_butane_water_bond_angle\",\n      \"system_name\": \"Butane (C4H10) in water (bond angle transformation; NVT production)\",\n      \"system_role\": \"comparison\",\n      \"system_description\": \"Water-case MD for butane focusing on the bond-angle transformation, where Appendix D specifies NVT ensemble for production (as an exception to the default NPT protocol).\",\n      \"md_simulation_type\": \"United-Atom\",\n      \"is_relevant_atomistic_md\": true,\n      \"md_software\": [\n        \"GROMACS\"\n      ],\n      \"md_software_version\": [],\n      \"force_field\": [\n        \"GROMOS53a7 (ATB parameters)\"\n      ],\n      \"time_step_fs\": 2,\n      \"trajectory_recording_frequency_ps\": null,\n      \"production_ensemble\": \"NVT\",\n      \"barostat\": null,\n      \"thermostat\": null,\n      \"long_range_electrostatics\": null,\n      \"independent_runs\": 21,\n      \"protocol_method\": [\n        \"Thermodynamic integration (TI) across 21 equi-spaced lambda intermediate states (including l=0 and l=1)\",\n        \"Free energy estimation using Bennett acceptance ratio (BAR)\",\n        \"Production MD in NVT for butane bond-angle transformation in water (exception per protocol)\"\n      ],\n      \"run_simulation_length_ns\": 10,\n      \"max_run_simulation_length_ns\": 10,\n      \"total_simulation_length_ns\": 210,\n      \"simulation_length_identification_method\": \"Direct\",\n      \"simulation_length_reasoning_summary\": \"Appendix D states the water simulation length for C4H10 is 10 ns per intermediate state; with 21 intermediate lambda states, total = 21 × 10 ns. NVT is used for the bond-angle transformation in water per protocol.\",\n      \"atom_count\": null,\n      \"atoms_identification_method\": \"Unknown\",\n      \"atoms_reasoning_summary\": \"Total atom/site count for the solvated system is not provided because box dimensions/volume and number of water molecules are missing from the text.\",\n      \"can_atoms_be_inferred\": false,\n      \"can_simulation_length_be_inferred\": true,\n      \"atom_inference_debug\": {\n        \"direct_atom_count\": null,\n        \"box_side_lengths_nm\": [],\n        \"box_volume_nm3\": null,\n        \"rg_candidates_nm\": [],\n        \"residue_count_from_text\": null,\n        \"residue_count_from_figures\": null,\n        \"pdb_code_candidates\": [],\n        \"residue_count_from_pdb\": null,\n        \"chemical_formula_components\": [\n          {\n            \"name\": \"C4H10\",\n            \"count\": 1,\n            \"atoms_per_molecule\": 14\n          },\n          {\n            \"name\": \"H2O (SPC)\",\n            \"count\": null,\n            \"atoms_per_molecule\": 3\n          }\n        ],\n        \"method_attempts\": [\n          {\n            \"method\": \"Direct\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No explicit total atom count for the solvated butane system is reported.\"\n          },\n          {\n            \"method\": \"From Chemical Formula\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"C4H10 provides 14 atoms per solute, but the number of SPC water molecules is not stated; UA site count is also not explicitly specified.\"\n          },\n          {\n            \"method\": \"From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"Box volume/dimensions are not given.\"\n          },\n          {\n            \"method\": \"Gyration Radius - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No gyration radii are reported.\"\n          },\n          {\n            \"method\": \"Globular Model - From Volume\",\n            \"status\": \"rejected\",\n            \"reason\": \"Residue-based globular model inputs are not available.\"\n          },\n          {\n            \"method\": \"From PDB-Bank - Globular Model - From Volume\",\n            \"status\": \"rejected\",\n            \"reason\": \"No PDB codes/residue counts are provided.\"\n          },\n          {\n            \"method\": \"Inferenced from text\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No system topology or total particle/site count is provided.\"\n          }\n        ],\n        \"chosen_method\": \"Unknown\",\n        \"chosen_inputs\": null,\n        \"candidate_atom_estimates\": [\n          {\n            \"method\": \"From Chemical Formula (solute only)\",\n            \"estimate\": 14\n          }\n        ],\n        \"failure_reason\": \"Total system atom/site count cannot be determined because the paper does not report solvated box dimensions/volume or the number of water molecules (and thus total atoms/sites).\"\n      }\n    }\n  ],\n  \"evidence\": {\n    \"field_evidence\": [\n      {\n        \"field_path\": \"paper.title\",\n        \"system_id\": null,\n        \"page\": 2,\n        \"section\": null,\n        \"snippet\": \"New J. Phys. 18 (2016) 023039 ... Calculation of molecular free energies in classical potentials\"\n      },\n      {\n        \"field_path\": \"paper.year\",\n        \"system_id\": null,\n        \"page\": 2,\n        \"section\": null,\n        \"snippet\": \"New J. Phys. 18 (2016) 023039\"\n      },\n      {\n        \"field_path\": \"paper.doi\",\n        \"system_id\": null,\n        \"page\": 2,\n        \"section\": null,\n        \"snippet\": \"doi:10.1088/1367-2630/18/2/023039\"\n      },\n      {\n        \"field_path\": \"screening.article_type\",\n        \"system_id\": null,\n        \"page\": 2,\n        \"section\": null,\n        \"snippet\": \"PAPER\"\n      },\n      {\n        \"field_path\": \"systems[0].md_software\",\n        \"system_id\": \"sys_ch3sh_vac_dihedral\",\n        \"page\": 13,\n        \"section\": \"Appendix D. Simulation protocol\",\n        \"snippet\": \"We have used Gromacs simulation package [38]...\"\n      },\n      {\n        \"field_path\": \"systems[0].force_field\",\n        \"system_id\": \"sys_ch3sh_vac_dihedral\",\n        \"page\": 13,\n        \"section\": \"Appendix D. Simulation protocol\",\n        \"snippet\": \"...and Gromos53a7 force field parameters(from ATB server[17]) along with spc water model...\"\n      },\n      {\n        \"field_path\": \"systems[0].time_step_fs\",\n        \"system_id\": \"sys_ch3sh_vac_dihedral\",\n        \"page\": 13,\n        \"section\": \"Appendix D. Simulation protocol\",\n        \"snippet\": \"For all the simulations a time step of 2 fs was used.\"\n      },\n      {\n        \"field_path\": \"systems[0].independent_runs\",\n        \"system_id\": \"sys_ch3sh_vac_dihedral\",\n        \"page\": 8,\n        \"section\": \"3.1.1. Results\",\n        \"snippet\": \"We first performed 21 MD simulations of intermediate systems which interpolate between the molecule with the dihedral term and without the dihedral term associated with f1234 both in vacuum/dilute gas and in solvent.\"\n      },\n      {\n        \"field_path\": \"systems[0].run_simulation_length_ns\",\n        \"system_id\": \"sys_ch3sh_vac_dihedral\",\n        \"page\": 13,\n        \"section\": \"Appendix D. Simulation protocol\",\n        \"snippet\": \"The length of simulation was 20 ns in vacuum...\"\n      },\n      {\n        \"field_path\": \"systems[0].total_simulation_length_ns\",\n        \"system_id\": \"sys_ch3sh_vac_dihedral\",\n        \"page\": 13,\n        \"section\": \"Appendix D. Simulation protocol\",\n        \"snippet\": \"In both vacuum and water, the systems were simulated at each of the 21 equi-spaced intermediate states... The length of simulation was 20 ns in vacuum...\"\n      },\n      {\n        \"field_path\": \"systems[1].run_simulation_length_ns\",\n        \"system_id\": \"sys_ch3sh_water_dihedral\",\n        \"page\": 13,\n        \"section\": \"Appendix D. Simulation protocol\",\n        \"snippet\": \"...1 ns for CH3SH in water...\"\n      },\n      {\n        \"field_path\": \"systems[1].production_ensemble\",\n        \"system_id\": \"sys_ch3sh_water_dihedral\",\n        \"page\": 13,\n        \"section\": \"Appendix D. Simulation protocol\",\n        \"snippet\": \"All the production simulations were performed under NPT ensemble, except the bond angle transformation for C4H10 in water...\"\n      },\n      {\n        \"field_path\": \"systems[1].independent_runs\",\n        \"system_id\": \"sys_ch3sh_water_dihedral\",\n        \"page\": 8,\n        \"section\": \"3.1.1. Results\",\n        \"snippet\": \"We first performed 21 MD simulations of intermediate systems... both in vacuum/dilute gas and in solvent.\"\n      },\n      {\n        \"field_path\": \"systems[1].total_simulation_length_ns\",\n        \"system_id\": \"sys_ch3sh_water_dihedral\",\n        \"page\": 13,\n        \"section\": \"Appendix D. Simulation protocol\",\n        \"snippet\": \"In both vacuum and water, the systems were simulated at each of the 21 equi-spaced intermediate states... The length of simulation was ... 1 ns for CH3SH in water.\"\n      },\n      {\n        \"field_path\": \"systems[2].run_simulation_length_ns\",\n        \"system_id\": \"sys_ch3sh_water_ch3_bond_angle\",\n        \"page\": 13,\n        \"section\": \"Appendix D. Simulation protocol\",\n        \"snippet\": \"However, in the case of the CH3 bond angle transformation in water(in CH3SH), the length of the simulation was 20 ns at each intermediate state.\"\n      },\n      {\n        \"field_path\": \"systems[2].total_simulation_length_ns\",\n        \"system_id\": \"sys_ch3sh_water_ch3_bond_angle\",\n        \"page\": 13,\n        \"section\": \"Appendix D. Simulation protocol\",\n        \"snippet\": \"In both vacuum and water, the systems were simulated at each of the 21 equi-spaced intermediate states including the initial (l = 0) and final states (l = 1). ... the length of the simulation was 20 ns at each intermediate state.\"\n      },\n      {\n        \"field_path\": \"systems[4].production_ensemble\",\n        \"system_id\": \"sys_butane_water_bond_angle\",\n        \"page\": 13,\n        \"section\": \"Appendix D. Simulation protocol\",\n        \"snippet\": \"All the production simulations were performed under NPT ensemble, except the bond angle transformation for C4H10 in water, where NVT ensemble was also used...\"\n      },\n      {\n        \"field_path\": \"systems[4].run_simulation_length_ns\",\n        \"system_id\": \"sys_butane_water_bond_angle\",\n        \"page\": 13,\n        \"section\": \"Appendix D. Simulation protocol\",\n        \"snippet\": \"The length of simulation was ... 10 ns for C4H10 in water.\"\n      },\n      {\n        \"field_path\": \"summary_metrics.total_simulation_length_ns\",\n        \"system_id\": null,\n        \"page\": 13,\n        \"section\": \"Appendix D. Simulation protocol\",\n        \"snippet\": \"In both vacuum and water, the systems were simulated at each of the 21 equi-spaced intermediate states... The length of simulation was 20 ns in vacuum, 1 ns for CH3SH in water and 10 ns for C4H10 in water. ... the length ... was 20 ns at each intermediate state (CH3 bond angle transformation in water).\"\n      },\n      {\n        \"field_path\": \"systems[1].protocol_method\",\n        \"system_id\": \"sys_ch3sh_water_dihedral\",\n        \"page\": 13,\n        \"section\": \"Appendix D. Simulation protocol\",\n        \"snippet\": \"We have computed the free energy change using the Bennett’s acceptance ratio method...\"\n      },\n      {\n        \"field_path\": \"systems[3].run_simulation_length_ns\",\n        \"system_id\": \"sys_butane_vac\",\n        \"page\": 13,\n        \"section\": \"Appendix D. Simulation protocol\",\n        \"snippet\": \"The length of simulation was 20 ns in vacuum...\"\n      },\n      {\n        \"field_path\": \"systems[0].atom_inference_debug.chemical_formula_components\",\n        \"system_id\": \"sys_ch3sh_vac_dihedral\",\n        \"page\": 7,\n        \"section\": \"3.1. Free energy calculations for methanethiol (CH3SH)\",\n        \"snippet\": \"We ... calculated the free energies for methanethiol (CH3SH) ... molecules were calculated in vacuum and water environments.\"\n      },\n      {\n        \"field_path\": \"systems[3].atom_inference_debug.chemical_formula_components\",\n        \"system_id\": \"sys_butane_vac\",\n        \"page\": 9,\n        \"section\": \"3.2. Free energy calculations for butane (C4H10)\",\n        \"snippet\": \"We performed free energy calculations for butane in vacuum and water at T = 300 K...\"\n      }\n    ]\n  }\n}",
+            "type": "output_text",
+            "logprobs": []
+          }
+        ],
+        "role": "assistant",
+        "status": "completed",
+        "type": "message",
+        "phase": "final_answer"
+      }
+    ],
+    "parallel_tool_calls": true,
+    "temperature": 1.0,
+    "tool_choice": "auto",
+    "tools": [],
+    "top_p": 0.98,
+    "background": false,
+    "completed_at": 1774310711.0,
+    "conversation": null,
+    "max_output_tokens": null,
+    "max_tool_calls": null,
+    "previous_response_id": null,
+    "prompt": null,
+    "prompt_cache_key": null,
+    "prompt_cache_retention": null,
+    "reasoning": {
+      "effort": "high",
+      "generate_summary": null,
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "status": "completed",
+    "text": {
+      "format": {
+        "name": "md_simulation_characteristics",
+        "schema_": {
+          "title": "md_simulation_characteristics",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "paper",
+            "screening",
+            "summary_metrics",
+            "systems",
+            "evidence"
+          ],
+          "properties": {
+            "paper": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "title",
+                "year",
+                "doi"
+              ],
+              "properties": {
+                "title": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "year": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "doi": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            },
+            "screening": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "article_type",
+                "md_simulation_types",
+                "is_original_research",
+                "has_relevant_atomistic_md",
+                "eligible_for_full_extraction",
+                "extraction_status",
+                "screening_reason"
+              ],
+              "properties": {
+                "article_type": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "Original Research",
+                      "Review",
+                      "Book"
+                    ]
+                  }
+                },
+                "md_simulation_types": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "No",
+                      "All-Atomic",
+                      "United-Atom",
+                      "CG",
+                      "QCMM"
+                    ]
+                  }
+                },
+                "is_original_research": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "has_relevant_atomistic_md": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "eligible_for_full_extraction": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "extraction_status": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "enum": [
+                    "eligible_for_full_extraction",
+                    "stop_review_article",
+                    "stop_not_original_research",
+                    "stop_no_relevant_md",
+                    "stop_only_non_atomistic_md",
+                    "stop_insufficient_evidence",
+                    null
+                  ]
+                },
+                "screening_reason": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            },
+            "summary_metrics": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "additionalProperties": false,
+              "required": [
+                "md_focus",
+                "simulation_or_experiment",
+                "area",
+                "us_federal_funding_agencies",
+                "funding_award_ids",
+                "hpc_center",
+                "access_teragrid_xsede_award_ids",
+                "access_teragrid_xsede_resources",
+                "md_software",
+                "md_software_version",
+                "force_field",
+                "time_step_fs",
+                "trajectory_recording_frequency_ps",
+                "production_ensemble",
+                "barostat",
+                "thermostat",
+                "long_range_electrostatics",
+                "number_of_simulated_systems",
+                "total_independent_runs",
+                "typical_number_of_repetitions",
+                "max_number_of_repetitions",
+                "typical_run_simulation_length_ns",
+                "max_simulation_length_ns",
+                "total_simulation_length_ns",
+                "typical_atoms_count",
+                "max_atoms_count",
+                "atoms_identification_method",
+                "protocol_method",
+                "can_atoms_be_inferred",
+                "can_simulation_length_be_inferred",
+                "atoms_reasoning_summary",
+                "simulation_length_identification_method",
+                "simulation_length_reasoning_summary",
+                "summary_derivation_note"
+              ],
+              "properties": {
+                "md_focus": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "enum": [
+                    "Phenomena study",
+                    "Methods",
+                    "Software",
+                    null
+                  ]
+                },
+                "simulation_or_experiment": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "enum": [
+                    "Simulation",
+                    "Experiment",
+                    "Both",
+                    "Unknown",
+                    null
+                  ]
+                },
+                "area": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "enum": [
+                    "Biomolecules",
+                    "Chemistry",
+                    "Materials Science",
+                    null
+                  ]
+                },
+                "us_federal_funding_agencies": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "NSF",
+                      "NIH",
+                      "DoE",
+                      "No"
+                    ]
+                  }
+                },
+                "funding_award_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "hpc_center": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "access_teragrid_xsede_award_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "access_teragrid_xsede_resources": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "md_software": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "md_software_version": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "force_field": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "time_step_fs": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  }
+                },
+                "trajectory_recording_frequency_ps": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  }
+                },
+                "production_ensemble": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "NPT",
+                      "NVT",
+                      "NVE"
+                    ]
+                  }
+                },
+                "barostat": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "thermostat": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "long_range_electrostatics": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "number_of_simulated_systems": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "total_independent_runs": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "typical_number_of_repetitions": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "max_number_of_repetitions": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "typical_run_simulation_length_ns": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "max_simulation_length_ns": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "total_simulation_length_ns": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "typical_atoms_count": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "max_atoms_count": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "atoms_identification_method": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "enum": [
+                    "Direct",
+                    "From Volume",
+                    "Gyration Radius - From Volume",
+                    "Globular Model - From Volume",
+                    "From Chemical Formula",
+                    "From PDB-Bank - Globular Model - From Volume",
+                    "Inferenced from text",
+                    "Unknown",
+                    null
+                  ]
+                },
+                "protocol_method": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "can_atoms_be_inferred": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "can_simulation_length_be_inferred": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "atoms_reasoning_summary": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "simulation_length_identification_method": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "enum": [
+                    "Direct",
+                    "From steps and timestep",
+                    "From repetitions and per-run length",
+                    "Summed over segments",
+                    "Inferenced from text",
+                    "Unknown",
+                    null
+                  ]
+                },
+                "simulation_length_reasoning_summary": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "summary_derivation_note": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            },
+            "systems": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "system_id",
+                  "system_name",
+                  "system_role",
+                  "system_description",
+                  "md_simulation_type",
+                  "is_relevant_atomistic_md",
+                  "md_software",
+                  "md_software_version",
+                  "force_field",
+                  "time_step_fs",
+                  "trajectory_recording_frequency_ps",
+                  "production_ensemble",
+                  "barostat",
+                  "thermostat",
+                  "long_range_electrostatics",
+                  "independent_runs",
+                  "protocol_method",
+                  "run_simulation_length_ns",
+                  "max_run_simulation_length_ns",
+                  "total_simulation_length_ns",
+                  "simulation_length_identification_method",
+                  "simulation_length_reasoning_summary",
+                  "atom_count",
+                  "atoms_identification_method",
+                  "atoms_reasoning_summary",
+                  "can_atoms_be_inferred",
+                  "can_simulation_length_be_inferred",
+                  "atom_inference_debug"
+                ],
+                "properties": {
+                  "system_id": {
+                    "type": "string"
+                  },
+                  "system_name": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "system_role": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "enum": [
+                      "primary",
+                      "secondary",
+                      "control",
+                      "comparison",
+                      null
+                    ]
+                  },
+                  "system_description": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "md_simulation_type": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "enum": [
+                      "All-Atomic",
+                      "United-Atom",
+                      null
+                    ]
+                  },
+                  "is_relevant_atomistic_md": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  },
+                  "md_software": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "md_software_version": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "force_field": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "time_step_fs": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "trajectory_recording_frequency_ps": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "production_ensemble": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "enum": [
+                      "NPT",
+                      "NVT",
+                      "NVE",
+                      null
+                    ]
+                  },
+                  "barostat": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "thermostat": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "long_range_electrostatics": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "independent_runs": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "protocol_method": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "run_simulation_length_ns": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "max_run_simulation_length_ns": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "total_simulation_length_ns": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "simulation_length_identification_method": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "enum": [
+                      "Direct",
+                      "From steps and timestep",
+                      "From repetitions and per-run length",
+                      "Summed over segments",
+                      "Inferenced from text",
+                      "Unknown",
+                      null
+                    ]
+                  },
+                  "simulation_length_reasoning_summary": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "atom_count": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "atoms_identification_method": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "enum": [
+                      "Direct",
+                      "From Volume",
+                      "Gyration Radius - From Volume",
+                      "Globular Model - From Volume",
+                      "From PDB-Bank - Globular Model - From Volume",
+                      "From Chemical Formula",
+                      "Inferenced from text",
+                      "Unknown",
+                      null
+                    ]
+                  },
+                  "atoms_reasoning_summary": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "can_atoms_be_inferred": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  },
+                  "can_simulation_length_be_inferred": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  },
+                  "atom_inference_debug": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "direct_atom_count",
+                      "box_side_lengths_nm",
+                      "box_volume_nm3",
+                      "rg_candidates_nm",
+                      "residue_count_from_text",
+                      "residue_count_from_figures",
+                      "pdb_code_candidates",
+                      "residue_count_from_pdb",
+                      "chemical_formula_components",
+                      "method_attempts",
+                      "chosen_method",
+                      "chosen_inputs",
+                      "candidate_atom_estimates",
+                      "failure_reason"
+                    ],
+                    "properties": {
+                      "direct_atom_count": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "box_side_lengths_nm": {
+                        "type": "array",
+                        "items": {
+                          "type": "number"
+                        }
+                      },
+                      "box_volume_nm3": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "rg_candidates_nm": {
+                        "type": "array",
+                        "items": {
+                          "type": "number"
+                        }
+                      },
+                      "residue_count_from_text": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "residue_count_from_figures": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "pdb_code_candidates": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "residue_count_from_pdb": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "chemical_formula_components": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "name",
+                            "count",
+                            "atoms_per_molecule"
+                          ],
+                          "properties": {
+                            "name": {
+                              "type": "string"
+                            },
+                            "count": {
+                              "type": [
+                                "integer",
+                                "null"
+                              ]
+                            },
+                            "atoms_per_molecule": {
+                              "type": [
+                                "integer",
+                                "null"
+                              ]
+                            }
+                          }
+                        }
+                      },
+                      "method_attempts": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "method",
+                            "status",
+                            "reason"
+                          ],
+                          "properties": {
+                            "method": {
+                              "type": "string",
+                              "enum": [
+                                "Direct",
+                                "From Chemical Formula",
+                                "From Volume",
+                                "Gyration Radius - From Volume",
+                                "Globular Model - From Volume",
+                                "From PDB-Bank - Globular Model - From Volume",
+                                "Inferenced from text"
+                              ]
+                            },
+                            "status": {
+                              "type": "string",
+                              "enum": [
+                                "usable",
+                                "missing_inputs",
+                                "rejected"
+                              ]
+                            },
+                            "reason": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            }
+                          }
+                        }
+                      },
+                      "chosen_method": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "enum": [
+                          "Direct",
+                          "From Chemical Formula",
+                          "From Volume",
+                          "Gyration Radius - From Volume",
+                          "Globular Model - From Volume",
+                          "From PDB-Bank - Globular Model - From Volume",
+                          "Inferenced from text",
+                          "Unknown",
+                          null
+                        ]
+                      },
+                      "chosen_inputs": {
+                        "type": [
+                          "object",
+                          "null"
+                        ],
+                        "additionalProperties": false,
+                        "required": [
+                          "direct_atom_count",
+                          "box_volume_nm3",
+                          "rg_nm",
+                          "residues",
+                          "chemical_formula_components_used"
+                        ],
+                        "properties": {
+                          "direct_atom_count": {
+                            "type": [
+                              "integer",
+                              "null"
+                            ]
+                          },
+                          "box_volume_nm3": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "rg_nm": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "residues": {
+                            "type": [
+                              "integer",
+                              "null"
+                            ]
+                          },
+                          "chemical_formula_components_used": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "required": [
+                                "name",
+                                "count",
+                                "atoms_per_molecule"
+                              ],
+                              "properties": {
+                                "name": {
+                                  "type": "string"
+                                },
+                                "count": {
+                                  "type": [
+                                    "integer",
+                                    "null"
+                                  ]
+                                },
+                                "atoms_per_molecule": {
+                                  "type": [
+                                    "integer",
+                                    "null"
+                                  ]
+                                }
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "candidate_atom_estimates": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "method",
+                            "estimate"
+                          ],
+                          "properties": {
+                            "method": {
+                              "type": "string"
+                            },
+                            "estimate": {
+                              "type": [
+                                "integer",
+                                "null"
+                              ]
+                            }
+                          }
+                        }
+                      },
+                      "failure_reason": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "evidence": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "field_evidence"
+              ],
+              "properties": {
+                "field_evidence": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "field_path",
+                      "system_id",
+                      "page",
+                      "section",
+                      "snippet"
+                    ],
+                    "properties": {
+                      "field_path": {
+                        "type": "string"
+                      },
+                      "system_id": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "page": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "section": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "snippet": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "type": "json_schema",
+        "description": null,
+        "strict": true
+      },
+      "verbosity": "medium"
+    },
+    "top_logprobs": 0,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 26102,
+      "input_tokens_details": {
+        "cached_tokens": 3840
+      },
+      "output_tokens": 16222,
+      "output_tokens_details": {
+        "reasoning_tokens": 8497
+      },
+      "total_tokens": 42324
+    },
+    "user": null,
+    "billing": {
+      "payer": "developer"
+    },
+    "frequency_penalty": 0.0,
+    "presence_penalty": 0.0,
+    "store": false
+  }
+}

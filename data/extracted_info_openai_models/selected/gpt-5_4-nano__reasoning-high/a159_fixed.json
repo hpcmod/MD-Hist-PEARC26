@@ -1,0 +1,3493 @@
+{
+  "paper": {
+    "title": "Mimicking the action of folding chaperones by Hamiltonian replica-exchange molecular dynamics simulations: Application in the refinement of de novo models",
+    "year": 2012,
+    "doi": "10.1002/prot.24068"
+  },
+  "screening": {
+    "article_type": [
+      "Original Research"
+    ],
+    "md_simulation_types": [
+      "United-Atom"
+    ],
+    "is_original_research": true,
+    "has_relevant_atomistic_md": true,
+    "eligible_for_full_extraction": true,
+    "extraction_status": "eligible_for_full_extraction",
+    "screening_reason": null
+  },
+  "summary_metrics": {
+    "md_focus": "Methods",
+    "simulation_or_experiment": "Simulation",
+    "area": "Biomolecules",
+    "us_federal_funding_agencies": [],
+    "funding_award_ids": [],
+    "hpc_center": [],
+    "access_teragrid_xsede_award_ids": [],
+    "access_teragrid_xsede_resources": [],
+    "md_software": [
+      "GROMACS"
+    ],
+    "md_software_version": [],
+    "force_field": [
+      "GROMOS96 43a1"
+    ],
+    "time_step_fs": [
+      2
+    ],
+    "trajectory_recording_frequency_ps": [
+      2.5
+    ],
+    "production_ensemble": [
+      "NVT"
+    ],
+    "barostat": "Berendsen isotropic pressure coupling (1 bar) during PRMD stage",
+    "thermostat": "Berendsen temperature coupling to external heat bath (300 K) during PRMD stage",
+    "long_range_electrostatics": "Reaction-field correction for electrostatics beyond 1.4 nm (relative dielectric constant 78); short-range Coulomb/van der Waals cutoff 0.9 nm with longer-range interactions updated every five steps between 0.9 and 1.4 nm",
+    "number_of_simulated_systems": 30,
+    "total_independent_runs": 360,
+    "typical_number_of_repetitions": 12,
+    "max_number_of_repetitions": 12,
+    "typical_run_simulation_length_ns": 20,
+    "max_simulation_length_ns": 245.1,
+    "total_simulation_length_ns": 7276.5,
+    "typical_atoms_count": 25648,
+    "max_atoms_count": 25648,
+    "atoms_identification_method": "Globular Model - From Volume",
+    "protocol_method": [
+      "Energy minimization (steepest descent)",
+      "100 ps MD with position restraints on the protein (PRMD) at 300 K and 1 bar",
+      "Solvation: rhombic dodecahedron box with SPC water; minimum protein-to-wall distance 8 Å; no counterions added; nonbonded twin-range with reaction-field electrostatics",
+      "Unrestrained MD control: 12 independent 20 ns simulations with different starting velocities",
+      "CH-REMD: equilibration for 1 ns at five k values to tune exchange rate, then 12 replicas for 20 ns CH-REMD at constant volume (NVT) with exchanges every 5 ps"
+    ],
+    "can_atoms_be_inferred": true,
+    "can_simulation_length_be_inferred": true,
+    "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted residue count using the globular-model volume estimate.",
+    "simulation_length_identification_method": "Summed over segments",
+    "simulation_length_reasoning_summary": "CH-REMD production is 20 ns per replica with 12 replicas, plus CH-REMD tuning equilibration (5 × 1 ns) and a shared PRMD stage (0.1 ns) per protein; independent MD control systems include 12 × 20 ns production runs.",
+    "summary_derivation_note": "typical values were taken from the primary CH-REMD systems (20 ns production per run; 12 replicas). total duration sums CH-REMD totals (including tuning equilibration and PRMD) across 15 proteins plus independent MD control totals (12 × 20 ns) across the same 15 proteins."
+  },
+  "systems": [
+    {
+      "system_id": "CH-REMD-1a1z",
+      "system_name": "1a1z",
+      "system_role": "primary",
+      "system_description": "CH-REMD refinement of de novo protein model for PDB 1a1z (FADD death-effector domain; 83 residues) using explicit solvent MD.",
+      "md_simulation_type": "United-Atom",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [],
+      "force_field": [
+        "GROMOS96 43a1"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": 2.5,
+      "production_ensemble": "NVT",
+      "barostat": "Berendsen isotropic pressure coupling (1 bar) during PRMD stage",
+      "thermostat": "Berendsen temperature coupling to external heat bath (300 K) during PRMD stage",
+      "long_range_electrostatics": "Reaction-field correction for electrostatics beyond 1.4 nm (relative dielectric constant 78); short-range Coulomb/van der Waals cutoff 0.9 nm with longer-range interactions updated every five steps between 0.9 and 1.4 nm",
+      "independent_runs": 12,
+      "protocol_method": [
+        "Energy minimization (steepest descent)",
+        "100 ps MD with position restraints on the protein (PRMD) at 300 K and 1 bar",
+        "Equilibrate for 1 ns at five k values (0.90, 0.94, 0.98, 1.02, 1.06) to tune exchange probability (~0.15)",
+        "Generate 12 replicas with specified k values (0.918 ... 1.024) starting from the equilibrated structures",
+        "20 ns CH-REMD at 300 K constant volume (NVT), with exchanges attempted every 5 ps",
+        "Record snapshots every 2.5 ps for analysis"
+      ],
+      "run_simulation_length_ns": 20,
+      "max_run_simulation_length_ns": 20,
+      "total_simulation_length_ns": 245.1,
+      "simulation_length_identification_method": "Summed over segments",
+      "simulation_length_reasoning_summary": "Total includes CH-REMD production (20 ns × 12 replicas = 240 ns) plus five k-tuning equilibration runs (5 × 1 ns = 5 ns) plus PRMD (100 ps = 0.1 ns).",
+      "atom_count": 25648,
+      "atoms_identification_method": "Globular Model - From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted residue count using the globular-model volume estimate.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 83,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "1a1z"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "Atom count for the solvated system is not explicitly reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "Molecular formulas for the full system (protein + solvent + ions) are not provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Simulation box side lengths/volume are not explicitly provided."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius values are provided."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "Although residue count is known, the method would not account for unknown solvent/ion atom counts; total solvated-system atom count cannot be reliably inferred."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "No explicit atom count or residue count-from-PDB is provided; PDB-based inference is not supported in this extraction pass."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "missing_inputs",
+            "reason": "Text does not include enough information (e.g., box dimensions, ion counts) to infer total solvated atom count."
+          }
+        ],
+        "chosen_method": "Globular Model - From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": 83,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "Globular Model - From Volume",
+            "estimate": 25648
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "MD-1a1z",
+      "system_name": "1a1z",
+      "system_role": "control",
+      "system_description": "Multiple independent unrestrained MD simulations used as control for PDB 1a1z model refinement (12 × 20 ns, different starting velocities) in explicit solvent.",
+      "md_simulation_type": "United-Atom",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [],
+      "force_field": [
+        "GROMOS96 43a1"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": 2.5,
+      "production_ensemble": null,
+      "barostat": "Berendsen isotropic pressure coupling (1 bar) during PRMD stage",
+      "thermostat": "Berendsen temperature coupling to external heat bath (300 K) during PRMD stage",
+      "long_range_electrostatics": "Reaction-field correction for electrostatics beyond 1.4 nm (relative dielectric constant 78); short-range Coulomb/van der Waals cutoff 0.9 nm with longer-range interactions updated every five steps between 0.9 and 1.4 nm",
+      "independent_runs": 12,
+      "protocol_method": [
+        "Energy minimization (steepest descent)",
+        "100 ps MD with position restraints on the protein (PRMD) at 300 K and 1 bar",
+        "Use PRMD output structures as initial structures for unrestrained MD",
+        "Run 12 independent 20 ns simulations with different starting velocities",
+        "Record configurations every 2.5 ps for analysis"
+      ],
+      "run_simulation_length_ns": 20,
+      "max_run_simulation_length_ns": 20,
+      "total_simulation_length_ns": 240,
+      "simulation_length_identification_method": "From repetitions and per-run length",
+      "simulation_length_reasoning_summary": "Total is 12 independent unrestrained MD runs × 20 ns each. (PRMD prep is shared with the CH-REMD workflow and is not included in this system total.)",
+      "atom_count": 25648,
+      "atoms_identification_method": "Globular Model - From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted residue count using the globular-model volume estimate.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 83,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "1a1z"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "Atom count for the solvated system is not explicitly reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "Molecular formulas for the full system (protein + solvent + ions) are not provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Simulation box side lengths/volume are not explicitly provided."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius values are provided."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "Although residue count is known, the method would not account for unknown solvent/ion atom counts; total solvated-system atom count cannot be reliably inferred."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "No explicit residue count-from-PDB or solvated atom count is provided; PDB-based inference is not supported in this extraction pass."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "missing_inputs",
+            "reason": "Text lacks the information needed to infer total solvated atom count (e.g., box dimensions, ion counts)."
+          }
+        ],
+        "chosen_method": "Globular Model - From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": 83,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "Globular Model - From Volume",
+            "estimate": 25648
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "CH-REMD-1afi",
+      "system_name": "1afi",
+      "system_role": "primary",
+      "system_description": "CH-REMD refinement of de novo protein model for PDB 1afi (MerP; 72 residues) using explicit solvent MD.",
+      "md_simulation_type": "United-Atom",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [],
+      "force_field": [
+        "GROMOS96 43a1"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": 2.5,
+      "production_ensemble": "NVT",
+      "barostat": "Berendsen isotropic pressure coupling (1 bar) during PRMD stage",
+      "thermostat": "Berendsen temperature coupling to external heat bath (300 K) during PRMD stage",
+      "long_range_electrostatics": "Reaction-field correction for electrostatics beyond 1.4 nm (relative dielectric constant 78); short-range Coulomb/van der Waals cutoff 0.9 nm with longer-range interactions updated every five steps between 0.9 and 1.4 nm",
+      "independent_runs": 12,
+      "protocol_method": [
+        "Energy minimization (steepest descent)",
+        "100 ps MD with position restraints on the protein (PRMD) at 300 K and 1 bar",
+        "Equilibrate for 1 ns at five k values (0.90, 0.94, 0.98, 1.02, 1.06) to tune exchange probability (~0.15)",
+        "Generate 12 replicas with specified k values (0.918 ... 1.024) starting from the equilibrated structures",
+        "20 ns CH-REMD at 300 K constant volume (NVT), with exchanges attempted every 5 ps",
+        "Record snapshots every 2.5 ps for analysis"
+      ],
+      "run_simulation_length_ns": 20,
+      "max_run_simulation_length_ns": 20,
+      "total_simulation_length_ns": 245.1,
+      "simulation_length_identification_method": "Summed over segments",
+      "simulation_length_reasoning_summary": "Total includes CH-REMD production (20 ns × 12 replicas = 240 ns) plus five k-tuning equilibration runs (5 × 1 ns = 5 ns) plus PRMD (100 ps = 0.1 ns).",
+      "atom_count": 24016,
+      "atoms_identification_method": "Globular Model - From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted residue count using the globular-model volume estimate.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 72,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "1afi"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "Atom count for the solvated system is not explicitly reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "Molecular formulas for the full system (protein + solvent + ions) are not provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Simulation box side lengths/volume are not explicitly provided."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius values are provided."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "Although residue count is known, the method would not account for unknown solvent/ion atom counts; total solvated-system atom count cannot be reliably inferred."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "No explicit residue count-from-PDB or solvated atom count is provided; PDB-based inference is not supported in this extraction pass."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "missing_inputs",
+            "reason": "Text lacks the information needed to infer total solvated atom count (e.g., box dimensions, ion counts)."
+          }
+        ],
+        "chosen_method": "Globular Model - From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": 72,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "Globular Model - From Volume",
+            "estimate": 24016
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "MD-1afi",
+      "system_name": "1afi",
+      "system_role": "control",
+      "system_description": "Multiple independent unrestrained MD simulations used as control for PDB 1afi model refinement (12 × 20 ns, different starting velocities) in explicit solvent.",
+      "md_simulation_type": "United-Atom",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [],
+      "force_field": [
+        "GROMOS96 43a1"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": 2.5,
+      "production_ensemble": null,
+      "barostat": "Berendsen isotropic pressure coupling (1 bar) during PRMD stage",
+      "thermostat": "Berendsen temperature coupling to external heat bath (300 K) during PRMD stage",
+      "long_range_electrostatics": "Reaction-field correction for electrostatics beyond 1.4 nm (relative dielectric constant 78); short-range Coulomb/van der Waals cutoff 0.9 nm with longer-range interactions updated every five steps between 0.9 and 1.4 nm",
+      "independent_runs": 12,
+      "protocol_method": [
+        "Energy minimization (steepest descent)",
+        "100 ps MD with position restraints on the protein (PRMD) at 300 K and 1 bar",
+        "Use PRMD output structures as initial structures for unrestrained MD",
+        "Run 12 independent 20 ns simulations with different starting velocities",
+        "Record configurations every 2.5 ps for analysis"
+      ],
+      "run_simulation_length_ns": 20,
+      "max_run_simulation_length_ns": 20,
+      "total_simulation_length_ns": 240,
+      "simulation_length_identification_method": "From repetitions and per-run length",
+      "simulation_length_reasoning_summary": "Total is 12 independent unrestrained MD runs × 20 ns each. (PRMD prep is shared with the CH-REMD workflow and is not included in this system total.)",
+      "atom_count": 24016,
+      "atoms_identification_method": "Globular Model - From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted residue count using the globular-model volume estimate.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 72,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "1afi"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "Atom count for the solvated system is not explicitly reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "Molecular formulas for the full system (protein + solvent + ions) are not provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Simulation box side lengths/volume are not explicitly provided."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius values are provided."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "Although residue count is known, the method would not account for unknown solvent/ion atom counts; total solvated-system atom count cannot be reliably inferred."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "No explicit residue count-from-PDB or solvated atom count is provided; PDB-based inference is not supported in this extraction pass."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "missing_inputs",
+            "reason": "Text lacks the information needed to infer total solvated atom count (e.g., box dimensions, ion counts)."
+          }
+        ],
+        "chosen_method": "Globular Model - From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": 72,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "Globular Model - From Volume",
+            "estimate": 24016
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "CH-REMD-1ail",
+      "system_name": "1ail",
+      "system_role": "primary",
+      "system_description": "CH-REMD refinement of de novo protein model for PDB 1ail (NS1 RNA-binding domain; 70 residues) using explicit solvent MD.",
+      "md_simulation_type": "United-Atom",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [],
+      "force_field": [
+        "GROMOS96 43a1"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": 2.5,
+      "production_ensemble": "NVT",
+      "barostat": "Berendsen isotropic pressure coupling (1 bar) during PRMD stage",
+      "thermostat": "Berendsen temperature coupling to external heat bath (300 K) during PRMD stage",
+      "long_range_electrostatics": "Reaction-field correction for electrostatics beyond 1.4 nm (relative dielectric constant 78); short-range Coulomb/van der Waals cutoff 0.9 nm with longer-range interactions updated every five steps between 0.9 and 1.4 nm",
+      "independent_runs": 12,
+      "protocol_method": [
+        "Energy minimization (steepest descent)",
+        "100 ps MD with position restraints on the protein (PRMD) at 300 K and 1 bar",
+        "Equilibrate for 1 ns at five k values (0.90, 0.94, 0.98, 1.02, 1.06) to tune exchange probability (~0.15)",
+        "Generate 12 replicas with specified k values (0.918 ... 1.024) starting from the equilibrated structures",
+        "20 ns CH-REMD at 300 K constant volume (NVT), with exchanges attempted every 5 ps",
+        "Record snapshots every 2.5 ps for analysis"
+      ],
+      "run_simulation_length_ns": 20,
+      "max_run_simulation_length_ns": 20,
+      "total_simulation_length_ns": 245.1,
+      "simulation_length_identification_method": "Summed over segments",
+      "simulation_length_reasoning_summary": "Total includes CH-REMD production (20 ns × 12 replicas = 240 ns) plus five k-tuning equilibration runs (5 × 1 ns = 5 ns) plus PRMD (100 ps = 0.1 ns).",
+      "atom_count": 23711,
+      "atoms_identification_method": "Globular Model - From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted residue count using the globular-model volume estimate.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 70,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "1ail"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "Atom count for the solvated system is not explicitly reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "Molecular formulas for the full system (protein + solvent + ions) are not provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Simulation box side lengths/volume are not explicitly provided."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius values are provided."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "Although residue count is known, the method would not account for unknown solvent/ion atom counts; total solvated-system atom count cannot be reliably inferred."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "No explicit residue count-from-PDB or solvated atom count is provided; PDB-based inference is not supported in this extraction pass."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "missing_inputs",
+            "reason": "Text lacks the information needed to infer total solvated atom count (e.g., box dimensions, ion counts)."
+          }
+        ],
+        "chosen_method": "Globular Model - From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": 70,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "Globular Model - From Volume",
+            "estimate": 23711
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "MD-1ail",
+      "system_name": "1ail",
+      "system_role": "control",
+      "system_description": "Multiple independent unrestrained MD simulations used as control for PDB 1ail model refinement (12 × 20 ns, different starting velocities) in explicit solvent.",
+      "md_simulation_type": "United-Atom",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [],
+      "force_field": [
+        "GROMOS96 43a1"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": 2.5,
+      "production_ensemble": null,
+      "barostat": "Berendsen isotropic pressure coupling (1 bar) during PRMD stage",
+      "thermostat": "Berendsen temperature coupling to external heat bath (300 K) during PRMD stage",
+      "long_range_electrostatics": "Reaction-field correction for electrostatics beyond 1.4 nm (relative dielectric constant 78); short-range Coulomb/van der Waals cutoff 0.9 nm with longer-range interactions updated every five steps between 0.9 and 1.4 nm",
+      "independent_runs": 12,
+      "protocol_method": [
+        "Energy minimization (steepest descent)",
+        "100 ps MD with position restraints on the protein (PRMD) at 300 K and 1 bar",
+        "Use PRMD output structures as initial structures for unrestrained MD",
+        "Run 12 independent 20 ns simulations with different starting velocities",
+        "Record configurations every 2.5 ps for analysis"
+      ],
+      "run_simulation_length_ns": 20,
+      "max_run_simulation_length_ns": 20,
+      "total_simulation_length_ns": 240,
+      "simulation_length_identification_method": "From repetitions and per-run length",
+      "simulation_length_reasoning_summary": "Total is 12 independent unrestrained MD runs × 20 ns each. (PRMD prep is shared with the CH-REMD workflow and is not included in this system total.)",
+      "atom_count": 23711,
+      "atoms_identification_method": "Globular Model - From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted residue count using the globular-model volume estimate.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 70,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "1ail"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "Atom count for the solvated system is not explicitly reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "Molecular formulas for the full system (protein + solvent + ions) are not provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Simulation box side lengths/volume are not explicitly provided."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius values are provided."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "Although residue count is known, the method would not account for unknown solvent/ion atom counts; total solvated-system atom count cannot be reliably inferred."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "No explicit residue count-from-PDB or solvated atom count is provided; PDB-based inference is not supported in this extraction pass."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "missing_inputs",
+            "reason": "Text lacks the information needed to infer total solvated atom count (e.g., box dimensions, ion counts)."
+          }
+        ],
+        "chosen_method": "Globular Model - From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": 70,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "Globular Model - From Volume",
+            "estimate": 23711
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "CH-REMD-1aoy",
+      "system_name": "1aoy",
+      "system_role": "primary",
+      "system_description": "CH-REMD refinement of de novo protein model for PDB 1aoy (ArgR N-terminal DNA-binding domain; 78 residues) using explicit solvent MD.",
+      "md_simulation_type": "United-Atom",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [],
+      "force_field": [
+        "GROMOS96 43a1"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": 2.5,
+      "production_ensemble": "NVT",
+      "barostat": "Berendsen isotropic pressure coupling (1 bar) during PRMD stage",
+      "thermostat": "Berendsen temperature coupling to external heat bath (300 K) during PRMD stage",
+      "long_range_electrostatics": "Reaction-field correction for electrostatics beyond 1.4 nm (relative dielectric constant 78); short-range Coulomb/van der Waals cutoff 0.9 nm with longer-range interactions updated every five steps between 0.9 and 1.4 nm",
+      "independent_runs": 12,
+      "protocol_method": [
+        "Energy minimization (steepest descent)",
+        "100 ps MD with position restraints on the protein (PRMD) at 300 K and 1 bar",
+        "Equilibrate for 1 ns at five k values (0.90, 0.94, 0.98, 1.02, 1.06) to tune exchange probability (~0.15)",
+        "Generate 12 replicas with specified k values (0.918 ... 1.024) starting from the equilibrated structures",
+        "20 ns CH-REMD at 300 K constant volume (NVT), with exchanges attempted every 5 ps",
+        "Record snapshots every 2.5 ps for analysis"
+      ],
+      "run_simulation_length_ns": 20,
+      "max_run_simulation_length_ns": 20,
+      "total_simulation_length_ns": 245.1,
+      "simulation_length_identification_method": "Summed over segments",
+      "simulation_length_reasoning_summary": "Total includes CH-REMD production (20 ns × 12 replicas = 240 ns) plus five k-tuning equilibration runs (5 × 1 ns = 5 ns) plus PRMD (100 ps = 0.1 ns).",
+      "atom_count": 24915,
+      "atoms_identification_method": "Globular Model - From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted residue count using the globular-model volume estimate.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 78,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "1aoy"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "Atom count for the solvated system is not explicitly reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "Molecular formulas for the full system (protein + solvent + ions) are not provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Simulation box side lengths/volume are not explicitly provided."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius values are provided."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "Although residue count is known, the method would not account for unknown solvent/ion atom counts; total solvated-system atom count cannot be reliably inferred."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "No explicit residue count-from-PDB or solvated atom count is provided; PDB-based inference is not supported in this extraction pass."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "missing_inputs",
+            "reason": "Text lacks the information needed to infer total solvated atom count (e.g., box dimensions, ion counts)."
+          }
+        ],
+        "chosen_method": "Globular Model - From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": 78,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "Globular Model - From Volume",
+            "estimate": 24915
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "MD-1aoy",
+      "system_name": "1aoy",
+      "system_role": "control",
+      "system_description": "Multiple independent unrestrained MD simulations used as control for PDB 1aoy model refinement (12 × 20 ns, different starting velocities) in explicit solvent.",
+      "md_simulation_type": "United-Atom",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [],
+      "force_field": [
+        "GROMOS96 43a1"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": 2.5,
+      "production_ensemble": null,
+      "barostat": "Berendsen isotropic pressure coupling (1 bar) during PRMD stage",
+      "thermostat": "Berendsen temperature coupling to external heat bath (300 K) during PRMD stage",
+      "long_range_electrostatics": "Reaction-field correction for electrostatics beyond 1.4 nm (relative dielectric constant 78); short-range Coulomb/van der Waals cutoff 0.9 nm with longer-range interactions updated every five steps between 0.9 and 1.4 nm",
+      "independent_runs": 12,
+      "protocol_method": [
+        "Energy minimization (steepest descent)",
+        "100 ps MD with position restraints on the protein (PRMD) at 300 K and 1 bar",
+        "Use PRMD output structures as initial structures for unrestrained MD",
+        "Run 12 independent 20 ns simulations with different starting velocities",
+        "Record configurations every 2.5 ps for analysis"
+      ],
+      "run_simulation_length_ns": 20,
+      "max_run_simulation_length_ns": 20,
+      "total_simulation_length_ns": 240,
+      "simulation_length_identification_method": "From repetitions and per-run length",
+      "simulation_length_reasoning_summary": "Total is 12 independent unrestrained MD runs × 20 ns each. (PRMD prep is shared with the CH-REMD workflow and is not included in this system total.)",
+      "atom_count": 24915,
+      "atoms_identification_method": "Globular Model - From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted residue count using the globular-model volume estimate.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 78,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "1aoy"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "Atom count for the solvated system is not explicitly reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "Molecular formulas for the full system (protein + solvent + ions) are not provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Simulation box side lengths/volume are not explicitly provided."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius values are provided."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "Although residue count is known, the method would not account for unknown solvent/ion atom counts; total solvated-system atom count cannot be reliably inferred."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "No explicit residue count-from-PDB or solvated atom count is provided; PDB-based inference is not supported in this extraction pass."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "missing_inputs",
+            "reason": "Text lacks the information needed to infer total solvated atom count (e.g., box dimensions, ion counts)."
+          }
+        ],
+        "chosen_method": "Globular Model - From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": 78,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "Globular Model - From Volume",
+            "estimate": 24915
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "CH-REMD-1coo",
+      "system_name": "1coo",
+      "system_role": "primary",
+      "system_description": "CH-REMD refinement of de novo protein model for PDB 1coo (C-terminal domain of RNA polymerase alpha subunit; 81 residues) using explicit solvent MD.",
+      "md_simulation_type": "United-Atom",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [],
+      "force_field": [
+        "GROMOS96 43a1"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": 2.5,
+      "production_ensemble": "NVT",
+      "barostat": "Berendsen isotropic pressure coupling (1 bar) during PRMD stage",
+      "thermostat": "Berendsen temperature coupling to external heat bath (300 K) during PRMD stage",
+      "long_range_electrostatics": "Reaction-field correction for electrostatics beyond 1.4 nm (relative dielectric constant 78); short-range Coulomb/van der Waals cutoff 0.9 nm with longer-range interactions updated every five steps between 0.9 and 1.4 nm",
+      "independent_runs": 12,
+      "protocol_method": [
+        "Energy minimization (steepest descent)",
+        "100 ps MD with position restraints on the protein (PRMD) at 300 K and 1 bar",
+        "Equilibrate for 1 ns at five k values (0.90, 0.94, 0.98, 1.02, 1.06) to tune exchange probability (~0.15)",
+        "Generate 12 replicas with specified k values (0.918 ... 1.024) starting from the equilibrated structures",
+        "20 ns CH-REMD at 300 K constant volume (NVT), with exchanges attempted every 5 ps",
+        "Record snapshots every 2.5 ps for analysis"
+      ],
+      "run_simulation_length_ns": 20,
+      "max_run_simulation_length_ns": 20,
+      "total_simulation_length_ns": 245.1,
+      "simulation_length_identification_method": "Summed over segments",
+      "simulation_length_reasoning_summary": "Total includes CH-REMD production (20 ns × 12 replicas = 240 ns) plus five k-tuning equilibration runs (5 × 1 ns = 5 ns) plus PRMD (100 ps = 0.1 ns).",
+      "atom_count": 25356,
+      "atoms_identification_method": "Globular Model - From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted residue count using the globular-model volume estimate.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 81,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "1coo"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "Atom count for the solvated system is not explicitly reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "Molecular formulas for the full system (protein + solvent + ions) are not provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Simulation box side lengths/volume are not explicitly provided."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius values are provided."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "Although residue count is known, the method would not account for unknown solvent/ion atom counts; total solvated-system atom count cannot be reliably inferred."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "No explicit residue count-from-PDB or solvated atom count is provided; PDB-based inference is not supported in this extraction pass."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "missing_inputs",
+            "reason": "Text lacks the information needed to infer total solvated atom count (e.g., box dimensions, ion counts)."
+          }
+        ],
+        "chosen_method": "Globular Model - From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": 81,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "Globular Model - From Volume",
+            "estimate": 25356
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "MD-1coo",
+      "system_name": "1coo",
+      "system_role": "control",
+      "system_description": "Multiple independent unrestrained MD simulations used as control for PDB 1coo model refinement (12 × 20 ns, different starting velocities) in explicit solvent.",
+      "md_simulation_type": "United-Atom",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [],
+      "force_field": [
+        "GROMOS96 43a1"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": 2.5,
+      "production_ensemble": null,
+      "barostat": "Berendsen isotropic pressure coupling (1 bar) during PRMD stage",
+      "thermostat": "Berendsen temperature coupling to external heat bath (300 K) during PRMD stage",
+      "long_range_electrostatics": "Reaction-field correction for electrostatics beyond 1.4 nm (relative dielectric constant 78); short-range Coulomb/van der Waals cutoff 0.9 nm with longer-range interactions updated every five steps between 0.9 and 1.4 nm",
+      "independent_runs": 12,
+      "protocol_method": [
+        "Energy minimization (steepest descent)",
+        "100 ps MD with position restraints on the protein (PRMD) at 300 K and 1 bar",
+        "Use PRMD output structures as initial structures for unrestrained MD",
+        "Run 12 independent 20 ns simulations with different starting velocities",
+        "Record configurations every 2.5 ps for analysis"
+      ],
+      "run_simulation_length_ns": 20,
+      "max_run_simulation_length_ns": 20,
+      "total_simulation_length_ns": 240,
+      "simulation_length_identification_method": "From repetitions and per-run length",
+      "simulation_length_reasoning_summary": "Total is 12 independent unrestrained MD runs × 20 ns each. (PRMD prep is shared with the CH-REMD workflow and is not included in this system total.)",
+      "atom_count": 25356,
+      "atoms_identification_method": "Globular Model - From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted residue count using the globular-model volume estimate.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 81,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "1coo"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "Atom count for the solvated system is not explicitly reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "Molecular formulas for the full system (protein + solvent + ions) are not provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Simulation box side lengths/volume are not explicitly provided."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius values are provided."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "Although residue count is known, the method would not account for unknown solvent/ion atom counts; total solvated-system atom count cannot be reliably inferred."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "No explicit residue count-from-PDB or solvated atom count is provided; PDB-based inference is not supported in this extraction pass."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "missing_inputs",
+            "reason": "Text lacks the information needed to infer total solvated atom count (e.g., box dimensions, ion counts)."
+          }
+        ],
+        "chosen_method": "Globular Model - From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": 81,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "Globular Model - From Volume",
+            "estimate": 25356
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "CH-REMD-1lea",
+      "system_name": "1lea",
+      "system_role": "primary",
+      "system_description": "CH-REMD refinement of de novo protein model for PDB 1lea (LexA repressor N-terminal domain; 72 residues) using explicit solvent MD.",
+      "md_simulation_type": "United-Atom",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [],
+      "force_field": [
+        "GROMOS96 43a1"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": 2.5,
+      "production_ensemble": "NVT",
+      "barostat": "Berendsen isotropic pressure coupling (1 bar) during PRMD stage",
+      "thermostat": "Berendsen temperature coupling to external heat bath (300 K) during PRMD stage",
+      "long_range_electrostatics": "Reaction-field correction for electrostatics beyond 1.4 nm (relative dielectric constant 78); short-range Coulomb/van der Waals cutoff 0.9 nm with longer-range interactions updated every five steps between 0.9 and 1.4 nm",
+      "independent_runs": 12,
+      "protocol_method": [
+        "Energy minimization (steepest descent)",
+        "100 ps MD with position restraints on the protein (PRMD) at 300 K and 1 bar",
+        "Equilibrate for 1 ns at five k values (0.90, 0.94, 0.98, 1.02, 1.06) to tune exchange probability (~0.15)",
+        "Generate 12 replicas with specified k values (0.918 ... 1.024) starting from the equilibrated structures",
+        "20 ns CH-REMD at 300 K constant volume (NVT), with exchanges attempted every 5 ps",
+        "Record snapshots every 2.5 ps for analysis"
+      ],
+      "run_simulation_length_ns": 20,
+      "max_run_simulation_length_ns": 20,
+      "total_simulation_length_ns": 245.1,
+      "simulation_length_identification_method": "Summed over segments",
+      "simulation_length_reasoning_summary": "Total includes CH-REMD production (20 ns × 12 replicas = 240 ns) plus five k-tuning equilibration runs (5 × 1 ns = 5 ns) plus PRMD (100 ps = 0.1 ns).",
+      "atom_count": 24016,
+      "atoms_identification_method": "Globular Model - From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted residue count using the globular-model volume estimate.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 72,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "1lea"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "Atom count for the solvated system is not explicitly reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "Molecular formulas for the full system (protein + solvent + ions) are not provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Simulation box side lengths/volume are not explicitly provided."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius values are provided."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "Although residue count is known, the method would not account for unknown solvent/ion atom counts; total solvated-system atom count cannot be reliably inferred."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "No explicit residue count-from-PDB or solvated atom count is provided; PDB-based inference is not supported in this extraction pass."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "missing_inputs",
+            "reason": "Text lacks the information needed to infer total solvated atom count (e.g., box dimensions, ion counts)."
+          }
+        ],
+        "chosen_method": "Globular Model - From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": 72,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "Globular Model - From Volume",
+            "estimate": 24016
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "MD-1lea",
+      "system_name": "1lea",
+      "system_role": "control",
+      "system_description": "Multiple independent unrestrained MD simulations used as control for PDB 1lea model refinement (12 × 20 ns, different starting velocities) in explicit solvent.",
+      "md_simulation_type": "United-Atom",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [],
+      "force_field": [
+        "GROMOS96 43a1"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": 2.5,
+      "production_ensemble": null,
+      "barostat": "Berendsen isotropic pressure coupling (1 bar) during PRMD stage",
+      "thermostat": "Berendsen temperature coupling to external heat bath (300 K) during PRMD stage",
+      "long_range_electrostatics": "Reaction-field correction for electrostatics beyond 1.4 nm (relative dielectric constant 78); short-range Coulomb/van der Waals cutoff 0.9 nm with longer-range interactions updated every five steps between 0.9 and 1.4 nm",
+      "independent_runs": 12,
+      "protocol_method": [
+        "Energy minimization (steepest descent)",
+        "100 ps MD with position restraints on the protein (PRMD) at 300 K and 1 bar",
+        "Use PRMD output structures as initial structures for unrestrained MD",
+        "Run 12 independent 20 ns simulations with different starting velocities",
+        "Record configurations every 2.5 ps for analysis"
+      ],
+      "run_simulation_length_ns": 20,
+      "max_run_simulation_length_ns": 20,
+      "total_simulation_length_ns": 240,
+      "simulation_length_identification_method": "From repetitions and per-run length",
+      "simulation_length_reasoning_summary": "Total is 12 independent unrestrained MD runs × 20 ns each. (PRMD prep is shared with the CH-REMD workflow and is not included in this system total.)",
+      "atom_count": 24016,
+      "atoms_identification_method": "Globular Model - From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted residue count using the globular-model volume estimate.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 72,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "1lea"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "Atom count for the solvated system is not explicitly reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "Molecular formulas for the full system (protein + solvent + ions) are not provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Simulation box side lengths/volume are not explicitly provided."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius values are provided."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "Although residue count is known, the method would not account for unknown solvent/ion atom counts; total solvated-system atom count cannot be reliably inferred."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "No explicit residue count-from-PDB or solvated atom count is provided; PDB-based inference is not supported in this extraction pass."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "missing_inputs",
+            "reason": "Text lacks the information needed to infer total solvated atom count (e.g., box dimensions, ion counts)."
+          }
+        ],
+        "chosen_method": "Globular Model - From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": 72,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "Globular Model - From Volume",
+            "estimate": 24016
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "CH-REMD-1sap",
+      "system_name": "1sap",
+      "system_role": "primary",
+      "system_description": "CH-REMD refinement of de novo protein model for PDB 1sap (DNA-binding protein; 66 residues) using explicit solvent MD.",
+      "md_simulation_type": "United-Atom",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [],
+      "force_field": [
+        "GROMOS96 43a1"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": 2.5,
+      "production_ensemble": "NVT",
+      "barostat": "Berendsen isotropic pressure coupling (1 bar) during PRMD stage",
+      "thermostat": "Berendsen temperature coupling to external heat bath (300 K) during PRMD stage",
+      "long_range_electrostatics": "Reaction-field correction for electrostatics beyond 1.4 nm (relative dielectric constant 78); short-range Coulomb/van der Waals cutoff 0.9 nm with longer-range interactions updated every five steps between 0.9 and 1.4 nm",
+      "independent_runs": 12,
+      "protocol_method": [
+        "Energy minimization (steepest descent)",
+        "100 ps MD with position restraints on the protein (PRMD) at 300 K and 1 bar",
+        "Equilibrate for 1 ns at five k values (0.90, 0.94, 0.98, 1.02, 1.06) to tune exchange probability (~0.15)",
+        "Generate 12 replicas with specified k values (0.918 ... 1.024) starting from the equilibrated structures",
+        "20 ns CH-REMD at 300 K constant volume (NVT), with exchanges attempted every 5 ps",
+        "Record snapshots every 2.5 ps for analysis"
+      ],
+      "run_simulation_length_ns": 20,
+      "max_run_simulation_length_ns": 20,
+      "total_simulation_length_ns": 245.1,
+      "simulation_length_identification_method": "Summed over segments",
+      "simulation_length_reasoning_summary": "Total includes CH-REMD production (20 ns × 12 replicas = 240 ns) plus five k-tuning equilibration runs (5 × 1 ns = 5 ns) plus PRMD (100 ps = 0.1 ns).",
+      "atom_count": 23094,
+      "atoms_identification_method": "Globular Model - From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted residue count using the globular-model volume estimate.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 66,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "1sap"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "Atom count for the solvated system is not explicitly reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "Molecular formulas for the full system (protein + solvent + ions) are not provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Simulation box side lengths/volume are not explicitly provided."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius values are provided."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "Although residue count is known, the method would not account for unknown solvent/ion atom counts; total solvated-system atom count cannot be reliably inferred."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "No explicit residue count-from-PDB or solvated atom count is provided; PDB-based inference is not supported in this extraction pass."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "missing_inputs",
+            "reason": "Text lacks the information needed to infer total solvated atom count (e.g., box dimensions, ion counts)."
+          }
+        ],
+        "chosen_method": "Globular Model - From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": 66,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "Globular Model - From Volume",
+            "estimate": 23094
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "MD-1sap",
+      "system_name": "1sap",
+      "system_role": "control",
+      "system_description": "Multiple independent unrestrained MD simulations used as control for PDB 1sap model refinement (12 × 20 ns, different starting velocities) in explicit solvent.",
+      "md_simulation_type": "United-Atom",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [],
+      "force_field": [
+        "GROMOS96 43a1"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": 2.5,
+      "production_ensemble": null,
+      "barostat": "Berendsen isotropic pressure coupling (1 bar) during PRMD stage",
+      "thermostat": "Berendsen temperature coupling to external heat bath (300 K) during PRMD stage",
+      "long_range_electrostatics": "Reaction-field correction for electrostatics beyond 1.4 nm (relative dielectric constant 78); short-range Coulomb/van der Waals cutoff 0.9 nm with longer-range interactions updated every five steps between 0.9 and 1.4 nm",
+      "independent_runs": 12,
+      "protocol_method": [
+        "Energy minimization (steepest descent)",
+        "100 ps MD with position restraints on the protein (PRMD) at 300 K and 1 bar",
+        "Use PRMD output structures as initial structures for unrestrained MD",
+        "Run 12 independent 20 ns simulations with different starting velocities",
+        "Record configurations every 2.5 ps for analysis"
+      ],
+      "run_simulation_length_ns": 20,
+      "max_run_simulation_length_ns": 20,
+      "total_simulation_length_ns": 240,
+      "simulation_length_identification_method": "From repetitions and per-run length",
+      "simulation_length_reasoning_summary": "Total is 12 independent unrestrained MD runs × 20 ns each. (PRMD prep is shared with the CH-REMD workflow and is not included in this system total.)",
+      "atom_count": 23094,
+      "atoms_identification_method": "Globular Model - From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted residue count using the globular-model volume estimate.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 66,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "1sap"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "Atom count for the solvated system is not explicitly reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "Molecular formulas for the full system (protein + solvent + ions) are not provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Simulation box side lengths/volume are not explicitly provided."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius values are provided."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "Although residue count is known, the method would not account for unknown solvent/ion atom counts; total solvated-system atom count cannot be reliably inferred."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "No explicit residue count-from-PDB or solvated atom count is provided; PDB-based inference is not supported in this extraction pass."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "missing_inputs",
+            "reason": "Text lacks the information needed to infer total solvated atom count (e.g., box dimensions, ion counts)."
+          }
+        ],
+        "chosen_method": "Globular Model - From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": 66,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "Globular Model - From Volume",
+            "estimate": 23094
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "CH-REMD-1sro",
+      "system_name": "1sro",
+      "system_role": "primary",
+      "system_description": "CH-REMD refinement of de novo protein model for PDB 1sro (S1 RNA-binding domain of PNPase; 76 residues) using explicit solvent MD.",
+      "md_simulation_type": "United-Atom",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [],
+      "force_field": [
+        "GROMOS96 43a1"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": 2.5,
+      "production_ensemble": "NVT",
+      "barostat": "Berendsen isotropic pressure coupling (1 bar) during PRMD stage",
+      "thermostat": "Berendsen temperature coupling to external heat bath (300 K) during PRMD stage",
+      "long_range_electrostatics": "Reaction-field correction for electrostatics beyond 1.4 nm (relative dielectric constant 78); short-range Coulomb/van der Waals cutoff 0.9 nm with longer-range interactions updated every five steps between 0.9 and 1.4 nm",
+      "independent_runs": 12,
+      "protocol_method": [
+        "Energy minimization (steepest descent)",
+        "100 ps MD with position restraints on the protein (PRMD) at 300 K and 1 bar",
+        "Equilibrate for 1 ns at five k values (0.90, 0.94, 0.98, 1.02, 1.06) to tune exchange probability (~0.15)",
+        "Generate 12 replicas with specified k values (0.918 ... 1.024) starting from the equilibrated structures",
+        "20 ns CH-REMD at 300 K constant volume (NVT), with exchanges attempted every 5 ps",
+        "Record snapshots every 2.5 ps for analysis"
+      ],
+      "run_simulation_length_ns": 20,
+      "max_run_simulation_length_ns": 20,
+      "total_simulation_length_ns": 245.1,
+      "simulation_length_identification_method": "Summed over segments",
+      "simulation_length_reasoning_summary": "Total includes CH-REMD production (20 ns × 12 replicas = 240 ns) plus five k-tuning equilibration runs (5 × 1 ns = 5 ns) plus PRMD (100 ps = 0.1 ns).",
+      "atom_count": 24618,
+      "atoms_identification_method": "Globular Model - From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted residue count using the globular-model volume estimate.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 76,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "1sro"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "Atom count for the solvated system is not explicitly reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "Molecular formulas for the full system (protein + solvent + ions) are not provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Simulation box side lengths/volume are not explicitly provided."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius values are provided."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "Although residue count is known, the method would not account for unknown solvent/ion atom counts; total solvated-system atom count cannot be reliably inferred."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "No explicit residue count-from-PDB or solvated atom count is provided; PDB-based inference is not supported in this extraction pass."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "missing_inputs",
+            "reason": "Text lacks the information needed to infer total solvated atom count (e.g., box dimensions, ion counts)."
+          }
+        ],
+        "chosen_method": "Globular Model - From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": 76,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "Globular Model - From Volume",
+            "estimate": 24618
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "MD-1sro",
+      "system_name": "1sro",
+      "system_role": "control",
+      "system_description": "Multiple independent unrestrained MD simulations used as control for PDB 1sro model refinement (12 × 20 ns, different starting velocities) in explicit solvent.",
+      "md_simulation_type": "United-Atom",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [],
+      "force_field": [
+        "GROMOS96 43a1"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": 2.5,
+      "production_ensemble": null,
+      "barostat": "Berendsen isotropic pressure coupling (1 bar) during PRMD stage",
+      "thermostat": "Berendsen temperature coupling to external heat bath (300 K) during PRMD stage",
+      "long_range_electrostatics": "Reaction-field correction for electrostatics beyond 1.4 nm (relative dielectric constant 78); short-range Coulomb/van der Waals cutoff 0.9 nm with longer-range interactions updated every five steps between 0.9 and 1.4 nm",
+      "independent_runs": 12,
+      "protocol_method": [
+        "Energy minimization (steepest descent)",
+        "100 ps MD with position restraints on the protein (PRMD) at 300 K and 1 bar",
+        "Use PRMD output structures as initial structures for unrestrained MD",
+        "Run 12 independent 20 ns simulations with different starting velocities",
+        "Record configurations every 2.5 ps for analysis"
+      ],
+      "run_simulation_length_ns": 20,
+      "max_run_simulation_length_ns": 20,
+      "total_simulation_length_ns": 240,
+      "simulation_length_identification_method": "From repetitions and per-run length",
+      "simulation_length_reasoning_summary": "Total is 12 independent unrestrained MD runs × 20 ns each. (PRMD prep is shared with the CH-REMD workflow and is not included in this system total.)",
+      "atom_count": 24618,
+      "atoms_identification_method": "Globular Model - From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted residue count using the globular-model volume estimate.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 76,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "1sro"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "Atom count for the solvated system is not explicitly reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "Molecular formulas for the full system (protein + solvent + ions) are not provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Simulation box side lengths/volume are not explicitly provided."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius values are provided."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "Although residue count is known, the method would not account for unknown solvent/ion atom counts; total solvated-system atom count cannot be reliably inferred."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "No explicit residue count-from-PDB or solvated atom count is provided; PDB-based inference is not supported in this extraction pass."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "missing_inputs",
+            "reason": "Text lacks the information needed to infer total solvated atom count (e.g., box dimensions, ion counts)."
+          }
+        ],
+        "chosen_method": "Globular Model - From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": 76,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "Globular Model - From Volume",
+            "estimate": 24618
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "CH-REMD-1stu",
+      "system_name": "1stu",
+      "system_role": "primary",
+      "system_description": "CH-REMD refinement of de novo protein model for PDB 1stu (staufen; 68 residues) using explicit solvent MD.",
+      "md_simulation_type": "United-Atom",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [],
+      "force_field": [
+        "GROMOS96 43a1"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": 2.5,
+      "production_ensemble": "NVT",
+      "barostat": "Berendsen isotropic pressure coupling (1 bar) during PRMD stage",
+      "thermostat": "Berendsen temperature coupling to external heat bath (300 K) during PRMD stage",
+      "long_range_electrostatics": "Reaction-field correction for electrostatics beyond 1.4 nm (relative dielectric constant 78); short-range Coulomb/van der Waals cutoff 0.9 nm with longer-range interactions updated every five steps between 0.9 and 1.4 nm",
+      "independent_runs": 12,
+      "protocol_method": [
+        "Energy minimization (steepest descent)",
+        "100 ps MD with position restraints on the protein (PRMD) at 300 K and 1 bar",
+        "Equilibrate for 1 ns at five k values (0.90, 0.94, 0.98, 1.02, 1.06) to tune exchange probability (~0.15)",
+        "Generate 12 replicas with specified k values (0.918 ... 1.024) starting from the equilibrated structures",
+        "20 ns CH-REMD at 300 K constant volume (NVT), with exchanges attempted every 5 ps",
+        "Record snapshots every 2.5 ps for analysis"
+      ],
+      "run_simulation_length_ns": 20,
+      "max_run_simulation_length_ns": 20,
+      "total_simulation_length_ns": 245.1,
+      "simulation_length_identification_method": "Summed over segments",
+      "simulation_length_reasoning_summary": "Total includes CH-REMD production (20 ns × 12 replicas = 240 ns) plus five k-tuning equilibration runs (5 × 1 ns = 5 ns) plus PRMD (100 ps = 0.1 ns).",
+      "atom_count": 23404,
+      "atoms_identification_method": "Globular Model - From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted residue count using the globular-model volume estimate.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 68,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "1stu"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "Atom count for the solvated system is not explicitly reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "Molecular formulas for the full system (protein + solvent + ions) are not provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Simulation box side lengths/volume are not explicitly provided."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius values are provided."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "Although residue count is known, the method would not account for unknown solvent/ion atom counts; total solvated-system atom count cannot be reliably inferred."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "No explicit residue count-from-PDB or solvated atom count is provided; PDB-based inference is not supported in this extraction pass."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "missing_inputs",
+            "reason": "Text lacks the information needed to infer total solvated atom count (e.g., box dimensions, ion counts)."
+          }
+        ],
+        "chosen_method": "Globular Model - From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": 68,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "Globular Model - From Volume",
+            "estimate": 23404
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "MD-1stu",
+      "system_name": "1stu",
+      "system_role": "control",
+      "system_description": "Multiple independent unrestrained MD simulations used as control for PDB 1stu model refinement (12 × 20 ns, different starting velocities) in explicit solvent.",
+      "md_simulation_type": "United-Atom",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [],
+      "force_field": [
+        "GROMOS96 43a1"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": 2.5,
+      "production_ensemble": null,
+      "barostat": "Berendsen isotropic pressure coupling (1 bar) during PRMD stage",
+      "thermostat": "Berendsen temperature coupling to external heat bath (300 K) during PRMD stage",
+      "long_range_electrostatics": "Reaction-field correction for electrostatics beyond 1.4 nm (relative dielectric constant 78); short-range Coulomb/van der Waals cutoff 0.9 nm with longer-range interactions updated every five steps between 0.9 and 1.4 nm",
+      "independent_runs": 12,
+      "protocol_method": [
+        "Energy minimization (steepest descent)",
+        "100 ps MD with position restraints on the protein (PRMD) at 300 K and 1 bar",
+        "Use PRMD output structures as initial structures for unrestrained MD",
+        "Run 12 independent 20 ns simulations with different starting velocities",
+        "Record configurations every 2.5 ps for analysis"
+      ],
+      "run_simulation_length_ns": 20,
+      "max_run_simulation_length_ns": 20,
+      "total_simulation_length_ns": 240,
+      "simulation_length_identification_method": "From repetitions and per-run length",
+      "simulation_length_reasoning_summary": "Total is 12 independent unrestrained MD runs × 20 ns each. (PRMD prep is shared with the CH-REMD workflow and is not included in this system total.)",
+      "atom_count": 23404,
+      "atoms_identification_method": "Globular Model - From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted residue count using the globular-model volume estimate.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 68,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "1stu"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "Atom count for the solvated system is not explicitly reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "Molecular formulas for the full system (protein + solvent + ions) are not provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Simulation box side lengths/volume are not explicitly provided."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius values are provided."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "Although residue count is known, the method would not account for unknown solvent/ion atom counts; total solvated-system atom count cannot be reliably inferred."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "No explicit residue count-from-PDB or solvated atom count is provided; PDB-based inference is not supported in this extraction pass."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "missing_inputs",
+            "reason": "Text lacks the information needed to infer total solvated atom count (e.g., box dimensions, ion counts)."
+          }
+        ],
+        "chosen_method": "Globular Model - From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": 68,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "Globular Model - From Volume",
+            "estimate": 23404
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "CH-REMD-1tuc",
+      "system_name": "1tuc",
+      "system_role": "primary",
+      "system_description": "CH-REMD refinement of de novo protein model for PDB 1tuc (alpha-Spectrin SH3 domain; 61 residues) using explicit solvent MD.",
+      "md_simulation_type": "United-Atom",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [],
+      "force_field": [
+        "GROMOS96 43a1"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": 2.5,
+      "production_ensemble": "NVT",
+      "barostat": "Berendsen isotropic pressure coupling (1 bar) during PRMD stage",
+      "thermostat": "Berendsen temperature coupling to external heat bath (300 K) during PRMD stage",
+      "long_range_electrostatics": "Reaction-field correction for electrostatics beyond 1.4 nm (relative dielectric constant 78); short-range Coulomb/van der Waals cutoff 0.9 nm with longer-range interactions updated every five steps between 0.9 and 1.4 nm",
+      "independent_runs": 12,
+      "protocol_method": [
+        "Energy minimization (steepest descent)",
+        "100 ps MD with position restraints on the protein (PRMD) at 300 K and 1 bar",
+        "Equilibrate for 1 ns at five k values (0.90, 0.94, 0.98, 1.02, 1.06) to tune exchange probability (~0.15)",
+        "Generate 12 replicas with specified k values (0.918 ... 1.024) starting from the equilibrated structures",
+        "20 ns CH-REMD at 300 K constant volume (NVT), with exchanges attempted every 5 ps",
+        "Record snapshots every 2.5 ps for analysis"
+      ],
+      "run_simulation_length_ns": 20,
+      "max_run_simulation_length_ns": 20,
+      "total_simulation_length_ns": 245.1,
+      "simulation_length_identification_method": "Summed over segments",
+      "simulation_length_reasoning_summary": "Total includes CH-REMD production (20 ns × 12 replicas = 240 ns) plus five k-tuning equilibration runs (5 × 1 ns = 5 ns) plus PRMD (100 ps = 0.1 ns).",
+      "atom_count": 22305,
+      "atoms_identification_method": "Globular Model - From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted residue count using the globular-model volume estimate.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 61,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "1tuc"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "Atom count for the solvated system is not explicitly reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "Molecular formulas for the full system (protein + solvent + ions) are not provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Simulation box side lengths/volume are not explicitly provided."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius values are provided."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "Although residue count is known, the method would not account for unknown solvent/ion atom counts; total solvated-system atom count cannot be reliably inferred."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "No explicit residue count-from-PDB or solvated atom count is provided; PDB-based inference is not supported in this extraction pass."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "missing_inputs",
+            "reason": "Text lacks the information needed to infer total solvated atom count (e.g., box dimensions, ion counts)."
+          }
+        ],
+        "chosen_method": "Globular Model - From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": 61,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "Globular Model - From Volume",
+            "estimate": 22305
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "MD-1tuc",
+      "system_name": "1tuc",
+      "system_role": "control",
+      "system_description": "Multiple independent unrestrained MD simulations used as control for PDB 1tuc model refinement (12 × 20 ns, different starting velocities) in explicit solvent.",
+      "md_simulation_type": "United-Atom",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [],
+      "force_field": [
+        "GROMOS96 43a1"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": 2.5,
+      "production_ensemble": null,
+      "barostat": "Berendsen isotropic pressure coupling (1 bar) during PRMD stage",
+      "thermostat": "Berendsen temperature coupling to external heat bath (300 K) during PRMD stage",
+      "long_range_electrostatics": "Reaction-field correction for electrostatics beyond 1.4 nm (relative dielectric constant 78); short-range Coulomb/van der Waals cutoff 0.9 nm with longer-range interactions updated every five steps between 0.9 and 1.4 nm",
+      "independent_runs": 12,
+      "protocol_method": [
+        "Energy minimization (steepest descent)",
+        "100 ps MD with position restraints on the protein (PRMD) at 300 K and 1 bar",
+        "Use PRMD output structures as initial structures for unrestrained MD",
+        "Run 12 independent 20 ns simulations with different starting velocities",
+        "Record configurations every 2.5 ps for analysis"
+      ],
+      "run_simulation_length_ns": 20,
+      "max_run_simulation_length_ns": 20,
+      "total_simulation_length_ns": 240,
+      "simulation_length_identification_method": "From repetitions and per-run length",
+      "simulation_length_reasoning_summary": "Total is 12 independent unrestrained MD runs × 20 ns each. (PRMD prep is shared with the CH-REMD workflow and is not included in this system total.)",
+      "atom_count": 22305,
+      "atoms_identification_method": "Globular Model - From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted residue count using the globular-model volume estimate.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 61,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "1tuc"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "Atom count for the solvated system is not explicitly reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "Molecular formulas for the full system (protein + solvent + ions) are not provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Simulation box side lengths/volume are not explicitly provided."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius values are provided."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "Although residue count is known, the method would not account for unknown solvent/ion atom counts; total solvated-system atom count cannot be reliably inferred."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "No explicit residue count-from-PDB or solvated atom count is provided; PDB-based inference is not supported in this extraction pass."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "missing_inputs",
+            "reason": "Text lacks the information needed to infer total solvated atom count (e.g., box dimensions, ion counts)."
+          }
+        ],
+        "chosen_method": "Globular Model - From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": 61,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "Globular Model - From Volume",
+            "estimate": 22305
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "CH-REMD-1vcc",
+      "system_name": "1vcc",
+      "system_role": "primary",
+      "system_description": "CH-REMD refinement of de novo protein model for PDB 1vcc (Vaccinia DNA topoisomerase I N-terminal fragment; 77 residues) using explicit solvent MD.",
+      "md_simulation_type": "United-Atom",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [],
+      "force_field": [
+        "GROMOS96 43a1"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": 2.5,
+      "production_ensemble": "NVT",
+      "barostat": "Berendsen isotropic pressure coupling (1 bar) during PRMD stage",
+      "thermostat": "Berendsen temperature coupling to external heat bath (300 K) during PRMD stage",
+      "long_range_electrostatics": "Reaction-field correction for electrostatics beyond 1.4 nm (relative dielectric constant 78); short-range Coulomb/van der Waals cutoff 0.9 nm with longer-range interactions updated every five steps between 0.9 and 1.4 nm",
+      "independent_runs": 12,
+      "protocol_method": [
+        "Energy minimization (steepest descent)",
+        "100 ps MD with position restraints on the protein (PRMD) at 300 K and 1 bar",
+        "Equilibrate for 1 ns at five k values (0.90, 0.94, 0.98, 1.02, 1.06) to tune exchange probability (~0.15)",
+        "Generate 12 replicas with specified k values (0.918 ... 1.024) starting from the equilibrated structures",
+        "20 ns CH-REMD at 300 K constant volume (NVT), with exchanges attempted every 5 ps",
+        "Record snapshots every 2.5 ps for analysis"
+      ],
+      "run_simulation_length_ns": 20,
+      "max_run_simulation_length_ns": 20,
+      "total_simulation_length_ns": 245.1,
+      "simulation_length_identification_method": "Summed over segments",
+      "simulation_length_reasoning_summary": "Total includes CH-REMD production (20 ns × 12 replicas = 240 ns) plus five k-tuning equilibration runs (5 × 1 ns = 5 ns) plus PRMD (100 ps = 0.1 ns).",
+      "atom_count": 24766,
+      "atoms_identification_method": "Globular Model - From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted residue count using the globular-model volume estimate.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 77,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "1vcc"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "Atom count for the solvated system is not explicitly reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "Molecular formulas for the full system (protein + solvent + ions) are not provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Simulation box side lengths/volume are not explicitly provided."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius values are provided."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "Although residue count is known, the method would not account for unknown solvent/ion atom counts; total solvated-system atom count cannot be reliably inferred."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "No explicit residue count-from-PDB or solvated atom count is provided; PDB-based inference is not supported in this extraction pass."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "missing_inputs",
+            "reason": "Text lacks the information needed to infer total solvated atom count (e.g., box dimensions, ion counts)."
+          }
+        ],
+        "chosen_method": "Globular Model - From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": 77,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "Globular Model - From Volume",
+            "estimate": 24766
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "MD-1vcc",
+      "system_name": "1vcc",
+      "system_role": "control",
+      "system_description": "Multiple independent unrestrained MD simulations used as control for PDB 1vcc model refinement (12 × 20 ns, different starting velocities) in explicit solvent.",
+      "md_simulation_type": "United-Atom",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [],
+      "force_field": [
+        "GROMOS96 43a1"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": 2.5,
+      "production_ensemble": null,
+      "barostat": "Berendsen isotropic pressure coupling (1 bar) during PRMD stage",
+      "thermostat": "Berendsen temperature coupling to external heat bath (300 K) during PRMD stage",
+      "long_range_electrostatics": "Reaction-field correction for electrostatics beyond 1.4 nm (relative dielectric constant 78); short-range Coulomb/van der Waals cutoff 0.9 nm with longer-range interactions updated every five steps between 0.9 and 1.4 nm",
+      "independent_runs": 12,
+      "protocol_method": [
+        "Energy minimization (steepest descent)",
+        "100 ps MD with position restraints on the protein (PRMD) at 300 K and 1 bar",
+        "Use PRMD output structures as initial structures for unrestrained MD",
+        "Run 12 independent 20 ns simulations with different starting velocities",
+        "Record configurations every 2.5 ps for analysis"
+      ],
+      "run_simulation_length_ns": 20,
+      "max_run_simulation_length_ns": 20,
+      "total_simulation_length_ns": 240,
+      "simulation_length_identification_method": "From repetitions and per-run length",
+      "simulation_length_reasoning_summary": "Total is 12 independent unrestrained MD runs × 20 ns each. (PRMD prep is shared with the CH-REMD workflow and is not included in this system total.)",
+      "atom_count": 24766,
+      "atoms_identification_method": "Globular Model - From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted residue count using the globular-model volume estimate.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 77,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "1vcc"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "Atom count for the solvated system is not explicitly reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "Molecular formulas for the full system (protein + solvent + ions) are not provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Simulation box side lengths/volume are not explicitly provided."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius values are provided."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "Although residue count is known, the method would not account for unknown solvent/ion atom counts; total solvated-system atom count cannot be reliably inferred."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "No explicit residue count-from-PDB or solvated atom count is provided; PDB-based inference is not supported in this extraction pass."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "missing_inputs",
+            "reason": "Text lacks the information needed to infer total solvated atom count (e.g., box dimensions, ion counts)."
+          }
+        ],
+        "chosen_method": "Globular Model - From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": 77,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "Globular Model - From Volume",
+            "estimate": 24766
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "CH-REMD-1vif",
+      "system_name": "1vif",
+      "system_role": "primary",
+      "system_description": "CH-REMD refinement of de novo protein model for PDB 1vif (R67 dihydrofolate reductase; 60 residues) using explicit solvent MD.",
+      "md_simulation_type": "United-Atom",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [],
+      "force_field": [
+        "GROMOS96 43a1"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": 2.5,
+      "production_ensemble": "NVT",
+      "barostat": "Berendsen isotropic pressure coupling (1 bar) during PRMD stage",
+      "thermostat": "Berendsen temperature coupling to external heat bath (300 K) during PRMD stage",
+      "long_range_electrostatics": "Reaction-field correction for electrostatics beyond 1.4 nm (relative dielectric constant 78); short-range Coulomb/van der Waals cutoff 0.9 nm with longer-range interactions updated every five steps between 0.9 and 1.4 nm",
+      "independent_runs": 12,
+      "protocol_method": [
+        "Energy minimization (steepest descent)",
+        "100 ps MD with position restraints on the protein (PRMD) at 300 K and 1 bar",
+        "Equilibrate for 1 ns at five k values (0.90, 0.94, 0.98, 1.02, 1.06) to tune exchange probability (~0.15)",
+        "Generate 12 replicas with specified k values (0.918 ... 1.024) starting from the equilibrated structures",
+        "20 ns CH-REMD at 300 K constant volume (NVT), with exchanges attempted every 5 ps",
+        "Record snapshots every 2.5 ps for analysis"
+      ],
+      "run_simulation_length_ns": 20,
+      "max_run_simulation_length_ns": 20,
+      "total_simulation_length_ns": 245.1,
+      "simulation_length_identification_method": "Summed over segments",
+      "simulation_length_reasoning_summary": "Total includes CH-REMD production (20 ns × 12 replicas = 240 ns) plus five k-tuning equilibration runs (5 × 1 ns = 5 ns) plus PRMD (100 ps = 0.1 ns).",
+      "atom_count": 22145,
+      "atoms_identification_method": "Globular Model - From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted residue count using the globular-model volume estimate.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 60,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "1vif"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "Atom count for the solvated system is not explicitly reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "Molecular formulas for the full system (protein + solvent + ions) are not provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Simulation box side lengths/volume are not explicitly provided."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius values are provided."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "Although residue count is known, the method would not account for unknown solvent/ion atom counts; total solvated-system atom count cannot be reliably inferred."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "No explicit residue count-from-PDB or solvated atom count is provided; PDB-based inference is not supported in this extraction pass."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "missing_inputs",
+            "reason": "Text lacks the information needed to infer total solvated atom count (e.g., box dimensions, ion counts)."
+          }
+        ],
+        "chosen_method": "Globular Model - From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": 60,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "Globular Model - From Volume",
+            "estimate": 22145
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "MD-1vif",
+      "system_name": "1vif",
+      "system_role": "control",
+      "system_description": "Multiple independent unrestrained MD simulations used as control for PDB 1vif model refinement (12 × 20 ns, different starting velocities) in explicit solvent.",
+      "md_simulation_type": "United-Atom",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [],
+      "force_field": [
+        "GROMOS96 43a1"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": 2.5,
+      "production_ensemble": null,
+      "barostat": "Berendsen isotropic pressure coupling (1 bar) during PRMD stage",
+      "thermostat": "Berendsen temperature coupling to external heat bath (300 K) during PRMD stage",
+      "long_range_electrostatics": "Reaction-field correction for electrostatics beyond 1.4 nm (relative dielectric constant 78); short-range Coulomb/van der Waals cutoff 0.9 nm with longer-range interactions updated every five steps between 0.9 and 1.4 nm",
+      "independent_runs": 12,
+      "protocol_method": [
+        "Energy minimization (steepest descent)",
+        "100 ps MD with position restraints on the protein (PRMD) at 300 K and 1 bar",
+        "Use PRMD output structures as initial structures for unrestrained MD",
+        "Run 12 independent 20 ns simulations with different starting velocities",
+        "Record configurations every 2.5 ps for analysis"
+      ],
+      "run_simulation_length_ns": 20,
+      "max_run_simulation_length_ns": 20,
+      "total_simulation_length_ns": 240,
+      "simulation_length_identification_method": "From repetitions and per-run length",
+      "simulation_length_reasoning_summary": "Total is 12 independent unrestrained MD runs × 20 ns each. (PRMD prep is shared with the CH-REMD workflow and is not included in this system total.)",
+      "atom_count": 22145,
+      "atoms_identification_method": "Globular Model - From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted residue count using the globular-model volume estimate.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 60,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "1vif"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "Atom count for the solvated system is not explicitly reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "Molecular formulas for the full system (protein + solvent + ions) are not provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Simulation box side lengths/volume are not explicitly provided."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius values are provided."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "Although residue count is known, the method would not account for unknown solvent/ion atom counts; total solvated-system atom count cannot be reliably inferred."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "No explicit residue count-from-PDB or solvated atom count is provided; PDB-based inference is not supported in this extraction pass."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "missing_inputs",
+            "reason": "Text lacks the information needed to infer total solvated atom count (e.g., box dimensions, ion counts)."
+          }
+        ],
+        "chosen_method": "Globular Model - From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": 60,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "Globular Model - From Volume",
+            "estimate": 22145
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "CH-REMD-2bby",
+      "system_name": "2bby",
+      "system_role": "primary",
+      "system_description": "CH-REMD refinement of de novo protein model for PDB 2bby (DNA-binding domain from rap30; 69 residues) using explicit solvent MD.",
+      "md_simulation_type": "United-Atom",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [],
+      "force_field": [
+        "GROMOS96 43a1"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": 2.5,
+      "production_ensemble": "NVT",
+      "barostat": "Berendsen isotropic pressure coupling (1 bar) during PRMD stage",
+      "thermostat": "Berendsen temperature coupling to external heat bath (300 K) during PRMD stage",
+      "long_range_electrostatics": "Reaction-field correction for electrostatics beyond 1.4 nm (relative dielectric constant 78); short-range Coulomb/van der Waals cutoff 0.9 nm with longer-range interactions updated every five steps between 0.9 and 1.4 nm",
+      "independent_runs": 12,
+      "protocol_method": [
+        "Energy minimization (steepest descent)",
+        "100 ps MD with position restraints on the protein (PRMD) at 300 K and 1 bar",
+        "Equilibrate for 1 ns at five k values (0.90, 0.94, 0.98, 1.02, 1.06) to tune exchange probability (~0.15)",
+        "Generate 12 replicas with specified k values (0.918 ... 1.024) starting from the equilibrated structures",
+        "20 ns CH-REMD at 300 K constant volume (NVT), with exchanges attempted every 5 ps",
+        "Record snapshots every 2.5 ps for analysis"
+      ],
+      "run_simulation_length_ns": 20,
+      "max_run_simulation_length_ns": 20,
+      "total_simulation_length_ns": 245.1,
+      "simulation_length_identification_method": "Summed over segments",
+      "simulation_length_reasoning_summary": "Total includes CH-REMD production (20 ns × 12 replicas = 240 ns) plus five k-tuning equilibration runs (5 × 1 ns = 5 ns) plus PRMD (100 ps = 0.1 ns).",
+      "atom_count": 23558,
+      "atoms_identification_method": "Globular Model - From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted residue count using the globular-model volume estimate.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 69,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "2bby"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "Atom count for the solvated system is not explicitly reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "Molecular formulas for the full system (protein + solvent + ions) are not provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Simulation box side lengths/volume are not explicitly provided."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius values are provided."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "Although residue count is known, the method would not account for unknown solvent/ion atom counts; total solvated-system atom count cannot be reliably inferred."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "No explicit residue count-from-PDB or solvated atom count is provided; PDB-based inference is not supported in this extraction pass."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "missing_inputs",
+            "reason": "Text lacks the information needed to infer total solvated atom count (e.g., box dimensions, ion counts)."
+          }
+        ],
+        "chosen_method": "Globular Model - From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": 69,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "Globular Model - From Volume",
+            "estimate": 23558
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "MD-2bby",
+      "system_name": "2bby",
+      "system_role": "control",
+      "system_description": "Multiple independent unrestrained MD simulations used as control for PDB 2bby model refinement (12 × 20 ns, different starting velocities) in explicit solvent.",
+      "md_simulation_type": "United-Atom",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [],
+      "force_field": [
+        "GROMOS96 43a1"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": 2.5,
+      "production_ensemble": null,
+      "barostat": "Berendsen isotropic pressure coupling (1 bar) during PRMD stage",
+      "thermostat": "Berendsen temperature coupling to external heat bath (300 K) during PRMD stage",
+      "long_range_electrostatics": "Reaction-field correction for electrostatics beyond 1.4 nm (relative dielectric constant 78); short-range Coulomb/van der Waals cutoff 0.9 nm with longer-range interactions updated every five steps between 0.9 and 1.4 nm",
+      "independent_runs": 12,
+      "protocol_method": [
+        "Energy minimization (steepest descent)",
+        "100 ps MD with position restraints on the protein (PRMD) at 300 K and 1 bar",
+        "Use PRMD output structures as initial structures for unrestrained MD",
+        "Run 12 independent 20 ns simulations with different starting velocities",
+        "Record configurations every 2.5 ps for analysis"
+      ],
+      "run_simulation_length_ns": 20,
+      "max_run_simulation_length_ns": 20,
+      "total_simulation_length_ns": 240,
+      "simulation_length_identification_method": "From repetitions and per-run length",
+      "simulation_length_reasoning_summary": "Total is 12 independent unrestrained MD runs × 20 ns each. (PRMD prep is shared with the CH-REMD workflow and is not included in this system total.)",
+      "atom_count": 23558,
+      "atoms_identification_method": "Globular Model - From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted residue count using the globular-model volume estimate.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 69,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "2bby"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "Atom count for the solvated system is not explicitly reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "Molecular formulas for the full system (protein + solvent + ions) are not provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Simulation box side lengths/volume are not explicitly provided."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius values are provided."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "Although residue count is known, the method would not account for unknown solvent/ion atom counts; total solvated-system atom count cannot be reliably inferred."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "No explicit residue count-from-PDB or solvated atom count is provided; PDB-based inference is not supported in this extraction pass."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "missing_inputs",
+            "reason": "Text lacks the information needed to infer total solvated atom count (e.g., box dimensions, ion counts)."
+          }
+        ],
+        "chosen_method": "Globular Model - From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": 69,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "Globular Model - From Volume",
+            "estimate": 23558
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "CH-REMD-2ezh",
+      "system_name": "2ezh",
+      "system_role": "primary",
+      "system_description": "CH-REMD refinement of de novo protein model for PDB 2ezh (Iγ subdomain of Mu end DNA-binding domain; 65 residues) using explicit solvent MD.",
+      "md_simulation_type": "United-Atom",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [],
+      "force_field": [
+        "GROMOS96 43a1"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": 2.5,
+      "production_ensemble": "NVT",
+      "barostat": "Berendsen isotropic pressure coupling (1 bar) during PRMD stage",
+      "thermostat": "Berendsen temperature coupling to external heat bath (300 K) during PRMD stage",
+      "long_range_electrostatics": "Reaction-field correction for electrostatics beyond 1.4 nm (relative dielectric constant 78); short-range Coulomb/van der Waals cutoff 0.9 nm with longer-range interactions updated every five steps between 0.9 and 1.4 nm",
+      "independent_runs": 12,
+      "protocol_method": [
+        "Energy minimization (steepest descent)",
+        "100 ps MD with position restraints on the protein (PRMD) at 300 K and 1 bar",
+        "Equilibrate for 1 ns at five k values (0.90, 0.94, 0.98, 1.02, 1.06) to tune exchange probability (~0.15)",
+        "Generate 12 replicas with specified k values (0.918 ... 1.024) starting from the equilibrated structures",
+        "20 ns CH-REMD at 300 K constant volume (NVT), with exchanges attempted every 5 ps",
+        "Record snapshots every 2.5 ps for analysis"
+      ],
+      "run_simulation_length_ns": 20,
+      "max_run_simulation_length_ns": 20,
+      "total_simulation_length_ns": 245.1,
+      "simulation_length_identification_method": "Summed over segments",
+      "simulation_length_reasoning_summary": "Total includes CH-REMD production (20 ns × 12 replicas = 240 ns) plus five k-tuning equilibration runs (5 × 1 ns = 5 ns) plus PRMD (100 ps = 0.1 ns).",
+      "atom_count": 22938,
+      "atoms_identification_method": "Globular Model - From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted residue count using the globular-model volume estimate.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 65,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "2ezh"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "Atom count for the solvated system is not explicitly reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "Molecular formulas for the full system (protein + solvent + ions) are not provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Simulation box side lengths/volume are not explicitly provided."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius values are provided."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "Although residue count is known, the method would not account for unknown solvent/ion atom counts; total solvated-system atom count cannot be reliably inferred."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "No explicit residue count-from-PDB or solvated atom count is provided; PDB-based inference is not supported in this extraction pass."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "missing_inputs",
+            "reason": "Text lacks the information needed to infer total solvated atom count (e.g., box dimensions, ion counts)."
+          }
+        ],
+        "chosen_method": "Globular Model - From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": 65,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "Globular Model - From Volume",
+            "estimate": 22938
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "MD-2ezh",
+      "system_name": "2ezh",
+      "system_role": "control",
+      "system_description": "Multiple independent unrestrained MD simulations used as control for PDB 2ezh model refinement (12 × 20 ns, different starting velocities) in explicit solvent.",
+      "md_simulation_type": "United-Atom",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [],
+      "force_field": [
+        "GROMOS96 43a1"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": 2.5,
+      "production_ensemble": null,
+      "barostat": "Berendsen isotropic pressure coupling (1 bar) during PRMD stage",
+      "thermostat": "Berendsen temperature coupling to external heat bath (300 K) during PRMD stage",
+      "long_range_electrostatics": "Reaction-field correction for electrostatics beyond 1.4 nm (relative dielectric constant 78); short-range Coulomb/van der Waals cutoff 0.9 nm with longer-range interactions updated every five steps between 0.9 and 1.4 nm",
+      "independent_runs": 12,
+      "protocol_method": [
+        "Energy minimization (steepest descent)",
+        "100 ps MD with position restraints on the protein (PRMD) at 300 K and 1 bar",
+        "Use PRMD output structures as initial structures for unrestrained MD",
+        "Run 12 independent 20 ns simulations with different starting velocities",
+        "Record configurations every 2.5 ps for analysis"
+      ],
+      "run_simulation_length_ns": 20,
+      "max_run_simulation_length_ns": 20,
+      "total_simulation_length_ns": 240,
+      "simulation_length_identification_method": "From repetitions and per-run length",
+      "simulation_length_reasoning_summary": "Total is 12 independent unrestrained MD runs × 20 ns each. (PRMD prep is shared with the CH-REMD workflow and is not included in this system total.)",
+      "atom_count": 22938,
+      "atoms_identification_method": "Globular Model - From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted residue count using the globular-model volume estimate.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 65,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "2ezh"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "Atom count for the solvated system is not explicitly reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "Molecular formulas for the full system (protein + solvent + ions) are not provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Simulation box side lengths/volume are not explicitly provided."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius values are provided."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "Although residue count is known, the method would not account for unknown solvent/ion atom counts; total solvated-system atom count cannot be reliably inferred."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "No explicit residue count-from-PDB or solvated atom count is provided; PDB-based inference is not supported in this extraction pass."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "missing_inputs",
+            "reason": "Text lacks the information needed to infer total solvated atom count (e.g., box dimensions, ion counts)."
+          }
+        ],
+        "chosen_method": "Globular Model - From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": 65,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "Globular Model - From Volume",
+            "estimate": 22938
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "CH-REMD-2fmr",
+      "system_name": "2fmr",
+      "system_role": "primary",
+      "system_description": "CH-REMD refinement of de novo protein model for PDB 2fmr (KH1 domain of FMR1; 65 residues) using explicit solvent MD.",
+      "md_simulation_type": "United-Atom",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [],
+      "force_field": [
+        "GROMOS96 43a1"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": 2.5,
+      "production_ensemble": "NVT",
+      "barostat": "Berendsen isotropic pressure coupling (1 bar) during PRMD stage",
+      "thermostat": "Berendsen temperature coupling to external heat bath (300 K) during PRMD stage",
+      "long_range_electrostatics": "Reaction-field correction for electrostatics beyond 1.4 nm (relative dielectric constant 78); short-range Coulomb/van der Waals cutoff 0.9 nm with longer-range interactions updated every five steps between 0.9 and 1.4 nm",
+      "independent_runs": 12,
+      "protocol_method": [
+        "Energy minimization (steepest descent)",
+        "100 ps MD with position restraints on the protein (PRMD) at 300 K and 1 bar",
+        "Equilibrate for 1 ns at five k values (0.90, 0.94, 0.98, 1.02, 1.06) to tune exchange probability (~0.15)",
+        "Generate 12 replicas with specified k values (0.918 ... 1.024) starting from the equilibrated structures",
+        "20 ns CH-REMD at 300 K constant volume (NVT), with exchanges attempted every 5 ps",
+        "Record snapshots every 2.5 ps for analysis"
+      ],
+      "run_simulation_length_ns": 20,
+      "max_run_simulation_length_ns": 20,
+      "total_simulation_length_ns": 245.1,
+      "simulation_length_identification_method": "Summed over segments",
+      "simulation_length_reasoning_summary": "Total includes CH-REMD production (20 ns × 12 replicas = 240 ns) plus five k-tuning equilibration runs (5 × 1 ns = 5 ns) plus PRMD (100 ps = 0.1 ns).",
+      "atom_count": 22938,
+      "atoms_identification_method": "Globular Model - From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted residue count using the globular-model volume estimate.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 65,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "2fmr"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "Atom count for the solvated system is not explicitly reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "Molecular formulas for the full system (protein + solvent + ions) are not provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Simulation box side lengths/volume are not explicitly provided."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius values are provided."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "Although residue count is known, the method would not account for unknown solvent/ion atom counts; total solvated-system atom count cannot be reliably inferred."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "No explicit residue count-from-PDB or solvated atom count is provided; PDB-based inference is not supported in this extraction pass."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "missing_inputs",
+            "reason": "Text lacks the information needed to infer total solvated atom count (e.g., box dimensions, ion counts)."
+          }
+        ],
+        "chosen_method": "Globular Model - From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": 65,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "Globular Model - From Volume",
+            "estimate": 22938
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "MD-2fmr",
+      "system_name": "2fmr",
+      "system_role": "control",
+      "system_description": "Multiple independent unrestrained MD simulations used as control for PDB 2fmr model refinement (12 × 20 ns, different starting velocities) in explicit solvent.",
+      "md_simulation_type": "United-Atom",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [],
+      "force_field": [
+        "GROMOS96 43a1"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": 2.5,
+      "production_ensemble": null,
+      "barostat": "Berendsen isotropic pressure coupling (1 bar) during PRMD stage",
+      "thermostat": "Berendsen temperature coupling to external heat bath (300 K) during PRMD stage",
+      "long_range_electrostatics": "Reaction-field correction for electrostatics beyond 1.4 nm (relative dielectric constant 78); short-range Coulomb/van der Waals cutoff 0.9 nm with longer-range interactions updated every five steps between 0.9 and 1.4 nm",
+      "independent_runs": 12,
+      "protocol_method": [
+        "Energy minimization (steepest descent)",
+        "100 ps MD with position restraints on the protein (PRMD) at 300 K and 1 bar",
+        "Use PRMD output structures as initial structures for unrestrained MD",
+        "Run 12 independent 20 ns simulations with different starting velocities",
+        "Record configurations every 2.5 ps for analysis"
+      ],
+      "run_simulation_length_ns": 20,
+      "max_run_simulation_length_ns": 20,
+      "total_simulation_length_ns": 240,
+      "simulation_length_identification_method": "From repetitions and per-run length",
+      "simulation_length_reasoning_summary": "Total is 12 independent unrestrained MD runs × 20 ns each. (PRMD prep is shared with the CH-REMD workflow and is not included in this system total.)",
+      "atom_count": 22938,
+      "atoms_identification_method": "Globular Model - From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted residue count using the globular-model volume estimate.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 65,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "2fmr"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "Atom count for the solvated system is not explicitly reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "Molecular formulas for the full system (protein + solvent + ions) are not provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Simulation box side lengths/volume are not explicitly provided."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius values are provided."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "Although residue count is known, the method would not account for unknown solvent/ion atom counts; total solvated-system atom count cannot be reliably inferred."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "No explicit residue count-from-PDB or solvated atom count is provided; PDB-based inference is not supported in this extraction pass."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "missing_inputs",
+            "reason": "Text lacks the information needed to infer total solvated atom count (e.g., box dimensions, ion counts)."
+          }
+        ],
+        "chosen_method": "Globular Model - From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": 65,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "Globular Model - From Volume",
+            "estimate": 22938
+          }
+        ],
+        "failure_reason": null
+      }
+    }
+  ],
+  "evidence": {
+    "field_evidence": [
+      {
+        "field_path": "paper.title",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "Mimicking the action of folding chaperones by Hamiltonian replica-exchange molecular dynamics simulations: Application in the refinement of de novo models"
+      },
+      {
+        "field_path": "paper.doi",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "DOI: 10.1002/prot.24068"
+      },
+      {
+        "field_path": "paper.year",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "Proteins 2012; 80:1744–1754."
+      },
+      {
+        "field_path": "screening.md_simulation_types",
+        "system_id": null,
+        "page": 4,
+        "section": "Refinement protocol",
+        "snippet": "All simulations were performed in explicit solvent using the GROMACS package ... in conjunction with the GROMOS96 ... force field"
+      },
+      {
+        "field_path": "systems[0].time_step_fs",
+        "system_id": "CH-REMD-1a1z",
+        "page": 4,
+        "section": "Molecular dynamics",
+        "snippet": "A time step of 2 fs was used to integrate the equations of motion."
+      },
+      {
+        "field_path": "systems[0].trajectory_recording_frequency_ps",
+        "system_id": "CH-REMD-1a1z",
+        "page": 4,
+        "section": "Molecular dynamics",
+        "snippet": "the configurations were saved every 2.5 ps for analysis."
+      },
+      {
+        "field_path": "systems[1].independent_runs",
+        "system_id": "MD-1a1z",
+        "page": 4,
+        "section": "Molecular dynamics",
+        "snippet": "a series of 12 independent 20 ns simulations with different starting velocities were performed"
+      },
+      {
+        "field_path": "systems[0].total_simulation_length_ns",
+        "system_id": "CH-REMD-1a1z",
+        "page": 5,
+        "section": "CH-REMD",
+        "snippet": "Each system was equilibrated for 1 ns at five different k values ... Starting from this set of initial structures, 12 replicas ... 20 ns CH-REMD simulation ... Snapshots were recorded every 2.5 ps"
+      },
+      {
+        "field_path": "summary_metrics.total_simulation_length_ns",
+        "system_id": null,
+        "page": 4,
+        "section": "Molecular dynamics / CH-REMD",
+        "snippet": "series of 12 independent 20 ns simulations ... configurations were saved every 2.5 ps"
+      },
+      {
+        "field_path": "summary_metrics.total_simulation_length_ns",
+        "system_id": null,
+        "page": 5,
+        "section": "CH-REMD",
+        "snippet": "Each system was equilibrated for 1 ns at five different k values ... Starting ... 12 replicas ... 20 ns CH-REMD ... with exchanges attempted every 5 ps"
+      },
+      {
+        "field_path": "systems[0].atom_inference_debug.residue_count_from_text",
+        "system_id": "CH-REMD-1a1z",
+        "page": 3,
+        "section": "Table I",
+        "snippet": "1a1z ... Nres 83"
+      },
+      {
+        "field_path": "systems[0].atom_inference_debug.pdb_code_candidates",
+        "system_id": "CH-REMD-1a1z",
+        "page": 3,
+        "section": "Table I",
+        "snippet": "PDB code ... 1a1z"
+      },
+      {
+        "field_path": "systems[2].atom_inference_debug.residue_count_from_text",
+        "system_id": "CH-REMD-1afi",
+        "page": 3,
+        "section": "Table I",
+        "snippet": "1afi ... Nres 72"
+      },
+      {
+        "field_path": "systems[2].atom_inference_debug.pdb_code_candidates",
+        "system_id": "CH-REMD-1afi",
+        "page": 3,
+        "section": "Table I",
+        "snippet": "PDB code ... 1afi"
+      },
+      {
+        "field_path": "systems[4].atom_inference_debug.residue_count_from_text",
+        "system_id": "CH-REMD-1ail",
+        "page": 3,
+        "section": "Table I",
+        "snippet": "1ail ... Nres 70"
+      },
+      {
+        "field_path": "systems[4].atom_inference_debug.pdb_code_candidates",
+        "system_id": "CH-REMD-1ail",
+        "page": 3,
+        "section": "Table I",
+        "snippet": "PDB code ... 1ail"
+      },
+      {
+        "field_path": "systems[6].atom_inference_debug.residue_count_from_text",
+        "system_id": "CH-REMD-1aoy",
+        "page": 3,
+        "section": "Table I",
+        "snippet": "1aoy ... Nres 78"
+      },
+      {
+        "field_path": "systems[6].atom_inference_debug.pdb_code_candidates",
+        "system_id": "CH-REMD-1aoy",
+        "page": 3,
+        "section": "Table I",
+        "snippet": "PDB code ... 1aoy"
+      },
+      {
+        "field_path": "systems[8].atom_inference_debug.residue_count_from_text",
+        "system_id": "CH-REMD-1coo",
+        "page": 3,
+        "section": "Table I",
+        "snippet": "1coo ... Nres 81"
+      },
+      {
+        "field_path": "systems[8].atom_inference_debug.pdb_code_candidates",
+        "system_id": "CH-REMD-1coo",
+        "page": 3,
+        "section": "Table I",
+        "snippet": "PDB code ... 1coo"
+      },
+      {
+        "field_path": "systems[10].atom_inference_debug.residue_count_from_text",
+        "system_id": "CH-REMD-1lea",
+        "page": 3,
+        "section": "Table I",
+        "snippet": "1lea ... Nres 72"
+      },
+      {
+        "field_path": "systems[10].atom_inference_debug.pdb_code_candidates",
+        "system_id": "CH-REMD-1lea",
+        "page": 3,
+        "section": "Table I",
+        "snippet": "PDB code ... 1lea"
+      },
+      {
+        "field_path": "systems[12].atom_inference_debug.residue_count_from_text",
+        "system_id": "CH-REMD-1sap",
+        "page": 3,
+        "section": "Table I",
+        "snippet": "1sap ... Nres 66"
+      },
+      {
+        "field_path": "systems[12].atom_inference_debug.pdb_code_candidates",
+        "system_id": "CH-REMD-1sap",
+        "page": 3,
+        "section": "Table I",
+        "snippet": "PDB code ... 1sap"
+      },
+      {
+        "field_path": "systems[14].atom_inference_debug.residue_count_from_text",
+        "system_id": "CH-REMD-1sro",
+        "page": 3,
+        "section": "Table I",
+        "snippet": "1sro ... Nres 76"
+      },
+      {
+        "field_path": "systems[14].atom_inference_debug.pdb_code_candidates",
+        "system_id": "CH-REMD-1sro",
+        "page": 3,
+        "section": "Table I",
+        "snippet": "PDB code ... 1sro"
+      },
+      {
+        "field_path": "systems[16].atom_inference_debug.residue_count_from_text",
+        "system_id": "CH-REMD-1stu",
+        "page": 3,
+        "section": "Table I",
+        "snippet": "1stu ... Nres 68"
+      },
+      {
+        "field_path": "systems[16].atom_inference_debug.pdb_code_candidates",
+        "system_id": "CH-REMD-1stu",
+        "page": 3,
+        "section": "Table I",
+        "snippet": "PDB code ... 1stu"
+      },
+      {
+        "field_path": "systems[18].atom_inference_debug.residue_count_from_text",
+        "system_id": "CH-REMD-1tuc",
+        "page": 3,
+        "section": "Table I",
+        "snippet": "1tuc ... Nres 61"
+      },
+      {
+        "field_path": "systems[18].atom_inference_debug.pdb_code_candidates",
+        "system_id": "CH-REMD-1tuc",
+        "page": 3,
+        "section": "Table I",
+        "snippet": "PDB code ... 1tuc"
+      },
+      {
+        "field_path": "systems[20].atom_inference_debug.residue_count_from_text",
+        "system_id": "CH-REMD-1vcc",
+        "page": 3,
+        "section": "Table I",
+        "snippet": "1vcc ... Nres 77"
+      },
+      {
+        "field_path": "systems[20].atom_inference_debug.pdb_code_candidates",
+        "system_id": "CH-REMD-1vcc",
+        "page": 3,
+        "section": "Table I",
+        "snippet": "PDB code ... 1vcc"
+      },
+      {
+        "field_path": "systems[22].atom_inference_debug.residue_count_from_text",
+        "system_id": "CH-REMD-1vif",
+        "page": 3,
+        "section": "Table I",
+        "snippet": "1vif ... Nres 60"
+      },
+      {
+        "field_path": "systems[22].atom_inference_debug.pdb_code_candidates",
+        "system_id": "CH-REMD-1vif",
+        "page": 3,
+        "section": "Table I",
+        "snippet": "PDB code ... 1vif"
+      },
+      {
+        "field_path": "systems[24].atom_inference_debug.residue_count_from_text",
+        "system_id": "CH-REMD-2bby",
+        "page": 3,
+        "section": "Table I",
+        "snippet": "2bby ... Nres 69"
+      },
+      {
+        "field_path": "systems[24].atom_inference_debug.pdb_code_candidates",
+        "system_id": "CH-REMD-2bby",
+        "page": 3,
+        "section": "Table I",
+        "snippet": "PDB code ... 2bby"
+      },
+      {
+        "field_path": "systems[26].atom_inference_debug.residue_count_from_text",
+        "system_id": "CH-REMD-2ezh",
+        "page": 3,
+        "section": "Table I",
+        "snippet": "2ezh ... Nres 65"
+      },
+      {
+        "field_path": "systems[26].atom_inference_debug.pdb_code_candidates",
+        "system_id": "CH-REMD-2ezh",
+        "page": 3,
+        "section": "Table I",
+        "snippet": "PDB code ... 2ezh"
+      },
+      {
+        "field_path": "systems[28].atom_inference_debug.residue_count_from_text",
+        "system_id": "CH-REMD-2fmr",
+        "page": 3,
+        "section": "Table I",
+        "snippet": "2fmr ... Nres 65"
+      },
+      {
+        "field_path": "systems[28].atom_inference_debug.pdb_code_candidates",
+        "system_id": "CH-REMD-2fmr",
+        "page": 3,
+        "section": "Table I",
+        "snippet": "PDB code ... 2fmr"
+      }
+    ]
+  }
+}

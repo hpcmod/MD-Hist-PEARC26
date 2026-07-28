@@ -1,0 +1,752 @@
+{
+  "paper": {
+    "title": "Mechanism of anisotropic surface self-diffusivity at the prismatic ice–vapor interface",
+    "year": 2015,
+    "doi": "10.1039/c5cp01330e"
+  },
+  "screening": {
+    "article_type": [
+      "Original Research"
+    ],
+    "md_simulation_types": [
+      "All-Atomic"
+    ],
+    "is_original_research": true,
+    "has_relevant_atomistic_md": true,
+    "eligible_for_full_extraction": true,
+    "extraction_status": "eligible_for_full_extraction",
+    "screening_reason": null
+  },
+  "summary_metrics": {
+    "md_focus": "Phenomena study",
+    "simulation_or_experiment": "Simulation",
+    "area": "Chemistry",
+    "us_federal_funding_agencies": [
+      "NSF"
+    ],
+    "funding_award_ids": [
+      "CHE-1306366",
+      "ARC-1108451"
+    ],
+    "hpc_center": [],
+    "access_teragrid_xsede_award_ids": [],
+    "access_teragrid_xsede_resources": [],
+    "md_software": [
+      "GROMACS"
+    ],
+    "md_software_version": [
+      "4.5.4"
+    ],
+    "force_field": [
+      "TIP4P/2005",
+      "TIP5P-Ew",
+      "NE6"
+    ],
+    "time_step_fs": [
+      2
+    ],
+    "trajectory_recording_frequency_ps": [
+      1
+    ],
+    "production_ensemble": [
+      "NVT"
+    ],
+    "barostat": "Parrinello–Rahman (used during NpT heating/equilibration)",
+    "thermostat": "canonical velocity-rescaling (tau = 0.1 ps)",
+    "long_range_electrostatics": "particle-mesh Ewald (PME)",
+    "number_of_simulated_systems": 4,
+    "total_independent_runs": null,
+    "typical_number_of_repetitions": null,
+    "max_number_of_repetitions": null,
+    "typical_run_simulation_length_ns": 100,
+    "max_simulation_length_ns": 200,
+    "total_simulation_length_ns": null,
+    "typical_atoms_count": 8640,
+    "max_atoms_count": 27997,
+    "atoms_identification_method": "From Chemical Formula",
+    "protocol_method": [
+      "Build proton-disordered ice Ih slab with prismatic facets and periodic boundaries; heat/equilibrate in NpT; cleave by elongating the y-dimension to expose prismatic facets to vacuum; run production NVT simulations for diffusion analysis."
+    ],
+    "can_atoms_be_inferred": true,
+    "can_simulation_length_be_inferred": true,
+    "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted chemical composition.",
+    "simulation_length_identification_method": "Direct",
+    "simulation_length_reasoning_summary": "Production run lengths are explicitly reported: NE6 trajectories were 100 ns, while TIP4P/2005 and TIP5P-Ew NVT runs were 200 ns per target temperature (with 7 temperatures per model), giving a maximum single-run length of 200 ns.",
+    "summary_derivation_note": "Typical values were taken from the primary NE6 system (100 ns run length and 8640 atoms); maximum values come from the longest per-run NVT production time (200 ns) among eligible systems. Total simulation time is left null because the number of NE6 runs across temperatures is not specified in the provided text."
+  },
+  "systems": [
+    {
+      "system_id": "TIP4P2005_prismatic",
+      "system_name": "TIP4P/2005 prismatic ice–vapor slab (NVT diffusion trajectories)",
+      "system_role": "secondary",
+      "system_description": "Hexagonal ice Ih slab with two prismatic (1010) facets exposed to vacuum; production NVT diffusion trajectories at sub-melting target temperatures.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "4.5.4"
+      ],
+      "force_field": [
+        "TIP4P/2005"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": 1,
+      "production_ensemble": "NVT",
+      "barostat": "Parrinello–Rahman (used during NpT heating/equilibration)",
+      "thermostat": "canonical velocity-rescaling (tau = 0.1 ps)",
+      "long_range_electrostatics": "particle-mesh Ewald (PME)",
+      "independent_runs": 7,
+      "protocol_method": [
+        "Construct proton-disordered ice Ih crystal (Buch et al. algorithm) with slab thickness 24 layers (x), 12 bilayers (y), 10 bilayers (z) using periodic boundary conditions; total 2880 water molecules.",
+        "Heat to each target temperature in a constant-pressure simulation over 1.5 ns, then equilibrate for 1 ns at the target temperature in NpT (small time step 0.1 fs during heating/equilibration).",
+        "Elongate the y-dimension of the equilibrated cell to 14 nm to create freshly cleaved slabs with two primary prismatic facets (1010) exposed to vacuum.",
+        "Run isochoric/isothermal (NVT) simulations for 200 ns at each target temperature; use 2 fs time step and save configurations every 1 ps.",
+        "Use leap-frog integration, 0.9 nm real-space cutoffs, PME for long-range electrostatics, and SETTLE constraints for water geometry."
+      ],
+      "run_simulation_length_ns": 200,
+      "max_run_simulation_length_ns": 200,
+      "total_simulation_length_ns": 1400,
+      "simulation_length_identification_method": "From repetitions and per-run length",
+      "simulation_length_reasoning_summary": "Target temperatures for TIP4P/2005 are explicitly listed as 7 values (192, 202, 212, 222, 232, 242, 250 K); for each, NVT production simulations were run for 200 ns, giving 7*200 = 1400 ns total across temperature points.",
+      "atom_count": 8640,
+      "atoms_identification_method": "From Chemical Formula",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted chemical composition.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          5.4,
+          14,
+          3.7
+        ],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [
+          {
+            "name": "H2O",
+            "count": 2880,
+            "atoms_per_molecule": 3
+          }
+        ],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "The paper does not explicitly report the total atom count."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "usable",
+            "reason": "The paper explicitly states the number of water molecules (2880). Using H2O = 3 atoms per molecule supports atom-count inference."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "A box volume in nm^3 is not explicitly provided (side lengths are given as approximate values)."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius values are provided."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No residue count is provided for globular-model atom counting."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB codes and no residue counts are provided for globular-model atom counting."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "usable",
+            "reason": "The atom count can be inferred from the explicitly stated water molecule count."
+          }
+        ],
+        "chosen_method": "From Chemical Formula",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": [
+            {
+              "name": "H2O",
+              "count": 2880,
+              "atoms_per_molecule": 3
+            }
+          ]
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Chemical Formula",
+            "estimate": 8640
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "TIP5PEw_prismatic",
+      "system_name": "TIP5P-Ew prismatic ice–vapor slab (NVT diffusion trajectories)",
+      "system_role": "comparison",
+      "system_description": "Hexagonal ice Ih slab with two prismatic (1010) facets exposed to vacuum; production NVT diffusion trajectories at sub-melting target temperatures.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "4.5.4"
+      ],
+      "force_field": [
+        "TIP5P-Ew"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": 1,
+      "production_ensemble": "NVT",
+      "barostat": "Parrinello–Rahman (used during NpT heating/equilibration)",
+      "thermostat": "canonical velocity-rescaling (tau = 0.1 ps)",
+      "long_range_electrostatics": "particle-mesh Ewald (PME)",
+      "independent_runs": 7,
+      "protocol_method": [
+        "Construct proton-disordered ice Ih crystal (Buch et al. algorithm) with slab thickness 24 layers (x), 12 bilayers (y), 10 bilayers (z) using periodic boundary conditions; total 2880 water molecules (same system size/procedure as NE6 reference setup).",
+        "Heat to each target temperature in a constant-pressure simulation over 1.5 ns, then equilibrate for 1 ns at the target temperature in NpT (small time step 0.1 fs during heating/equilibration).",
+        "Elongate the y-dimension of the equilibrated cell to 14 nm to create freshly cleaved slabs with two primary prismatic facets (1010) exposed to vacuum.",
+        "Run isochoric/isothermal (NVT) simulations for 200 ns at each target temperature; use 2 fs time step and save configurations every 1 ps.",
+        "Use leap-frog integration, 0.9 nm real-space cutoffs, PME for long-range electrostatics, and SETTLE constraints for water geometry."
+      ],
+      "run_simulation_length_ns": 200,
+      "max_run_simulation_length_ns": 200,
+      "total_simulation_length_ns": 1400,
+      "simulation_length_identification_method": "From repetitions and per-run length",
+      "simulation_length_reasoning_summary": "Target temperatures for TIP5P-Ew are explicitly listed as 7 values (212, 222, 232, 242, 252, 262, 270 K); for each, NVT production simulations were run for 200 ns, giving 7*200 = 1400 ns total across temperature points.",
+      "atom_count": 8640,
+      "atoms_identification_method": "From Chemical Formula",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted chemical composition.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          5.4,
+          14,
+          3.7
+        ],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [
+          {
+            "name": "H2O",
+            "count": 2880,
+            "atoms_per_molecule": 3
+          }
+        ],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "The paper does not explicitly report the total atom count."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "usable",
+            "reason": "The paper explicitly states the number of water molecules (2880). Using H2O = 3 atoms per molecule supports atom-count inference."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "A box volume in nm^3 is not explicitly provided (side lengths are given as approximate values)."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius values are provided."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No residue count is provided for globular-model atom counting."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB codes and no residue counts are provided for globular-model atom counting."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "usable",
+            "reason": "The atom count can be inferred from the explicitly stated water molecule count."
+          }
+        ],
+        "chosen_method": "From Chemical Formula",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": [
+            {
+              "name": "H2O",
+              "count": 2880,
+              "atoms_per_molecule": 3
+            }
+          ]
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Chemical Formula",
+            "estimate": 8640
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "NE6_rectangular",
+      "system_name": "NE6 rectangular prismatic ice–vapor slab (primary NE6 trajectories)",
+      "system_role": "primary",
+      "system_description": "Rectangular ice slab with two prismatic facets exposed to vacuum; NE6 water model used for Arrhenius analysis and mechanistic study.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "4.5.4"
+      ],
+      "force_field": [
+        "NE6"
+      ],
+      "time_step_fs": null,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NVT",
+      "barostat": "Parrinello–Rahman (used during NpT heating/equilibration; NE6 constructed with same procedure as TIP slabs)",
+      "thermostat": "canonical velocity-rescaling (tau = 0.1 ps; NE6 constructed with same procedure as TIP slabs)",
+      "long_range_electrostatics": "particle-mesh Ewald (PME; NE6 constructed with same procedure as TIP slabs)",
+      "independent_runs": null,
+      "protocol_method": [
+        "Use NE6 water model and the same slab construction/cleaving procedure as described for TIP4P/2005 and TIP5P-Ew (proton-disordered ice Ih slab, heating/equilibration, cleaving to expose two prismatic facets to vacuum).",
+        "Apply MD and analyze diffusion on the exposed prismatic facets using the provided diffusion workflow."
+      ],
+      "run_simulation_length_ns": 100,
+      "max_run_simulation_length_ns": 100,
+      "total_simulation_length_ns": null,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "The paper states that NE6 trajectories taken from previous work consisted of 100 ns; the number of NE6 temperature points/runs used for the full Arrhenius analysis is not specified in the provided text, so total duration is left unknown.",
+      "atom_count": 8640,
+      "atoms_identification_method": "From Chemical Formula",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted chemical composition.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          5.4,
+          14,
+          3.7
+        ],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [
+          {
+            "name": "H2O",
+            "count": 2880,
+            "atoms_per_molecule": 3
+          }
+        ],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "The paper does not explicitly report the total atom count for the NE6 setup."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "usable",
+            "reason": "NE6 uses the same system size/procedure as the explicitly constructed TIP slabs containing 2880 water molecules; H2O = 3 atoms per molecule supports atom-count inference."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "A box volume in nm^3 is not explicitly provided."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius values are provided."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No residue count is provided for globular-model atom counting."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB codes and no residue counts are provided for globular-model atom counting."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "usable",
+            "reason": "Atom count can be inferred from the explicitly stated water molecule count used for the shared slab construction."
+          }
+        ],
+        "chosen_method": "From Chemical Formula",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": [
+            {
+              "name": "H2O",
+              "count": 2880,
+              "atoms_per_molecule": 3
+            }
+          ]
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Chemical Formula",
+            "estimate": 8640
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "NE6_square",
+      "system_name": "NE6(sq) square prismatic ice–vapor slab (artifact check)",
+      "system_role": "control",
+      "system_description": "Square NE6 slab built to test for periodic-boundary artifacts; constructed with different layer/bilayer counts but using the same procedure.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [],
+      "force_field": [
+        "NE6"
+      ],
+      "time_step_fs": null,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": null,
+      "barostat": null,
+      "thermostat": null,
+      "long_range_electrostatics": null,
+      "independent_runs": null,
+      "protocol_method": [
+        "Build a second ice crystal with dimensions 4.4 nm (x) 4.7 nm (y) 4.5 nm (z) (20 layers in x, 12 bilayers in y, 12 bilayers in z), and construct NE6(sq) slab according to the same procedure as the main setup."
+      ],
+      "run_simulation_length_ns": null,
+      "max_run_simulation_length_ns": null,
+      "total_simulation_length_ns": null,
+      "simulation_length_identification_method": "Unknown",
+      "simulation_length_reasoning_summary": "The provided text specifies the NE6(sq) geometry and that it was constructed using the same procedure, but it does not explicitly report the simulation duration for NE6(sq).",
+      "atom_count": 27997,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": null,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          4.4,
+          14,
+          4.5
+        ],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "The paper does not explicitly report the total atom count for NE6(sq)."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "The total number of water molecules in NE6(sq) is not explicitly stated; only layer/bilayer counts are provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Box volume in nm^3 is not explicitly provided."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius values are provided."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No residue count is provided for globular-model atom counting."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB codes and no residue counts are provided for globular-model atom counting."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "Although NE6(sq) is said to follow the same procedure, the mapping from the specified layer/bilayer counts to the total number of water molecules (and thus atom count) is not explicitly provided."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 277.20000000000005,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 27997
+          }
+        ],
+        "failure_reason": null
+      }
+    }
+  ],
+  "evidence": {
+    "field_evidence": [
+      {
+        "field_path": "paper.title",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "Mechanism of anisotropic surface self-diffusivity at the prismatic ice–vapor interface"
+      },
+      {
+        "field_path": "paper.year",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "Phys. Chem. Chem. Phys., 2015, 17, 22947--22958"
+      },
+      {
+        "field_path": "paper.doi",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "DOI: 10.1039/c5cp01330e"
+      },
+      {
+        "field_path": "screening.md_simulation_types",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "Here, we use classical molecular dynamics to explore..."
+      },
+      {
+        "field_path": "screening.article_type",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "PCCP PAPER ... Results ... Methods"
+      },
+      {
+        "field_path": "systems[0].force_field",
+        "system_id": "TIP4P2005_prismatic",
+        "page": 3,
+        "section": "2.1 Molecular dynamics simulations",
+        "snippet": "classical MD simulations ... using two other water force fields, TIP4P/2005 ... and TIP5P-Ew"
+      },
+      {
+        "field_path": "systems[1].force_field",
+        "system_id": "TIP5PEw_prismatic",
+        "page": 3,
+        "section": "2.1 Molecular dynamics simulations",
+        "snippet": "... TIP4P/2005 ... and TIP5P-Ew"
+      },
+      {
+        "field_path": "systems[2].force_field",
+        "system_id": "NE6_rectangular",
+        "page": 2,
+        "section": "Introduction",
+        "snippet": "previous work with the NE6 model used in prior work"
+      },
+      {
+        "field_path": "systems[3].force_field",
+        "system_id": "NE6_square",
+        "page": 3,
+        "section": "2.1 Molecular dynamics simulations",
+        "snippet": "an ice slab, designated here NE6(sq)"
+      },
+      {
+        "field_path": "systems[0].atom_inference_debug.box_side_lengths_nm",
+        "system_id": "TIP4P2005_prismatic",
+        "page": 3,
+        "section": "2.1 Molecular dynamics simulations",
+        "snippet": "dimensions of the ice sample were approximately 5.4 nm (x) 4.7 nm (y) 3.7 nm (z)"
+      },
+      {
+        "field_path": "systems[0].atom_inference_debug.chemical_formula_components",
+        "system_id": "TIP4P2005_prismatic",
+        "page": 3,
+        "section": "2.1 Molecular dynamics simulations",
+        "snippet": "for a total of 2880 water molecules."
+      },
+      {
+        "field_path": "systems[0].trajectory_recording_frequency_ps",
+        "system_id": "TIP4P2005_prismatic",
+        "page": 3,
+        "section": "2.1 Molecular dynamics simulations",
+        "snippet": "saving the system configuration every 1 ps."
+      },
+      {
+        "field_path": "systems[0].time_step_fs",
+        "system_id": "TIP4P2005_prismatic",
+        "page": 3,
+        "section": "2.1 Molecular dynamics simulations",
+        "snippet": "time steps of 2 fs"
+      },
+      {
+        "field_path": "systems[0].independent_runs",
+        "system_id": "TIP4P2005_prismatic",
+        "page": 3,
+        "section": "2.1 Molecular dynamics simulations",
+        "snippet": "TIP4P/2005 ice crystal was heated to the target temperatures of 192, 202, 212, 222, 232, 242, and 250 K"
+      },
+      {
+        "field_path": "systems[0].run_simulation_length_ns",
+        "system_id": "TIP4P2005_prismatic",
+        "page": 3,
+        "section": "2.1 Molecular dynamics simulations",
+        "snippet": "NVT simulations at each of the target temperature were run for 200 ns"
+      },
+      {
+        "field_path": "systems[0].production_ensemble",
+        "system_id": "TIP4P2005_prismatic",
+        "page": 3,
+        "section": "2.1 Molecular dynamics simulations",
+        "snippet": "isochoric and isothermal (NVT) simulations"
+      },
+      {
+        "field_path": "systems[0].md_software",
+        "system_id": "TIP4P2005_prismatic",
+        "page": 3,
+        "section": "2.1 Molecular dynamics simulations",
+        "snippet": "All simulations were performed ... with GROMACS 4.5.4"
+      },
+      {
+        "field_path": "systems[0].md_software_version",
+        "system_id": "TIP4P2005_prismatic",
+        "page": 3,
+        "section": "2.1 Molecular dynamics simulations",
+        "snippet": "GROMACS 4.5.4"
+      },
+      {
+        "field_path": "systems[0].atom_inference_debug.box_side_lengths_nm",
+        "system_id": "TIP4P2005_prismatic",
+        "page": 3,
+        "section": "2.1 Molecular dynamics simulations",
+        "snippet": "the y-dimension ... elongated to 14 nm"
+      },
+      {
+        "field_path": "systems[0].barostat",
+        "system_id": "TIP4P2005_prismatic",
+        "page": 3,
+        "section": "2.1 Molecular dynamics simulations",
+        "snippet": "pressure was controlled by the Parinello–Rahman barostat"
+      },
+      {
+        "field_path": "systems[0].thermostat",
+        "system_id": "TIP4P2005_prismatic",
+        "page": 3,
+        "section": "2.1 Molecular dynamics simulations",
+        "snippet": "canonical velocity-rescaling thermo-stat with a time constant of 0.1 ps"
+      },
+      {
+        "field_path": "systems[0].long_range_electrostatics",
+        "system_id": "TIP4P2005_prismatic",
+        "page": 3,
+        "section": "2.1 Molecular dynamics simulations",
+        "snippet": "long-range ... calculated by the particle-mesh Ewald method"
+      },
+      {
+        "field_path": "systems[1].independent_runs",
+        "system_id": "TIP5PEw_prismatic",
+        "page": 3,
+        "section": "2.1 Molecular dynamics simulations",
+        "snippet": "TIP5P-Ew ice crystal was heated to the target temperatures of 212, 222, 232, 242, 252, 262, and 270 K"
+      },
+      {
+        "field_path": "systems[1].run_simulation_length_ns",
+        "system_id": "TIP5PEw_prismatic",
+        "page": 3,
+        "section": "2.1 Molecular dynamics simulations",
+        "snippet": "NVT simulations at each of the target temperature were run for 200 ns"
+      },
+      {
+        "field_path": "systems[2].run_simulation_length_ns",
+        "system_id": "NE6_rectangular",
+        "page": 3,
+        "section": "2.1 Molecular dynamics simulations",
+        "snippet": "The NE6 trajectories ... consisted of 100 ns."
+      },
+      {
+        "field_path": "systems[3].atom_inference_debug.box_side_lengths_nm",
+        "system_id": "NE6_square",
+        "page": 3,
+        "section": "2.1 Molecular dynamics simulations",
+        "snippet": "dimensions 4.4 nm (x) 4.7 nm (y) 4.5 nm (z)"
+      },
+      {
+        "field_path": "systems[3].independent_runs",
+        "system_id": "NE6_square",
+        "page": 3,
+        "section": "2.1 Molecular dynamics simulations",
+        "snippet": "the square NE6(sq) slab ... results ... are in all important respects the same."
+      },
+      {
+        "field_path": "paper.doi",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "Cite this: Phys. Chem. Chem. Phys., 2015, 17, 22947"
+      },
+      {
+        "field_path": "summary_metrics.us_federal_funding_agencies",
+        "system_id": null,
+        "page": 11,
+        "section": "Acknowledgements",
+        "snippet": "S.N. was supported by NSF grant award CHE-1306366 ... P.R. received support from NSF award ARC-1108451"
+      },
+      {
+        "field_path": "summary_metrics.funding_award_ids",
+        "system_id": null,
+        "page": 11,
+        "section": "Acknowledgements",
+        "snippet": "NSF grant award CHE-1306366 ... NSF award ARC-1108451"
+      }
+    ]
+  }
+}

@@ -1,0 +1,1508 @@
+{
+  "result": {
+    "paper": {
+      "title": "Phosphorylation of an intrinsically disordered region of Ets1 shifts a multi-modal interaction ensemble to an auto-inhibitory state",
+      "year": 2018,
+      "doi": "10.1093/nar/gkx1297"
+    },
+    "screening": {
+      "article_type": [
+        "Original Research"
+      ],
+      "md_simulation_types": [
+        "All-Atomic"
+      ],
+      "is_original_research": true,
+      "has_relevant_atomistic_md": true,
+      "eligible_for_full_extraction": true,
+      "extraction_status": "eligible_for_full_extraction",
+      "screening_reason": null
+    },
+    "summary_metrics": {
+      "md_focus": "Phenomena study",
+      "simulation_or_experiment": "Both",
+      "area": "Biomolecules",
+      "us_federal_funding_agencies": [],
+      "funding_award_ids": [],
+      "hpc_center": [
+        "TSUBAME2.5 (Tokyo Institute of Technology)"
+      ],
+      "access_teragrid_xsede_award_ids": [],
+      "access_teragrid_xsede_resources": [],
+      "md_software": [
+        "GROMACS",
+        "myPresto/psygene-G"
+      ],
+      "md_software_version": [
+        "GROMACS 4.5"
+      ],
+      "force_field": [
+        "AMBER-based hybrid force field (pSer parameters from Homeyer et al.)",
+        "TIP3P solvent",
+        "Joung & Cheatham ion parameters"
+      ],
+      "time_step_fs": [
+        1.2
+      ],
+      "trajectory_recording_frequency_ps": [
+        10
+      ],
+      "production_ensemble": [],
+      "barostat": null,
+      "thermostat": null,
+      "long_range_electrostatics": "Zero-dipole summation (non-Ewald) for McMD; particle mesh Ewald used during system preparations",
+      "number_of_simulated_systems": 2,
+      "total_independent_runs": 100,
+      "typical_number_of_repetitions": null,
+      "max_number_of_repetitions": null,
+      "typical_run_simulation_length_ns": 10.8,
+      "max_simulation_length_ns": 10.8,
+      "total_simulation_length_ns": 1080,
+      "typical_atoms_count": 36157,
+      "max_atoms_count": 36157,
+      "atoms_identification_method": "Globular Model - From Volume",
+      "protocol_method": [
+        "Build Ets1 core from NMR structure (PDB 1R36 model 1) and construct modeled disordered region; add pSer on Ser282 and Ser285 for P-state (Ser for U-state).",
+        "Energy minimization and relaxation/equilibration in explicit solvent (GROMACS).",
+        "Enhanced conformational sampling with V-McMD (virtual-system coupled multicanonical MD) using all-atom explicit solvent, SHAKE for H-bonds, timestep 1.2 fs, and non-Ewald electrostatics (zero-dipole summation) during McMD production."
+      ],
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atoms_reasoning_summary": "The simulated protein fragment spans residues Arg279–Glu441 (163 residues). Using the provided globular-model atom-count formula with residues=163 yields ~36157 atoms (all-atom explicit-solvent estimate).",
+      "simulation_length_identification_method": "From repetitions and per-run length",
+      "simulation_length_reasoning_summary": "McMD production used 9×10^6 steps per run with 1.2 fs timestep: per-run length = 9e6*1.2 fs = 10.8 ns. The paper states 50 independent runs (total 540 ns); applied to each of the two eligible states (P-state and U-state), giving 540 ns per system and 1080 ns total.",
+      "summary_derivation_note": "typical_* values were taken from the primary (P-state) system; total_simulation_length_ns sums eligible P-state and U-state production trajectories."
+    },
+    "systems": [
+      {
+        "system_id": "P-state",
+        "system_name": "Phosphorylated state (pSer282 and pSer285)",
+        "system_role": "primary",
+        "system_description": "Ets1 fragment model containing phosphorylated Ser282 and Ser285 within the Ser-rich region (SRR) adjacent to the Ets1 core; SRR contacts assessed via V-McMD multicanonical enhanced sampling.",
+        "md_simulation_type": "All-Atomic",
+        "is_relevant_atomistic_md": true,
+        "md_software": [
+          "GROMACS",
+          "myPresto/psygene-G"
+        ],
+        "md_software_version": [
+          "GROMACS 4.5"
+        ],
+        "force_field": [
+          "AMBER-based hybrid force field (pSer parameters from Homeyer et al.)",
+          "TIP3P solvent (Joung & Cheatham ion parameters)"
+        ],
+        "time_step_fs": 1.2,
+        "trajectory_recording_frequency_ps": 10,
+        "production_ensemble": null,
+        "barostat": null,
+        "thermostat": null,
+        "long_range_electrostatics": "Zero-dipole summation (non-Ewald) for McMD; particle mesh Ewald used during system preparations",
+        "independent_runs": 50,
+        "protocol_method": [
+          "Core domain obtained from NMR solution structure (PDB ID: 1R36, model 1); modeled disordered region built as random coil (Modeller) and capped (acetyl at Arg279).",
+          "P-state created by adding divalent phosphoric acids on Ser282 and Ser285.",
+          "Explicit-solvent minimization and relaxation/equilibration in GROMACS (LINCS constraint; SHAKE used for H-bonds during production).",
+          "V-McMD production: weak distance restraints on most of the Ets1 core to prevent denaturation; 50 independent McMD runs started from 50 snapshots (taken every 10 ps from a canonical 800 K simulation).",
+          "McMD integration with timestep 1.2 fs using SHAKE; electrostatics computed with zero-dipole summation method; 9×10^6 steps per run."
+        ],
+        "run_simulation_length_ns": 10.8,
+        "max_run_simulation_length_ns": 10.8,
+        "total_simulation_length_ns": 540,
+        "simulation_length_identification_method": "From steps and timestep",
+        "simulation_length_reasoning_summary": "Per run: 9×10^6 steps × 1.2 fs = 10.8 ns. Total for this system: 50 independent runs × 10.8 ns = 540 ns.",
+        "atom_count": 36157,
+        "atoms_identification_method": "Globular Model - From Volume",
+        "atoms_reasoning_summary": "Residue range Arg279–Glu441 corresponds to 163 amino acids. Applying the provided globular-model atom-count formula yields an all-atom estimate of ~36157 atoms.",
+        "can_atoms_be_inferred": true,
+        "can_simulation_length_be_inferred": true,
+        "atom_inference_debug": {
+          "direct_atom_count": null,
+          "box_side_lengths_nm": [],
+          "box_volume_nm3": null,
+          "rg_candidates_nm": [],
+          "residue_count_from_text": null,
+          "residue_count_from_figures": null,
+          "pdb_code_candidates": [
+            "1R36"
+          ],
+          "residue_count_from_pdb": null,
+          "chemical_formula_components": [],
+          "method_attempts": [
+            {
+              "method": "Direct",
+              "status": "missing_inputs",
+              "reason": "The paper does not report an explicit total atom count for the simulated system."
+            },
+            {
+              "method": "From Chemical Formula",
+              "status": "missing_inputs",
+              "reason": "No molecular formula/counts of components (protein+solvent ions) are provided."
+            },
+            {
+              "method": "From Volume",
+              "status": "missing_inputs",
+              "reason": "No simulation box volume (nm^3) is provided."
+            },
+            {
+              "method": "Gyration Radius - From Volume",
+              "status": "missing_inputs",
+              "reason": "No Rg values (nm) are provided."
+            },
+            {
+              "method": "Globular Model - From Volume",
+              "status": "usable",
+              "reason": "Residue range Arg279–Glu441 is provided; residues computed as 163 and used in the specified globular-model formula."
+            },
+            {
+              "method": "From PDB-Bank - Globular Model - From Volume",
+              "status": "missing_inputs",
+              "reason": "Although PDB ID 1R36 is given, the extraction pass does not provide a residue count from PDB."
+            },
+            {
+              "method": "Inferenced from text",
+              "status": "rejected",
+              "reason": "No alternative atom-count route (e.g., explicit atom counts, explicit composition totals) is present in the provided text."
+            }
+          ],
+          "chosen_method": "Globular Model - From Volume",
+          "chosen_inputs": {
+            "direct_atom_count": null,
+            "box_volume_nm3": null,
+            "rg_nm": null,
+            "residues": 163,
+            "chemical_formula_components_used": []
+          },
+          "candidate_atom_estimates": [
+            {
+              "method": "Globular Model - From Volume",
+              "estimate": 36157
+            }
+          ],
+          "failure_reason": null
+        }
+      },
+      {
+        "system_id": "U-state",
+        "system_name": "Unmodified state (Ser282 and Ser285 unphosphorylated)",
+        "system_role": "secondary",
+        "system_description": "Ets1 fragment model in the unphosphorylated SRR state (Ser residues at positions 282 and 285). Compared to P-state via V-McMD to obtain canonical ensembles at 300 K.",
+        "md_simulation_type": "All-Atomic",
+        "is_relevant_atomistic_md": true,
+        "md_software": [
+          "GROMACS",
+          "myPresto/psygene-G"
+        ],
+        "md_software_version": [
+          "GROMACS 4.5"
+        ],
+        "force_field": [
+          "AMBER-based hybrid force field (pSer parameters from Homeyer et al., used for P-state; same force field for preparation)",
+          "TIP3P solvent (Joung & Cheatham ion parameters)"
+        ],
+        "time_step_fs": 1.2,
+        "trajectory_recording_frequency_ps": 10,
+        "production_ensemble": null,
+        "barostat": null,
+        "thermostat": null,
+        "long_range_electrostatics": "Zero-dipole summation (non-Ewald) for McMD; particle mesh Ewald used during system preparations",
+        "independent_runs": 50,
+        "protocol_method": [
+          "Starting model based on the P-state system: core from NMR structure (PDB ID: 1R36, model 1) and modeled disordered region (Modeller).",
+          "U-state created by replacing the pSer residues with Ser residues and equilibrating the system with a 1.0 ns NPT simulation.",
+          "V-McMD production: same weak restraints to prevent core denaturation; 50 independent McMD runs started from 50 initial snapshots (from canonical 800 K sampling; snapshots every 10 ps).",
+          "McMD integration with timestep 1.2 fs using SHAKE; electrostatics computed with zero-dipole summation method; 9×10^6 steps per run."
+        ],
+        "run_simulation_length_ns": 10.8,
+        "max_run_simulation_length_ns": 10.8,
+        "total_simulation_length_ns": 540,
+        "simulation_length_identification_method": "From steps and timestep",
+        "simulation_length_reasoning_summary": "Per run: 9×10^6 steps × 1.2 fs = 10.8 ns. Total for this system: 50 independent runs × 10.8 ns = 540 ns.",
+        "atom_count": 36157,
+        "atoms_identification_method": "Globular Model - From Volume",
+        "atoms_reasoning_summary": "Residue range Arg279–Glu441 corresponds to 163 amino acids. Applying the provided globular-model atom-count formula yields an all-atom estimate of ~36157 atoms.",
+        "can_atoms_be_inferred": true,
+        "can_simulation_length_be_inferred": true,
+        "atom_inference_debug": {
+          "direct_atom_count": null,
+          "box_side_lengths_nm": [],
+          "box_volume_nm3": null,
+          "rg_candidates_nm": [],
+          "residue_count_from_text": null,
+          "residue_count_from_figures": null,
+          "pdb_code_candidates": [
+            "1R36"
+          ],
+          "residue_count_from_pdb": null,
+          "chemical_formula_components": [],
+          "method_attempts": [
+            {
+              "method": "Direct",
+              "status": "missing_inputs",
+              "reason": "The paper does not report an explicit total atom count for the simulated system."
+            },
+            {
+              "method": "From Chemical Formula",
+              "status": "missing_inputs",
+              "reason": "No molecular formula/counts of components (protein+solvent ions) are provided."
+            },
+            {
+              "method": "From Volume",
+              "status": "missing_inputs",
+              "reason": "No simulation box volume (nm^3) is provided."
+            },
+            {
+              "method": "Gyration Radius - From Volume",
+              "status": "missing_inputs",
+              "reason": "No Rg values (nm) are provided."
+            },
+            {
+              "method": "Globular Model - From Volume",
+              "status": "usable",
+              "reason": "Residue range Arg279–Glu441 is provided; residues computed as 163 and used in the specified globular-model formula."
+            },
+            {
+              "method": "From PDB-Bank - Globular Model - From Volume",
+              "status": "missing_inputs",
+              "reason": "Although PDB ID 1R36 is given, the extraction pass does not provide a residue count from PDB."
+            },
+            {
+              "method": "Inferenced from text",
+              "status": "rejected",
+              "reason": "No alternative atom-count route (e.g., explicit atom counts, explicit composition totals) is present in the provided text."
+            }
+          ],
+          "chosen_method": "Globular Model - From Volume",
+          "chosen_inputs": {
+            "direct_atom_count": null,
+            "box_volume_nm3": null,
+            "rg_nm": null,
+            "residues": 163,
+            "chemical_formula_components_used": []
+          },
+          "candidate_atom_estimates": [
+            {
+              "method": "Globular Model - From Volume",
+              "estimate": 36157
+            }
+          ],
+          "failure_reason": null
+        }
+      }
+    ],
+    "evidence": {
+      "field_evidence": [
+        {
+          "field_path": "paper.title",
+          "system_id": null,
+          "page": 1,
+          "section": null,
+          "snippet": "Phosphorylation of an intrinsically disordered region of Ets1 shifts a multi-modal interaction ensemble to an auto-inhibitory state"
+        },
+        {
+          "field_path": "paper.year",
+          "system_id": null,
+          "page": 1,
+          "section": null,
+          "snippet": "Nucleic Acids Research, 2018, Vol. 46, No. 5"
+        },
+        {
+          "field_path": "paper.doi",
+          "system_id": null,
+          "page": 1,
+          "section": null,
+          "snippet": "doi: 10.1093/nar/gkx1297"
+        },
+        {
+          "field_path": "screening.md_simulation_types",
+          "system_id": null,
+          "page": 2,
+          "section": "MATERIALS AND METHODS",
+          "snippet": "multicanonical molecular dynamics (McMD) simulations ... molecular models composed of the Ets1 core domain and the adjacent IDR including the SRR"
+        },
+        {
+          "field_path": "systems[0].system_description",
+          "system_id": "P-state",
+          "page": 2,
+          "section": "System preparation for molecular simulations",
+          "snippet": "Di-valent phosphoric acids were then added on Ser282 and Ser285. We refer to this model as the ‘P-state’ model."
+        },
+        {
+          "field_path": "systems[0].md_simulation_type",
+          "system_id": "P-state",
+          "page": 2,
+          "section": "System preparation for molecular simulations",
+          "snippet": "all-atom computations for enhanced conformational sampling of the IDR"
+        },
+        {
+          "field_path": "systems[1].system_description",
+          "system_id": "U-state",
+          "page": 2,
+          "section": "System preparation for molecular simulations",
+          "snippet": "the unmodified ‘U-state’ was modeled, by replacing the pSer residues with Ser residues and equilibrating the system with a 1.0 ns NPT simulation."
+        },
+        {
+          "field_path": "systems[0].md_software",
+          "system_id": "P-state",
+          "page": 2,
+          "section": "Enhanced conformational sampling",
+          "snippet": "The computation was performed with the myPresto/psygene-G software"
+        },
+        {
+          "field_path": "systems[0].force_field",
+          "system_id": "P-state",
+          "page": 2,
+          "section": "System preparation for molecular simulations",
+          "snippet": "the AMBER-based hybrid force field ... with the parameters reported by Homeyer et al. for pSer. The TIP3P model ... was utilized as the solvent."
+        },
+        {
+          "field_path": "systems[0].long_range_electrostatics",
+          "system_id": "P-state",
+          "page": 2,
+          "section": "System preparation for molecular simulations",
+          "snippet": "particle mesh Ewald method ... for the system preparations with GROMACS."
+        },
+        {
+          "field_path": "systems[0].long_range_electrostatics",
+          "system_id": "P-state",
+          "page": 2,
+          "section": "Enhanced conformational sampling",
+          "snippet": "electrostatic potential was computed by the zero-dipole summation method"
+        },
+        {
+          "field_path": "systems[0].protocol_method",
+          "system_id": "P-state",
+          "page": 2,
+          "section": "Enhanced conformational sampling",
+          "snippet": "integration time step was 1.2 fs, and covalent bonds with hydrogen atoms were constrained with the SHAKE algorithm"
+        },
+        {
+          "field_path": "systems[0].independent_runs",
+          "system_id": "P-state",
+          "page": 2,
+          "section": "Enhanced conformational sampling",
+          "snippet": "Fifty snapshots were used for the initial structures of 50 runs of independently performed McMD simulations"
+        },
+        {
+          "field_path": "systems[0].run_simulation_length_ns",
+          "system_id": "P-state",
+          "page": 2,
+          "section": "Enhanced conformational sampling",
+          "snippet": "At the final production run, 9 × 106 steps were computed for each of 50 runs (total 540 ns)"
+        },
+        {
+          "field_path": "systems[0].time_step_fs",
+          "system_id": "P-state",
+          "page": 2,
+          "section": "Enhanced conformational sampling",
+          "snippet": "integration time step was 1.2 fs"
+        },
+        {
+          "field_path": "systems[0].trajectory_recording_frequency_ps",
+          "system_id": "P-state",
+          "page": 2,
+          "section": "Enhanced conformational sampling",
+          "snippet": "taking snapshots every 10 ps"
+        },
+        {
+          "field_path": "systems[0].atom_inference_debug.pdb_code_candidates",
+          "system_id": "P-state",
+          "page": 2,
+          "section": "System preparation for molecular simulations",
+          "snippet": "structure of the Ets1 core domain ... obtained from the NMR solution structure (PDB ID: 1R36, model 1"
+        },
+        {
+          "field_path": "systems[0].atom_inference_debug.chosen_inputs.residues",
+          "system_id": "P-state",
+          "page": 2,
+          "section": "System preparation for molecular simulations",
+          "snippet": "molecular models composed of the Ets1 core domain and the adjacent IDR including the SRR, Arg279 through Glu441"
+        },
+        {
+          "field_path": "systems[1].atom_inference_debug.pdb_code_candidates",
+          "system_id": "U-state",
+          "page": 2,
+          "section": "System preparation for molecular simulations",
+          "snippet": "structure of the Ets1 core domain ... obtained from the NMR solution structure (PDB ID: 1R36, model 1"
+        },
+        {
+          "field_path": "systems[1].atom_inference_debug.chosen_inputs.residues",
+          "system_id": "U-state",
+          "page": 2,
+          "section": "System preparation for molecular simulations",
+          "snippet": "Arg279 through Glu441"
+        },
+        {
+          "field_path": "summary_metrics.hpc_center",
+          "system_id": null,
+          "page": 8,
+          "section": "ACKNOWLEDGEMENTS",
+          "snippet": "The MD simulations were performed on the TSUBAME2.5 supercomputer at the Tokyo Institute of Technology"
+        },
+        {
+          "field_path": "summary_metrics.total_simulation_length_ns",
+          "system_id": null,
+          "page": 2,
+          "section": "Enhanced conformational sampling",
+          "snippet": "9 × 106 steps were computed for each of 50 runs (total 540 ns)"
+        }
+      ]
+    }
+  },
+  "metrics": {
+    "input_tokens": 20016,
+    "cached_input_tokens": 3840,
+    "output_tokens": 13388,
+    "reasoning_tokens": 8470,
+    "total_tokens": 33404,
+    "response_id": "resp_011eea728088e7650169c042210a84819582b34256f80a383d",
+    "status": "completed",
+    "model": "gpt-5.4-nano-2026-03-17",
+    "wall_seconds": 71.3797207120806
+  },
+  "uploaded_file_id": "file-3dVrqDNykXfNs2SdLwAyhs",
+  "raw_response": {
+    "id": "resp_011eea728088e7650169c042210a84819582b34256f80a383d",
+    "created_at": 1774207521.0,
+    "error": null,
+    "incomplete_details": null,
+    "instructions": null,
+    "metadata": {},
+    "model": "gpt-5.4-nano-2026-03-17",
+    "object": "response",
+    "output": [
+      {
+        "id": "rs_011eea728088e7650169c0422279108195b04bb5099ec570e0",
+        "summary": [],
+        "type": "reasoning",
+        "content": null,
+        "encrypted_content": null,
+        "status": null
+      },
+      {
+        "id": "msg_011eea728088e7650169c0424bf4f481959853f575aeaf4d0f",
+        "content": [
+          {
+            "annotations": [],
+            "text": "{\n  \"paper\": {\n    \"title\": \"Phosphorylation of an intrinsically disordered region of Ets1 shifts a multi-modal interaction ensemble to an auto-inhibitory state\",\n    \"year\": 2018,\n    \"doi\": \"10.1093/nar/gkx1297\"\n  },\n  \"screening\": {\n    \"article_type\": [\n      \"Original Research\"\n    ],\n    \"md_simulation_types\": [\n      \"All-Atomic\"\n    ],\n    \"is_original_research\": true,\n    \"has_relevant_atomistic_md\": true,\n    \"eligible_for_full_extraction\": true,\n    \"extraction_status\": \"eligible_for_full_extraction\",\n    \"screening_reason\": null\n  },\n  \"summary_metrics\": {\n    \"md_focus\": \"Phenomena study\",\n    \"simulation_or_experiment\": \"Both\",\n    \"area\": \"Biomolecules\",\n    \"us_federal_funding_agencies\": [],\n    \"funding_award_ids\": [],\n    \"hpc_center\": [\n      \"TSUBAME2.5 (Tokyo Institute of Technology)\"\n    ],\n    \"access_teragrid_xsede_award_ids\": [],\n    \"access_teragrid_xsede_resources\": [],\n    \"md_software\": [\n      \"GROMACS\",\n      \"myPresto/psygene-G\"\n    ],\n    \"md_software_version\": [\n      \"GROMACS 4.5\"\n    ],\n    \"force_field\": [\n      \"AMBER-based hybrid force field (pSer parameters from Homeyer et al.)\",\n      \"TIP3P solvent\",\n      \"Joung & Cheatham ion parameters\"\n    ],\n    \"time_step_fs\": [\n      1.2\n    ],\n    \"trajectory_recording_frequency_ps\": [\n      10\n    ],\n    \"production_ensemble\": [],\n    \"barostat\": null,\n    \"thermostat\": null,\n    \"long_range_electrostatics\": \"Zero-dipole summation (non-Ewald) for McMD; particle mesh Ewald used during system preparations\",\n    \"number_of_simulated_systems\": 2,\n    \"total_independent_runs\": 100,\n    \"typical_number_of_repetitions\": null,\n    \"max_number_of_repetitions\": null,\n    \"typical_run_simulation_length_ns\": 10.8,\n    \"max_simulation_length_ns\": 10.8,\n    \"total_simulation_length_ns\": 1080,\n    \"typical_atoms_count\": 36157,\n    \"max_atoms_count\": 36157,\n    \"atoms_identification_method\": \"Globular Model - From Volume\",\n    \"protocol_method\": [\n      \"Build Ets1 core from NMR structure (PDB 1R36 model 1) and construct modeled disordered region; add pSer on Ser282 and Ser285 for P-state (Ser for U-state).\",\n      \"Energy minimization and relaxation/equilibration in explicit solvent (GROMACS).\",\n      \"Enhanced conformational sampling with V-McMD (virtual-system coupled multicanonical MD) using all-atom explicit solvent, SHAKE for H-bonds, timestep 1.2 fs, and non-Ewald electrostatics (zero-dipole summation) during McMD production.\"\n    ],\n    \"can_atoms_be_inferred\": true,\n    \"can_simulation_length_be_inferred\": true,\n    \"atoms_reasoning_summary\": \"The simulated protein fragment spans residues Arg279–Glu441 (163 residues). Using the provided globular-model atom-count formula with residues=163 yields ~36157 atoms (all-atom explicit-solvent estimate).\",\n    \"simulation_length_identification_method\": \"From repetitions and per-run length\",\n    \"simulation_length_reasoning_summary\": \"McMD production used 9×10^6 steps per run with 1.2 fs timestep: per-run length = 9e6*1.2 fs = 10.8 ns. The paper states 50 independent runs (total 540 ns); applied to each of the two eligible states (P-state and U-state), giving 540 ns per system and 1080 ns total.\",\n    \"summary_derivation_note\": \"typical_* values were taken from the primary (P-state) system; total_simulation_length_ns sums eligible P-state and U-state production trajectories.\"\n  },\n  \"systems\": [\n    {\n      \"system_id\": \"P-state\",\n      \"system_name\": \"Phosphorylated state (pSer282 and pSer285)\",\n      \"system_role\": \"primary\",\n      \"system_description\": \"Ets1 fragment model containing phosphorylated Ser282 and Ser285 within the Ser-rich region (SRR) adjacent to the Ets1 core; SRR contacts assessed via V-McMD multicanonical enhanced sampling.\",\n      \"md_simulation_type\": \"All-Atomic\",\n      \"is_relevant_atomistic_md\": true,\n      \"md_software\": [\n        \"GROMACS\",\n        \"myPresto/psygene-G\"\n      ],\n      \"md_software_version\": [\n        \"GROMACS 4.5\"\n      ],\n      \"force_field\": [\n        \"AMBER-based hybrid force field (pSer parameters from Homeyer et al.)\",\n        \"TIP3P solvent (Joung & Cheatham ion parameters)\"\n      ],\n      \"time_step_fs\": 1.2,\n      \"trajectory_recording_frequency_ps\": 10,\n      \"production_ensemble\": null,\n      \"barostat\": null,\n      \"thermostat\": null,\n      \"long_range_electrostatics\": \"Zero-dipole summation (non-Ewald) for McMD; particle mesh Ewald used during system preparations\",\n      \"independent_runs\": 50,\n      \"protocol_method\": [\n        \"Core domain obtained from NMR solution structure (PDB ID: 1R36, model 1); modeled disordered region built as random coil (Modeller) and capped (acetyl at Arg279).\",\n        \"P-state created by adding divalent phosphoric acids on Ser282 and Ser285.\",\n        \"Explicit-solvent minimization and relaxation/equilibration in GROMACS (LINCS constraint; SHAKE used for H-bonds during production).\",\n        \"V-McMD production: weak distance restraints on most of the Ets1 core to prevent denaturation; 50 independent McMD runs started from 50 snapshots (taken every 10 ps from a canonical 800 K simulation).\",\n        \"McMD integration with timestep 1.2 fs using SHAKE; electrostatics computed with zero-dipole summation method; 9×10^6 steps per run.\"\n      ],\n      \"run_simulation_length_ns\": 10.8,\n      \"max_run_simulation_length_ns\": 10.8,\n      \"total_simulation_length_ns\": 540,\n      \"simulation_length_identification_method\": \"From steps and timestep\",\n      \"simulation_length_reasoning_summary\": \"Per run: 9×10^6 steps × 1.2 fs = 10.8 ns. Total for this system: 50 independent runs × 10.8 ns = 540 ns.\",\n      \"atom_count\": 36157,\n      \"atoms_identification_method\": \"Globular Model - From Volume\",\n      \"atoms_reasoning_summary\": \"Residue range Arg279–Glu441 corresponds to 163 amino acids. Applying the provided globular-model atom-count formula yields an all-atom estimate of ~36157 atoms.\",\n      \"can_atoms_be_inferred\": true,\n      \"can_simulation_length_be_inferred\": true,\n      \"atom_inference_debug\": {\n        \"direct_atom_count\": null,\n        \"box_side_lengths_nm\": [],\n        \"box_volume_nm3\": null,\n        \"rg_candidates_nm\": [],\n        \"residue_count_from_text\": null,\n        \"residue_count_from_figures\": null,\n        \"pdb_code_candidates\": [\n          \"1R36\"\n        ],\n        \"residue_count_from_pdb\": null,\n        \"chemical_formula_components\": [],\n        \"method_attempts\": [\n          {\n            \"method\": \"Direct\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"The paper does not report an explicit total atom count for the simulated system.\"\n          },\n          {\n            \"method\": \"From Chemical Formula\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No molecular formula/counts of components (protein+solvent ions) are provided.\"\n          },\n          {\n            \"method\": \"From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No simulation box volume (nm^3) is provided.\"\n          },\n          {\n            \"method\": \"Gyration Radius - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No Rg values (nm) are provided.\"\n          },\n          {\n            \"method\": \"Globular Model - From Volume\",\n            \"status\": \"usable\",\n            \"reason\": \"Residue range Arg279–Glu441 is provided; residues computed as 163 and used in the specified globular-model formula.\"\n          },\n          {\n            \"method\": \"From PDB-Bank - Globular Model - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"Although PDB ID 1R36 is given, the extraction pass does not provide a residue count from PDB.\"\n          },\n          {\n            \"method\": \"Inferenced from text\",\n            \"status\": \"rejected\",\n            \"reason\": \"No alternative atom-count route (e.g., explicit atom counts, explicit composition totals) is present in the provided text.\"\n          }\n        ],\n        \"chosen_method\": \"Globular Model - From Volume\",\n        \"chosen_inputs\": {\n          \"direct_atom_count\": null,\n          \"box_volume_nm3\": null,\n          \"rg_nm\": null,\n          \"residues\": 163,\n          \"chemical_formula_components_used\": []\n        },\n        \"candidate_atom_estimates\": [\n          {\n            \"method\": \"Globular Model - From Volume\",\n            \"estimate\": 36157\n          }\n        ],\n        \"failure_reason\": null\n      }\n    },\n    {\n      \"system_id\": \"U-state\",\n      \"system_name\": \"Unmodified state (Ser282 and Ser285 unphosphorylated)\",\n      \"system_role\": \"secondary\",\n      \"system_description\": \"Ets1 fragment model in the unphosphorylated SRR state (Ser residues at positions 282 and 285). Compared to P-state via V-McMD to obtain canonical ensembles at 300 K.\",\n      \"md_simulation_type\": \"All-Atomic\",\n      \"is_relevant_atomistic_md\": true,\n      \"md_software\": [\n        \"GROMACS\",\n        \"myPresto/psygene-G\"\n      ],\n      \"md_software_version\": [\n        \"GROMACS 4.5\"\n      ],\n      \"force_field\": [\n        \"AMBER-based hybrid force field (pSer parameters from Homeyer et al., used for P-state; same force field for preparation)\",\n        \"TIP3P solvent (Joung & Cheatham ion parameters)\"\n      ],\n      \"time_step_fs\": 1.2,\n      \"trajectory_recording_frequency_ps\": 10,\n      \"production_ensemble\": null,\n      \"barostat\": null,\n      \"thermostat\": null,\n      \"long_range_electrostatics\": \"Zero-dipole summation (non-Ewald) for McMD; particle mesh Ewald used during system preparations\",\n      \"independent_runs\": 50,\n      \"protocol_method\": [\n        \"Starting model based on the P-state system: core from NMR structure (PDB ID: 1R36, model 1) and modeled disordered region (Modeller).\",\n        \"U-state created by replacing the pSer residues with Ser residues and equilibrating the system with a 1.0 ns NPT simulation.\",\n        \"V-McMD production: same weak restraints to prevent core denaturation; 50 independent McMD runs started from 50 initial snapshots (from canonical 800 K sampling; snapshots every 10 ps).\",\n        \"McMD integration with timestep 1.2 fs using SHAKE; electrostatics computed with zero-dipole summation method; 9×10^6 steps per run.\"\n      ],\n      \"run_simulation_length_ns\": 10.8,\n      \"max_run_simulation_length_ns\": 10.8,\n      \"total_simulation_length_ns\": 540,\n      \"simulation_length_identification_method\": \"From steps and timestep\",\n      \"simulation_length_reasoning_summary\": \"Per run: 9×10^6 steps × 1.2 fs = 10.8 ns. Total for this system: 50 independent runs × 10.8 ns = 540 ns.\",\n      \"atom_count\": 36157,\n      \"atoms_identification_method\": \"Globular Model - From Volume\",\n      \"atoms_reasoning_summary\": \"Residue range Arg279–Glu441 corresponds to 163 amino acids. Applying the provided globular-model atom-count formula yields an all-atom estimate of ~36157 atoms.\",\n      \"can_atoms_be_inferred\": true,\n      \"can_simulation_length_be_inferred\": true,\n      \"atom_inference_debug\": {\n        \"direct_atom_count\": null,\n        \"box_side_lengths_nm\": [],\n        \"box_volume_nm3\": null,\n        \"rg_candidates_nm\": [],\n        \"residue_count_from_text\": null,\n        \"residue_count_from_figures\": null,\n        \"pdb_code_candidates\": [\n          \"1R36\"\n        ],\n        \"residue_count_from_pdb\": null,\n        \"chemical_formula_components\": [],\n        \"method_attempts\": [\n          {\n            \"method\": \"Direct\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"The paper does not report an explicit total atom count for the simulated system.\"\n          },\n          {\n            \"method\": \"From Chemical Formula\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No molecular formula/counts of components (protein+solvent ions) are provided.\"\n          },\n          {\n            \"method\": \"From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No simulation box volume (nm^3) is provided.\"\n          },\n          {\n            \"method\": \"Gyration Radius - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No Rg values (nm) are provided.\"\n          },\n          {\n            \"method\": \"Globular Model - From Volume\",\n            \"status\": \"usable\",\n            \"reason\": \"Residue range Arg279–Glu441 is provided; residues computed as 163 and used in the specified globular-model formula.\"\n          },\n          {\n            \"method\": \"From PDB-Bank - Globular Model - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"Although PDB ID 1R36 is given, the extraction pass does not provide a residue count from PDB.\"\n          },\n          {\n            \"method\": \"Inferenced from text\",\n            \"status\": \"rejected\",\n            \"reason\": \"No alternative atom-count route (e.g., explicit atom counts, explicit composition totals) is present in the provided text.\"\n          }\n        ],\n        \"chosen_method\": \"Globular Model - From Volume\",\n        \"chosen_inputs\": {\n          \"direct_atom_count\": null,\n          \"box_volume_nm3\": null,\n          \"rg_nm\": null,\n          \"residues\": 163,\n          \"chemical_formula_components_used\": []\n        },\n        \"candidate_atom_estimates\": [\n          {\n            \"method\": \"Globular Model - From Volume\",\n            \"estimate\": 36157\n          }\n        ],\n        \"failure_reason\": null\n      }\n    }\n  ],\n  \"evidence\": {\n    \"field_evidence\": [\n      {\n        \"field_path\": \"paper.title\",\n        \"system_id\": null,\n        \"page\": 1,\n        \"section\": null,\n        \"snippet\": \"Phosphorylation of an intrinsically disordered region of Ets1 shifts a multi-modal interaction ensemble to an auto-inhibitory state\"\n      },\n      {\n        \"field_path\": \"paper.year\",\n        \"system_id\": null,\n        \"page\": 1,\n        \"section\": null,\n        \"snippet\": \"Nucleic Acids Research, 2018, Vol. 46, No. 5\"\n      },\n      {\n        \"field_path\": \"paper.doi\",\n        \"system_id\": null,\n        \"page\": 1,\n        \"section\": null,\n        \"snippet\": \"doi: 10.1093/nar/gkx1297\"\n      },\n      {\n        \"field_path\": \"screening.md_simulation_types\",\n        \"system_id\": null,\n        \"page\": 2,\n        \"section\": \"MATERIALS AND METHODS\",\n        \"snippet\": \"multicanonical molecular dynamics (McMD) simulations ... molecular models composed of the Ets1 core domain and the adjacent IDR including the SRR\"\n      },\n      {\n        \"field_path\": \"systems[0].system_description\",\n        \"system_id\": \"P-state\",\n        \"page\": 2,\n        \"section\": \"System preparation for molecular simulations\",\n        \"snippet\": \"Di-valent phosphoric acids were then added on Ser282 and Ser285. We refer to this model as the ‘P-state’ model.\"\n      },\n      {\n        \"field_path\": \"systems[0].md_simulation_type\",\n        \"system_id\": \"P-state\",\n        \"page\": 2,\n        \"section\": \"System preparation for molecular simulations\",\n        \"snippet\": \"all-atom computations for enhanced conformational sampling of the IDR\"\n      },\n      {\n        \"field_path\": \"systems[1].system_description\",\n        \"system_id\": \"U-state\",\n        \"page\": 2,\n        \"section\": \"System preparation for molecular simulations\",\n        \"snippet\": \"the unmodified ‘U-state’ was modeled, by replacing the pSer residues with Ser residues and equilibrating the system with a 1.0 ns NPT simulation.\"\n      },\n      {\n        \"field_path\": \"systems[0].md_software\",\n        \"system_id\": \"P-state\",\n        \"page\": 2,\n        \"section\": \"Enhanced conformational sampling\",\n        \"snippet\": \"The computation was performed with the myPresto/psygene-G software\"\n      },\n      {\n        \"field_path\": \"systems[0].force_field\",\n        \"system_id\": \"P-state\",\n        \"page\": 2,\n        \"section\": \"System preparation for molecular simulations\",\n        \"snippet\": \"the AMBER-based hybrid force field ... with the parameters reported by Homeyer et al. for pSer. The TIP3P model ... was utilized as the solvent.\"\n      },\n      {\n        \"field_path\": \"systems[0].long_range_electrostatics\",\n        \"system_id\": \"P-state\",\n        \"page\": 2,\n        \"section\": \"System preparation for molecular simulations\",\n        \"snippet\": \"particle mesh Ewald method ... for the system preparations with GROMACS.\"\n      },\n      {\n        \"field_path\": \"systems[0].long_range_electrostatics\",\n        \"system_id\": \"P-state\",\n        \"page\": 2,\n        \"section\": \"Enhanced conformational sampling\",\n        \"snippet\": \"electrostatic potential was computed by the zero-dipole summation method\"\n      },\n      {\n        \"field_path\": \"systems[0].protocol_method\",\n        \"system_id\": \"P-state\",\n        \"page\": 2,\n        \"section\": \"Enhanced conformational sampling\",\n        \"snippet\": \"integration time step was 1.2 fs, and covalent bonds with hydrogen atoms were constrained with the SHAKE algorithm\"\n      },\n      {\n        \"field_path\": \"systems[0].independent_runs\",\n        \"system_id\": \"P-state\",\n        \"page\": 2,\n        \"section\": \"Enhanced conformational sampling\",\n        \"snippet\": \"Fifty snapshots were used for the initial structures of 50 runs of independently performed McMD simulations\"\n      },\n      {\n        \"field_path\": \"systems[0].run_simulation_length_ns\",\n        \"system_id\": \"P-state\",\n        \"page\": 2,\n        \"section\": \"Enhanced conformational sampling\",\n        \"snippet\": \"At the final production run, 9 × 106 steps were computed for each of 50 runs (total 540 ns)\"\n      },\n      {\n        \"field_path\": \"systems[0].time_step_fs\",\n        \"system_id\": \"P-state\",\n        \"page\": 2,\n        \"section\": \"Enhanced conformational sampling\",\n        \"snippet\": \"integration time step was 1.2 fs\"\n      },\n      {\n        \"field_path\": \"systems[0].trajectory_recording_frequency_ps\",\n        \"system_id\": \"P-state\",\n        \"page\": 2,\n        \"section\": \"Enhanced conformational sampling\",\n        \"snippet\": \"taking snapshots every 10 ps\"\n      },\n      {\n        \"field_path\": \"systems[0].atom_inference_debug.pdb_code_candidates\",\n        \"system_id\": \"P-state\",\n        \"page\": 2,\n        \"section\": \"System preparation for molecular simulations\",\n        \"snippet\": \"structure of the Ets1 core domain ... obtained from the NMR solution structure (PDB ID: 1R36, model 1\"\n      },\n      {\n        \"field_path\": \"systems[0].atom_inference_debug.chosen_inputs.residues\",\n        \"system_id\": \"P-state\",\n        \"page\": 2,\n        \"section\": \"System preparation for molecular simulations\",\n        \"snippet\": \"molecular models composed of the Ets1 core domain and the adjacent IDR including the SRR, Arg279 through Glu441\"\n      },\n      {\n        \"field_path\": \"systems[1].atom_inference_debug.pdb_code_candidates\",\n        \"system_id\": \"U-state\",\n        \"page\": 2,\n        \"section\": \"System preparation for molecular simulations\",\n        \"snippet\": \"structure of the Ets1 core domain ... obtained from the NMR solution structure (PDB ID: 1R36, model 1\"\n      },\n      {\n        \"field_path\": \"systems[1].atom_inference_debug.chosen_inputs.residues\",\n        \"system_id\": \"U-state\",\n        \"page\": 2,\n        \"section\": \"System preparation for molecular simulations\",\n        \"snippet\": \"Arg279 through Glu441\"\n      },\n      {\n        \"field_path\": \"summary_metrics.hpc_center\",\n        \"system_id\": null,\n        \"page\": 8,\n        \"section\": \"ACKNOWLEDGEMENTS\",\n        \"snippet\": \"The MD simulations were performed on the TSUBAME2.5 supercomputer at the Tokyo Institute of Technology\"\n      },\n      {\n        \"field_path\": \"summary_metrics.total_simulation_length_ns\",\n        \"system_id\": null,\n        \"page\": 2,\n        \"section\": \"Enhanced conformational sampling\",\n        \"snippet\": \"9 × 106 steps were computed for each of 50 runs (total 540 ns)\"\n      }\n    ]\n  }\n}",
+            "type": "output_text",
+            "logprobs": []
+          }
+        ],
+        "role": "assistant",
+        "status": "completed",
+        "type": "message",
+        "phase": "final_answer"
+      }
+    ],
+    "parallel_tool_calls": true,
+    "temperature": 1.0,
+    "tool_choice": "auto",
+    "tools": [],
+    "top_p": 0.98,
+    "background": false,
+    "completed_at": 1774207591.0,
+    "conversation": null,
+    "max_output_tokens": null,
+    "max_tool_calls": null,
+    "previous_response_id": null,
+    "prompt": null,
+    "prompt_cache_key": null,
+    "prompt_cache_retention": null,
+    "reasoning": {
+      "effort": "high",
+      "generate_summary": null,
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "status": "completed",
+    "text": {
+      "format": {
+        "name": "md_simulation_characteristics",
+        "schema_": {
+          "title": "md_simulation_characteristics",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "paper",
+            "screening",
+            "summary_metrics",
+            "systems",
+            "evidence"
+          ],
+          "properties": {
+            "paper": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "title",
+                "year",
+                "doi"
+              ],
+              "properties": {
+                "title": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "year": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "doi": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            },
+            "screening": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "article_type",
+                "md_simulation_types",
+                "is_original_research",
+                "has_relevant_atomistic_md",
+                "eligible_for_full_extraction",
+                "extraction_status",
+                "screening_reason"
+              ],
+              "properties": {
+                "article_type": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "Original Research",
+                      "Review",
+                      "Book"
+                    ]
+                  }
+                },
+                "md_simulation_types": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "No",
+                      "All-Atomic",
+                      "United-Atom",
+                      "CG",
+                      "QCMM"
+                    ]
+                  }
+                },
+                "is_original_research": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "has_relevant_atomistic_md": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "eligible_for_full_extraction": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "extraction_status": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "enum": [
+                    "eligible_for_full_extraction",
+                    "stop_review_article",
+                    "stop_not_original_research",
+                    "stop_no_relevant_md",
+                    "stop_only_non_atomistic_md",
+                    "stop_insufficient_evidence",
+                    null
+                  ]
+                },
+                "screening_reason": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            },
+            "summary_metrics": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "additionalProperties": false,
+              "required": [
+                "md_focus",
+                "simulation_or_experiment",
+                "area",
+                "us_federal_funding_agencies",
+                "funding_award_ids",
+                "hpc_center",
+                "access_teragrid_xsede_award_ids",
+                "access_teragrid_xsede_resources",
+                "md_software",
+                "md_software_version",
+                "force_field",
+                "time_step_fs",
+                "trajectory_recording_frequency_ps",
+                "production_ensemble",
+                "barostat",
+                "thermostat",
+                "long_range_electrostatics",
+                "number_of_simulated_systems",
+                "total_independent_runs",
+                "typical_number_of_repetitions",
+                "max_number_of_repetitions",
+                "typical_run_simulation_length_ns",
+                "max_simulation_length_ns",
+                "total_simulation_length_ns",
+                "typical_atoms_count",
+                "max_atoms_count",
+                "atoms_identification_method",
+                "protocol_method",
+                "can_atoms_be_inferred",
+                "can_simulation_length_be_inferred",
+                "atoms_reasoning_summary",
+                "simulation_length_identification_method",
+                "simulation_length_reasoning_summary",
+                "summary_derivation_note"
+              ],
+              "properties": {
+                "md_focus": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "enum": [
+                    "Phenomena study",
+                    "Methods",
+                    "Software",
+                    null
+                  ]
+                },
+                "simulation_or_experiment": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "enum": [
+                    "Simulation",
+                    "Experiment",
+                    "Both",
+                    "Unknown",
+                    null
+                  ]
+                },
+                "area": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "enum": [
+                    "Biomolecules",
+                    "Chemistry",
+                    "Materials Science",
+                    null
+                  ]
+                },
+                "us_federal_funding_agencies": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "NSF",
+                      "NIH",
+                      "DoE",
+                      "No"
+                    ]
+                  }
+                },
+                "funding_award_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "hpc_center": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "access_teragrid_xsede_award_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "access_teragrid_xsede_resources": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "md_software": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "md_software_version": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "force_field": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "time_step_fs": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  }
+                },
+                "trajectory_recording_frequency_ps": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  }
+                },
+                "production_ensemble": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "NPT",
+                      "NVT",
+                      "NVE"
+                    ]
+                  }
+                },
+                "barostat": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "thermostat": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "long_range_electrostatics": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "number_of_simulated_systems": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "total_independent_runs": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "typical_number_of_repetitions": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "max_number_of_repetitions": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "typical_run_simulation_length_ns": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "max_simulation_length_ns": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "total_simulation_length_ns": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "typical_atoms_count": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "max_atoms_count": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "atoms_identification_method": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "enum": [
+                    "Direct",
+                    "From Volume",
+                    "Gyration Radius - From Volume",
+                    "Globular Model - From Volume",
+                    "From Chemical Formula",
+                    "From PDB-Bank - Globular Model - From Volume",
+                    "Inferenced from text",
+                    "Unknown",
+                    null
+                  ]
+                },
+                "protocol_method": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "can_atoms_be_inferred": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "can_simulation_length_be_inferred": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "atoms_reasoning_summary": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "simulation_length_identification_method": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "enum": [
+                    "Direct",
+                    "From steps and timestep",
+                    "From repetitions and per-run length",
+                    "Summed over segments",
+                    "Inferenced from text",
+                    "Unknown",
+                    null
+                  ]
+                },
+                "simulation_length_reasoning_summary": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "summary_derivation_note": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            },
+            "systems": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "system_id",
+                  "system_name",
+                  "system_role",
+                  "system_description",
+                  "md_simulation_type",
+                  "is_relevant_atomistic_md",
+                  "md_software",
+                  "md_software_version",
+                  "force_field",
+                  "time_step_fs",
+                  "trajectory_recording_frequency_ps",
+                  "production_ensemble",
+                  "barostat",
+                  "thermostat",
+                  "long_range_electrostatics",
+                  "independent_runs",
+                  "protocol_method",
+                  "run_simulation_length_ns",
+                  "max_run_simulation_length_ns",
+                  "total_simulation_length_ns",
+                  "simulation_length_identification_method",
+                  "simulation_length_reasoning_summary",
+                  "atom_count",
+                  "atoms_identification_method",
+                  "atoms_reasoning_summary",
+                  "can_atoms_be_inferred",
+                  "can_simulation_length_be_inferred",
+                  "atom_inference_debug"
+                ],
+                "properties": {
+                  "system_id": {
+                    "type": "string"
+                  },
+                  "system_name": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "system_role": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "enum": [
+                      "primary",
+                      "secondary",
+                      "control",
+                      "comparison",
+                      null
+                    ]
+                  },
+                  "system_description": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "md_simulation_type": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "enum": [
+                      "All-Atomic",
+                      "United-Atom",
+                      null
+                    ]
+                  },
+                  "is_relevant_atomistic_md": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  },
+                  "md_software": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "md_software_version": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "force_field": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "time_step_fs": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "trajectory_recording_frequency_ps": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "production_ensemble": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "enum": [
+                      "NPT",
+                      "NVT",
+                      "NVE",
+                      null
+                    ]
+                  },
+                  "barostat": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "thermostat": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "long_range_electrostatics": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "independent_runs": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "protocol_method": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "run_simulation_length_ns": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "max_run_simulation_length_ns": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "total_simulation_length_ns": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "simulation_length_identification_method": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "enum": [
+                      "Direct",
+                      "From steps and timestep",
+                      "From repetitions and per-run length",
+                      "Summed over segments",
+                      "Inferenced from text",
+                      "Unknown",
+                      null
+                    ]
+                  },
+                  "simulation_length_reasoning_summary": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "atom_count": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "atoms_identification_method": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "enum": [
+                      "Direct",
+                      "From Volume",
+                      "Gyration Radius - From Volume",
+                      "Globular Model - From Volume",
+                      "From PDB-Bank - Globular Model - From Volume",
+                      "From Chemical Formula",
+                      "Inferenced from text",
+                      "Unknown",
+                      null
+                    ]
+                  },
+                  "atoms_reasoning_summary": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "can_atoms_be_inferred": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  },
+                  "can_simulation_length_be_inferred": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  },
+                  "atom_inference_debug": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "direct_atom_count",
+                      "box_side_lengths_nm",
+                      "box_volume_nm3",
+                      "rg_candidates_nm",
+                      "residue_count_from_text",
+                      "residue_count_from_figures",
+                      "pdb_code_candidates",
+                      "residue_count_from_pdb",
+                      "chemical_formula_components",
+                      "method_attempts",
+                      "chosen_method",
+                      "chosen_inputs",
+                      "candidate_atom_estimates",
+                      "failure_reason"
+                    ],
+                    "properties": {
+                      "direct_atom_count": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "box_side_lengths_nm": {
+                        "type": "array",
+                        "items": {
+                          "type": "number"
+                        }
+                      },
+                      "box_volume_nm3": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "rg_candidates_nm": {
+                        "type": "array",
+                        "items": {
+                          "type": "number"
+                        }
+                      },
+                      "residue_count_from_text": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "residue_count_from_figures": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "pdb_code_candidates": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "residue_count_from_pdb": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "chemical_formula_components": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "name",
+                            "count",
+                            "atoms_per_molecule"
+                          ],
+                          "properties": {
+                            "name": {
+                              "type": "string"
+                            },
+                            "count": {
+                              "type": [
+                                "integer",
+                                "null"
+                              ]
+                            },
+                            "atoms_per_molecule": {
+                              "type": [
+                                "integer",
+                                "null"
+                              ]
+                            }
+                          }
+                        }
+                      },
+                      "method_attempts": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "method",
+                            "status",
+                            "reason"
+                          ],
+                          "properties": {
+                            "method": {
+                              "type": "string",
+                              "enum": [
+                                "Direct",
+                                "From Chemical Formula",
+                                "From Volume",
+                                "Gyration Radius - From Volume",
+                                "Globular Model - From Volume",
+                                "From PDB-Bank - Globular Model - From Volume",
+                                "Inferenced from text"
+                              ]
+                            },
+                            "status": {
+                              "type": "string",
+                              "enum": [
+                                "usable",
+                                "missing_inputs",
+                                "rejected"
+                              ]
+                            },
+                            "reason": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            }
+                          }
+                        }
+                      },
+                      "chosen_method": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "enum": [
+                          "Direct",
+                          "From Chemical Formula",
+                          "From Volume",
+                          "Gyration Radius - From Volume",
+                          "Globular Model - From Volume",
+                          "From PDB-Bank - Globular Model - From Volume",
+                          "Inferenced from text",
+                          "Unknown",
+                          null
+                        ]
+                      },
+                      "chosen_inputs": {
+                        "type": [
+                          "object",
+                          "null"
+                        ],
+                        "additionalProperties": false,
+                        "required": [
+                          "direct_atom_count",
+                          "box_volume_nm3",
+                          "rg_nm",
+                          "residues",
+                          "chemical_formula_components_used"
+                        ],
+                        "properties": {
+                          "direct_atom_count": {
+                            "type": [
+                              "integer",
+                              "null"
+                            ]
+                          },
+                          "box_volume_nm3": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "rg_nm": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "residues": {
+                            "type": [
+                              "integer",
+                              "null"
+                            ]
+                          },
+                          "chemical_formula_components_used": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "required": [
+                                "name",
+                                "count",
+                                "atoms_per_molecule"
+                              ],
+                              "properties": {
+                                "name": {
+                                  "type": "string"
+                                },
+                                "count": {
+                                  "type": [
+                                    "integer",
+                                    "null"
+                                  ]
+                                },
+                                "atoms_per_molecule": {
+                                  "type": [
+                                    "integer",
+                                    "null"
+                                  ]
+                                }
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "candidate_atom_estimates": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "method",
+                            "estimate"
+                          ],
+                          "properties": {
+                            "method": {
+                              "type": "string"
+                            },
+                            "estimate": {
+                              "type": [
+                                "integer",
+                                "null"
+                              ]
+                            }
+                          }
+                        }
+                      },
+                      "failure_reason": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "evidence": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "field_evidence"
+              ],
+              "properties": {
+                "field_evidence": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "field_path",
+                      "system_id",
+                      "page",
+                      "section",
+                      "snippet"
+                    ],
+                    "properties": {
+                      "field_path": {
+                        "type": "string"
+                      },
+                      "system_id": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "page": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "section": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "snippet": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "type": "json_schema",
+        "description": null,
+        "strict": true
+      },
+      "verbosity": "medium"
+    },
+    "top_logprobs": 0,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 20016,
+      "input_tokens_details": {
+        "cached_tokens": 3840
+      },
+      "output_tokens": 13388,
+      "output_tokens_details": {
+        "reasoning_tokens": 8470
+      },
+      "total_tokens": 33404
+    },
+    "user": null,
+    "billing": {
+      "payer": "developer"
+    },
+    "frequency_penalty": 0.0,
+    "presence_penalty": 0.0,
+    "store": false
+  }
+}

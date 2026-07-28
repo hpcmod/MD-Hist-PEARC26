@@ -1,0 +1,561 @@
+{
+  "paper": {
+    "title": "Does Water Play a Structural Role in the Folding of Small Nucleic Acids?",
+    "year": 2005,
+    "doi": "10.1529/biophysj.104.055087"
+  },
+  "screening": {
+    "article_type": [
+      "Original Research"
+    ],
+    "md_simulation_types": [
+      "All-Atomic"
+    ],
+    "is_original_research": true,
+    "has_relevant_atomistic_md": true,
+    "eligible_for_full_extraction": true,
+    "extraction_status": "eligible_for_full_extraction",
+    "screening_reason": "The paper reports ensemble molecular dynamics of an RNA hairpin using an explicit all-atom force field with explicit TIP water (and ions), i.e., atomistic MD in All-Atomic resolution."
+  },
+  "summary_metrics": {
+    "md_focus": "Phenomena study",
+    "simulation_or_experiment": "Simulation",
+    "area": "Biomolecules",
+    "us_federal_funding_agencies": [
+      "NSF",
+      "NIH"
+    ],
+    "funding_award_ids": [
+      "36028-AC4",
+      "DMR-9808677",
+      "P01-GM066275"
+    ],
+    "hpc_center": [],
+    "access_teragrid_xsede_award_ids": [],
+    "access_teragrid_xsede_resources": [],
+    "md_software": [
+      "GROMACS"
+    ],
+    "md_software_version": [],
+    "force_field": [
+      "AMBER-94"
+    ],
+    "time_step_fs": [
+      2
+    ],
+    "trajectory_recording_frequency_ps": [],
+    "production_ensemble": [
+      "NPT"
+    ],
+    "barostat": null,
+    "thermostat": "Berendsen temperature coupling (relaxation time 0.1 ps)",
+    "long_range_electrostatics": "Particle-mesh Ewald (PME)",
+    "number_of_simulated_systems": 3,
+    "total_independent_runs": 40000,
+    "typical_number_of_repetitions": null,
+    "max_number_of_repetitions": null,
+    "typical_run_simulation_length_ns": 16810,
+    "max_simulation_length_ns": 16810,
+    "total_simulation_length_ns": 478700000,
+    "typical_atoms_count": 12625,
+    "max_atoms_count": 12625,
+    "atoms_identification_method": "From Volume",
+    "protocol_method": [
+      "Energy minimization via steepest descent",
+      "Annealing for 1 ns of MD with solute held fixed",
+      "Production MD in explicit TIP3P/TIP4P water with ions (explicit ionic solvent), 1 atm and 300 K, PME electrostatics, LINCS bond constraints",
+      "Native and unfolded starting structures placed in 50 Å cubic boxes and neutralized with Na+; Pfold calculations performed from GB/SA-derived conformations with explicit-solvent sampling"
+    ],
+    "can_atoms_be_inferred": true,
+    "can_simulation_length_be_inferred": true,
+    "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+    "simulation_length_identification_method": "Direct",
+    "simulation_length_reasoning_summary": "Total atomistic MD time is reported directly as aggregate simulation time for the native (110.6 ms) and folding ensembles (168.1 ms), and as cumulative sampling time for Pfold (~200 ms). Average per-run lengths were computed from the totals divided by the reported number of independent trajectories (where available).",
+    "summary_derivation_note": "Typical and max simulation-length values use the folding ensemble as the primary eligible system. Total simulation time sums the reported aggregate native (110.6 ms), folding (168.1 ms), and Pfold cumulative sampling (~200 ms) times, converted to ns."
+  },
+  "systems": [
+    {
+      "system_id": "native_ensemble_tip3p_na",
+      "system_name": "Native ensemble (RNA hairpin), explicit TIP3P + Na+",
+      "system_role": "primary",
+      "system_description": "RNA tetraloop hairpin (sequence 59-GGGC[GCAA]GCCU-39) starting from a relaxed native structure; explicit TIP3P solvent with Na+ neutralization; 50 Å cubic periodic box.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [],
+      "force_field": [
+        "AMBER-94"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": null,
+      "thermostat": "Berendsen temperature coupling (relaxation time 0.1 ps)",
+      "long_range_electrostatics": "Particle-mesh Ewald (PME)",
+      "independent_runs": 10000,
+      "protocol_method": [
+        "Simulated with AMBER-94 all-atom potential in GROMACS under constant pressure and temperature (1 atm, 300 K)",
+        "Energy minimized via steepest descent; bonds constrained with LINCS",
+        "Nonbonded interaction cut-off of 10 Å; long-range electrostatics by PME",
+        "Annealed for 1 ns with solute held fixed",
+        "Production: 10,000 independent MD trajectories from the annealed native structure in explicit TIP3P with Na+ neutralization"
+      ],
+      "run_simulation_length_ns": 11060,
+      "max_run_simulation_length_ns": null,
+      "total_simulation_length_ns": 110600000,
+      "simulation_length_identification_method": "Inferenced from text",
+      "simulation_length_reasoning_summary": "Native-state aggregate time is reported directly as 110.6 ms for 10,000 independent trajectories; mean per-run length was computed as (110.6 ms * 1e6 ns/ms) / 10,000 = 11060 ns.",
+      "atom_count": 12625,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          5
+        ],
+        "box_volume_nm3": 125,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count is reported for the solvated system."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "A complete molecular formula for the entire solvated system (RNA + water + ions) is not provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "usable",
+            "reason": "A cubic box side length (50 Å) is provided, allowing computation of box volume and use of N_atoms = 101 * Volume_nm3."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No numeric gyration-radius candidates (Rg) are explicitly provided for the systems."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "A residue count compatible with the globular-model formula (amino-acid residues) is not provided."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code(s) or residue count from PDB is provided."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "Insufficient information is given to compute total atoms from partial component counts (e.g., water count) without the RNA atom count."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 125.0,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 12625
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "folding_ensemble_tip3p_na",
+      "system_name": "Folding ensemble (RNA hairpin), explicit TIP3P + Na+",
+      "system_role": "secondary",
+      "system_description": "RNA tetraloop hairpin starting from a fully unfolded conformation taken from a 300 K unfolding event (GB/SA); explicit TIP3P solvent with Na+ neutralization in a 50 Å cubic box.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [],
+      "force_field": [
+        "AMBER-94"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": null,
+      "thermostat": "Berendsen temperature coupling (relaxation time 0.1 ps)",
+      "long_range_electrostatics": "Particle-mesh Ewald (PME)",
+      "independent_runs": 10000,
+      "protocol_method": [
+        "Simulated with AMBER-94 all-atom potential in GROMACS under constant pressure and temperature (1 atm, 300 K)",
+        "Nonbonded interaction cut-off of 10 Å; long-range electrostatics by PME",
+        "Bonds constrained with LINCS",
+        "Annealed for 1 ns with solute held fixed",
+        "Production: 10,000 independent MD trajectories in explicit TIP3P with Na+ neutralization"
+      ],
+      "run_simulation_length_ns": 16810,
+      "max_run_simulation_length_ns": null,
+      "total_simulation_length_ns": 168100000,
+      "simulation_length_identification_method": "Inferenced from text",
+      "simulation_length_reasoning_summary": "Folding-ensemble aggregate time is reported directly as 168.1 ms for 10,000 independent trajectories; mean per-run length was computed as (168.1 ms * 1e6 ns/ms) / 10,000 = 16810 ns.",
+      "atom_count": 12625,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          5
+        ],
+        "box_volume_nm3": 125,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count is reported for the solvated system."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "A complete molecular formula for the entire solvated system (RNA + water + ions) is not provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "usable",
+            "reason": "A cubic box side length (50 Å) is provided, allowing computation of box volume and use of N_atoms = 101 * Volume_nm3."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No numeric gyration-radius candidates (Rg) are explicitly provided for the systems."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "A residue count compatible with the globular-model formula (amino-acid residues) is not provided."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code(s) or residue count from PDB is provided."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "Insufficient information is given to compute total atoms from partial component counts (e.g., water count) without the RNA atom count."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 125.0,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 12625
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "pfold_sampling_explicit_solv_tip_variants",
+      "system_name": "Pfold sampling from GB/SA-derived conformations (explicit TIP3P/TIP4P with ions)",
+      "system_role": "comparison",
+      "system_description": "Short-trajectory Pfold calculations using 40 GB/SA-derived conformations as starting points, simulated in explicit water with different ion/water models (TIP3P with Na+, Mg2+, and an implicit-ion treatment; additional explicit TIP4P cases), neutralized/solvated/annealed as in main explicit simulations, with folding probability assigned from trajectories.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [],
+      "force_field": [
+        "AMBER-94"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": null,
+      "thermostat": "Berendsen temperature coupling (relaxation time 0.1 ps)",
+      "long_range_electrostatics": "Particle-mesh Ewald (PME)",
+      "independent_runs": 20000,
+      "protocol_method": [
+        "Compute Pfold on 40 conformations from previously reported folding-unfolding pathways",
+        "For each conformation: independently neutralize, solvate, and anneal as described in Methods",
+        "Run many short independent MD trajectories and assign folding probability based on fraction that fold before unfolding",
+        "Perform Pfold in explicit TIP3P with Na+ and Mg2+, plus an implicit-ion treatment; additionally run Pfold with TIP4P to test dependence on water model"
+      ],
+      "run_simulation_length_ns": 10000,
+      "max_run_simulation_length_ns": null,
+      "total_simulation_length_ns": 200000000,
+      "simulation_length_identification_method": "Inferenced from text",
+      "simulation_length_reasoning_summary": "Pfold simulations are reported to provide a cumulative sampling time of ~200 ms. Using the described scheme (40 conformations × 100 independent MD simulations per solvent/ion model) and the set of explicit/implicit solvent-ion variants discussed (TIP3P: Na+, Mg2+, implicit-ion; TIP4P: Na+, Mg2+), the total number of independent MD trajectories is inferred as 20000 and the mean per-run length is computed as total/independent_runs.",
+      "atom_count": 12625,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          5
+        ],
+        "box_volume_nm3": 125,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count is reported for Pfold solvated systems."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "A complete molecular formula for all Pfold simulation components is not provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "usable",
+            "reason": "Pfold simulations are prepared in the same 50 Å cubic boxes, enabling use of the provided volume-to-atom estimate."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit numeric Rg or core Rg values are provided in the extracted text for atom-count calculation."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "A residue count compatible with the globular-model formula (amino-acid residues) is not provided."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code(s) associated with these Pfold systems are provided."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "While water molecule counts are mentioned for the main setups, the RNA atom count is not provided, so total atoms cannot be determined from component counts alone."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 125.0,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 12625
+          }
+        ],
+        "failure_reason": null
+      }
+    }
+  ],
+  "evidence": {
+    "field_evidence": [
+      {
+        "field_path": "paper.title",
+        "system_id": null,
+        "page": 1,
+        "section": "Abstract",
+        "snippet": "Does Water Play a Structural Role in the Folding of Small Nucleic Acids?"
+      },
+      {
+        "field_path": "paper.year",
+        "system_id": null,
+        "page": 1,
+        "section": "Header",
+        "snippet": "2005 by the Biophysical Society"
+      },
+      {
+        "field_path": "paper.doi",
+        "system_id": null,
+        "page": 1,
+        "section": "Header",
+        "snippet": "doi: 10.1529/biophysj.104.055087"
+      },
+      {
+        "field_path": "screening.article_type",
+        "system_id": null,
+        "page": null,
+        "section": null,
+        "snippet": "The paper describes new simulations and compares explicit-solvent MD to GB/SA continuum results (not a review or book)."
+      },
+      {
+        "field_path": "screening.md_simulation_types",
+        "system_id": null,
+        "page": 2,
+        "section": "Methods",
+        "snippet": "Simulations were carried out in the TIP3P and TIP4P explicit solvent models ..."
+      },
+      {
+        "field_path": "systems[0].md_simulation_type",
+        "system_id": "native_ensemble_tip3p_na",
+        "page": 2,
+        "section": "Methods",
+        "snippet": "The RNA ... was simulated using the AMBER-94 all-atom potential ... in ... GROMACS ... under constant pressure and temperature conditions ... explicit TIP3P ... solvent"
+      },
+      {
+        "field_path": "systems[0].force_field",
+        "system_id": "native_ensemble_tip3p_na",
+        "page": 2,
+        "section": "Methods",
+        "snippet": "simulated using the AMBER-94 all-atom potential"
+      },
+      {
+        "field_path": "systems[0].md_software",
+        "system_id": "native_ensemble_tip3p_na",
+        "page": 2,
+        "section": "Methods",
+        "snippet": "ported to the GROMACS molecular dynamics suite (Lindahl et al., 2001)"
+      },
+      {
+        "field_path": "systems[0].time_step_fs",
+        "system_id": "native_ensemble_tip3p_na",
+        "page": 2,
+        "section": "Methods",
+        "snippet": "an integration step size of 2 fs in all simulations"
+      },
+      {
+        "field_path": "systems[0].thermostat",
+        "system_id": "native_ensemble_tip3p_na",
+        "page": 2,
+        "section": "Methods",
+        "snippet": "independently coupling both the solute and the ionic solvent to an external heat bath with a relaxation time of 0.1 ps (Berendsen et al., 1984)"
+      },
+      {
+        "field_path": "systems[0].long_range_electrostatics",
+        "system_id": "native_ensemble_tip3p_na",
+        "page": 2,
+        "section": "Methods",
+        "snippet": "long-range electrostatics were treated with the particle-mesh Ewald method (Darden et al., 1995)."
+      },
+      {
+        "field_path": "systems[0].protocol_method",
+        "system_id": "native_ensemble_tip3p_na",
+        "page": 2,
+        "section": "Methods",
+        "snippet": "energy-minimized via steepest descent, and annealed for 1 ns of MD with the solute held fixed"
+      },
+      {
+        "field_path": "systems[0].independent_runs",
+        "system_id": "native_ensemble_tip3p_na",
+        "page": 2,
+        "section": "Methods",
+        "snippet": "used as the starting points for 10,000 independent MD trajectories"
+      },
+      {
+        "field_path": "systems[0].total_simulation_length_ns",
+        "system_id": "native_ensemble_tip3p_na",
+        "page": 3,
+        "section": "Results and Discussion - Ensemble simulations",
+        "snippet": "The native state ensemble reached an aggregate simulation time of 110.6 ms"
+      },
+      {
+        "field_path": "systems[1].total_simulation_length_ns",
+        "system_id": "folding_ensemble_tip3p_na",
+        "page": 3,
+        "section": "Results and Discussion - Ensemble simulations",
+        "snippet": "The folding ensemble ... totaling 168.1 ms"
+      },
+      {
+        "field_path": "systems[1].independent_runs",
+        "system_id": "folding_ensemble_tip3p_na",
+        "page": 2,
+        "section": "Methods",
+        "snippet": "The resulting annealed systems were each used as the starting points for 10,000 independent MD trajectories"
+      },
+      {
+        "field_path": "systems[2].total_simulation_length_ns",
+        "system_id": "pfold_sampling_explicit_solv_tip_variants",
+        "page": 3,
+        "section": "Results and Discussion - Ensemble simulations",
+        "snippet": "these Pfold simulations represent a cumulative sampling time of ;200 ms"
+      },
+      {
+        "field_path": "systems[0].atom_inference_debug.box_side_lengths_nm",
+        "system_id": "native_ensemble_tip3p_na",
+        "page": 2,
+        "section": "Methods",
+        "snippet": "The native and unfolded starting structures were each centered in 50 A˚ cubic boxes"
+      },
+      {
+        "field_path": "systems[0].atom_inference_debug.box_volume_nm3",
+        "system_id": "native_ensemble_tip3p_na",
+        "page": 2,
+        "section": "Methods",
+        "snippet": "50 A˚ cubic boxes"
+      },
+      {
+        "field_path": "systems[0].atom_inference_debug.residue_count_from_text",
+        "system_id": "native_ensemble_tip3p_na",
+        "page": null,
+        "section": null,
+        "snippet": "No explicit residue count is provided in the extracted text for atom-count debugging."
+      },
+      {
+        "field_path": "systems[0].atom_count",
+        "system_id": "native_ensemble_tip3p_na",
+        "page": 2,
+        "section": "Methods",
+        "snippet": "50 A˚ cubic boxes (box volume used for atom-count estimation via the provided rule)"
+      },
+      {
+        "field_path": "summary_metrics.total_simulation_length_ns",
+        "system_id": null,
+        "page": 3,
+        "section": "Results and Discussion - Ensemble simulations",
+        "snippet": "native ... 110.6 ms; folding ensemble ... 168.1 ms; Pfold simulations ... ;200 ms"
+      },
+      {
+        "field_path": "summary_metrics.us_federal_funding_agencies",
+        "system_id": null,
+        "page": 9,
+        "section": "Acknowledgments",
+        "snippet": "supported by ... National Science Foundation ... National Institutes of Health Program Project Grant (P01-GM066275)"
+      },
+      {
+        "field_path": "summary_metrics.funding_award_ids",
+        "system_id": null,
+        "page": 9,
+        "section": "Acknowledgments",
+        "snippet": "American Chemical Society-Petroleum Research Fund (36028-AC4), National Science Foundation ... (DMR-9808677), National Institutes of Health ... (P01-GM066275)"
+      }
+    ]
+  }
+}

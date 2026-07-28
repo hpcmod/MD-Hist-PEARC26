@@ -1,0 +1,547 @@
+{
+  "paper": {
+    "title": "Data-Driven Docking: HADDOCK’s Adventures in CAPRI",
+    "year": 2005,
+    "doi": "10.1002/prot.20563"
+  },
+  "screening": {
+    "article_type": [
+      "Original Research"
+    ],
+    "md_simulation_types": [
+      "All-Atomic"
+    ],
+    "is_original_research": true,
+    "has_relevant_atomistic_md": true,
+    "eligible_for_full_extraction": true,
+    "extraction_status": "eligible_for_full_extraction",
+    "screening_reason": "The paper reports explicit-solvent molecular dynamics simulations (e.g., 200 ps MD using Gromacs 3.1.4) to generate structure ensembles for docking (Targets 11/12 and 13)."
+  },
+  "summary_metrics": {
+    "md_focus": "Methods",
+    "simulation_or_experiment": "Simulation",
+    "area": "Biomolecules",
+    "us_federal_funding_agencies": [
+      "NIH"
+    ],
+    "funding_award_ids": [
+      "GM58187"
+    ],
+    "hpc_center": [],
+    "access_teragrid_xsede_award_ids": [],
+    "access_teragrid_xsede_resources": [],
+    "md_software": [
+      "GROMACS"
+    ],
+    "md_software_version": [
+      "3.1.4"
+    ],
+    "force_field": [],
+    "time_step_fs": [],
+    "trajectory_recording_frequency_ps": [
+      20
+    ],
+    "production_ensemble": [],
+    "barostat": null,
+    "thermostat": null,
+    "long_range_electrostatics": null,
+    "number_of_simulated_systems": 3,
+    "total_independent_runs": 3,
+    "typical_number_of_repetitions": null,
+    "max_number_of_repetitions": null,
+    "typical_run_simulation_length_ns": 0.2,
+    "max_simulation_length_ns": 0.2,
+    "total_simulation_length_ns": 0.6,
+    "typical_atoms_count": 21496,
+    "max_atoms_count": 45592,
+    "atoms_identification_method": "Globular Model - From Volume",
+    "protocol_method": [
+      "Run explicit-solvent atomistic MD (reported as 200 ps) with Gromacs to generate ensembles; select snapshots for subsequent HADDOCK docking."
+    ],
+    "can_atoms_be_inferred": true,
+    "can_simulation_length_be_inferred": true,
+    "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted residue count using the globular-model volume estimate.",
+    "simulation_length_identification_method": "Direct",
+    "simulation_length_reasoning_summary": "Simulation length is directly stated as 200 ps for each explicit-solvent MD used to generate docking inputs; converted to 0.2 ns per system.",
+    "summary_derivation_note": "Three eligible atomistic MD systems are identified (dockerin MD, cohesin unbound MD, and Target 13 antigen unbound MD), each with one reported 200 ps explicit-solvent MD run; typical/max per-run length is 0.2 ns and total is 0.6 ns."
+  },
+  "systems": [
+    {
+      "system_id": "Target11_Dockerin_MD",
+      "system_name": "Dockerin (Target 11/12) homology model ensemble MD used for docking",
+      "system_role": "primary",
+      "system_description": "Homology model of dockerin subjected to 200 ps explicit-solvent MD; starting structure plus 10 snapshots every 20 ps used as input for HADDOCK docking (Target 11; also relevant for Target 12).",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "3.1.4"
+      ],
+      "force_field": [],
+      "time_step_fs": null,
+      "trajectory_recording_frequency_ps": 20,
+      "production_ensemble": null,
+      "barostat": null,
+      "thermostat": null,
+      "long_range_electrostatics": null,
+      "independent_runs": 1,
+      "protocol_method": [
+        "Build dockerin homology model using SWISSMODEL and WHATIF; run 200 ps molecular dynamics in explicit solvent with Gromacs 3.1.4.",
+        "Select starting structure plus 10 structures taken every 20 ps as docking input for HADDOCK."
+      ],
+      "run_simulation_length_ns": 0.2,
+      "max_run_simulation_length_ns": 0.2,
+      "total_simulation_length_ns": 0.2,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "The MD duration is explicitly stated as 200 ps; 200 ps = 0.2 ns.",
+      "atom_count": 21496,
+      "atoms_identification_method": "Globular Model - From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted residue count using the globular-model volume estimate.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 56,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count for the MD system is reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular/chemical formula for the simulated system is provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No simulation box dimensions or volume is provided."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius (Rg) values are reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No box volume is provided; the globular-model formula requires volume."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No suitable PDB-based residue/volume inputs are provided for this MD system in the extraction pass."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "Sequence length is given, but that alone is insufficient to determine total atoms without chemical composition and hydration/force-field details."
+          }
+        ],
+        "chosen_method": "Globular Model - From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": 56,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "Globular Model - From Volume",
+            "estimate": 21496
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "Target11_Cohesin_MD",
+      "system_name": "Cohesin unbound (Target 11/12) ensemble MD used for docking",
+      "system_role": "secondary",
+      "system_description": "Unbound form of cohesin subjected to 200 ps explicit-solvent MD; 11 structures selected for HADDOCK docking (same selection scheme as for dockerin).",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "3.1.4"
+      ],
+      "force_field": [],
+      "time_step_fs": null,
+      "trajectory_recording_frequency_ps": 20,
+      "production_ensemble": null,
+      "barostat": null,
+      "thermostat": null,
+      "long_range_electrostatics": null,
+      "independent_runs": 1,
+      "protocol_method": [
+        "Run 200 ps molecular dynamics in explicit solvent for the unbound cohesin using Gromacs 3.1.4.",
+        "Select 11 structures for docking input (starting structure plus 10 structures taken every 20 ps, as described for Targets 11/12)."
+      ],
+      "run_simulation_length_ns": 0.2,
+      "max_run_simulation_length_ns": 0.2,
+      "total_simulation_length_ns": 0.2,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "The MD duration is explicitly stated as 200 ps; 200 ps = 0.2 ns.",
+      "atom_count": 33303,
+      "atoms_identification_method": "Globular Model - From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted residue count using the globular-model volume estimate.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 140,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count for the MD system is reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular/chemical formula for the simulated system is provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No simulation box dimensions or volume is provided."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius (Rg) values are reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No box volume is provided; the globular-model formula requires volume."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No suitable PDB-based residue/volume inputs are provided for this MD system in the extraction pass."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "Sequence length is given, but that alone is insufficient to determine total atoms without chemical composition and hydration/force-field details."
+          }
+        ],
+        "chosen_method": "Globular Model - From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": 140,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "Globular Model - From Volume",
+            "estimate": 33303
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "Target13_Antigen_MD",
+      "system_name": "Antigen unbound (Target 13) ensemble MD used for docking",
+      "system_role": "comparison",
+      "system_description": "Unbound form of the antigen subjected to 200 ps explicit-solvent MD; 11 structures selected as docking input (as described for Targets 11/12).",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "3.1.4"
+      ],
+      "force_field": [],
+      "time_step_fs": null,
+      "trajectory_recording_frequency_ps": 20,
+      "production_ensemble": null,
+      "barostat": null,
+      "thermostat": null,
+      "long_range_electrostatics": null,
+      "independent_runs": 1,
+      "protocol_method": [
+        "Use provided bound form of antibody and provided unbound form of antigen.",
+        "Run 200 ps molecular dynamics in explicit solvent for the antigen.",
+        "Select 11 structures for docking input (starting structure plus 10 structures every 20 ps, as described for Targets 11/12)."
+      ],
+      "run_simulation_length_ns": 0.2,
+      "max_run_simulation_length_ns": 0.2,
+      "total_simulation_length_ns": 0.2,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "The MD duration is explicitly stated as 200 ps; 200 ps = 0.2 ns.",
+      "atom_count": 45592,
+      "atoms_identification_method": "Globular Model - From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted residue count using the globular-model volume estimate.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 245,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count for the MD system is reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular/chemical formula for the simulated system is provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No simulation box dimensions or volume is provided."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius (Rg) values are reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No box volume is provided; the globular-model formula requires volume."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No suitable PDB-based residue/volume inputs are provided for this MD system in the extraction pass."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "Sequence length is given, but that alone is insufficient to determine total atoms without chemical composition and hydration/force-field details."
+          }
+        ],
+        "chosen_method": "Globular Model - From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": 245,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "Globular Model - From Volume",
+            "estimate": 45592
+          }
+        ],
+        "failure_reason": null
+      }
+    }
+  ],
+  "evidence": {
+    "field_evidence": [
+      {
+        "field_path": "paper.title",
+        "system_id": null,
+        "page": 1,
+        "section": "Title",
+        "snippet": "Data-Driven Docking: HADDOCK’s Adventures in CAPRI"
+      },
+      {
+        "field_path": "paper.year",
+        "system_id": null,
+        "page": 1,
+        "section": "Header",
+        "snippet": "PROTEINS: Structure, Function, and Bioinformatics 60:232–238 (2005)"
+      },
+      {
+        "field_path": "paper.doi",
+        "system_id": null,
+        "page": 1,
+        "section": "DOI",
+        "snippet": "DOI: 10.1002/prot.20563"
+      },
+      {
+        "field_path": "screening.article_type",
+        "system_id": null,
+        "page": 1,
+        "section": "Abstract",
+        "snippet": "Here we describe our results and analyze them in detail."
+      },
+      {
+        "field_path": "screening.md_simulation_types",
+        "system_id": null,
+        "page": 3,
+        "section": "Target 11/12",
+        "snippet": "The model was subjected to a 200 ps molecular dynamics (MD) simulation in explicit solvent using Gromacs3.1.4."
+      },
+      {
+        "field_path": "systems[0].md_software",
+        "system_id": "Target11_Dockerin_MD",
+        "page": 3,
+        "section": "Target 11/12",
+        "snippet": "using Gromacs3.1.4"
+      },
+      {
+        "field_path": "systems[0].md_software_version",
+        "system_id": "Target11_Dockerin_MD",
+        "page": 3,
+        "section": "Target 11/12",
+        "snippet": "Gromacs3.1.4.20"
+      },
+      {
+        "field_path": "systems[0].trajectory_recording_frequency_ps",
+        "system_id": "Target11_Dockerin_MD",
+        "page": 3,
+        "section": "Target 11/12",
+        "snippet": "The starting structure plus 10 structures taken every 20 ps were selected as input for the docking."
+      },
+      {
+        "field_path": "systems[0].run_simulation_length_ns",
+        "system_id": "Target11_Dockerin_MD",
+        "page": 3,
+        "section": "Target 11/12",
+        "snippet": "subjected to a 200 ps molecular dynamics (MD) simulation in explicit solvent"
+      },
+      {
+        "field_path": "systems[0].atom_inference_debug.residue_count_from_text",
+        "system_id": "Target11_Dockerin_MD",
+        "page": 3,
+        "section": "TABLE I",
+        "snippet": "11/12 Dockerin 56 13 32"
+      },
+      {
+        "field_path": "systems[1].md_software",
+        "system_id": "Target11_Cohesin_MD",
+        "page": 3,
+        "section": "Target 11/12",
+        "snippet": "The unbound form of cohesin was also subjected to 200 ps MD in explicit solvent."
+      },
+      {
+        "field_path": "systems[1].md_software_version",
+        "system_id": "Target11_Cohesin_MD",
+        "page": 3,
+        "section": "Target 11/12",
+        "snippet": "using Gromacs3.1.4"
+      },
+      {
+        "field_path": "systems[1].trajectory_recording_frequency_ps",
+        "system_id": "Target11_Cohesin_MD",
+        "page": 3,
+        "section": "Target 11/12",
+        "snippet": "Again, 11 structures were selected for the docking."
+      },
+      {
+        "field_path": "systems[1].run_simulation_length_ns",
+        "system_id": "Target11_Cohesin_MD",
+        "page": 3,
+        "section": "Target 11/12",
+        "snippet": "The unbound form of cohesin was also subjected to 200 ps MD in explicit solvent."
+      },
+      {
+        "field_path": "systems[1].atom_inference_debug.residue_count_from_text",
+        "system_id": "Target11_Cohesin_MD",
+        "page": 3,
+        "section": "TABLE I",
+        "snippet": "11/12 Cohesin 140 25 13"
+      },
+      {
+        "field_path": "systems[2].md_software",
+        "system_id": "Target13_Antigen_MD",
+        "page": 5,
+        "section": "Target 13",
+        "snippet": "The latter was subjected to a 200 ps MD in explicit solvent, and 11 structures were selected as input for the docking as described for Targets 11/12."
+      },
+      {
+        "field_path": "systems[2].md_software_version",
+        "system_id": "Target13_Antigen_MD",
+        "page": 3,
+        "section": "Target 11/12",
+        "snippet": "using Gromacs3.1.4.20"
+      },
+      {
+        "field_path": "systems[2].trajectory_recording_frequency_ps",
+        "system_id": "Target13_Antigen_MD",
+        "page": 3,
+        "section": "Target 11/12",
+        "snippet": "The starting structure plus 10 structures taken every 20 ps were selected as input for the docking."
+      },
+      {
+        "field_path": "systems[2].run_simulation_length_ns",
+        "system_id": "Target13_Antigen_MD",
+        "page": 5,
+        "section": "Target 13",
+        "snippet": "The latter was subjected to a 200 ps MD in explicit solvent"
+      },
+      {
+        "field_path": "systems[2].atom_inference_debug.residue_count_from_text",
+        "system_id": "Target13_Antigen_MD",
+        "page": 3,
+        "section": "TABLE I",
+        "snippet": "13 Antigen 245 25 5"
+      },
+      {
+        "field_path": "summary_metrics.total_simulation_length_ns",
+        "system_id": null,
+        "page": 3,
+        "section": "Target 11/12",
+        "snippet": "200 ps molecular dynamics (MD) simulation ... The unbound form of cohesin was also subjected to 200 ps MD in explicit solvent."
+      },
+      {
+        "field_path": "summary_metrics.total_simulation_length_ns",
+        "system_id": null,
+        "page": 5,
+        "section": "Target 13",
+        "snippet": "The latter was subjected to a 200 ps MD in explicit solvent"
+      },
+      {
+        "field_path": "systems[0].atom_count",
+        "system_id": "Target11_Dockerin_MD",
+        "page": null,
+        "section": null,
+        "snippet": "No explicit total atom count is reported in the provided text."
+      },
+      {
+        "field_path": "systems[1].atom_count",
+        "system_id": "Target11_Cohesin_MD",
+        "page": null,
+        "section": null,
+        "snippet": "No explicit total atom count is reported in the provided text."
+      },
+      {
+        "field_path": "systems[2].atom_count",
+        "system_id": "Target13_Antigen_MD",
+        "page": null,
+        "section": null,
+        "snippet": "No explicit total atom count is reported in the provided text."
+      }
+    ]
+  }
+}

@@ -1,0 +1,462 @@
+{
+  "paper": {
+    "title": "Are Buckyballs Hydrophobic?",
+    "year": 2014,
+    "doi": "10.1021/jp508174a"
+  },
+  "screening": {
+    "article_type": [
+      "Original Research"
+    ],
+    "md_simulation_types": [
+      "All-Atomic",
+      "United-Atom"
+    ],
+    "is_original_research": true,
+    "has_relevant_atomistic_md": true,
+    "eligible_for_full_extraction": true,
+    "extraction_status": "eligible_for_full_extraction",
+    "screening_reason": "The paper presents molecular dynamics simulations of the association of two C60 fullerenes in water (TIP4P-Ew) at multiple temperatures and, for comparison, the association in a nonpolar solvent (n-hexane) using an atomistic GROMOS96 model."
+  },
+  "summary_metrics": {
+    "md_focus": "Phenomena study",
+    "simulation_or_experiment": "Simulation",
+    "area": "Chemistry",
+    "us_federal_funding_agencies": [
+      "No"
+    ],
+    "funding_award_ids": [
+      "S-PE12UN014",
+      "247485"
+    ],
+    "hpc_center": [
+      "SGIker (UPV/EHU)"
+    ],
+    "access_teragrid_xsede_award_ids": [],
+    "access_teragrid_xsede_resources": [],
+    "md_software": [
+      "GROMACS"
+    ],
+    "md_software_version": [
+      "4.0.541"
+    ],
+    "force_field": [
+      "TIP4P-Ew",
+      "improved GROMOS96 (43A2)"
+    ],
+    "time_step_fs": [
+      2
+    ],
+    "trajectory_recording_frequency_ps": [],
+    "production_ensemble": [
+      "NPT"
+    ],
+    "barostat": "Berendsen",
+    "thermostat": "velocity rescaling",
+    "long_range_electrostatics": "Particle-Mesh Ewald (PME) (real-space cutoff 1.0 nm; grid spacing 0.12 nm; quadratic interpolation)",
+    "number_of_simulated_systems": 2,
+    "total_independent_runs": 700,
+    "typical_number_of_repetitions": 350,
+    "max_number_of_repetitions": 350,
+    "typical_run_simulation_length_ns": 12,
+    "max_simulation_length_ns": 240,
+    "total_simulation_length_ns": 14320,
+    "typical_atoms_count": 3966,
+    "max_atoms_count": 4020,
+    "atoms_identification_method": "From Chemical Formula",
+    "protocol_method": [
+      "Potential of mean force (PMF) computed from average force between two fixed C60 fullerenes along the dcom (z-axis) reaction coordinate.",
+      "For each temperature and each solvent: reaction coordinate included 68 dcom simulations; each dcom simulation used 2.0 ns equilibration followed by 12.0 ns data collection.",
+      "Additional simulations were run at the associated and dissociated states for 240.0 ns at each point.",
+      "Water simulations used TIP4P-Ew (SETTLE constraints); n-hexane simulations used improved GROMOS96 (43A2) with LINCS constraints on n-hexane carbon-carbon bonds."
+    ],
+    "can_atoms_be_inferred": true,
+    "can_simulation_length_be_inferred": true,
+    "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted chemical composition.",
+    "simulation_length_identification_method": "Summed over segments",
+    "simulation_length_reasoning_summary": "For each solvent across five temperatures (280-360 K): 68 dcom simulations per temperature (2.0 ns equilibration + 12.0 ns data collection => 14 ns each) plus additional simulations at the associated and dissociated states (2 points) for 240.0 ns each. Total per solvent = 5×(68×14 + 2×240) = 7160 ns; for water and n-hexane together, total = 14320 ns.",
+    "summary_derivation_note": "Primary system selected as the C60-C60 association in TIP4P-Ew water; thus typical atoms/run lengths come from that system, while totals were summed over both eligible water and n-hexane systems."
+  },
+  "systems": [
+    {
+      "system_id": "water_C60_dimer_T280_360",
+      "system_name": "Two C60 fullerenes in water (TIP4P-Ew), T=280-360 K",
+      "system_role": "primary",
+      "system_description": "Two fixed C60 fullerenes were simulated in TIP4P-Ew water in a rectangular box containing 1282 water molecules. Simulations were performed at five temperatures (280, 300, 320, 340, 360 K) and the PMF of association was computed along the dcom (z-axis) reaction coordinate; solute positions were held fixed.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "4.0.541"
+      ],
+      "force_field": [
+        "TIP4P-Ew"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Berendsen",
+      "thermostat": "velocity rescaling",
+      "long_range_electrostatics": "Particle-Mesh Ewald (PME) (real-space cutoff 1.0 nm; grid spacing 0.12 nm; quadratic interpolation)",
+      "independent_runs": 350,
+      "protocol_method": [
+        "Two C60 fullerenes approached each other along the z-axis using the reaction coordinate dcom; C60 atom positions were held fixed and intra-fullerene interactions were excluded.",
+        "Simulations were performed at five temperatures (280, 300, 320, 340, 360 K); for each temperature and dcom value, the system was equilibrated for 2.0 ns and then data were collected for an additional 12.0 ns.",
+        "PMF reaction coordinate used 68 dcom simulations (dcom varied from 2.428 down to 0.908 nm) and the PMF was shifted so that the largest-separation state corresponds to zero free energy.",
+        "Water modeled by TIP4P-Ew; water geometry constrained using SETTLE. Hydrogen bonds for analysis used an O-O cutoff <0.33 nm and a donor-hydrogen-acceptor angle >150°. Additional simulations at the associated and dissociated states were run for 240.0 ns at each point."
+      ],
+      "run_simulation_length_ns": 12,
+      "max_run_simulation_length_ns": 240,
+      "total_simulation_length_ns": 7160,
+      "simulation_length_identification_method": "Summed over segments",
+      "simulation_length_reasoning_summary": "For each of 5 temperatures: 68 dcom simulations per temperature, each with 2.0 ns equilibration + 12.0 ns data collection (14 ns total per dcom) plus additional simulations at the associated and dissociated points (2 points) for 240.0 ns each. Total per temperature = 68×14 + 2×240 = 1432 ns; total per system = 1432×5 = 7160 ns (with run_simulation_length_ns=12 ns representing the 12.0 ns data-collection portion).",
+      "atom_count": 3966,
+      "atoms_identification_method": "From Chemical Formula",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted chemical composition.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [
+          {
+            "name": "C60 fullerene",
+            "count": 2,
+            "atoms_per_molecule": 60
+          },
+          {
+            "name": "water (H2O)",
+            "count": 1282,
+            "atoms_per_molecule": 3
+          }
+        ],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "Total atom count for the simulated system is not explicitly reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "usable",
+            "reason": "Molecule counts (2 C60 and 1282 H2O) allow calculation of total atoms from molecular formulas."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit box side lengths or box volume are provided, so volume-based atom estimation is not possible."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius (Rg) candidates are reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No residue count/globular model inputs are provided."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code and no PDB-based residue count are provided."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "missing_inputs",
+            "reason": "Atom count is not directly stated in the text beyond the molecular composition used for the chemical-formula calculation."
+          }
+        ],
+        "chosen_method": "From Chemical Formula",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": [
+            {
+              "name": "C60 fullerene",
+              "count": 2,
+              "atoms_per_molecule": 60
+            },
+            {
+              "name": "water (H2O)",
+              "count": 1282,
+              "atoms_per_molecule": 3
+            }
+          ]
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Chemical Formula",
+            "estimate": 3966
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "hexane_C60_dimer_T280_360",
+      "system_name": "Two C60 fullerenes in n-hexane (improved GROMOS96 43A2), T=280-360 K",
+      "system_role": "comparison",
+      "system_description": "Two fixed C60 fullerenes were simulated in nonpolar n-hexane in a rectangular box containing 195 n-hexane molecules described by improved GROMOS96 (43A2). Simulations were performed at five temperatures (280, 300, 320, 340, 360 K); the PMF of association was computed along dcom (z-axis), with C60 positions held fixed and n-hexane carbon-carbon bonds constrained using LINCS.",
+      "md_simulation_type": "United-Atom",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "4.0.541"
+      ],
+      "force_field": [
+        "improved GROMOS96 (43A2)"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Berendsen",
+      "thermostat": "velocity rescaling",
+      "long_range_electrostatics": "Particle-Mesh Ewald (PME) (real-space cutoff 1.0 nm; grid spacing 0.12 nm; quadratic interpolation)",
+      "independent_runs": 350,
+      "protocol_method": [
+        "Two C60 fullerenes approached each other along the z-axis using the reaction coordinate dcom; C60 atom positions were held fixed and intra-fullerene interactions were excluded.",
+        "n-Hexane was modeled using an improved GROMOS96 (43A2) force field; bonds between n-hexane carbon atoms were constrained using LINCS.",
+        "Simulations were performed at five temperatures (280, 300, 320, 340, 360 K). For each temperature and dcom value, the system was equilibrated for 2.0 ns and then data were collected for an additional 12.0 ns.",
+        "PMF reaction coordinate used 68 dcom simulations (dcom varied from 2.428 down to 0.908 nm) with PMF shifted so that the largest-separation state corresponds to zero free energy. Additional simulations at the associated and dissociated states were run for 240.0 ns at each point."
+      ],
+      "run_simulation_length_ns": 12,
+      "max_run_simulation_length_ns": 240,
+      "total_simulation_length_ns": 7160,
+      "simulation_length_identification_method": "Summed over segments",
+      "simulation_length_reasoning_summary": "For each of 5 temperatures: 68 dcom simulations per temperature, each with 2.0 ns equilibration + 12.0 ns data collection (14 ns total per dcom) plus additional simulations at the associated and dissociated points (2 points) for 240.0 ns each. Total per temperature = 68×14 + 2×240 = 1432 ns; total per system = 1432×5 = 7160 ns (with run_simulation_length_ns=12 ns representing the 12.0 ns data-collection portion).",
+      "atom_count": 4020,
+      "atoms_identification_method": "From Chemical Formula",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted chemical composition.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [
+          {
+            "name": "C60 fullerene",
+            "count": 2,
+            "atoms_per_molecule": 60
+          },
+          {
+            "name": "n-hexane (C6H14)",
+            "count": 195,
+            "atoms_per_molecule": 20
+          }
+        ],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "Total atom count for the simulated system is not explicitly reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "usable",
+            "reason": "Molecule counts (2 C60 and 195 n-hexane) allow calculation of total atoms from molecular formulas."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit box side lengths or box volume are provided, so volume-based atom estimation is not possible."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius (Rg) candidates are reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No residue count/globular model inputs are provided."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code and no PDB-based residue count are provided."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "missing_inputs",
+            "reason": "Atom count is not directly stated in the text beyond the molecular composition used for the chemical-formula calculation."
+          }
+        ],
+        "chosen_method": "From Chemical Formula",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": [
+            {
+              "name": "C60 fullerene",
+              "count": 2,
+              "atoms_per_molecule": 60
+            },
+            {
+              "name": "n-hexane (C6H14)",
+              "count": 195,
+              "atoms_per_molecule": 20
+            }
+          ]
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Chemical Formula",
+            "estimate": 4020
+          }
+        ],
+        "failure_reason": null
+      }
+    }
+  ],
+  "evidence": {
+    "field_evidence": [
+      {
+        "field_path": "paper.title",
+        "system_id": null,
+        "page": 1,
+        "section": "Abstract",
+        "snippet": "Are Buckyballs Hydrophobic?"
+      },
+      {
+        "field_path": "paper.year",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "Published: September 26, 2014"
+      },
+      {
+        "field_path": "paper.doi",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "dx.doi.org/10.1021/jp508174a"
+      },
+      {
+        "field_path": "screening.article_type",
+        "system_id": null,
+        "page": 1,
+        "section": "Abstract",
+        "snippet": "We perform molecular dynamics simulations of the association process of two C60 fullerenes in water at different temperatures."
+      },
+      {
+        "field_path": "screening.md_simulation_types",
+        "system_id": null,
+        "page": 3,
+        "section": "METHODS",
+        "snippet": "The simulation box was filled by 1282 water molecules described by the TIP4P-Ew model. In a separate set of simulations, we used 195 n-hexane molecules described by an improved GROMOS96 (43A2) model."
+      },
+      {
+        "field_path": "summary_metrics.total_simulation_length_ns",
+        "system_id": null,
+        "page": 3,
+        "section": "METHODS",
+        "snippet": "We performed simulations at five temperatures, T = 280, 300, 320, 340, and 360 K. The reaction coordinate, which was parallel to the z-axis, included 68 simulations with different values of dcom, ranging from 2.428 down to 0.908 nm. At each distance, the system was equilibrated for 2.0 ns, and subsequently, data were collected for an additional 12.0 ns. In order to achieve accurate analyses of the system (for both solvents at all temperatures) at the associated and dissociated states, we performed additional simulations at each of these points for 240.0 ns."
+      },
+      {
+        "field_path": "summary_metrics.typical_atoms_count",
+        "system_id": null,
+        "page": null,
+        "section": null,
+        "snippet": "We perform molecular dynamics simulations of the association process of two C60 fullerenes in water at different temperatures. The simulation box was filled by 1282 water molecules described by the TIP4P-Ew model."
+      },
+      {
+        "field_path": "summary_metrics.max_atoms_count",
+        "system_id": null,
+        "page": null,
+        "section": null,
+        "snippet": "We perform molecular dynamics simulations of the association process of two C60 fullerenes in water at different temperatures. In a separate set of simulations, we used 195 n-hexane molecules described by an improved GROMOS96 (43A2) model."
+      },
+      {
+        "field_path": "systems[0].md_simulation_type",
+        "system_id": "water_C60_dimer_T280_360",
+        "page": 3,
+        "section": "METHODS",
+        "snippet": "The simulation box was filled by 1282 water molecules described by the TIP4P-Ew model."
+      },
+      {
+        "field_path": "systems[0].force_field",
+        "system_id": "water_C60_dimer_T280_360",
+        "page": 3,
+        "section": "METHODS",
+        "snippet": "The simulation box was filled by 1282 water molecules described by the TIP4P-Ew model."
+      },
+      {
+        "field_path": "systems[0].md_software",
+        "system_id": "water_C60_dimer_T280_360",
+        "page": 2,
+        "section": "METHODS",
+        "snippet": "We used the MD package GROMACS version 4.0.541 to perform all of the computer simulations with a time step of 0.002 ps."
+      },
+      {
+        "field_path": "systems[0].atom_count",
+        "system_id": "water_C60_dimer_T280_360",
+        "page": null,
+        "section": null,
+        "snippet": "We performed MD simulations to study the nature of the pairwise effective interaction between two Buckminsterfullerenes in water. The simulation box was filled by 1282 water molecules described by the TIP4P-Ew model."
+      },
+      {
+        "field_path": "systems[0].total_simulation_length_ns",
+        "system_id": "water_C60_dimer_T280_360",
+        "page": 3,
+        "section": "METHODS",
+        "snippet": "We performed simulations at five temperatures, T = 280, 300, 320, 340, and 360 K. The reaction coordinate, which was parallel to the z-axis, included 68 simulations with different values of dcom, ranging from 2.428 down to 0.908 nm. At each distance, the system was equilibrated for 2.0 ns, and subsequently, data were collected for an additional 12.0 ns. In order to achieve accurate analyses of the system (for both solvents at all temperatures) at the associated and dissociated states, we performed additional simulations at each of these points for 240.0 ns."
+      },
+      {
+        "field_path": "systems[1].md_simulation_type",
+        "system_id": "hexane_C60_dimer_T280_360",
+        "page": 3,
+        "section": "METHODS",
+        "snippet": "In a separate set of simulations, we dissolved the buckyballs in a nonpolar solvent. To this end, we used 195 n-hexane molecules described by an improved GROMOS96 (43A2) model."
+      },
+      {
+        "field_path": "systems[1].force_field",
+        "system_id": "hexane_C60_dimer_T280_360",
+        "page": 3,
+        "section": "METHODS",
+        "snippet": "we used 195 n-hexane molecules described by an improved GROMOS96 (43A2) model."
+      },
+      {
+        "field_path": "systems[1].md_software",
+        "system_id": "hexane_C60_dimer_T280_360",
+        "page": 2,
+        "section": "METHODS",
+        "snippet": "We used the MD package GROMACS version 4.0.541 to perform all of the computer simulations with a time step of 0.002 ps."
+      },
+      {
+        "field_path": "systems[1].atom_count",
+        "system_id": "hexane_C60_dimer_T280_360",
+        "page": null,
+        "section": null,
+        "snippet": "We performed MD simulations to study the nature of the pairwise effective interaction between two Buckminsterfullerenes in water. In a separate set of simulations, we dissolved the buckyballs in a nonpolar solvent and used 195 n-hexane molecules described by an improved GROMOS96 (43A2) model."
+      },
+      {
+        "field_path": "systems[1].total_simulation_length_ns",
+        "system_id": "hexane_C60_dimer_T280_360",
+        "page": 3,
+        "section": "METHODS",
+        "snippet": "We performed simulations at five temperatures, T = 280, 300, 320, 340, and 360 K. The reaction coordinate, which was parallel to the z-axis, included 68 simulations with different values of dcom, ranging from 2.428 down to 0.908 nm. At each distance, the system was equilibrated for 2.0 ns, and subsequently, data were collected for an additional 12.0 ns. In order to achieve accurate analyses of the system (for both solvents at all temperatures) at the associated and dissociated states, we performed additional simulations at each of these points for 240.0 ns."
+      }
+    ]
+  }
+}

@@ -1,0 +1,5191 @@
+{
+  "paper": {
+    "title": "The Molecular Mechanism of PSMα3 Aggregation: A New View",
+    "year": 2023,
+    "doi": "10.1021/acs.jpcb.3c03806"
+  },
+  "screening": {
+    "article_type": [
+      "Original Research"
+    ],
+    "md_simulation_types": [
+      "All-Atomic"
+    ],
+    "is_original_research": true,
+    "has_relevant_atomistic_md": true,
+    "eligible_for_full_extraction": true,
+    "extraction_status": "eligible_for_full_extraction",
+    "screening_reason": "The paper describes atomistic GROMACS simulations using CHARMM27 (explicit-solvent TIP3P) and investigates PSMα3 aggregation with both conventional MD and REMD."
+  },
+  "summary_metrics": {
+    "md_focus": "Phenomena study",
+    "simulation_or_experiment": "Simulation",
+    "area": "Biomolecules",
+    "us_federal_funding_agencies": [
+      "No"
+    ],
+    "funding_award_ids": [],
+    "hpc_center": [],
+    "access_teragrid_xsede_award_ids": [],
+    "access_teragrid_xsede_resources": [],
+    "md_software": [
+      "GROMACS"
+    ],
+    "md_software_version": [
+      "4.5.5.33"
+    ],
+    "force_field": [
+      "CHARMM27"
+    ],
+    "time_step_fs": [
+      2
+    ],
+    "trajectory_recording_frequency_ps": [
+      50
+    ],
+    "production_ensemble": [
+      "NPT"
+    ],
+    "barostat": "Parrinello-Rahman barostat",
+    "thermostat": "modified Berendsen thermostat",
+    "long_range_electrostatics": "Particle Mesh Ewald (PME) for long-range electrostatics (1 nm real-space cutoff)",
+    "number_of_simulated_systems": 48,
+    "total_independent_runs": 656,
+    "typical_number_of_repetitions": 1,
+    "max_number_of_repetitions": 57,
+    "typical_run_simulation_length_ns": 1000,
+    "max_simulation_length_ns": 1000,
+    "total_simulation_length_ns": 344000,
+    "typical_atoms_count": 11594,
+    "max_atoms_count": 68829,
+    "atoms_identification_method": "From Volume",
+    "protocol_method": [
+      "Conventional unconstrained MD (near-equilibrium constructs)",
+      "Unbiased self-assembly MD (randomly dispersed peptides)",
+      "Replica Exchange Molecular Dynamics (REMD)"
+    ],
+    "can_atoms_be_inferred": true,
+    "can_simulation_length_be_inferred": true,
+    "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+    "simulation_length_identification_method": "Direct",
+    "simulation_length_reasoning_summary": "Production lengths are directly reported as 1 μs per conventional/self-assembly system (with one run per system), and 500 ns per REMD replica; REMD total time was computed as 500 ns × number of replicas (state-dependent counts: monomer 25, dimer 28, fibril 46, randomly dispersed 57), then summed across all systems.",
+    "summary_derivation_note": "Typical values use the primary system (WT near-equilibrium monomer). Total system count and total independent runs come from counting all distinct eligible AA setups: 12 near-equilibrium + 20 self-assembly + 16 REMD systems, with REMD independent runs taken as the replica count."
+  },
+  "systems": [
+    {
+      "system_id": "near_eq_WT_monomer",
+      "system_name": "Near-equilibrium WT PSMα3 monomer",
+      "system_role": "primary",
+      "system_description": "Unconstrained near-equilibrium MD of WT monomeric construct in a cubic box (edge 4.86 nm).",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "4.5.5.33"
+      ],
+      "force_field": [
+        "CHARMM27"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": 50,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello-Rahman barostat",
+      "thermostat": "modified Berendsen thermostat",
+      "long_range_electrostatics": "PME (1 nm real-space cutoff)",
+      "independent_runs": 1,
+      "protocol_method": [
+        "Conventional unconstrained MD (near-equilibrium, monomer/dimer/fibril constructs)"
+      ],
+      "run_simulation_length_ns": 1000,
+      "max_run_simulation_length_ns": 1000,
+      "total_simulation_length_ns": 1000,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "Production MD run length reported as 1 μs per system.",
+      "atom_count": 11594,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          4.86
+        ],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 21,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "5I55"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "rejected",
+            "reason": "No explicit total atom count reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular formula or atom composition list for the modeled system provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Box volume in nm^3 not explicitly provided (only cubic side length given)."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit Rg values reported in the provided text."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "usable",
+            "reason": "Peptide length (21 residues) is given; system chain count (monomer=1) is clear."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Residue count from PDB not explicitly stated."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "Insufficient information to infer exact atom count beyond the globular-model estimate."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 114.79125600000002,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 11594
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "near_eq_WT_dimer",
+      "system_name": "Near-equilibrium WT PSMα3 dimer",
+      "system_role": "secondary",
+      "system_description": "Unconstrained near-equilibrium MD of WT dimeric construct in a cubic box (edge 5.21 nm).",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "4.5.5.33"
+      ],
+      "force_field": [
+        "CHARMM27"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": 50,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello-Rahman barostat",
+      "thermostat": "modified Berendsen thermostat",
+      "long_range_electrostatics": "PME (1 nm real-space cutoff)",
+      "independent_runs": 1,
+      "protocol_method": [
+        "Conventional unconstrained MD (near-equilibrium, monomer/dimer/fibril constructs)"
+      ],
+      "run_simulation_length_ns": 1000,
+      "max_run_simulation_length_ns": 1000,
+      "total_simulation_length_ns": 1000,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "Production MD run length reported as 1 μs per system.",
+      "atom_count": 14283,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          5.21
+        ],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 21,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "5I55"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "rejected",
+            "reason": "No explicit total atom count reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular formula or atom composition list for the modeled system provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Box volume in nm^3 not explicitly provided (only cubic side length given)."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit Rg values reported in the provided text."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "usable",
+            "reason": "Peptide length (21 residues) is given; system chain count (dimer=2) is clear."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Residue count from PDB not explicitly stated."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "Insufficient information to infer exact atom count beyond the globular-model estimate."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 141.420761,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 14283
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "near_eq_WT_fibril",
+      "system_name": "Near-equilibrium WT PSMα3 fibril",
+      "system_role": "secondary",
+      "system_description": "Unconstrained near-equilibrium MD of WT mature fibrillar construct in a cubic box (edge 8.8 nm).",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "4.5.5.33"
+      ],
+      "force_field": [
+        "CHARMM27"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": 50,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello-Rahman barostat",
+      "thermostat": "modified Berendsen thermostat",
+      "long_range_electrostatics": "PME (1 nm real-space cutoff)",
+      "independent_runs": 1,
+      "protocol_method": [
+        "Conventional unconstrained MD (near-equilibrium, monomer/dimer/fibril constructs)"
+      ],
+      "run_simulation_length_ns": 1000,
+      "max_run_simulation_length_ns": 1000,
+      "total_simulation_length_ns": 1000,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "Production MD run length reported as 1 μs per system.",
+      "atom_count": 68829,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          8.8
+        ],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 21,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "5I55"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "rejected",
+            "reason": "No explicit total atom count reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular formula or atom composition list for the modeled system provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Box volume in nm^3 not explicitly provided (only cubic side length given)."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit Rg values reported in the provided text."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "System-level residue count requires the number of peptide chains in the fibril, which is not explicitly stated."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Residue count from PDB not explicitly stated."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "Insufficient information to infer system-level atom count for the fibril."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 681.4720000000002,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 68829
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "near_eq_IMT_monomer",
+      "system_name": "Near-equilibrium IMT PSMα3 monomer",
+      "system_role": "comparison",
+      "system_description": "Unconstrained near-equilibrium MD of IMT monomeric construct in a cubic box (edge 4.86 nm).",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "4.5.5.33"
+      ],
+      "force_field": [
+        "CHARMM27"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": 50,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello-Rahman barostat",
+      "thermostat": "modified Berendsen thermostat",
+      "long_range_electrostatics": "PME (1 nm real-space cutoff)",
+      "independent_runs": 1,
+      "protocol_method": [
+        "Conventional unconstrained MD (near-equilibrium, monomer/dimer/fibril constructs)"
+      ],
+      "run_simulation_length_ns": 1000,
+      "max_run_simulation_length_ns": 1000,
+      "total_simulation_length_ns": 1000,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "Production MD run length reported as 1 μs per system.",
+      "atom_count": 11594,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          4.86
+        ],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 21,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "5I55"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "rejected",
+            "reason": "No explicit total atom count reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular formula or atom composition list for the modeled system provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Box volume in nm^3 not explicitly provided (only cubic side length given)."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit Rg values reported in the provided text."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "usable",
+            "reason": "Peptide length (21 residues) is given; system chain count (monomer=1) is clear."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Residue count from PDB not explicitly stated."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "Insufficient information to infer exact atom count beyond the globular-model estimate."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 114.79125600000002,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 11594
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "near_eq_IMT_dimer",
+      "system_name": "Near-equilibrium IMT PSMα3 dimer",
+      "system_role": "comparison",
+      "system_description": "Unconstrained near-equilibrium MD of IMT dimeric construct in a cubic box (edge 5.21 nm).",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "4.5.5.33"
+      ],
+      "force_field": [
+        "CHARMM27"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": 50,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello-Rahman barostat",
+      "thermostat": "modified Berendsen thermostat",
+      "long_range_electrostatics": "PME (1 nm real-space cutoff)",
+      "independent_runs": 1,
+      "protocol_method": [
+        "Conventional unconstrained MD (near-equilibrium, monomer/dimer/fibril constructs)"
+      ],
+      "run_simulation_length_ns": 1000,
+      "max_run_simulation_length_ns": 1000,
+      "total_simulation_length_ns": 1000,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "Production MD run length reported as 1 μs per system.",
+      "atom_count": 14283,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          5.21
+        ],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 21,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "5I55"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "rejected",
+            "reason": "No explicit total atom count reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular formula or atom composition list for the modeled system provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Box volume in nm^3 not explicitly provided (only cubic side length given)."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit Rg values reported in the provided text."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "usable",
+            "reason": "Peptide length (21 residues) is given; system chain count (dimer=2) is clear."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Residue count from PDB not explicitly stated."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "Insufficient information to infer exact atom count beyond the globular-model estimate."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 141.420761,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 14283
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "near_eq_IMT_fibril",
+      "system_name": "Near-equilibrium IMT PSMα3 fibril",
+      "system_role": "comparison",
+      "system_description": "Unconstrained near-equilibrium MD of IMT mature fibrillar construct in a cubic box (edge 8.8 nm).",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "4.5.5.33"
+      ],
+      "force_field": [
+        "CHARMM27"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": 50,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello-Rahman barostat",
+      "thermostat": "modified Berendsen thermostat",
+      "long_range_electrostatics": "PME (1 nm real-space cutoff)",
+      "independent_runs": 1,
+      "protocol_method": [
+        "Conventional unconstrained MD (near-equilibrium, monomer/dimer/fibril constructs)"
+      ],
+      "run_simulation_length_ns": 1000,
+      "max_run_simulation_length_ns": 1000,
+      "total_simulation_length_ns": 1000,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "Production MD run length reported as 1 μs per system.",
+      "atom_count": 68829,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          8.8
+        ],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 21,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "5I55"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "rejected",
+            "reason": "No explicit total atom count reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular formula or atom composition list for the modeled system provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Box volume in nm^3 not explicitly provided (only cubic side length given)."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit Rg values reported in the provided text."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "System-level residue count requires the number of peptide chains in the fibril, which is not explicitly stated."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Residue count from PDB not explicitly stated."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "Insufficient information to infer system-level atom count for the fibril."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 681.4720000000002,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 68829
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "near_eq_QMT_monomer",
+      "system_name": "Near-equilibrium QMT PSMα3 monomer",
+      "system_role": "comparison",
+      "system_description": "Unconstrained near-equilibrium MD of QMT monomeric construct in a cubic box (edge 4.86 nm).",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "4.5.5.33"
+      ],
+      "force_field": [
+        "CHARMM27"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": 50,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello-Rahman barostat",
+      "thermostat": "modified Berendsen thermostat",
+      "long_range_electrostatics": "PME (1 nm real-space cutoff)",
+      "independent_runs": 1,
+      "protocol_method": [
+        "Conventional unconstrained MD (near-equilibrium, monomer/dimer/fibril constructs)"
+      ],
+      "run_simulation_length_ns": 1000,
+      "max_run_simulation_length_ns": 1000,
+      "total_simulation_length_ns": 1000,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "Production MD run length reported as 1 μs per system.",
+      "atom_count": 11594,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          4.86
+        ],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 21,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "5I55"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "rejected",
+            "reason": "No explicit total atom count reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular formula or atom composition list for the modeled system provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Box volume in nm^3 not explicitly provided (only cubic side length given)."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit Rg values reported in the provided text."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "usable",
+            "reason": "Peptide length (21 residues) is given; system chain count (monomer=1) is clear."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Residue count from PDB not explicitly stated."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "Insufficient information to infer exact atom count beyond the globular-model estimate."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 114.79125600000002,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 11594
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "near_eq_QMT_dimer",
+      "system_name": "Near-equilibrium QMT PSMα3 dimer",
+      "system_role": "comparison",
+      "system_description": "Unconstrained near-equilibrium MD of QMT dimeric construct in a cubic box (edge 5.21 nm).",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "4.5.5.33"
+      ],
+      "force_field": [
+        "CHARMM27"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": 50,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello-Rahman barostat",
+      "thermostat": "modified Berendsen thermostat",
+      "long_range_electrostatics": "PME (1 nm real-space cutoff)",
+      "independent_runs": 1,
+      "protocol_method": [
+        "Conventional unconstrained MD (near-equilibrium, monomer/dimer/fibril constructs)"
+      ],
+      "run_simulation_length_ns": 1000,
+      "max_run_simulation_length_ns": 1000,
+      "total_simulation_length_ns": 1000,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "Production MD run length reported as 1 μs per system.",
+      "atom_count": 14283,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          5.21
+        ],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 21,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "5I55"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "rejected",
+            "reason": "No explicit total atom count reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular formula or atom composition list for the modeled system provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Box volume in nm^3 not explicitly provided (only cubic side length given)."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit Rg values reported in the provided text."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "usable",
+            "reason": "Peptide length (21 residues) is given; system chain count (dimer=2) is clear."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Residue count from PDB not explicitly stated."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "Insufficient information to infer exact atom count beyond the globular-model estimate."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 141.420761,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 14283
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "near_eq_QMT_fibril",
+      "system_name": "Near-equilibrium QMT PSMα3 fibril",
+      "system_role": "comparison",
+      "system_description": "Unconstrained near-equilibrium MD of QMT mature fibrillar construct in a cubic box (edge 8.8 nm).",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "4.5.5.33"
+      ],
+      "force_field": [
+        "CHARMM27"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": 50,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello-Rahman barostat",
+      "thermostat": "modified Berendsen thermostat",
+      "long_range_electrostatics": "PME (1 nm real-space cutoff)",
+      "independent_runs": 1,
+      "protocol_method": [
+        "Conventional unconstrained MD (near-equilibrium, monomer/dimer/fibril constructs)"
+      ],
+      "run_simulation_length_ns": 1000,
+      "max_run_simulation_length_ns": 1000,
+      "total_simulation_length_ns": 1000,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "Production MD run length reported as 1 μs per system.",
+      "atom_count": 68829,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          8.8
+        ],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 21,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "5I55"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "rejected",
+            "reason": "No explicit total atom count reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular formula or atom composition list for the modeled system provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Box volume in nm^3 not explicitly provided (only cubic side length given)."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit Rg values reported in the provided text."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "System-level residue count requires the number of peptide chains in the fibril, which is not explicitly stated."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Residue count from PDB not explicitly stated."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "Insufficient information to infer system-level atom count for the fibril."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 681.4720000000002,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 68829
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "near_eq_PMT_monomer",
+      "system_name": "Near-equilibrium PMT PSMα3 monomer",
+      "system_role": "comparison",
+      "system_description": "Unconstrained near-equilibrium MD of PMT monomeric construct in a cubic box (edge 4.86 nm).",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "4.5.5.33"
+      ],
+      "force_field": [
+        "CHARMM27"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": 50,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello-Rahman barostat",
+      "thermostat": "modified Berendsen thermostat",
+      "long_range_electrostatics": "PME (1 nm real-space cutoff)",
+      "independent_runs": 1,
+      "protocol_method": [
+        "Conventional unconstrained MD (near-equilibrium, monomer/dimer/fibril constructs)"
+      ],
+      "run_simulation_length_ns": 1000,
+      "max_run_simulation_length_ns": 1000,
+      "total_simulation_length_ns": 1000,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "Production MD run length reported as 1 μs per system.",
+      "atom_count": 11594,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          4.86
+        ],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 21,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "5I55"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "rejected",
+            "reason": "No explicit total atom count reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular formula or atom composition list for the modeled system provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Box volume in nm^3 not explicitly provided (only cubic side length given)."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit Rg values reported in the provided text."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "usable",
+            "reason": "Peptide length (21 residues) is given; system chain count (monomer=1) is clear."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Residue count from PDB not explicitly stated."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "Insufficient information to infer exact atom count beyond the globular-model estimate."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 114.79125600000002,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 11594
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "near_eq_PMT_dimer",
+      "system_name": "Near-equilibrium PMT PSMα3 dimer",
+      "system_role": "comparison",
+      "system_description": "Unconstrained near-equilibrium MD of PMT dimeric construct in a cubic box (edge 5.21 nm).",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "4.5.5.33"
+      ],
+      "force_field": [
+        "CHARMM27"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": 50,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello-Rahman barostat",
+      "thermostat": "modified Berendsen thermostat",
+      "long_range_electrostatics": "PME (1 nm real-space cutoff)",
+      "independent_runs": 1,
+      "protocol_method": [
+        "Conventional unconstrained MD (near-equilibrium, monomer/dimer/fibril constructs)"
+      ],
+      "run_simulation_length_ns": 1000,
+      "max_run_simulation_length_ns": 1000,
+      "total_simulation_length_ns": 1000,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "Production MD run length reported as 1 μs per system.",
+      "atom_count": 14283,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          5.21
+        ],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 21,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "5I55"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "rejected",
+            "reason": "No explicit total atom count reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular formula or atom composition list for the modeled system provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Box volume in nm^3 not explicitly provided (only cubic side length given)."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit Rg values reported in the provided text."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "usable",
+            "reason": "Peptide length (21 residues) is given; system chain count (dimer=2) is clear."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Residue count from PDB not explicitly stated."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "Insufficient information to infer exact atom count beyond the globular-model estimate."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 141.420761,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 14283
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "near_eq_PMT_fibril",
+      "system_name": "Near-equilibrium PMT PSMα3 fibril",
+      "system_role": "comparison",
+      "system_description": "Unconstrained near-equilibrium MD of PMT mature fibrillar construct in a cubic box (edge 8.8 nm).",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "4.5.5.33"
+      ],
+      "force_field": [
+        "CHARMM27"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": 50,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello-Rahman barostat",
+      "thermostat": "modified Berendsen thermostat",
+      "long_range_electrostatics": "PME (1 nm real-space cutoff)",
+      "independent_runs": 1,
+      "protocol_method": [
+        "Conventional unconstrained MD (near-equilibrium, monomer/dimer/fibril constructs)"
+      ],
+      "run_simulation_length_ns": 1000,
+      "max_run_simulation_length_ns": 1000,
+      "total_simulation_length_ns": 1000,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "Production MD run length reported as 1 μs per system.",
+      "atom_count": 68829,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          8.8
+        ],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 21,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "5I55"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "rejected",
+            "reason": "No explicit total atom count reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular formula or atom composition list for the modeled system provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Box volume in nm^3 not explicitly provided (only cubic side length given)."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit Rg values reported in the provided text."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "System-level residue count requires the number of peptide chains in the fibril, which is not explicitly stated."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Residue count from PDB not explicitly stated."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "Insufficient information to infer system-level atom count for the fibril."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 681.4720000000002,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 68829
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "self_WT_N2",
+      "system_name": "Self-assembly WT (N=2 peptides)",
+      "system_role": "secondary",
+      "system_description": "Unbiased self-assembly of WT with 2 peptides in a cubic box (edge 7.8 nm), simulated until 1 μs.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "4.5.5.33"
+      ],
+      "force_field": [
+        "CHARMM27"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": 50,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello-Rahman barostat",
+      "thermostat": "modified Berendsen thermostat",
+      "long_range_electrostatics": "PME (1 nm real-space cutoff)",
+      "independent_runs": 1,
+      "protocol_method": [
+        "Unbiased self-assembly MD (randomly dispersed peptides)"
+      ],
+      "run_simulation_length_ns": 1000,
+      "max_run_simulation_length_ns": 1000,
+      "total_simulation_length_ns": 1000,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "Trajectory length truncated after reaching 1 μs (directly stated).",
+      "atom_count": 47930,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          7.8
+        ],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 21,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "5I55"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "rejected",
+            "reason": "No explicit total atom count reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular formula or atom composition list for the modeled system provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Box volume in nm^3 not explicitly provided (only cubic side length given)."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit Rg values reported in the provided text."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "usable",
+            "reason": "Peptide length (21 residues) is given; N peptides is explicitly stated (N=2)."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Residue count from PDB not explicitly stated."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "Insufficient information to infer exact atom count beyond the globular-model estimate."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 474.55199999999996,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 47930
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "self_WT_N5",
+      "system_name": "Self-assembly WT (N=5 peptides)",
+      "system_role": "secondary",
+      "system_description": "Unbiased self-assembly of WT with 5 peptides in a cubic box (edge 7.8 nm), simulated until 1 μs.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "4.5.5.33"
+      ],
+      "force_field": [
+        "CHARMM27"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": 50,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello-Rahman barostat",
+      "thermostat": "modified Berendsen thermostat",
+      "long_range_electrostatics": "PME (1 nm real-space cutoff)",
+      "independent_runs": 1,
+      "protocol_method": [
+        "Unbiased self-assembly MD (randomly dispersed peptides)"
+      ],
+      "run_simulation_length_ns": 1000,
+      "max_run_simulation_length_ns": 1000,
+      "total_simulation_length_ns": 1000,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "Trajectory length truncated after reaching 1 μs (directly stated).",
+      "atom_count": 47930,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          7.8
+        ],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 21,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "5I55"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "rejected",
+            "reason": "No explicit total atom count reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular formula or atom composition list for the modeled system provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Box volume in nm^3 not explicitly provided (only cubic side length given)."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit Rg values reported in the provided text."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "usable",
+            "reason": "Peptide length (21 residues) is given; N peptides is explicitly stated (N=5)."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Residue count from PDB not explicitly stated."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "Insufficient information to infer exact atom count beyond the globular-model estimate."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 474.55199999999996,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 47930
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "self_WT_N10",
+      "system_name": "Self-assembly WT (N=10 peptides)",
+      "system_role": "secondary",
+      "system_description": "Unbiased self-assembly of WT with 10 peptides in a cubic box (edge 7.8 nm), simulated until 1 μs.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "4.5.5.33"
+      ],
+      "force_field": [
+        "CHARMM27"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": 50,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello-Rahman barostat",
+      "thermostat": "modified Berendsen thermostat",
+      "long_range_electrostatics": "PME (1 nm real-space cutoff)",
+      "independent_runs": 1,
+      "protocol_method": [
+        "Unbiased self-assembly MD (randomly dispersed peptides)"
+      ],
+      "run_simulation_length_ns": 1000,
+      "max_run_simulation_length_ns": 1000,
+      "total_simulation_length_ns": 1000,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "Trajectory length truncated after reaching 1 μs (directly stated).",
+      "atom_count": 47930,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          7.8
+        ],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 21,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "5I55"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "rejected",
+            "reason": "No explicit total atom count reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular formula or atom composition list for the modeled system provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Box volume in nm^3 not explicitly provided (only cubic side length given)."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit Rg values reported in the provided text."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "usable",
+            "reason": "Peptide length (21 residues) is given; N peptides is explicitly stated (N=10)."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Residue count from PDB not explicitly stated."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "Insufficient information to infer exact atom count beyond the globular-model estimate."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 474.55199999999996,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 47930
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "self_WT_N15",
+      "system_name": "Self-assembly WT (N=15 peptides)",
+      "system_role": "secondary",
+      "system_description": "Unbiased self-assembly of WT with 15 peptides in a cubic box (edge 7.8 nm), simulated until 1 μs.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "4.5.5.33"
+      ],
+      "force_field": [
+        "CHARMM27"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": 50,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello-Rahman barostat",
+      "thermostat": "modified Berendsen thermostat",
+      "long_range_electrostatics": "PME (1 nm real-space cutoff)",
+      "independent_runs": 1,
+      "protocol_method": [
+        "Unbiased self-assembly MD (randomly dispersed peptides)"
+      ],
+      "run_simulation_length_ns": 1000,
+      "max_run_simulation_length_ns": 1000,
+      "total_simulation_length_ns": 1000,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "Trajectory length truncated after reaching 1 μs (directly stated).",
+      "atom_count": 47930,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          7.8
+        ],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 21,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "5I55"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "rejected",
+            "reason": "No explicit total atom count reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular formula or atom composition list for the modeled system provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Box volume in nm^3 not explicitly provided (only cubic side length given)."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit Rg values reported in the provided text."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "usable",
+            "reason": "Peptide length (21 residues) is given; N peptides is explicitly stated (N=15)."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Residue count from PDB not explicitly stated."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "Insufficient information to infer exact atom count beyond the globular-model estimate."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 474.55199999999996,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 47930
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "self_WT_N20",
+      "system_name": "Self-assembly WT (N=20 peptides)",
+      "system_role": "secondary",
+      "system_description": "Unbiased self-assembly of WT with 20 peptides in a cubic box (edge 7.8 nm), simulated until 1 μs.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "4.5.5.33"
+      ],
+      "force_field": [
+        "CHARMM27"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": 50,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello-Rahman barostat",
+      "thermostat": "modified Berendsen thermostat",
+      "long_range_electrostatics": "PME (1 nm real-space cutoff)",
+      "independent_runs": 1,
+      "protocol_method": [
+        "Unbiased self-assembly MD (randomly dispersed peptides)"
+      ],
+      "run_simulation_length_ns": 1000,
+      "max_run_simulation_length_ns": 1000,
+      "total_simulation_length_ns": 1000,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "Trajectory length truncated after reaching 1 μs (directly stated).",
+      "atom_count": 47930,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          7.8
+        ],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 21,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "5I55"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "rejected",
+            "reason": "No explicit total atom count reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular formula or atom composition list for the modeled system provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Box volume in nm^3 not explicitly provided (only cubic side length given)."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit Rg values reported in the provided text."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "usable",
+            "reason": "Peptide length (21 residues) is given; N peptides is explicitly stated (N=20)."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Residue count from PDB not explicitly stated."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "Insufficient information to infer exact atom count beyond the globular-model estimate."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 474.55199999999996,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 47930
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "self_IMT_N2",
+      "system_name": "Self-assembly IMT (N=2 peptides)",
+      "system_role": "comparison",
+      "system_description": "Unbiased self-assembly of IMT with 2 peptides in a cubic box (edge 7.8 nm), simulated until 1 μs.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "4.5.5.33"
+      ],
+      "force_field": [
+        "CHARMM27"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": 50,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello-Rahman barostat",
+      "thermostat": "modified Berendsen thermostat",
+      "long_range_electrostatics": "PME (1 nm real-space cutoff)",
+      "independent_runs": 1,
+      "protocol_method": [
+        "Unbiased self-assembly MD (randomly dispersed peptides)"
+      ],
+      "run_simulation_length_ns": 1000,
+      "max_run_simulation_length_ns": 1000,
+      "total_simulation_length_ns": 1000,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "Trajectory length truncated after reaching 1 μs (directly stated).",
+      "atom_count": 47930,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          7.8
+        ],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 21,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "5I55"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "rejected",
+            "reason": "No explicit total atom count reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular formula or atom composition list for the modeled system provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Box volume in nm^3 not explicitly provided (only cubic side length given)."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit Rg values reported in the provided text."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "usable",
+            "reason": "Peptide length (21 residues) is given; N peptides is explicitly stated (N=2)."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Residue count from PDB not explicitly stated."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "Insufficient information to infer exact atom count beyond the globular-model estimate."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 474.55199999999996,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 47930
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "self_IMT_N5",
+      "system_name": "Self-assembly IMT (N=5 peptides)",
+      "system_role": "comparison",
+      "system_description": "Unbiased self-assembly of IMT with 5 peptides in a cubic box (edge 7.8 nm), simulated until 1 μs.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "4.5.5.33"
+      ],
+      "force_field": [
+        "CHARMM27"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": 50,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello-Rahman barostat",
+      "thermostat": "modified Berendsen thermostat",
+      "long_range_electrostatics": "PME (1 nm real-space cutoff)",
+      "independent_runs": 1,
+      "protocol_method": [
+        "Unbiased self-assembly MD (randomly dispersed peptides)"
+      ],
+      "run_simulation_length_ns": 1000,
+      "max_run_simulation_length_ns": 1000,
+      "total_simulation_length_ns": 1000,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "Trajectory length truncated after reaching 1 μs (directly stated).",
+      "atom_count": 47930,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          7.8
+        ],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 21,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "5I55"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "rejected",
+            "reason": "No explicit total atom count reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular formula or atom composition list for the modeled system provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Box volume in nm^3 not explicitly provided (only cubic side length given)."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit Rg values reported in the provided text."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "usable",
+            "reason": "Peptide length (21 residues) is given; N peptides is explicitly stated (N=5)."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Residue count from PDB not explicitly stated."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "Insufficient information to infer exact atom count beyond the globular-model estimate."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 474.55199999999996,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 47930
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "self_IMT_N10",
+      "system_name": "Self-assembly IMT (N=10 peptides)",
+      "system_role": "comparison",
+      "system_description": "Unbiased self-assembly of IMT with 10 peptides in a cubic box (edge 7.8 nm), simulated until 1 μs.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "4.5.5.33"
+      ],
+      "force_field": [
+        "CHARMM27"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": 50,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello-Rahman barostat",
+      "thermostat": "modified Berendsen thermostat",
+      "long_range_electrostatics": "PME (1 nm real-space cutoff)",
+      "independent_runs": 1,
+      "protocol_method": [
+        "Unbiased self-assembly MD (randomly dispersed peptides)"
+      ],
+      "run_simulation_length_ns": 1000,
+      "max_run_simulation_length_ns": 1000,
+      "total_simulation_length_ns": 1000,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "Trajectory length truncated after reaching 1 μs (directly stated).",
+      "atom_count": 47930,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          7.8
+        ],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 21,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "5I55"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "rejected",
+            "reason": "No explicit total atom count reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular formula or atom composition list for the modeled system provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Box volume in nm^3 not explicitly provided (only cubic side length given)."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit Rg values reported in the provided text."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "usable",
+            "reason": "Peptide length (21 residues) is given; N peptides is explicitly stated (N=10)."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Residue count from PDB not explicitly stated."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "Insufficient information to infer exact atom count beyond the globular-model estimate."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 474.55199999999996,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 47930
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "self_IMT_N15",
+      "system_name": "Self-assembly IMT (N=15 peptides)",
+      "system_role": "comparison",
+      "system_description": "Unbiased self-assembly of IMT with 15 peptides in a cubic box (edge 7.8 nm), simulated until 1 μs.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "4.5.5.33"
+      ],
+      "force_field": [
+        "CHARMM27"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": 50,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello-Rahman barostat",
+      "thermostat": "modified Berendsen thermostat",
+      "long_range_electrostatics": "PME (1 nm real-space cutoff)",
+      "independent_runs": 1,
+      "protocol_method": [
+        "Unbiased self-assembly MD (randomly dispersed peptides)"
+      ],
+      "run_simulation_length_ns": 1000,
+      "max_run_simulation_length_ns": 1000,
+      "total_simulation_length_ns": 1000,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "Trajectory length truncated after reaching 1 μs (directly stated).",
+      "atom_count": 47930,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          7.8
+        ],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 21,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "5I55"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "rejected",
+            "reason": "No explicit total atom count reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular formula or atom composition list for the modeled system provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Box volume in nm^3 not explicitly provided (only cubic side length given)."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit Rg values reported in the provided text."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "usable",
+            "reason": "Peptide length (21 residues) is given; N peptides is explicitly stated (N=15)."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Residue count from PDB not explicitly stated."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "Insufficient information to infer exact atom count beyond the globular-model estimate."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 474.55199999999996,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 47930
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "self_IMT_N20",
+      "system_name": "Self-assembly IMT (N=20 peptides)",
+      "system_role": "comparison",
+      "system_description": "Unbiased self-assembly of IMT with 20 peptides in a cubic box (edge 7.8 nm), simulated until 1 μs.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "4.5.5.33"
+      ],
+      "force_field": [
+        "CHARMM27"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": 50,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello-Rahman barostat",
+      "thermostat": "modified Berendsen thermostat",
+      "long_range_electrostatics": "PME (1 nm real-space cutoff)",
+      "independent_runs": 1,
+      "protocol_method": [
+        "Unbiased self-assembly MD (randomly dispersed peptides)"
+      ],
+      "run_simulation_length_ns": 1000,
+      "max_run_simulation_length_ns": 1000,
+      "total_simulation_length_ns": 1000,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "Trajectory length truncated after reaching 1 μs (directly stated).",
+      "atom_count": 47930,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          7.8
+        ],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 21,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "5I55"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "rejected",
+            "reason": "No explicit total atom count reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular formula or atom composition list for the modeled system provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Box volume in nm^3 not explicitly provided (only cubic side length given)."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit Rg values reported in the provided text."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "usable",
+            "reason": "Peptide length (21 residues) is given; N peptides is explicitly stated (N=20)."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Residue count from PDB not explicitly stated."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "Insufficient information to infer exact atom count beyond the globular-model estimate."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 474.55199999999996,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 47930
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "self_QMT_N2",
+      "system_name": "Self-assembly QMT (N=2 peptides)",
+      "system_role": "comparison",
+      "system_description": "Unbiased self-assembly of QMT with 2 peptides in a cubic box (edge 7.8 nm), simulated until 1 μs.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "4.5.5.33"
+      ],
+      "force_field": [
+        "CHARMM27"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": 50,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello-Rahman barostat",
+      "thermostat": "modified Berendsen thermostat",
+      "long_range_electrostatics": "PME (1 nm real-space cutoff)",
+      "independent_runs": 1,
+      "protocol_method": [
+        "Unbiased self-assembly MD (randomly dispersed peptides)"
+      ],
+      "run_simulation_length_ns": 1000,
+      "max_run_simulation_length_ns": 1000,
+      "total_simulation_length_ns": 1000,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "Trajectory length truncated after reaching 1 μs (directly stated).",
+      "atom_count": 47930,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          7.8
+        ],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 21,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "5I55"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "rejected",
+            "reason": "No explicit total atom count reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular formula or atom composition list for the modeled system provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Box volume in nm^3 not explicitly provided (only cubic side length given)."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit Rg values reported in the provided text."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "usable",
+            "reason": "Peptide length (21 residues) is given; N peptides is explicitly stated (N=2)."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Residue count from PDB not explicitly stated."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "Insufficient information to infer exact atom count beyond the globular-model estimate."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 474.55199999999996,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 47930
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "self_QMT_N5",
+      "system_name": "Self-assembly QMT (N=5 peptides)",
+      "system_role": "comparison",
+      "system_description": "Unbiased self-assembly of QMT with 5 peptides in a cubic box (edge 7.8 nm), simulated until 1 μs.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "4.5.5.33"
+      ],
+      "force_field": [
+        "CHARMM27"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": 50,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello-Rahman barostat",
+      "thermostat": "modified Berendsen thermostat",
+      "long_range_electrostatics": "PME (1 nm real-space cutoff)",
+      "independent_runs": 1,
+      "protocol_method": [
+        "Unbiased self-assembly MD (randomly dispersed peptides)"
+      ],
+      "run_simulation_length_ns": 1000,
+      "max_run_simulation_length_ns": 1000,
+      "total_simulation_length_ns": 1000,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "Trajectory length truncated after reaching 1 μs (directly stated).",
+      "atom_count": 47930,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          7.8
+        ],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 21,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "5I55"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "rejected",
+            "reason": "No explicit total atom count reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular formula or atom composition list for the modeled system provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Box volume in nm^3 not explicitly provided (only cubic side length given)."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit Rg values reported in the provided text."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "usable",
+            "reason": "Peptide length (21 residues) is given; N peptides is explicitly stated (N=5)."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Residue count from PDB not explicitly stated."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "Insufficient information to infer exact atom count beyond the globular-model estimate."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 474.55199999999996,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 47930
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "self_QMT_N10",
+      "system_name": "Self-assembly QMT (N=10 peptides)",
+      "system_role": "comparison",
+      "system_description": "Unbiased self-assembly of QMT with 10 peptides in a cubic box (edge 7.8 nm), simulated until 1 μs.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "4.5.5.33"
+      ],
+      "force_field": [
+        "CHARMM27"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": 50,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello-Rahman barostat",
+      "thermostat": "modified Berendsen thermostat",
+      "long_range_electrostatics": "PME (1 nm real-space cutoff)",
+      "independent_runs": 1,
+      "protocol_method": [
+        "Unbiased self-assembly MD (randomly dispersed peptides)"
+      ],
+      "run_simulation_length_ns": 1000,
+      "max_run_simulation_length_ns": 1000,
+      "total_simulation_length_ns": 1000,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "Trajectory length truncated after reaching 1 μs (directly stated).",
+      "atom_count": 47930,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          7.8
+        ],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 21,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "5I55"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "rejected",
+            "reason": "No explicit total atom count reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular formula or atom composition list for the modeled system provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Box volume in nm^3 not explicitly provided (only cubic side length given)."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit Rg values reported in the provided text."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "usable",
+            "reason": "Peptide length (21 residues) is given; N peptides is explicitly stated (N=10)."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Residue count from PDB not explicitly stated."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "Insufficient information to infer exact atom count beyond the globular-model estimate."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 474.55199999999996,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 47930
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "self_QMT_N15",
+      "system_name": "Self-assembly QMT (N=15 peptides)",
+      "system_role": "comparison",
+      "system_description": "Unbiased self-assembly of QMT with 15 peptides in a cubic box (edge 7.8 nm), simulated until 1 μs.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "4.5.5.33"
+      ],
+      "force_field": [
+        "CHARMM27"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": 50,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello-Rahman barostat",
+      "thermostat": "modified Berendsen thermostat",
+      "long_range_electrostatics": "PME (1 nm real-space cutoff)",
+      "independent_runs": 1,
+      "protocol_method": [
+        "Unbiased self-assembly MD (randomly dispersed peptides)"
+      ],
+      "run_simulation_length_ns": 1000,
+      "max_run_simulation_length_ns": 1000,
+      "total_simulation_length_ns": 1000,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "Trajectory length truncated after reaching 1 μs (directly stated).",
+      "atom_count": 47930,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          7.8
+        ],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 21,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "5I55"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "rejected",
+            "reason": "No explicit total atom count reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular formula or atom composition list for the modeled system provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Box volume in nm^3 not explicitly provided (only cubic side length given)."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit Rg values reported in the provided text."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "usable",
+            "reason": "Peptide length (21 residues) is given; N peptides is explicitly stated (N=15)."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Residue count from PDB not explicitly stated."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "Insufficient information to infer exact atom count beyond the globular-model estimate."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 474.55199999999996,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 47930
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "self_QMT_N20",
+      "system_name": "Self-assembly QMT (N=20 peptides)",
+      "system_role": "comparison",
+      "system_description": "Unbiased self-assembly of QMT with 20 peptides in a cubic box (edge 7.8 nm), simulated until 1 μs.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "4.5.5.33"
+      ],
+      "force_field": [
+        "CHARMM27"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": 50,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello-Rahman barostat",
+      "thermostat": "modified Berendsen thermostat",
+      "long_range_electrostatics": "PME (1 nm real-space cutoff)",
+      "independent_runs": 1,
+      "protocol_method": [
+        "Unbiased self-assembly MD (randomly dispersed peptides)"
+      ],
+      "run_simulation_length_ns": 1000,
+      "max_run_simulation_length_ns": 1000,
+      "total_simulation_length_ns": 1000,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "Trajectory length truncated after reaching 1 μs (directly stated).",
+      "atom_count": 47930,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          7.8
+        ],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 21,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "5I55"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "rejected",
+            "reason": "No explicit total atom count reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular formula or atom composition list for the modeled system provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Box volume in nm^3 not explicitly provided (only cubic side length given)."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit Rg values reported in the provided text."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "usable",
+            "reason": "Peptide length (21 residues) is given; N peptides is explicitly stated (N=20)."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Residue count from PDB not explicitly stated."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "Insufficient information to infer exact atom count beyond the globular-model estimate."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 474.55199999999996,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 47930
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "self_PMT_N2",
+      "system_name": "Self-assembly PMT (N=2 peptides)",
+      "system_role": "comparison",
+      "system_description": "Unbiased self-assembly of PMT with 2 peptides in a cubic box (edge 7.8 nm), simulated until 1 μs.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "4.5.5.33"
+      ],
+      "force_field": [
+        "CHARMM27"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": 50,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello-Rahman barostat",
+      "thermostat": "modified Berendsen thermostat",
+      "long_range_electrostatics": "PME (1 nm real-space cutoff)",
+      "independent_runs": 1,
+      "protocol_method": [
+        "Unbiased self-assembly MD (randomly dispersed peptides)"
+      ],
+      "run_simulation_length_ns": 1000,
+      "max_run_simulation_length_ns": 1000,
+      "total_simulation_length_ns": 1000,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "Trajectory length truncated after reaching 1 μs (directly stated).",
+      "atom_count": 47930,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          7.8
+        ],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 21,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "5I55"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "rejected",
+            "reason": "No explicit total atom count reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular formula or atom composition list for the modeled system provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Box volume in nm^3 not explicitly provided (only cubic side length given)."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit Rg values reported in the provided text."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "usable",
+            "reason": "Peptide length (21 residues) is given; N peptides is explicitly stated (N=2)."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Residue count from PDB not explicitly stated."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "Insufficient information to infer exact atom count beyond the globular-model estimate."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 474.55199999999996,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 47930
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "self_PMT_N5",
+      "system_name": "Self-assembly PMT (N=5 peptides)",
+      "system_role": "comparison",
+      "system_description": "Unbiased self-assembly of PMT with 5 peptides in a cubic box (edge 7.8 nm), simulated until 1 μs.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "4.5.5.33"
+      ],
+      "force_field": [
+        "CHARMM27"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": 50,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello-Rahman barostat",
+      "thermostat": "modified Berendsen thermostat",
+      "long_range_electrostatics": "PME (1 nm real-space cutoff)",
+      "independent_runs": 1,
+      "protocol_method": [
+        "Unbiased self-assembly MD (randomly dispersed peptides)"
+      ],
+      "run_simulation_length_ns": 1000,
+      "max_run_simulation_length_ns": 1000,
+      "total_simulation_length_ns": 1000,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "Trajectory length truncated after reaching 1 μs (directly stated).",
+      "atom_count": 47930,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          7.8
+        ],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 21,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "5I55"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "rejected",
+            "reason": "No explicit total atom count reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular formula or atom composition list for the modeled system provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Box volume in nm^3 not explicitly provided (only cubic side length given)."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit Rg values reported in the provided text."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "usable",
+            "reason": "Peptide length (21 residues) is given; N peptides is explicitly stated (N=5)."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Residue count from PDB not explicitly stated."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "Insufficient information to infer exact atom count beyond the globular-model estimate."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 474.55199999999996,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 47930
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "self_PMT_N10",
+      "system_name": "Self-assembly PMT (N=10 peptides)",
+      "system_role": "comparison",
+      "system_description": "Unbiased self-assembly of PMT with 10 peptides in a cubic box (edge 7.8 nm), simulated until 1 μs.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "4.5.5.33"
+      ],
+      "force_field": [
+        "CHARMM27"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": 50,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello-Rahman barostat",
+      "thermostat": "modified Berendsen thermostat",
+      "long_range_electrostatics": "PME (1 nm real-space cutoff)",
+      "independent_runs": 1,
+      "protocol_method": [
+        "Unbiased self-assembly MD (randomly dispersed peptides)"
+      ],
+      "run_simulation_length_ns": 1000,
+      "max_run_simulation_length_ns": 1000,
+      "total_simulation_length_ns": 1000,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "Trajectory length truncated after reaching 1 μs (directly stated).",
+      "atom_count": 47930,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          7.8
+        ],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 21,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "5I55"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "rejected",
+            "reason": "No explicit total atom count reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular formula or atom composition list for the modeled system provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Box volume in nm^3 not explicitly provided (only cubic side length given)."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit Rg values reported in the provided text."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "usable",
+            "reason": "Peptide length (21 residues) is given; N peptides is explicitly stated (N=10)."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Residue count from PDB not explicitly stated."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "Insufficient information to infer exact atom count beyond the globular-model estimate."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 474.55199999999996,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 47930
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "self_PMT_N15",
+      "system_name": "Self-assembly PMT (N=15 peptides)",
+      "system_role": "comparison",
+      "system_description": "Unbiased self-assembly of PMT with 15 peptides in a cubic box (edge 7.8 nm), simulated until 1 μs.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "4.5.5.33"
+      ],
+      "force_field": [
+        "CHARMM27"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": 50,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello-Rahman barostat",
+      "thermostat": "modified Berendsen thermostat",
+      "long_range_electrostatics": "PME (1 nm real-space cutoff)",
+      "independent_runs": 1,
+      "protocol_method": [
+        "Unbiased self-assembly MD (randomly dispersed peptides)"
+      ],
+      "run_simulation_length_ns": 1000,
+      "max_run_simulation_length_ns": 1000,
+      "total_simulation_length_ns": 1000,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "Trajectory length truncated after reaching 1 μs (directly stated).",
+      "atom_count": 47930,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          7.8
+        ],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 21,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "5I55"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "rejected",
+            "reason": "No explicit total atom count reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular formula or atom composition list for the modeled system provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Box volume in nm^3 not explicitly provided (only cubic side length given)."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit Rg values reported in the provided text."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "usable",
+            "reason": "Peptide length (21 residues) is given; N peptides is explicitly stated (N=15)."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Residue count from PDB not explicitly stated."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "Insufficient information to infer exact atom count beyond the globular-model estimate."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 474.55199999999996,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 47930
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "self_PMT_N20",
+      "system_name": "Self-assembly PMT (N=20 peptides)",
+      "system_role": "comparison",
+      "system_description": "Unbiased self-assembly of PMT with 20 peptides in a cubic box (edge 7.8 nm), simulated until 1 μs.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "4.5.5.33"
+      ],
+      "force_field": [
+        "CHARMM27"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": 50,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello-Rahman barostat",
+      "thermostat": "modified Berendsen thermostat",
+      "long_range_electrostatics": "PME (1 nm real-space cutoff)",
+      "independent_runs": 1,
+      "protocol_method": [
+        "Unbiased self-assembly MD (randomly dispersed peptides)"
+      ],
+      "run_simulation_length_ns": 1000,
+      "max_run_simulation_length_ns": 1000,
+      "total_simulation_length_ns": 1000,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "Trajectory length truncated after reaching 1 μs (directly stated).",
+      "atom_count": 47930,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          7.8
+        ],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 21,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "5I55"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "rejected",
+            "reason": "No explicit total atom count reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular formula or atom composition list for the modeled system provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Box volume in nm^3 not explicitly provided (only cubic side length given)."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit Rg values reported in the provided text."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "usable",
+            "reason": "Peptide length (21 residues) is given; N peptides is explicitly stated (N=20)."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Residue count from PDB not explicitly stated."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "Insufficient information to infer exact atom count beyond the globular-model estimate."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 474.55199999999996,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 47930
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "remd_WT_monomer",
+      "system_name": "REMD WT monomer (replicas=25)",
+      "system_role": "secondary",
+      "system_description": "Replica Exchange MD for WT monomeric system (box edge 4.86 nm), production 500 ns per replica.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "4.5.5.33"
+      ],
+      "force_field": [
+        "CHARMM27"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": 50,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello-Rahman barostat",
+      "thermostat": "modified Berendsen thermostat",
+      "long_range_electrostatics": "PME (1 nm real-space cutoff)",
+      "independent_runs": 25,
+      "protocol_method": [
+        "Replica Exchange Molecular Dynamics (REMD)"
+      ],
+      "run_simulation_length_ns": 500,
+      "max_run_simulation_length_ns": 500,
+      "total_simulation_length_ns": 12500,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "Production MD of 500 ns is reported per replica; number of replicas for monomers is given as 25.",
+      "atom_count": 11594,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          4.86
+        ],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 21,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "5I55"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "rejected",
+            "reason": "No explicit total atom count reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular formula or atom composition list for the modeled system provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Box volume in nm^3 not explicitly provided (only cubic side length given)."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit Rg values reported in the provided text."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "usable",
+            "reason": "Peptide length (21 residues) is given; system chain count (monomer=1) is clear."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Residue count from PDB not explicitly stated."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "Insufficient information to infer exact atom count beyond the globular-model estimate."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 114.79125600000002,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 11594
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "remd_WT_dimer",
+      "system_name": "REMD WT dimer (replicas=28)",
+      "system_role": "secondary",
+      "system_description": "Replica Exchange MD for WT dimeric system (box edge 5.21 nm), production 500 ns per replica.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "4.5.5.33"
+      ],
+      "force_field": [
+        "CHARMM27"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": 50,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello-Rahman barostat",
+      "thermostat": "modified Berendsen thermostat",
+      "long_range_electrostatics": "PME (1 nm real-space cutoff)",
+      "independent_runs": 28,
+      "protocol_method": [
+        "Replica Exchange Molecular Dynamics (REMD)"
+      ],
+      "run_simulation_length_ns": 500,
+      "max_run_simulation_length_ns": 500,
+      "total_simulation_length_ns": 14000,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "Production MD of 500 ns is reported per replica; number of replicas for dimers is given as 28.",
+      "atom_count": 14283,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          5.21
+        ],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 21,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "5I55"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "rejected",
+            "reason": "No explicit total atom count reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular formula or atom composition list for the modeled system provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Box volume in nm^3 not explicitly provided (only cubic side length given)."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit Rg values reported in the provided text."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "usable",
+            "reason": "Peptide length (21 residues) is given; system chain count (dimer=2) is clear."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Residue count from PDB not explicitly stated."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "Insufficient information to infer exact atom count beyond the globular-model estimate."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 141.420761,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 14283
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "remd_WT_fibril",
+      "system_name": "REMD WT fibril (replicas=46)",
+      "system_role": "secondary",
+      "system_description": "Replica Exchange MD for WT fibrillar system (box edge 8.8 nm), production 500 ns per replica.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "4.5.5.33"
+      ],
+      "force_field": [
+        "CHARMM27"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": 50,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello-Rahman barostat",
+      "thermostat": "modified Berendsen thermostat",
+      "long_range_electrostatics": "PME (1 nm real-space cutoff)",
+      "independent_runs": 46,
+      "protocol_method": [
+        "Replica Exchange Molecular Dynamics (REMD)"
+      ],
+      "run_simulation_length_ns": 500,
+      "max_run_simulation_length_ns": 500,
+      "total_simulation_length_ns": 23000,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "Production MD of 500 ns is reported per replica; number of replicas for fibrils is given as 46.",
+      "atom_count": 68829,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          8.8
+        ],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 21,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "5I55"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "rejected",
+            "reason": "No explicit total atom count reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular formula or atom composition list for the modeled system provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Box volume in nm^3 not explicitly provided (only cubic side length given)."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit Rg values reported in the provided text."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "System-level residue count requires the number of peptide chains in the fibril, which is not explicitly stated."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Residue count from PDB not explicitly stated."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "Insufficient information to infer system-level atom count for the fibril."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 681.4720000000002,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 68829
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "remd_WT_random15",
+      "system_name": "REMD WT randomly dispersed (15 peptides, replicas=57)",
+      "system_role": "secondary",
+      "system_description": "Replica Exchange MD for randomly dispersed WT peptide system with 15 peptides (box edge 7.8 nm), production 500 ns per replica.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "4.5.5.33"
+      ],
+      "force_field": [
+        "CHARMM27"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": 50,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello-Rahman barostat",
+      "thermostat": "modified Berendsen thermostat",
+      "long_range_electrostatics": "PME (1 nm real-space cutoff)",
+      "independent_runs": 57,
+      "protocol_method": [
+        "Replica Exchange Molecular Dynamics (REMD)"
+      ],
+      "run_simulation_length_ns": 500,
+      "max_run_simulation_length_ns": 500,
+      "total_simulation_length_ns": 28500,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "Production MD of 500 ns is reported per replica; number of replicas for randomly dispersed peptides is given as 57 (randomly dispersed corresponds to 15 peptides).",
+      "atom_count": 47930,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          7.8
+        ],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 21,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "5I55"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "rejected",
+            "reason": "No explicit total atom count reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular formula or atom composition list for the modeled system provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Box volume in nm^3 not explicitly provided (only cubic side length given)."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit Rg values reported in the provided text."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "usable",
+            "reason": "Peptide length (21 residues) is given; randomly dispersed system uses 15 peptides."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Residue count from PDB not explicitly stated."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "Insufficient information to infer exact atom count beyond the globular-model estimate."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 474.55199999999996,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 47930
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "remd_IMT_monomer",
+      "system_name": "REMD IMT monomer (replicas=25)",
+      "system_role": "comparison",
+      "system_description": "Replica Exchange MD for IMT monomeric system (box edge 4.86 nm), production 500 ns per replica.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "4.5.5.33"
+      ],
+      "force_field": [
+        "CHARMM27"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": 50,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello-Rahman barostat",
+      "thermostat": "modified Berendsen thermostat",
+      "long_range_electrostatics": "PME (1 nm real-space cutoff)",
+      "independent_runs": 25,
+      "protocol_method": [
+        "Replica Exchange Molecular Dynamics (REMD)"
+      ],
+      "run_simulation_length_ns": 500,
+      "max_run_simulation_length_ns": 500,
+      "total_simulation_length_ns": 12500,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "Production MD of 500 ns is reported per replica; number of replicas for monomers is given as 25.",
+      "atom_count": 11594,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          4.86
+        ],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 21,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "5I55"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "rejected",
+            "reason": "No explicit total atom count reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular formula or atom composition list for the modeled system provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Box volume in nm^3 not explicitly provided (only cubic side length given)."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit Rg values reported in the provided text."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "usable",
+            "reason": "Peptide length (21 residues) is given; system chain count (monomer=1) is clear."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Residue count from PDB not explicitly stated."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "Insufficient information to infer exact atom count beyond the globular-model estimate."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 114.79125600000002,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 11594
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "remd_IMT_dimer",
+      "system_name": "REMD IMT dimer (replicas=28)",
+      "system_role": "comparison",
+      "system_description": "Replica Exchange MD for IMT dimeric system (box edge 5.21 nm), production 500 ns per replica.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "4.5.5.33"
+      ],
+      "force_field": [
+        "CHARMM27"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": 50,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello-Rahman barostat",
+      "thermostat": "modified Berendsen thermostat",
+      "long_range_electrostatics": "PME (1 nm real-space cutoff)",
+      "independent_runs": 28,
+      "protocol_method": [
+        "Replica Exchange Molecular Dynamics (REMD)"
+      ],
+      "run_simulation_length_ns": 500,
+      "max_run_simulation_length_ns": 500,
+      "total_simulation_length_ns": 14000,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "Production MD of 500 ns is reported per replica; number of replicas for dimers is given as 28.",
+      "atom_count": 14283,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          5.21
+        ],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 21,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "5I55"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "rejected",
+            "reason": "No explicit total atom count reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular formula or atom composition list for the modeled system provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Box volume in nm^3 not explicitly provided (only cubic side length given)."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit Rg values reported in the provided text."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "usable",
+            "reason": "Peptide length (21 residues) is given; system chain count (dimer=2) is clear."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Residue count from PDB not explicitly stated."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "Insufficient information to infer exact atom count beyond the globular-model estimate."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 141.420761,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 14283
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "remd_IMT_fibril",
+      "system_name": "REMD IMT fibril (replicas=46)",
+      "system_role": "comparison",
+      "system_description": "Replica Exchange MD for IMT fibrillar system (box edge 8.8 nm), production 500 ns per replica.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "4.5.5.33"
+      ],
+      "force_field": [
+        "CHARMM27"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": 50,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello-Rahman barostat",
+      "thermostat": "modified Berendsen thermostat",
+      "long_range_electrostatics": "PME (1 nm real-space cutoff)",
+      "independent_runs": 46,
+      "protocol_method": [
+        "Replica Exchange Molecular Dynamics (REMD)"
+      ],
+      "run_simulation_length_ns": 500,
+      "max_run_simulation_length_ns": 500,
+      "total_simulation_length_ns": 23000,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "Production MD of 500 ns is reported per replica; number of replicas for fibrils is given as 46.",
+      "atom_count": 68829,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          8.8
+        ],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 21,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "5I55"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "rejected",
+            "reason": "No explicit total atom count reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular formula or atom composition list for the modeled system provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Box volume in nm^3 not explicitly provided (only cubic side length given)."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit Rg values reported in the provided text."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "System-level residue count requires the number of peptide chains in the fibril, which is not explicitly stated."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Residue count from PDB not explicitly stated."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "Insufficient information to infer system-level atom count for the fibril."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 681.4720000000002,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 68829
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "remd_IMT_random15",
+      "system_name": "REMD IMT randomly dispersed (15 peptides, replicas=57)",
+      "system_role": "comparison",
+      "system_description": "Replica Exchange MD for randomly dispersed IMT peptide system with 15 peptides (box edge 7.8 nm), production 500 ns per replica.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "4.5.5.33"
+      ],
+      "force_field": [
+        "CHARMM27"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": 50,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello-Rahman barostat",
+      "thermostat": "modified Berendsen thermostat",
+      "long_range_electrostatics": "PME (1 nm real-space cutoff)",
+      "independent_runs": 57,
+      "protocol_method": [
+        "Replica Exchange Molecular Dynamics (REMD)"
+      ],
+      "run_simulation_length_ns": 500,
+      "max_run_simulation_length_ns": 500,
+      "total_simulation_length_ns": 28500,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "Production MD of 500 ns is reported per replica; number of replicas for randomly dispersed peptides is given as 57 (randomly dispersed corresponds to 15 peptides).",
+      "atom_count": 47930,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          7.8
+        ],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 21,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "5I55"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "rejected",
+            "reason": "No explicit total atom count reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular formula or atom composition list for the modeled system provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Box volume in nm^3 not explicitly provided (only cubic side length given)."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit Rg values reported in the provided text."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "usable",
+            "reason": "Peptide length (21 residues) is given; randomly dispersed system uses 15 peptides."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Residue count from PDB not explicitly stated."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "Insufficient information to infer exact atom count beyond the globular-model estimate."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 474.55199999999996,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 47930
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "remd_QMT_monomer",
+      "system_name": "REMD QMT monomer (replicas=25)",
+      "system_role": "comparison",
+      "system_description": "Replica Exchange MD for QMT monomeric system (box edge 4.86 nm), production 500 ns per replica.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "4.5.5.33"
+      ],
+      "force_field": [
+        "CHARMM27"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": 50,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello-Rahman barostat",
+      "thermostat": "modified Berendsen thermostat",
+      "long_range_electrostatics": "PME (1 nm real-space cutoff)",
+      "independent_runs": 25,
+      "protocol_method": [
+        "Replica Exchange Molecular Dynamics (REMD)"
+      ],
+      "run_simulation_length_ns": 500,
+      "max_run_simulation_length_ns": 500,
+      "total_simulation_length_ns": 12500,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "Production MD of 500 ns is reported per replica; number of replicas for monomers is given as 25.",
+      "atom_count": 11594,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          4.86
+        ],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 21,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "5I55"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "rejected",
+            "reason": "No explicit total atom count reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular formula or atom composition list for the modeled system provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Box volume in nm^3 not explicitly provided (only cubic side length given)."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit Rg values reported in the provided text."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "usable",
+            "reason": "Peptide length (21 residues) is given; system chain count (monomer=1) is clear."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Residue count from PDB not explicitly stated."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "Insufficient information to infer exact atom count beyond the globular-model estimate."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 114.79125600000002,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 11594
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "remd_QMT_dimer",
+      "system_name": "REMD QMT dimer (replicas=28)",
+      "system_role": "comparison",
+      "system_description": "Replica Exchange MD for QMT dimeric system (box edge 5.21 nm), production 500 ns per replica.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "4.5.5.33"
+      ],
+      "force_field": [
+        "CHARMM27"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": 50,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello-Rahman barostat",
+      "thermostat": "modified Berendsen thermostat",
+      "long_range_electrostatics": "PME (1 nm real-space cutoff)",
+      "independent_runs": 28,
+      "protocol_method": [
+        "Replica Exchange Molecular Dynamics (REMD)"
+      ],
+      "run_simulation_length_ns": 500,
+      "max_run_simulation_length_ns": 500,
+      "total_simulation_length_ns": 14000,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "Production MD of 500 ns is reported per replica; number of replicas for dimers is given as 28.",
+      "atom_count": 14283,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          5.21
+        ],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 21,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "5I55"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "rejected",
+            "reason": "No explicit total atom count reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular formula or atom composition list for the modeled system provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Box volume in nm^3 not explicitly provided (only cubic side length given)."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit Rg values reported in the provided text."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "usable",
+            "reason": "Peptide length (21 residues) is given; system chain count (dimer=2) is clear."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Residue count from PDB not explicitly stated."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "Insufficient information to infer exact atom count beyond the globular-model estimate."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 141.420761,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 14283
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "remd_QMT_fibril",
+      "system_name": "REMD QMT fibril (replicas=46)",
+      "system_role": "comparison",
+      "system_description": "Replica Exchange MD for QMT fibrillar system (box edge 8.8 nm), production 500 ns per replica.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "4.5.5.33"
+      ],
+      "force_field": [
+        "CHARMM27"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": 50,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello-Rahman barostat",
+      "thermostat": "modified Berendsen thermostat",
+      "long_range_electrostatics": "PME (1 nm real-space cutoff)",
+      "independent_runs": 46,
+      "protocol_method": [
+        "Replica Exchange Molecular Dynamics (REMD)"
+      ],
+      "run_simulation_length_ns": 500,
+      "max_run_simulation_length_ns": 500,
+      "total_simulation_length_ns": 23000,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "Production MD of 500 ns is reported per replica; number of replicas for fibrils is given as 46.",
+      "atom_count": 68829,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          8.8
+        ],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 21,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "5I55"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "rejected",
+            "reason": "No explicit total atom count reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular formula or atom composition list for the modeled system provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Box volume in nm^3 not explicitly provided (only cubic side length given)."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit Rg values reported in the provided text."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "System-level residue count requires the number of peptide chains in the fibril, which is not explicitly stated."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Residue count from PDB not explicitly stated."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "Insufficient information to infer system-level atom count for the fibril."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 681.4720000000002,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 68829
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "remd_QMT_random15",
+      "system_name": "REMD QMT randomly dispersed (15 peptides, replicas=57)",
+      "system_role": "comparison",
+      "system_description": "Replica Exchange MD for randomly dispersed QMT peptide system with 15 peptides (box edge 7.8 nm), production 500 ns per replica.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "4.5.5.33"
+      ],
+      "force_field": [
+        "CHARMM27"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": 50,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello-Rahman barostat",
+      "thermostat": "modified Berendsen thermostat",
+      "long_range_electrostatics": "PME (1 nm real-space cutoff)",
+      "independent_runs": 57,
+      "protocol_method": [
+        "Replica Exchange Molecular Dynamics (REMD)"
+      ],
+      "run_simulation_length_ns": 500,
+      "max_run_simulation_length_ns": 500,
+      "total_simulation_length_ns": 28500,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "Production MD of 500 ns is reported per replica; number of replicas for randomly dispersed peptides is given as 57 (randomly dispersed corresponds to 15 peptides).",
+      "atom_count": 47930,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          7.8
+        ],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 21,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "5I55"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "rejected",
+            "reason": "No explicit total atom count reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular formula or atom composition list for the modeled system provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Box volume in nm^3 not explicitly provided (only cubic side length given)."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit Rg values reported in the provided text."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "usable",
+            "reason": "Peptide length (21 residues) is given; randomly dispersed system uses 15 peptides."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Residue count from PDB not explicitly stated."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "Insufficient information to infer exact atom count beyond the globular-model estimate."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 474.55199999999996,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 47930
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "remd_PMT_monomer",
+      "system_name": "REMD PMT monomer (replicas=25)",
+      "system_role": "comparison",
+      "system_description": "Replica Exchange MD for PMT monomeric system (box edge 4.86 nm), production 500 ns per replica.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "4.5.5.33"
+      ],
+      "force_field": [
+        "CHARMM27"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": 50,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello-Rahman barostat",
+      "thermostat": "modified Berendsen thermostat",
+      "long_range_electrostatics": "PME (1 nm real-space cutoff)",
+      "independent_runs": 25,
+      "protocol_method": [
+        "Replica Exchange Molecular Dynamics (REMD)"
+      ],
+      "run_simulation_length_ns": 500,
+      "max_run_simulation_length_ns": 500,
+      "total_simulation_length_ns": 12500,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "Production MD of 500 ns is reported per replica; number of replicas for monomers is given as 25.",
+      "atom_count": 11594,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          4.86
+        ],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 21,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "5I55"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "rejected",
+            "reason": "No explicit total atom count reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular formula or atom composition list for the modeled system provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Box volume in nm^3 not explicitly provided (only cubic side length given)."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit Rg values reported in the provided text."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "usable",
+            "reason": "Peptide length (21 residues) is given; system chain count (monomer=1) is clear."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Residue count from PDB not explicitly stated."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "Insufficient information to infer exact atom count beyond the globular-model estimate."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 114.79125600000002,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 11594
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "remd_PMT_dimer",
+      "system_name": "REMD PMT dimer (replicas=28)",
+      "system_role": "comparison",
+      "system_description": "Replica Exchange MD for PMT dimeric system (box edge 5.21 nm), production 500 ns per replica.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "4.5.5.33"
+      ],
+      "force_field": [
+        "CHARMM27"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": 50,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello-Rahman barostat",
+      "thermostat": "modified Berendsen thermostat",
+      "long_range_electrostatics": "PME (1 nm real-space cutoff)",
+      "independent_runs": 28,
+      "protocol_method": [
+        "Replica Exchange Molecular Dynamics (REMD)"
+      ],
+      "run_simulation_length_ns": 500,
+      "max_run_simulation_length_ns": 500,
+      "total_simulation_length_ns": 14000,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "Production MD of 500 ns is reported per replica; number of replicas for dimers is given as 28.",
+      "atom_count": 14283,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          5.21
+        ],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 21,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "5I55"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "rejected",
+            "reason": "No explicit total atom count reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular formula or atom composition list for the modeled system provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Box volume in nm^3 not explicitly provided (only cubic side length given)."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit Rg values reported in the provided text."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "usable",
+            "reason": "Peptide length (21 residues) is given; system chain count (dimer=2) is clear."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Residue count from PDB not explicitly stated."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "Insufficient information to infer exact atom count beyond the globular-model estimate."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 141.420761,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 14283
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "remd_PMT_fibril",
+      "system_name": "REMD PMT fibril (replicas=46)",
+      "system_role": "comparison",
+      "system_description": "Replica Exchange MD for PMT fibrillar system (box edge 8.8 nm), production 500 ns per replica.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "4.5.5.33"
+      ],
+      "force_field": [
+        "CHARMM27"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": 50,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello-Rahman barostat",
+      "thermostat": "modified Berendsen thermostat",
+      "long_range_electrostatics": "PME (1 nm real-space cutoff)",
+      "independent_runs": 46,
+      "protocol_method": [
+        "Replica Exchange Molecular Dynamics (REMD)"
+      ],
+      "run_simulation_length_ns": 500,
+      "max_run_simulation_length_ns": 500,
+      "total_simulation_length_ns": 23000,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "Production MD of 500 ns is reported per replica; number of replicas for fibrils is given as 46.",
+      "atom_count": 68829,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          8.8
+        ],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 21,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "5I55"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "rejected",
+            "reason": "No explicit total atom count reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular formula or atom composition list for the modeled system provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Box volume in nm^3 not explicitly provided (only cubic side length given)."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit Rg values reported in the provided text."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "System-level residue count requires the number of peptide chains in the fibril, which is not explicitly stated."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Residue count from PDB not explicitly stated."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "Insufficient information to infer system-level atom count for the fibril."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 681.4720000000002,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 68829
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "remd_PMT_random15",
+      "system_name": "REMD PMT randomly dispersed (15 peptides, replicas=57)",
+      "system_role": "comparison",
+      "system_description": "Replica Exchange MD for randomly dispersed PMT peptide system with 15 peptides (box edge 7.8 nm), production 500 ns per replica.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "4.5.5.33"
+      ],
+      "force_field": [
+        "CHARMM27"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": 50,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello-Rahman barostat",
+      "thermostat": "modified Berendsen thermostat",
+      "long_range_electrostatics": "PME (1 nm real-space cutoff)",
+      "independent_runs": 57,
+      "protocol_method": [
+        "Replica Exchange Molecular Dynamics (REMD)"
+      ],
+      "run_simulation_length_ns": 500,
+      "max_run_simulation_length_ns": 500,
+      "total_simulation_length_ns": 28500,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "Production MD of 500 ns is reported per replica; number of replicas for randomly dispersed peptides is given as 57 (randomly dispersed corresponds to 15 peptides).",
+      "atom_count": 47930,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          7.8
+        ],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 21,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "5I55"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "rejected",
+            "reason": "No explicit total atom count reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular formula or atom composition list for the modeled system provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Box volume in nm^3 not explicitly provided (only cubic side length given)."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit Rg values reported in the provided text."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "usable",
+            "reason": "Peptide length (21 residues) is given; randomly dispersed system uses 15 peptides."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Residue count from PDB not explicitly stated."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "Insufficient information to infer exact atom count beyond the globular-model estimate."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 474.55199999999996,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 47930
+          }
+        ],
+        "failure_reason": null
+      }
+    }
+  ],
+  "evidence": {
+    "field_evidence": [
+      {
+        "field_path": "paper.title",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "The Molecular Mechanism of PSMα3 Aggregation: A New View"
+      },
+      {
+        "field_path": "paper.year",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "J. Phys. Chem. B 2023, 127, 8317−8330"
+      },
+      {
+        "field_path": "paper.doi",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "https://doi.org/10.1021/acs.jpcb.3c03806"
+      },
+      {
+        "field_path": "screening.article_type",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "Methods and Results describe new atomistic simulations and mechanistic findings (no indication this is a review/book)."
+      },
+      {
+        "field_path": "screening.md_simulation_types",
+        "system_id": null,
+        "page": 2,
+        "section": "2.1 Generic Simulation Protocol",
+        "snippet": "CHARMM27 parameter set was used for the atomistic description ... TIP3P water model ... explicit solvent parametrization."
+      },
+      {
+        "field_path": "systems[0].md_software",
+        "system_id": "near_eq_WT_monomer",
+        "page": 2,
+        "section": "2.1 Generic Simulation Protocol",
+        "snippet": "All the simulations were performed utilizing the GROMACS simulation package, version 4.5.5.33"
+      },
+      {
+        "field_path": "systems[0].force_field",
+        "system_id": "near_eq_WT_monomer",
+        "page": 2,
+        "section": "2.1 Generic Simulation Protocol",
+        "snippet": "CHARMM27 parameter set was used for the atomistic description ... TIP3P water model ..."
+      },
+      {
+        "field_path": "summary_metrics.time_step_fs",
+        "system_id": null,
+        "page": 2,
+        "section": "2.1 Generic Simulation Protocol",
+        "snippet": "−2 fs integration time step"
+      },
+      {
+        "field_path": "summary_metrics.trajectory_recording_frequency_ps",
+        "system_id": null,
+        "page": 2,
+        "section": "2.1 Generic Simulation Protocol",
+        "snippet": "coordinate-saving frequency of 50 ps"
+      },
+      {
+        "field_path": "systems[0].atom_inference_debug.residue_count_from_text",
+        "system_id": "near_eq_WT_monomer",
+        "page": 2,
+        "section": "2.1 Generic Simulation Protocol",
+        "snippet": "This left us with a 21-residue peptide sequence of PSMα3, from residue 2 to residue 22."
+      },
+      {
+        "field_path": "systems[0].atom_inference_debug.pdb_code_candidates",
+        "system_id": "near_eq_WT_monomer",
+        "page": 2,
+        "section": "2.1 Generic Simulation Protocol",
+        "snippet": "All the different types of constructs ... modeled from the crystal structure deposited in the protein data bank (PDB ID: 5I55)."
+      },
+      {
+        "field_path": "systems[0].atom_inference_debug.box_side_lengths_nm",
+        "system_id": "near_eq_WT_monomer",
+        "page": 2,
+        "section": "2.2.1 Near-Equilibrium Ensemble ...",
+        "snippet": "edge lengths ... 4.86 nm for monomers, 5.21 nm for dimers, and 8.8 nm for fibrils."
+      },
+      {
+        "field_path": "systems[0].run_simulation_length_ns",
+        "system_id": "near_eq_WT_monomer",
+        "page": 2,
+        "section": "2.2.1 Near-Equilibrium Ensemble ...",
+        "snippet": "A production MD run of 1 μs each at 300 K ... was conducted"
+      },
+      {
+        "field_path": "systems[12].atom_inference_debug.box_side_lengths_nm",
+        "system_id": "self_WT_N2",
+        "page": 2,
+        "section": "2.2.2 Unbiased Self-Assembly ...",
+        "snippet": "five separate cubic boxes, each with a dimension of 7.8 × 7.8 × 7.8 nm3"
+      },
+      {
+        "field_path": "systems[12].run_simulation_length_ns",
+        "system_id": "self_WT_N2",
+        "page": 2,
+        "section": "2.2.2 Unbiased Self-Assembly ...",
+        "snippet": "Each of the simulations was truncated after reaching a trajectory length of 1 μs."
+      },
+      {
+        "field_path": "systems[48].independent_runs",
+        "system_id": "remd_WT_monomer",
+        "page": 3,
+        "section": "2.3 Enhanced Sampling Approach Using Replica Exchange Molecular Dynamics (REMD) Simulations",
+        "snippet": "production MD of 500 ns ... Coordinates were saved every 50 ps ... The number of replicas used ... monomers ... 25, dimers ... 28, fibrils ... 46 ... randomly dispersed ... 57."
+      },
+      {
+        "field_path": "summary_metrics.total_simulation_length_ns",
+        "system_id": null,
+        "page": 2,
+        "section": "2.2 Conventional MD + 2.3 REMD",
+        "snippet": "Near-equilibrium/self-assembly production: 1 μs each. REMD production: 500 ns per replica with state-dependent replica counts (57/25/28/46)."
+      }
+    ]
+  }
+}

@@ -1,0 +1,383 @@
+{
+  "paper": {
+    "title": "Assessing the Performance of Screening MM/PBSA in Protein−Ligand Interactions",
+    "year": 2022,
+    "doi": "10.1021/acs.jpcb.1c09424"
+  },
+  "screening": {
+    "article_type": [
+      "Original Research"
+    ],
+    "md_simulation_types": [
+      "All-Atomic"
+    ],
+    "is_original_research": true,
+    "has_relevant_atomistic_md": true,
+    "eligible_for_full_extraction": true,
+    "extraction_status": "eligible_for_full_extraction",
+    "screening_reason": null
+  },
+  "summary_metrics": {
+    "md_focus": "Methods",
+    "simulation_or_experiment": "Simulation",
+    "area": "Biomolecules",
+    "us_federal_funding_agencies": [],
+    "funding_award_ids": [],
+    "hpc_center": [],
+    "access_teragrid_xsede_award_ids": [],
+    "access_teragrid_xsede_resources": [],
+    "md_software": [
+      "GROMACS"
+    ],
+    "md_software_version": [
+      "2019.03"
+    ],
+    "force_field": [
+      "Amber14SB (proteins)",
+      "GAFF (ligands)",
+      "TIP3P water"
+    ],
+    "time_step_fs": [],
+    "trajectory_recording_frequency_ps": [
+      10
+    ],
+    "production_ensemble": [
+      "NPT"
+    ],
+    "barostat": "Berendsen barostat (time constant 2.0 ps)",
+    "thermostat": "V-rescale thermostat (time constant 0.2 ps)",
+    "long_range_electrostatics": "PME (Particle Mesh Ewald)",
+    "number_of_simulated_systems": 2,
+    "total_independent_runs": 120,
+    "typical_number_of_repetitions": null,
+    "max_number_of_repetitions": null,
+    "typical_run_simulation_length_ns": 5,
+    "max_simulation_length_ns": 5,
+    "total_simulation_length_ns": 600,
+    "typical_atoms_count": null,
+    "max_atoms_count": null,
+    "atoms_identification_method": "Unknown",
+    "protocol_method": [
+      "Construct topologies using tleap/antechamber (Amber20) for ligands; fit ligand partial charges using AM1-BCC",
+      "Use Amber14SB for proteins and GAFF for ligands; solvate each protein–ligand complex in TIP3P with minimum box clearance 15 Å; add NaCl to 0.15 M",
+      "Run all-atom MD in GROMACS 2019.03 with LINCS constraints on bonds involving hydrogens; periodic boundary conditions in all 3 directions; PME for long-range electrostatics; LJ cutoff 1.0 nm",
+      "Energy minimization: steepest descent ~10,000 cycles with protein heavy atoms harmonically restrained (1000 kJ mol−1 nm−2), then another steepest descent ~10,000 cycles turning off constraints",
+      "Thermal equilibration: heat 0→298 K in NVT over 100 ps, then relax 100 ps in NPT at 298 K (V-rescale thermostat, 0.2 ps) and 1 atm (Berendsen barostat, 2.0 ps) with 1000 kJ mol−1 nm−2 restraints on heavy atoms",
+      "Production: 5 ns free NPT simulation for each system"
+    ],
+    "can_atoms_be_inferred": false,
+    "can_simulation_length_be_inferred": true,
+    "atoms_reasoning_summary": "No explicit total atom counts or geometric/compositional quantities (box side lengths/volume, gyration radius candidates, residue counts, or PDB-specific residue/atom information) are provided for these systems in the extracted PDF text.",
+    "simulation_length_identification_method": "Direct",
+    "simulation_length_reasoning_summary": "A production length of 5 ns free NPT simulations is explicitly stated for each system; total duration was computed by multiplying 5 ns by the number of complexes (60 neutral + 60 charged).",
+    "summary_derivation_note": "Atom counts were left null because the PDF does not provide sufficient geometric/compositional inputs. Typical and maximum run lengths were taken from the explicitly stated 5 ns production NPT. Total simulation length was computed as (60 systems in dataset I + 60 systems in dataset II) × 5 ns = 600 ns."
+  },
+  "systems": [
+    {
+      "system_id": "dataset_I_neutral_ligand",
+      "system_name": "Dataset I: neutral-ligand protein–ligand complexes (60 systems)",
+      "system_role": "secondary",
+      "system_description": "Protein–ligand complexes where the ligand is neutral; generated MD trajectories used later for screening MM/PBSA calculations.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "2019.03"
+      ],
+      "force_field": [
+        "Amber14SB (proteins)",
+        "GAFF (ligands)",
+        "TIP3P water"
+      ],
+      "time_step_fs": null,
+      "trajectory_recording_frequency_ps": 10,
+      "production_ensemble": "NPT",
+      "barostat": "Berendsen barostat (time constant 2.0 ps)",
+      "thermostat": "V-rescale thermostat (time constant 0.2 ps)",
+      "long_range_electrostatics": "PME (Particle Mesh Ewald)",
+      "independent_runs": 60,
+      "protocol_method": [
+        "Construct topologies using tleap/antechamber (Amber20) for ligands; fit ligand partial charges using AM1-BCC",
+        "Use Amber14SB for proteins and GAFF for ligands; solvate in TIP3P with minimum box clearance 15 Å; add NaCl to 0.15 M",
+        "All-atom MD in GROMACS 2019.03 with LINCS on hydrogen-involving bonds; PME for electrostatics; LJ cutoff 1.0 nm; PBC in all 3 directions",
+        "Energy minimization: steepest descent ~10,000 cycles with protein heavy-atom restraints (1000 kJ mol−1 nm−2), then ~10,000 cycles without restraints",
+        "Equilibration: heat 0→298 K in NVT over 100 ps; then 100 ps NPT at 298 K (V-rescale, 0.2 ps) and 1 atm (Berendsen barostat, 2.0 ps) with 1000 kJ mol−1 nm−2 restraints on heavy atoms",
+        "Production: 5 ns free NPT simulation"
+      ],
+      "run_simulation_length_ns": 5,
+      "max_run_simulation_length_ns": 5,
+      "total_simulation_length_ns": 300,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "Production length explicitly reported as 5 ns free NPT simulations for each system; multiplied by 60 neutral-ligand complexes.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "No explicit total atom counts or geometric/compositional quantities (box side lengths/volume, gyration radius candidates, residue counts, or PDB code residue counts) were provided in the extracted PDF text to enable an atom-count calculation.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count for the neutral-ligand protein–ligand systems is reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No chemical formulas or molecule-component counts for the modeled systems are provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No box side lengths or box volume are reported in the extracted text."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius (Rg) values are reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No amino-acid residue counts are explicitly provided for these systems."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code candidates (or residue counts from PDB) are provided for the specific systems in the extracted text."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "missing_inputs",
+            "reason": "The extracted text does not include sufficient inferable structural details (e.g., residues/box dimensions/atom counts)."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    },
+    {
+      "system_id": "dataset_II_charged_ligand",
+      "system_name": "Dataset II: charged-ligand protein–ligand complexes (60 systems)",
+      "system_role": "primary",
+      "system_description": "Protein–ligand complexes where the ligand is charged; generated MD trajectories used later for screening MM/PBSA calculations.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "2019.03"
+      ],
+      "force_field": [
+        "Amber14SB (proteins)",
+        "GAFF (ligands)",
+        "TIP3P water"
+      ],
+      "time_step_fs": null,
+      "trajectory_recording_frequency_ps": 10,
+      "production_ensemble": "NPT",
+      "barostat": "Berendsen barostat (time constant 2.0 ps)",
+      "thermostat": "V-rescale thermostat (time constant 0.2 ps)",
+      "long_range_electrostatics": "PME (Particle Mesh Ewald)",
+      "independent_runs": 60,
+      "protocol_method": [
+        "Construct topologies using tleap/antechamber (Amber20) for ligands; fit ligand partial charges using AM1-BCC",
+        "Use Amber14SB for proteins and GAFF for ligands; solvate in TIP3P with minimum box clearance 15 Å; add NaCl to 0.15 M",
+        "All-atom MD in GROMACS 2019.03 with LINCS on hydrogen-involving bonds; PME for electrostatics; LJ cutoff 1.0 nm; PBC in all 3 directions",
+        "Energy minimization: steepest descent ~10,000 cycles with protein heavy-atom restraints (1000 kJ mol−1 nm−2), then ~10,000 cycles without restraints",
+        "Equilibration: heat 0→298 K in NVT over 100 ps; then 100 ps NPT at 298 K (V-rescale, 0.2 ps) and 1 atm (Berendsen barostat, 2.0 ps) with 1000 kJ mol−1 nm−2 restraints on heavy atoms",
+        "Production: 5 ns free NPT simulation"
+      ],
+      "run_simulation_length_ns": 5,
+      "max_run_simulation_length_ns": 5,
+      "total_simulation_length_ns": 300,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "Production length explicitly reported as 5 ns free NPT simulations for each system; multiplied by 60 charged-ligand complexes.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "No explicit total atom counts or geometric/compositional quantities (box side lengths/volume, gyration radius candidates, residue counts, or PDB-specific residue/atom information) are provided for these systems in the extracted PDF text.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count for the charged-ligand protein–ligand systems is reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No chemical formulas or molecule-component counts for the modeled systems are provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No box side lengths or box volume are reported in the extracted text."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius (Rg) values are reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No amino-acid residue counts are explicitly provided for these systems."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code candidates (or residue counts from PDB) are provided for the specific systems in the extracted text."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "missing_inputs",
+            "reason": "The extracted text does not include sufficient inferable structural details (e.g., residues/box dimensions/atom counts)."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    }
+  ],
+  "evidence": {
+    "field_evidence": [
+      {
+        "field_path": "paper.title",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "Assessing the Performance of Screening MM/PBSA in Protein−Ligand Interactions"
+      },
+      {
+        "field_path": "paper.doi",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "https://doi.org/10.1021/acs.jpcb.1c09424"
+      },
+      {
+        "field_path": "screening.article_type",
+        "system_id": null,
+        "page": null,
+        "section": null,
+        "snippet": "J. Phys. Chem. B 2022, 126, 1700−1708 (research study with Methods, Results and Discussion)"
+      },
+      {
+        "field_path": "systems[0].independent_runs",
+        "system_id": "dataset_I_neutral_ligand",
+        "page": 2,
+        "section": "Preparation of the Datasets for the Protein−Ligand Interactions",
+        "snippet": "there were 60 groups in the neutral-ligand system (i.e., dataset I)"
+      },
+      {
+        "field_path": "systems[1].independent_runs",
+        "system_id": "dataset_II_charged_ligand",
+        "page": 2,
+        "section": "Preparation of the Datasets for the Protein−Ligand Interactions",
+        "snippet": "there were 60 groups in the ... charged-ligand system (i.e., dataset II)."
+      },
+      {
+        "field_path": "systems[0].md_software",
+        "system_id": "dataset_I_neutral_ligand",
+        "page": 2,
+        "section": "Structural Preparation and Molecular Dynamics Simulations",
+        "snippet": "all-atom MD simulations were carried out by using the GROMACS 2019.03 package."
+      },
+      {
+        "field_path": "systems[0].md_software_version",
+        "system_id": "dataset_I_neutral_ligand",
+        "page": 2,
+        "section": "Structural Preparation and Molecular Dynamics Simulations",
+        "snippet": "GROMACS 2019.03"
+      },
+      {
+        "field_path": "systems[0].force_field",
+        "system_id": "dataset_I_neutral_ligand",
+        "page": 2,
+        "section": "Structural Preparation and Molecular Dynamics Simulations",
+        "snippet": "The Amber14SB force field was used for the proteins, and the general Amber force field was employed for the small ligand molecules. Each system ... solvated in TIP3P water"
+      },
+      {
+        "field_path": "systems[0].production_ensemble",
+        "system_id": "dataset_I_neutral_ligand",
+        "page": 2,
+        "section": "Structural Preparation and Molecular Dynamics Simulations",
+        "snippet": "Finally, 5 ns free NPT simulations were performed for each system."
+      },
+      {
+        "field_path": "systems[0].thermostat",
+        "system_id": "dataset_I_neutral_ligand",
+        "page": 2,
+        "section": "Structural Preparation and Molecular Dynamics Simulations",
+        "snippet": "temperature was controlled at 298 K using a V-rescale thermostat ... time constant of 0.2 ps"
+      },
+      {
+        "field_path": "systems[0].barostat",
+        "system_id": "dataset_I_neutral_ligand",
+        "page": 2,
+        "section": "Structural Preparation and Molecular Dynamics Simulations",
+        "snippet": "pressure was kept at 1 atm using a Berendsen barostat ... time constant of 2.0 ps"
+      },
+      {
+        "field_path": "systems[0].long_range_electrostatics",
+        "system_id": "dataset_I_neutral_ligand",
+        "page": 2,
+        "section": "Structural Preparation and Molecular Dynamics Simulations",
+        "snippet": "The particle mesh Ewald method was used when calculating the long-range electrostatic interactions"
+      },
+      {
+        "field_path": "systems[0].run_simulation_length_ns",
+        "system_id": "dataset_I_neutral_ligand",
+        "page": 2,
+        "section": "Structural Preparation and Molecular Dynamics Simulations",
+        "snippet": "Finally, 5 ns free NPT simulations were performed for each system."
+      },
+      {
+        "field_path": "systems[0].trajectory_recording_frequency_ps",
+        "system_id": "dataset_I_neutral_ligand",
+        "page": 2,
+        "section": "MM/PBSA Calculations and Estimation Methods",
+        "snippet": "100 frames (with an interval of 10 ps in the final 1 ns) based on the MD trajectory"
+      }
+    ]
+  }
+}

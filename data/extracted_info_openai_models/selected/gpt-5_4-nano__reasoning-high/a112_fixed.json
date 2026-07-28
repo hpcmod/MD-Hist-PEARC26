@@ -1,0 +1,741 @@
+{
+  "paper": {
+    "title": "Molecular Dynamics Simulations of KirBac1.1 Mutants Reveal Global Gating Changes of Kir Channels",
+    "year": 2015,
+    "doi": "10.1021/acs.jcim.5b00010"
+  },
+  "screening": {
+    "article_type": [
+      "Original Research"
+    ],
+    "md_simulation_types": [
+      "All-Atomic"
+    ],
+    "is_original_research": true,
+    "has_relevant_atomistic_md": true,
+    "eligible_for_full_extraction": true,
+    "extraction_status": "eligible_for_full_extraction",
+    "screening_reason": null
+  },
+  "summary_metrics": {
+    "md_focus": "Phenomena study",
+    "simulation_or_experiment": "Both",
+    "area": "Biomolecules",
+    "us_federal_funding_agencies": [],
+    "funding_award_ids": [
+      "FWF Grant W1232"
+    ],
+    "hpc_center": [
+      "Vienna Scientific Cluster (VSC)"
+    ],
+    "access_teragrid_xsede_award_ids": [],
+    "access_teragrid_xsede_resources": [],
+    "md_software": [
+      "GROMACS"
+    ],
+    "md_software_version": [
+      "4.5.4"
+    ],
+    "force_field": [
+      "amber99sb",
+      "Berger POPC lipid parameters",
+      "TIP3P water model"
+    ],
+    "time_step_fs": [
+      4
+    ],
+    "trajectory_recording_frequency_ps": [],
+    "production_ensemble": [
+      "NPT"
+    ],
+    "barostat": "Parrinello-Rahman",
+    "thermostat": "Nose-Hoover",
+    "long_range_electrostatics": "Particle-mesh Ewald (PME)",
+    "number_of_simulated_systems": 5,
+    "total_independent_runs": 61,
+    "typical_number_of_repetitions": 4,
+    "max_number_of_repetitions": 45,
+    "typical_run_simulation_length_ns": 200,
+    "max_simulation_length_ns": 2250,
+    "total_simulation_length_ns": 5450,
+    "typical_atoms_count": 48433,
+    "max_atoms_count": 48433,
+    "atoms_identification_method": "Globular Model - From Volume",
+    "protocol_method": [],
+    "can_atoms_be_inferred": true,
+    "can_simulation_length_be_inferred": true,
+    "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted residue count using the globular-model volume estimate.",
+    "simulation_length_identification_method": "From repetitions and per-run length",
+    "simulation_length_reasoning_summary": "Production MD lengths were reported as four 200 ns runs for each unbiased system (WT, G143Ed, G143Ep, G143Ed-R153A). An additional umbrella-sampling PMF used 45 windows simulated for 50 ns each (2250 ns). Total length sums these reported durations (unbiased production + umbrella sampling).",
+    "summary_derivation_note": "Typical values were taken from the primary system (G143Ed unbiased production): 4 independent runs of 200 ns each. Total/maximum durations were computed by summing the reported production lengths across eligible atomistic systems, including the umbrella-sampling windows used for the PMF."
+  },
+  "systems": [
+    {
+      "system_id": "KirBac1.1_WT",
+      "system_name": "KirBac1.1 WT (starting from 2WLL), POPC bilayer",
+      "system_role": "comparison",
+      "system_description": "Wild-type KirBac1.1 embedded in an equilibrated POPC membrane; ions placed in selectivity filter; atomistic MD in explicit solvent.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "4.5.4"
+      ],
+      "force_field": [
+        "amber99sb",
+        "Berger POPC lipid parameters",
+        "TIP3P water model",
+        "Corrected monovalent ion Lennard-Jones parameters (for amber)"
+      ],
+      "time_step_fs": 4,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello-Rahman",
+      "thermostat": "Nose-Hoover (tau = 0.2 ps)",
+      "long_range_electrostatics": "Particle-mesh Ewald (PME)",
+      "independent_runs": 4,
+      "protocol_method": [
+        "Starting structure: closed-state crystal structure 2WLL (residues 38–308) embedded in an equilibrated POPC membrane using g_membed",
+        "Energy minimization: 1000 conjugate-gradient steps",
+        "Equilibration: 5 ns with protein atoms position-restrained (force constant 1000 kJ mol−1 nm−2); lipids/ions/water free",
+        "Production MD: NPT MD using Nose-Hoover thermostat (310 K) coupled separately to protein, lipids, and solvent; Parrinello-Rahman barostat (1 bar); PME for long-range electrostatics; LJ cutoff 1.0 nm; LINCS constraints; integration step 4 fs with hydrogens as virtual sites"
+      ],
+      "run_simulation_length_ns": 200,
+      "max_run_simulation_length_ns": 200,
+      "total_simulation_length_ns": 800,
+      "simulation_length_identification_method": "From repetitions and per-run length",
+      "simulation_length_reasoning_summary": "The paper states 'Four times 200 ns MD simulations' for the full length WT channel, i.e., 4 × 200 ns = 800 ns total production time.",
+      "atom_count": 48433,
+      "atoms_identification_method": "Globular Model - From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted residue count using the globular-model volume estimate.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 271,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "2WLL"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "Total atom count for the simulated system was not explicitly reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No chemical formula or component molecular counts were provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit simulation box dimensions/volume were provided."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius (Rg) values were reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "usable",
+            "reason": "Residue count (38–308 => 271 residues) was provided, enabling the globular-model residue-based atom estimate."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "While a PDB identifier is given, residue count was extracted as text and no separate residue count-from-PDB field was explicitly provided for this method."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "Text does not provide an explicit total atom count beyond residue range."
+          }
+        ],
+        "chosen_method": "Globular Model - From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": 271,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "Globular Model - From Volume",
+            "estimate": 48433
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "KirBac1.1_G143Ed",
+      "system_name": "KirBac1.1 G143Ed (deprotonated), POPC bilayer",
+      "system_role": "primary",
+      "system_description": "G143E mutant in deprotonated form (G143Ed) in a POPC membrane; four independent 200 ns unbiased all-atom MD runs.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "4.5.4"
+      ],
+      "force_field": [
+        "amber99sb",
+        "Berger POPC lipid parameters",
+        "TIP3P water model",
+        "Corrected monovalent ion Lennard-Jones parameters (for amber)"
+      ],
+      "time_step_fs": 4,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello-Rahman",
+      "thermostat": "Nose-Hoover (tau = 0.2 ps)",
+      "long_range_electrostatics": "Particle-mesh Ewald (PME)",
+      "independent_runs": 4,
+      "protocol_method": [
+        "Starting structure: closed-state crystal structure 2WLL (residues 38–308) embedded in an equilibrated POPC membrane using g_membed",
+        "Mutation/protonation: G143E generated; 'G143Ed' denotes deprotonated glutamate; pKa values computed with PROPKA",
+        "Energy minimization: 1000 conjugate-gradient steps",
+        "Equilibration: 5 ns with protein atoms position-restrained (force constant 1000 kJ mol−1 nm−2); lipids/ions/water free",
+        "Production MD: NPT MD using Nose-Hoover thermostat (310 K) coupled separately to protein, lipids, and solvent; Parrinello-Rahman barostat (1 bar); PME for long-range electrostatics; LJ cutoff 1.0 nm; LINCS constraints; integration step 4 fs with hydrogens as virtual sites"
+      ],
+      "run_simulation_length_ns": 200,
+      "max_run_simulation_length_ns": 200,
+      "total_simulation_length_ns": 800,
+      "simulation_length_identification_method": "From repetitions and per-run length",
+      "simulation_length_reasoning_summary": "The paper states 'Four times 200 ns MD simulations' for the G143Ed mutant channel, i.e., 4 × 200 ns = 800 ns total production time.",
+      "atom_count": 48433,
+      "atoms_identification_method": "Globular Model - From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted residue count using the globular-model volume estimate.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 271,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "2WLL"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "Total atom count for the simulated system was not explicitly reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No chemical formula or component molecular counts were provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit simulation box dimensions/volume were provided."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius (Rg) values were reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "usable",
+            "reason": "Residue count (38–308 => 271 residues) was provided, enabling the globular-model residue-based atom estimate."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "While a PDB identifier is given, residue count was extracted as text and no separate residue count-from-PDB field was explicitly provided for this method."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "Text does not provide an explicit total atom count beyond residue range."
+          }
+        ],
+        "chosen_method": "Globular Model - From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": 271,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "Globular Model - From Volume",
+            "estimate": 48433
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "KirBac1.1_G143Ep",
+      "system_name": "KirBac1.1 G143Ep (protonated), POPC bilayer",
+      "system_role": "comparison",
+      "system_description": "G143E mutant in protonated form (G143Ep) in a POPC membrane; four independent 200 ns unbiased all-atom MD runs.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "4.5.4"
+      ],
+      "force_field": [
+        "amber99sb",
+        "Berger POPC lipid parameters",
+        "TIP3P water model",
+        "Corrected monovalent ion Lennard-Jones parameters (for amber)"
+      ],
+      "time_step_fs": 4,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello-Rahman",
+      "thermostat": "Nose-Hoover (tau = 0.2 ps)",
+      "long_range_electrostatics": "Particle-mesh Ewald (PME)",
+      "independent_runs": 4,
+      "protocol_method": [
+        "Starting structure: closed-state crystal structure 2WLL (residues 38–308) embedded in an equilibrated POPC membrane using g_membed",
+        "Mutation/protonation: G143E generated; 'G143Ep' denotes protonated glutamate; pKa values computed with PROPKA",
+        "Energy minimization: 1000 conjugate-gradient steps",
+        "Equilibration: 5 ns with protein atoms position-restrained (force constant 1000 kJ mol−1 nm−2); lipids/ions/water free",
+        "Production MD: NPT MD using Nose-Hoover thermostat (310 K) coupled separately to protein, lipids, and solvent; Parrinello-Rahman barostat (1 bar); PME for long-range electrostatics; LJ cutoff 1.0 nm; LINCS constraints; integration step 4 fs with hydrogens as virtual sites"
+      ],
+      "run_simulation_length_ns": 200,
+      "max_run_simulation_length_ns": 200,
+      "total_simulation_length_ns": 800,
+      "simulation_length_identification_method": "From repetitions and per-run length",
+      "simulation_length_reasoning_summary": "The paper states 'Four times 200 ns MD simulations' for the G143Ep mutant channel, i.e., 4 × 200 ns = 800 ns total production time.",
+      "atom_count": 48433,
+      "atoms_identification_method": "Globular Model - From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted residue count using the globular-model volume estimate.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 271,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "2WLL"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "Total atom count for the simulated system was not explicitly reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No chemical formula or component molecular counts were provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit simulation box dimensions/volume were provided."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius (Rg) values were reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "usable",
+            "reason": "Residue count (38–308 => 271 residues) was provided, enabling the globular-model residue-based atom estimate."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "While a PDB identifier is given, residue count was extracted as text and no separate residue count-from-PDB field was explicitly provided for this method."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "Text does not provide an explicit total atom count beyond residue range."
+          }
+        ],
+        "chosen_method": "Globular Model - From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": 271,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "Globular Model - From Volume",
+            "estimate": 48433
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "KirBac1.1_G143Ed_R153A",
+      "system_name": "KirBac1.1 G143Ed-R153A, POPC bilayer",
+      "system_role": "comparison",
+      "system_description": "Double mutant: G143Ed background with R153A introduced (in all four subunits); four independent 200 ns unbiased all-atom MD runs.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "4.5.4"
+      ],
+      "force_field": [
+        "amber99sb",
+        "Berger POPC lipid parameters",
+        "TIP3P water model",
+        "Corrected monovalent ion Lennard-Jones parameters (for amber)"
+      ],
+      "time_step_fs": 4,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello-Rahman",
+      "thermostat": "Nose-Hoover (tau = 0.2 ps)",
+      "long_range_electrostatics": "Particle-mesh Ewald (PME)",
+      "independent_runs": 4,
+      "protocol_method": [
+        "Starting structure: closed-state crystal structure 2WLL (residues 38–308) embedded in an equilibrated POPC membrane using g_membed",
+        "Mutation/protonation: G143Ed background; R153A introduced; pKa values computed with PROPKA",
+        "Energy minimization: 1000 conjugate-gradient steps",
+        "Equilibration: 5 ns with protein atoms position-restrained (force constant 1000 kJ mol−1 nm−2); lipids/ions/water free",
+        "Production MD: NPT MD using Nose-Hoover thermostat (310 K) coupled separately to protein, lipids, and solvent; Parrinello-Rahman barostat (1 bar); PME for long-range electrostatics; LJ cutoff 1.0 nm; LINCS constraints; integration step 4 fs with hydrogens as virtual sites"
+      ],
+      "run_simulation_length_ns": 200,
+      "max_run_simulation_length_ns": 200,
+      "total_simulation_length_ns": 800,
+      "simulation_length_identification_method": "From repetitions and per-run length",
+      "simulation_length_reasoning_summary": "The paper states 'Four times 200 ns MD simulations' for the G143Ed-R153A mutant channel, i.e., 4 × 200 ns = 800 ns total production time.",
+      "atom_count": 48433,
+      "atoms_identification_method": "Globular Model - From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted residue count using the globular-model volume estimate.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 271,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "2WLL"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "Total atom count for the simulated system was not explicitly reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No chemical formula or component molecular counts were provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit simulation box dimensions/volume were provided."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius (Rg) values were reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "usable",
+            "reason": "Residue count (38–308 => 271 residues) was provided, enabling the globular-model residue-based atom estimate."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "While a PDB identifier is given, residue count was extracted as text and no separate residue count-from-PDB field was explicitly provided for this method."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "Text does not provide an explicit total atom count beyond residue range."
+          }
+        ],
+        "chosen_method": "Globular Model - From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": 271,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "Globular Model - From Volume",
+            "estimate": 48433
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "KirBac1.1_G143Ed_umbrella_PMF",
+      "system_name": "G143Ed umbrella sampling PMF (PCA reaction coordinate)",
+      "system_role": "secondary",
+      "system_description": "Umbrella sampling along the first PCA eigenvector from the most prominent G143Ed opening simulation; 45 windows with harmonic restraints.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "4.5.4"
+      ],
+      "force_field": [
+        "amber99sb",
+        "Berger POPC lipid parameters",
+        "TIP3P water model",
+        "Corrected monovalent ion Lennard-Jones parameters (for amber)"
+      ],
+      "time_step_fs": 4,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello-Rahman",
+      "thermostat": "Nose-Hoover (tau = 0.2 ps)",
+      "long_range_electrostatics": "Particle-mesh Ewald (PME)",
+      "independent_runs": 45,
+      "protocol_method": [
+        "Reaction coordinate: principal component analysis (PCA) of the most prominent G143Ed opening simulation; first eigenvector used as reaction coordinate",
+        "Umbrella sampling: 45 windows along the reaction coordinate; each window simulated for 50 ns",
+        "Restraints: harmonic restraint force with force constants between 1 and 100 kJ mol−1 nm−2 along the transition pathway",
+        "Discard: first 30 ns of each window discarded for equilibration",
+        "PMF reconstruction: g_wham and integrated bootstrap analysis (100 bootstraps)"
+      ],
+      "run_simulation_length_ns": 50,
+      "max_run_simulation_length_ns": 50,
+      "total_simulation_length_ns": 2250,
+      "simulation_length_identification_method": "From repetitions and per-run length",
+      "simulation_length_reasoning_summary": "The paper reports umbrella sampling with 45 windows, each simulated for 50 ns, giving 45 × 50 ns = 2250 ns total umbrella-sampling simulation time.",
+      "atom_count": 48433,
+      "atoms_identification_method": "Globular Model - From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted residue count using the globular-model volume estimate.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 271,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "2WLL"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "Total atom count for the umbrella-sampling system was not explicitly reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No chemical formula or component molecular counts were provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit simulation box dimensions/volume were provided."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius (Rg) values were reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "usable",
+            "reason": "Residue count (38–308 => 271 residues) was provided, enabling the globular-model residue-based atom estimate."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "While a PDB identifier is given, residue count was extracted as text and no separate residue count-from-PDB field was explicitly provided for this method."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "Text does not provide an explicit total atom count beyond residue range."
+          }
+        ],
+        "chosen_method": "Globular Model - From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": 271,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "Globular Model - From Volume",
+            "estimate": 48433
+          }
+        ],
+        "failure_reason": null
+      }
+    }
+  ],
+  "evidence": {
+    "field_evidence": [
+      {
+        "field_path": "paper.title",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "“Molecular Dynamics Simulations of KirBac1.1 Mutants Reveal Global Gating Changes of Kir Channels”"
+      },
+      {
+        "field_path": "paper.year",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "Published: March 20, 2015"
+      },
+      {
+        "field_path": "paper.doi",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "DOI: 10.1021/acs.jcim.5b00010"
+      },
+      {
+        "field_path": "screening.article_type",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "ABSTRACT + METHODS + RESULTS describing original MD simulations and analysis"
+      },
+      {
+        "field_path": "screening.md_simulation_types",
+        "system_id": null,
+        "page": 2,
+        "section": "METHODS",
+        "snippet": "“All simulations were carried out using the gromacs simulation software v.4.5.4.” ... “amber99sb force field” and “TIP3P water model”"
+      },
+      {
+        "field_path": "systems[0].atom_inference_debug.residue_count_from_text",
+        "system_id": "KirBac1.1_WT",
+        "page": 2,
+        "section": "Molecular Dynamics Simulations",
+        "snippet": "“The closed (pdb identifier: 2WLL) crystal structure, comprising residues 38 to 308”"
+      },
+      {
+        "field_path": "systems[0].atom_inference_debug.pdb_code_candidates",
+        "system_id": "KirBac1.1_WT",
+        "page": 2,
+        "section": "Molecular Dynamics Simulations",
+        "snippet": "“pdb identifier: 2WLL”"
+      },
+      {
+        "field_path": "systems[0].time_step_fs",
+        "system_id": "KirBac1.1_WT",
+        "page": 2,
+        "section": "Molecular Dynamics Simulations",
+        "snippet": "“Modeling hydrogens as virtual sites ... allowed for an integration step of 4 fs.”"
+      },
+      {
+        "field_path": "systems[0].total_simulation_length_ns",
+        "system_id": "KirBac1.1_WT",
+        "page": 2,
+        "section": "Molecular Dynamics Simulations",
+        "snippet": "“Four times 200 ns MD simulations were performed for the full length WT channel”"
+      },
+      {
+        "field_path": "systems[1].total_simulation_length_ns",
+        "system_id": "KirBac1.1_G143Ed",
+        "page": 2,
+        "section": "Molecular Dynamics Simulations",
+        "snippet": "“Four times 200 ns MD simulations ... for ... the G143Ed ... mutant channels.”"
+      },
+      {
+        "field_path": "systems[2].total_simulation_length_ns",
+        "system_id": "KirBac1.1_G143Ep",
+        "page": 2,
+        "section": "Molecular Dynamics Simulations",
+        "snippet": "“Four times 200 ns MD simulations ... the G143Ep ... mutant channels.”"
+      },
+      {
+        "field_path": "systems[3].total_simulation_length_ns",
+        "system_id": "KirBac1.1_G143Ed_R153A",
+        "page": 2,
+        "section": "Molecular Dynamics Simulations",
+        "snippet": "“Four times 200 ns MD simulations ... the G143Ed-R153A mutant channels.”"
+      },
+      {
+        "field_path": "systems[4].total_simulation_length_ns",
+        "system_id": "KirBac1.1_G143Ed_umbrella_PMF",
+        "page": 2,
+        "section": "Energy Profile Calculations",
+        "snippet": "“45 windows were chosen ... and simulated for 50 ns.”"
+      },
+      {
+        "field_path": "systems[4].protocol_method",
+        "system_id": "KirBac1.1_G143Ed_umbrella_PMF",
+        "page": 2,
+        "section": "Energy Profile Calculations",
+        "snippet": "“first 30 ns of each window were discarded for equilibration.”"
+      },
+      {
+        "field_path": "summary_metrics.total_simulation_length_ns",
+        "system_id": null,
+        "page": null,
+        "section": null,
+        "snippet": "Unbiased production: “Four times 200 ns” for WT and each mutant (4 systems). Umbrella sampling: “45 windows ... simulated for 50 ns” (1 system)."
+      },
+      {
+        "field_path": "summary_metrics.hpc_center",
+        "system_id": null,
+        "page": 7,
+        "section": "ACKNOWLEDGMENTS",
+        "snippet": "“achieved using the Vienna Scientific Cluster (VSC)”"
+      },
+      {
+        "field_path": "summary_metrics.funding_award_ids",
+        "system_id": null,
+        "page": 7,
+        "section": "Funding",
+        "snippet": "“supported by the Austrian Science Fund (FWF; Grant W1232”"
+      }
+    ]
+  }
+}

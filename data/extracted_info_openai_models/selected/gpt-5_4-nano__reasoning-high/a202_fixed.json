@@ -1,0 +1,689 @@
+{
+  "paper": {
+    "title": "Implementation of metal-friendly EAM/FS-type semi-empirical potentials in HOOMD-blue: A GPU-accelerated molecular dynamics software",
+    "year": 2018,
+    "doi": "10.1016/j.jcp.2018.01.015"
+  },
+  "screening": {
+    "article_type": [
+      "Original Research"
+    ],
+    "md_simulation_types": [
+      "All-Atomic"
+    ],
+    "is_original_research": true,
+    "has_relevant_atomistic_md": true,
+    "eligible_for_full_extraction": true,
+    "extraction_status": "eligible_for_full_extraction",
+    "screening_reason": null
+  },
+  "summary_metrics": {
+    "md_focus": "Software",
+    "simulation_or_experiment": "Simulation",
+    "area": "Materials Science",
+    "us_federal_funding_agencies": [
+      "DoE"
+    ],
+    "funding_award_ids": [
+      "DE-AC02-07CH11358"
+    ],
+    "hpc_center": [
+      "Ames Lab Maxwell GPU cluster (NVIDIA Tesla M40)",
+      "Ames Lab PSG GPU cluster (NVIDIA Tesla P100)",
+      "Ames Lab Brem12 CPU cluster (AMD Opteron 6220; LAMMPS MPI)"
+    ],
+    "access_teragrid_xsede_award_ids": [],
+    "access_teragrid_xsede_resources": [],
+    "md_software": [
+      "HOOMD-blue",
+      "LAMMPS"
+    ],
+    "md_software_version": [],
+    "force_field": [
+      "Finnis–Sinclair (FS) Cu–Zr potential (EAM/FS-type, setfl format)",
+      "EAM/Alloy (Ni–Al potential)"
+    ],
+    "time_step_fs": [
+      2.0
+    ],
+    "trajectory_recording_frequency_ps": [],
+    "production_ensemble": [
+      "NPT",
+      "NVT"
+    ],
+    "barostat": "Barostat coupling constant tauP=2.0 ps (NPT simulations)",
+    "thermostat": "Nosé–Hoover thermostat coupling constant tau=0.1 ps",
+    "long_range_electrostatics": null,
+    "number_of_simulated_systems": 4,
+    "total_independent_runs": null,
+    "typical_number_of_repetitions": null,
+    "max_number_of_repetitions": null,
+    "typical_run_simulation_length_ns": 1.0,
+    "max_simulation_length_ns": 160.0,
+    "total_simulation_length_ns": 162.0,
+    "typical_atoms_count": 4000,
+    "max_atoms_count": 62500,
+    "atoms_identification_method": "Direct",
+    "protocol_method": [
+      "Rapid cooling of Cu64.5Zr35.5 from 2000 K to 500 K under NPT",
+      "Liquid Ni3Al pair-correlation calculation at 1700 K under NVT",
+      "Ni3Al crystalline annealing at 300 K for 1 ns under NVT (performance benchmarking)"
+    ],
+    "can_atoms_be_inferred": true,
+    "can_simulation_length_be_inferred": true,
+    "atoms_reasoning_summary": "Directly reported atom count: 4000.",
+    "simulation_length_identification_method": "From steps and timestep",
+    "simulation_length_reasoning_summary": "Ni3Al crystalline benchmark length is given as 1 ns (500,000 steps with 2.0 fs timestep). Cu64.5Zr35.5 total length was not given directly; it was inferred from 10 ns thermalization plus cooling duration from the stated cooling rate (10^10 K/s) between 2000 K and 500 K (150 ns), totaling 160 ns. Ni3Al liquid test length was not specified.",
+    "summary_derivation_note": "typical_* values come from the primary eligible system (Ni3Al crystalline, 4000 atoms, 1 ns). total_simulation_length_ns sums the eligible systems with known run lengths (Cu64.5Zr35.5: 160 ns; Ni3Al crystalline: 1 ns at 4000 atoms and 1 ns at 62,500 atoms)."
+  },
+  "systems": [
+    {
+      "system_id": "sys_cu64_5zr35_5_rapid_cooling_npt_fs",
+      "system_name": "Cu64.5Zr35.5 rapid cooling (NPT; FS Cu–Zr potential)",
+      "system_role": "secondary",
+      "system_description": "Rapid cooling of Cu64.5Zr35.5 glass former: thermalized at 2000 K for 10 ns, then cooled to 500 K at 10^10 K/s under NPT; forces/energies computed with a Cu–Zr potential in FS format.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "HOOMD-blue",
+        "LAMMPS"
+      ],
+      "md_software_version": [],
+      "force_field": [
+        "Cu–Zr potential in FS format (EAM/FS-type, setfl format)"
+      ],
+      "time_step_fs": 2.0,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Barostat tauP=2.0 ps",
+      "thermostat": "Nosé–Hoover thermostat tau=0.1 ps",
+      "long_range_electrostatics": null,
+      "independent_runs": null,
+      "protocol_method": [
+        "Thermalize Cu64.5Zr35.5 at 2000 K for 10 ns (NPT)",
+        "Cool from 2000 K to 500 K at cooling rate 1e10 K/s (NPT)",
+        "Use FS-format Cu–Zr potential for energy/force calculations",
+        "Compare HOOMD-blue GPU results to LAMMPS"
+      ],
+      "run_simulation_length_ns": 160.0,
+      "max_run_simulation_length_ns": 160.0,
+      "total_simulation_length_ns": 160.0,
+      "simulation_length_identification_method": "Inferenced from text",
+      "simulation_length_reasoning_summary": "Inferred total MD duration from explicit thermalization time (10 ns) plus cooling duration computed from cooling rate (10^10 K/s) and temperature change (2000 K -> 500 K; deltaT=1500 K), giving 150 ns cooling time; total = 10 ns + 150 ns = 160 ns.",
+      "atom_count": 5000,
+      "atoms_identification_method": "Direct",
+      "atoms_reasoning_summary": "Directly reported atom count: 5000.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": 5000,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "usable",
+            "reason": "Table 1 explicitly reports number of atoms for Cu64.5Zr35.5."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular/chemical formula for the simulated cell is provided in the extracted text."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No simulation box volume (nm^3) is provided in the extracted text."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius values are provided for this system."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No residue/biopolymer residue count is applicable/provided."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code or residue count from PDB is provided."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "Direct atom count was available, so inference was not needed."
+          }
+        ],
+        "chosen_method": "Direct",
+        "chosen_inputs": {
+          "direct_atom_count": 5000,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "Direct",
+            "estimate": 5000
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "sys_ni3al_liquid_1700K_nvt",
+      "system_name": "Ni3Al liquid pair correlation at 1700 K (NVT; EAM/alloy)",
+      "system_role": "comparison",
+      "system_description": "Ni3Al liquid at 1700 K; compute pair correlation function g(r) and compare HOOMD-blue to LAMMPS; NVT ensemble using an EAM potential (eam/alloy).",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "HOOMD-blue",
+        "LAMMPS"
+      ],
+      "md_software_version": [],
+      "force_field": [
+        "EAM/alloy potential for Ni–Al (used for g(r) of Ni3Al liquid)"
+      ],
+      "time_step_fs": 2.0,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NVT",
+      "barostat": null,
+      "thermostat": "Nosé–Hoover thermostat tau=0.1 ps",
+      "long_range_electrostatics": null,
+      "independent_runs": null,
+      "protocol_method": [
+        "Simulate Ni3Al liquid at 1700 K (NVT)",
+        "Compute pair correlation function g(r)",
+        "Use an EAM potential for Ni–Al",
+        "Compare HOOMD-blue and LAMMPS results within statistical error"
+      ],
+      "run_simulation_length_ns": null,
+      "max_run_simulation_length_ns": null,
+      "total_simulation_length_ns": null,
+      "simulation_length_identification_method": "Unknown",
+      "simulation_length_reasoning_summary": "The extracted text does not provide the number of MD steps, production duration, or a cooling/annealing time for the Ni3Al g(r) simulation at 1700 K.",
+      "atom_count": 4000,
+      "atoms_identification_method": "Direct",
+      "atoms_reasoning_summary": "Directly reported atom count: 4000.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": false,
+      "atom_inference_debug": {
+        "direct_atom_count": 4000,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "usable",
+            "reason": "Table 1 explicitly reports number of atoms for the Ni3Al test."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular/chemical formula for the simulated cell is provided in the extracted text."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No simulation box volume (nm^3) is provided in the extracted text."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius values are provided for this system."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No residue/biopolymer residue count is applicable/provided."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code or residue count from PDB is provided."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "Direct atom count was available, so inference was not needed."
+          }
+        ],
+        "chosen_method": "Direct",
+        "chosen_inputs": {
+          "direct_atom_count": 4000,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "Direct",
+            "estimate": 4000
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "sys_ni3al_crystal_300K_4000atoms_nvt",
+      "system_name": "Ni3Al crystalline annealing at 300 K (NVT; 4000 atoms)",
+      "system_role": "primary",
+      "system_description": "Ni3Al crystalline sample used for performance benchmarking: annealed at 300 K for 1 ns (500,000 steps) under NVT; EAM potential used for energy/force calculations. Size selected as 4000 atoms (lower end of stated range).",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "HOOMD-blue",
+        "LAMMPS"
+      ],
+      "md_software_version": [],
+      "force_field": [
+        "EAM potential for Ni–Al (same as introduced in Section 3.2)"
+      ],
+      "time_step_fs": 2.0,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NVT",
+      "barostat": null,
+      "thermostat": "Nosé–Hoover thermostat tau=0.1 ps",
+      "long_range_electrostatics": null,
+      "independent_runs": null,
+      "protocol_method": [
+        "Simulate Ni3Al crystalline samples under NVT",
+        "Anneal at 300 K for 1 ns (500,000 steps)",
+        "Use the EAM potential for energy and force calculations",
+        "Compute performance metric TRPT and compare HOOMD-blue vs LAMMPS"
+      ],
+      "run_simulation_length_ns": 1.0,
+      "max_run_simulation_length_ns": 1.0,
+      "total_simulation_length_ns": 1.0,
+      "simulation_length_identification_method": "From steps and timestep",
+      "simulation_length_reasoning_summary": "Given annealing time is explicitly stated as 1 ns (500,000 steps), consistent with timestep 2.0 fs used throughout Section 3 (500,000 * 2.0 fs = 1.0 ns).",
+      "atom_count": 4000,
+      "atoms_identification_method": "Direct",
+      "atoms_reasoning_summary": "Directly reported atom count: 4000.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": 4000,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "usable",
+            "reason": "The performance section states Ni3Al sample sizes include 4,000 atoms as the lower bound."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular/chemical formula for the simulated cell is provided in the extracted text."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No simulation box volume (nm^3) is provided in the extracted text."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius values are provided for this system."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No residue/biopolymer residue count is applicable/provided."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code or residue count from PDB is provided."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "Direct atom count was available as a stated range bound."
+          }
+        ],
+        "chosen_method": "Direct",
+        "chosen_inputs": {
+          "direct_atom_count": 4000,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "Direct",
+            "estimate": 4000
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "sys_ni3al_crystal_300K_62500atoms_nvt",
+      "system_name": "Ni3Al crystalline annealing at 300 K (NVT; 62500 atoms)",
+      "system_role": "secondary",
+      "system_description": "Ni3Al crystalline sample used for performance benchmarking: annealed at 300 K for 1 ns (500,000 steps) under NVT; EAM potential used for energy/force calculations. Size selected as 62,500 atoms (upper end of stated range).",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "HOOMD-blue",
+        "LAMMPS"
+      ],
+      "md_software_version": [],
+      "force_field": [
+        "EAM potential for Ni–Al (same as introduced in Section 3.2)"
+      ],
+      "time_step_fs": 2.0,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NVT",
+      "barostat": null,
+      "thermostat": "Nosé–Hoover thermostat tau=0.1 ps",
+      "long_range_electrostatics": null,
+      "independent_runs": null,
+      "protocol_method": [
+        "Simulate Ni3Al crystalline samples under NVT",
+        "Anneal at 300 K for 1 ns (500,000 steps)",
+        "Use the EAM potential for energy and force calculations",
+        "Compute performance metric TRPT and compare HOOMD-blue vs LAMMPS"
+      ],
+      "run_simulation_length_ns": 1.0,
+      "max_run_simulation_length_ns": 1.0,
+      "total_simulation_length_ns": 1.0,
+      "simulation_length_identification_method": "From steps and timestep",
+      "simulation_length_reasoning_summary": "Given annealing time is explicitly stated as 1 ns (500,000 steps), consistent with timestep 2.0 fs used throughout Section 3 (500,000 * 2.0 fs = 1.0 ns).",
+      "atom_count": 62500,
+      "atoms_identification_method": "Direct",
+      "atoms_reasoning_summary": "Directly reported atom count: 62500.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": 62500,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "usable",
+            "reason": "The performance section states Ni3Al sample sizes include 62,500 atoms as the upper bound."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular/chemical formula for the simulated cell is provided in the extracted text."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No simulation box volume (nm^3) is provided in the extracted text."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius values are provided for this system."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No residue/biopolymer residue count is applicable/provided."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code or residue count from PDB is provided."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "Direct atom count was available as a stated range bound."
+          }
+        ],
+        "chosen_method": "Direct",
+        "chosen_inputs": {
+          "direct_atom_count": 62500,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "Direct",
+            "estimate": 62500
+          }
+        ],
+        "failure_reason": null
+      }
+    }
+  ],
+  "evidence": {
+    "field_evidence": [
+      {
+        "field_path": "paper.title",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "Implementation of metal-friendly EAM/FS-type semi-empirical potentials in HOOMD-blue: A GPU-accelerated molecular dynamics software"
+      },
+      {
+        "field_path": "paper.year",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "Journal of Computational Physics 359 (2018) 352–360"
+      },
+      {
+        "field_path": "paper.doi",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "https://doi.org/10.1016/j.jcp.2018.01.015"
+      },
+      {
+        "field_path": "screening.article_type",
+        "system_id": null,
+        "page": 1,
+        "section": "Abstract",
+        "snippet": "We present an implementation of EAM and FS interatomic potentials ... We first discuss the details of our implementation and then report extensive benchmark tests."
+      },
+      {
+        "field_path": "screening.md_simulation_types",
+        "system_id": null,
+        "page": 1,
+        "section": "Abstract",
+        "snippet": "test simulations of calculations of the glass-transition temperature of Cu64.5Zr35.5, and pair correlation function g(r) of liquid Ni3Al."
+      },
+      {
+        "field_path": "systems[0].atom_count",
+        "system_id": "sys_cu64_5zr35_5_rapid_cooling_npt_fs",
+        "page": 4,
+        "section": "Table 1",
+        "snippet": "Cu64.5Zr35.5 5000 rapid cooling eam/fs NPT"
+      },
+      {
+        "field_path": "systems[0].production_ensemble",
+        "system_id": "sys_cu64_5zr35_5_rapid_cooling_npt_fs",
+        "page": 4,
+        "section": "Table 1",
+        "snippet": "Cu64.5Zr35.5 ... NPT"
+      },
+      {
+        "field_path": "systems[0].time_step_fs",
+        "system_id": "sys_cu64_5zr35_5_rapid_cooling_npt_fs",
+        "page": 4,
+        "section": "Accuracy testing",
+        "snippet": "In these simulations, the MD time-step is chosen to be 2.0 fs"
+      },
+      {
+        "field_path": "systems[0].thermostat",
+        "system_id": "sys_cu64_5zr35_5_rapid_cooling_npt_fs",
+        "page": 4,
+        "section": "Accuracy testing",
+        "snippet": "temperature is controlled using the Nosé–Hoover thermostat ... coupling constant for the thermostat (tau) is set to be 0.1 ps"
+      },
+      {
+        "field_path": "systems[0].barostat",
+        "system_id": "sys_cu64_5zr35_5_rapid_cooling_npt_fs",
+        "page": 4,
+        "section": "Accuracy testing",
+        "snippet": "coupling constant for the barostat (tauP) is set to be 2.0 ps"
+      },
+      {
+        "field_path": "systems[0].force_field",
+        "system_id": "sys_cu64_5zr35_5_rapid_cooling_npt_fs",
+        "page": 5,
+        "section": "3.1 Rapid cooling of Cu64.5Zr35.5 alloy",
+        "snippet": "The energy and forces are calculated with a Cu–Zr potential in the FS format [32] during the simulations."
+      },
+      {
+        "field_path": "systems[0].run_simulation_length_ns",
+        "system_id": "sys_cu64_5zr35_5_rapid_cooling_npt_fs",
+        "page": 5,
+        "section": "3.1 Rapid cooling of Cu64.5Zr35.5 alloy",
+        "snippet": "The system is thermalized at 2000 K for 10 ns, and then cooled down to 500 K at a cooling rate of 1010 K/s."
+      },
+      {
+        "field_path": "systems[1].atom_count",
+        "system_id": "sys_ni3al_liquid_1700K_nvt",
+        "page": 4,
+        "section": "Table 1",
+        "snippet": "Ni3Al 4000 liquid annealing eam/alloy NVT"
+      },
+      {
+        "field_path": "systems[1].production_ensemble",
+        "system_id": "sys_ni3al_liquid_1700K_nvt",
+        "page": 4,
+        "section": "Table 1",
+        "snippet": "Ni3Al ... NVT"
+      },
+      {
+        "field_path": "systems[1].thermostat",
+        "system_id": "sys_ni3al_liquid_1700K_nvt",
+        "page": 4,
+        "section": "Accuracy testing",
+        "snippet": "temperature is controlled using the Nosé–Hoover thermostat ... tau is set to be 0.1 ps"
+      },
+      {
+        "field_path": "systems[1].force_field",
+        "system_id": "sys_ni3al_liquid_1700K_nvt",
+        "page": 5,
+        "section": "3.2 Thermalizing of Ni3Al alloy",
+        "snippet": "calculate the pair correlation function g(r) of Ni3Al liquid at 1700 K, using a previously developed EAM potential for this system"
+      },
+      {
+        "field_path": "systems[2].atom_count",
+        "system_id": "sys_ni3al_crystal_300K_4000atoms_nvt",
+        "page": 6,
+        "section": "4. Performance benchmarks",
+        "snippet": "A series of Ni3Al crystalline samples with sizes ranging from 4,000 atoms to 62,500 atoms are simulated"
+      },
+      {
+        "field_path": "systems[2].run_simulation_length_ns",
+        "system_id": "sys_ni3al_crystal_300K_4000atoms_nvt",
+        "page": 6,
+        "section": "4. Performance benchmarks",
+        "snippet": "The samples are annealed at 300 K for 1 ns (500,000) steps"
+      },
+      {
+        "field_path": "systems[2].production_ensemble",
+        "system_id": "sys_ni3al_crystal_300K_4000atoms_nvt",
+        "page": 6,
+        "section": "4. Performance benchmarks",
+        "snippet": "using the canonical (NVT) ensemble"
+      },
+      {
+        "field_path": "systems[3].atom_count",
+        "system_id": "sys_ni3al_crystal_300K_62500atoms_nvt",
+        "page": 6,
+        "section": "4. Performance benchmarks",
+        "snippet": "sizes ranging from 4,000 atoms to 62,500 atoms are simulated"
+      },
+      {
+        "field_path": "systems[3].run_simulation_length_ns",
+        "system_id": "sys_ni3al_crystal_300K_62500atoms_nvt",
+        "page": 6,
+        "section": "4. Performance benchmarks",
+        "snippet": "annealed at 300 K for 1 ns (500,000) steps"
+      },
+      {
+        "field_path": "summary_metrics.total_simulation_length_ns",
+        "system_id": null,
+        "page": 5,
+        "section": "3.1 Rapid cooling of Cu64.5Zr35.5 alloy",
+        "snippet": "thermalized at 2000 K for 10 ns ... cooled down to 500 K at a cooling rate of 1010 K/s"
+      },
+      {
+        "field_path": "summary_metrics.total_simulation_length_ns",
+        "system_id": null,
+        "page": 6,
+        "section": "4. Performance benchmarks",
+        "snippet": "annealed at 300 K for 1 ns (500,000) steps"
+      },
+      {
+        "field_path": "summary_metrics.us_federal_funding_agencies",
+        "system_id": null,
+        "page": 8,
+        "section": "Acknowledgements",
+        "snippet": "Work at Ames Laboratory was supported by the US Department of Energy, Basic Energy Sciences, Division of Materials Science and Engineering, under Contract No. DE-AC02-07CH11358."
+      },
+      {
+        "field_path": "summary_metrics.funding_award_ids",
+        "system_id": null,
+        "page": 8,
+        "section": "Acknowledgements",
+        "snippet": "under Contract No. DE-AC02-07CH11358"
+      },
+      {
+        "field_path": "summary_metrics.hpc_center",
+        "system_id": null,
+        "page": 6,
+        "section": "4. Performance benchmarks",
+        "snippet": "Ames Lab “Maxwell” GPU cluster: 1 Tesla M40 ... NVIDIA “PSG” GPU cluster: 1 Tesla P100 ... Ames Lab “Brem12” CPU cluster: 32 MPI processes in 2 nodes (32 cores) ... AMD Opteron(TM) Processor 6220"
+      },
+      {
+        "field_path": "systems[0].md_software",
+        "system_id": "sys_cu64_5zr35_5_rapid_cooling_npt_fs",
+        "page": 5,
+        "section": "3.1 Rapid cooling of Cu64.5Zr35.5 alloy",
+        "snippet": "Results using HOOMD-blue and LAMMPS are indistinguishable within statistical error."
+      },
+      {
+        "field_path": "systems[2].md_software",
+        "system_id": "sys_ni3al_crystal_300K_4000atoms_nvt",
+        "page": 6,
+        "section": "4. Performance benchmarks",
+        "snippet": "The relative GPU to CPU performance ratio is computed by comparing TRPT collected for HOOMD-blue on a single GPU and LAMMPS on 32 CPU cores."
+      }
+    ]
+  }
+}

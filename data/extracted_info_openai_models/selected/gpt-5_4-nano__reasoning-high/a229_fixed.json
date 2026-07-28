@@ -1,0 +1,841 @@
+{
+  "paper": {
+    "title": "The Interplay of Ligand Properties and Core Size Dictates the Hydrophobicity of Monolayer-Protected Gold Nanoparticles",
+    "year": 2021,
+    "doi": "10.1021/acsnano.0c08623"
+  },
+  "screening": {
+    "article_type": [
+      "Original Research"
+    ],
+    "md_simulation_types": [
+      "All-Atomic"
+    ],
+    "is_original_research": true,
+    "has_relevant_atomistic_md": true,
+    "eligible_for_full_extraction": true,
+    "extraction_status": "eligible_for_full_extraction",
+    "screening_reason": "Original research article using atomistic molecular dynamics (CGenFF/CHARMM36 ligands, TIP3P water, explicit all-atom MD; includes hydration free energy mapping via unbiased/INDUS and restrained MD)."
+  },
+  "summary_metrics": {
+    "md_focus": "Phenomena study",
+    "simulation_or_experiment": "Both",
+    "area": "Materials Science",
+    "us_federal_funding_agencies": [
+      "NSF",
+      "DoE"
+    ],
+    "funding_award_ids": [],
+    "hpc_center": [
+      "UW-Madison Center for High Throughput Computing (CHTC)"
+    ],
+    "access_teragrid_xsede_award_ids": [],
+    "access_teragrid_xsede_resources": [],
+    "md_software": [
+      "Gromacs"
+    ],
+    "md_software_version": [
+      "2016"
+    ],
+    "force_field": [
+      "CGenFF/CHARMM36 (ligands)",
+      "INTERFACE (gold)",
+      "TIP3P (water)"
+    ],
+    "time_step_fs": [
+      2
+    ],
+    "trajectory_recording_frequency_ps": [
+      1,
+      10
+    ],
+    "production_ensemble": [
+      "NVT",
+      "NPT"
+    ],
+    "barostat": "Berendsen; Parrinello-Rahman (including anisotropic in z for planar SAM workflow)",
+    "thermostat": "velocity-rescale",
+    "long_range_electrostatics": "smooth particle mesh Ewald (SPME/PME) with short-range cutoff 1.2 nm",
+    "number_of_simulated_systems": 6,
+    "total_independent_runs": null,
+    "typical_number_of_repetitions": null,
+    "max_number_of_repetitions": null,
+    "typical_run_simulation_length_ns": 50,
+    "max_simulation_length_ns": 50,
+    "total_simulation_length_ns": null,
+    "typical_atoms_count": null,
+    "max_atoms_count": 29862,
+    "atoms_identification_method": "Unknown",
+    "protocol_method": [],
+    "can_atoms_be_inferred": true,
+    "can_simulation_length_be_inferred": true,
+    "atoms_reasoning_summary": "Total atom count is not explicitly reported and required inputs (complete box dimensions/volume and full ligand/gold atom counts) are not provided in the extracted text, so atom count cannot be determined.",
+    "simulation_length_identification_method": "Direct",
+    "simulation_length_reasoning_summary": "Production MD lengths are explicitly stated as 50 ns for planar SAM and GNP restrained NVT workflows; the propane-water workflow reports segment lengths (2 ns + 4 ns + 12 ns) so its run length comes from summing described segments.",
+    "summary_derivation_note": "number_of_simulated_systems counts eligible AA systems in systems[]. typical/max run lengths are taken from the primary 2 nm saturated GNP system (50 ns). total_simulation_length_ns is not computed because the number of representative GNP configurations (and thus independent run counts) is not explicitly provided for most systems."
+  },
+  "systems": [
+    {
+      "system_id": "planar_sam_saturated",
+      "system_name": "Planar Au(111) double SAM with saturated ligands (varied end groups)",
+      "system_role": "secondary",
+      "system_description": "A planar FCC Au layer with two grafted SAMs on opposite sides; water layer above each SAM with a vacuum buffer. Used to compute hydration free energies (μA via INDUS for large cavities and μL via local spherical cavities) at the SAM-water interface.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "Gromacs"
+      ],
+      "md_software_version": [
+        "2016"
+      ],
+      "force_field": [
+        "CGenFF/CHARMM36 (ligands)",
+        "INTERFACE (gold)",
+        "TIP3P (water)"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": 1,
+      "production_ensemble": "NVT",
+      "barostat": "Berendsen; Parrinello-Rahman (including anisotropic in z for equilibration workflow)",
+      "thermostat": "velocity-rescale",
+      "long_range_electrostatics": "smooth particle mesh Ewald (SPME/PME) with short-range cutoff 1.2 nm",
+      "independent_runs": null,
+      "protocol_method": [
+        "Energy minimization",
+        "NPT equilibration for 6 ns with Berendsen barostat",
+        "NPT equilibration for 5 ns with anisotropic Parrinello-Rahman barostat (z-dimension only)",
+        "Two 5 ns restrained NPT simulations (Berendsen for first 5 ns; Parrinello-Rahman for next 5 ns)",
+        "Add 5 nm buffering vacuum layer above each SAM",
+        "50 ns restrained NVT production simulation; gold and sulfur restrained (spring 500,000 kJ/(mol nm2)); ligand heavy atoms (except sulfur) restrained (spring 50 kJ/(mol nm2))",
+        "Trajectory output every 1 ps during the restrained 50 ns NVT production"
+      ],
+      "run_simulation_length_ns": 50,
+      "max_run_simulation_length_ns": 50,
+      "total_simulation_length_ns": null,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "The workflow states a 50 ns restrained NVT production simulation initiates after adding the vacuum layer, and μL is computed from the resulting MD sampling.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "Total atom count for the full SAM/Au/water system is not explicitly reported, and complete box dimensions and ligand/gold atom counts are not provided in the extracted text, so atom count remains undetermined.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count for the full planar SAM system is reported in the provided text."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "Molecular formulas and complete molecule counts for all ligands, gold atoms, and water in the specific simulation box are not fully provided in the extracted text."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No full simulation box side lengths or box volume are provided (only qualitative layer thicknesses like 5 nm water and 5 nm vacuum are stated)."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius candidates (Rg) are provided."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "Not applicable: residues count/model inputs for a globular protein-like system are not relevant or provided."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code is provided for this system."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "While some structural descriptions are given (e.g., SAM ligand count not stated for each end group in extracted text), there is insufficient information to infer total atom count reliably."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    },
+    {
+      "system_id": "gnp_2nm_saturated",
+      "system_name": "2 nm faceted GNP with saturated ligands (varied end groups)",
+      "system_role": "primary",
+      "system_description": "Faceted gold nanoparticles with 2 nm gold core diameter coated by saturated alkanethiol ligands; representative configurations selected and simulated with restraints to maintain a well-defined SAM-water interface. Local hydration free energies (μL) are computed from sampled cavities at the interface.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "Gromacs"
+      ],
+      "md_software_version": [
+        "2016"
+      ],
+      "force_field": [
+        "CGenFF/CHARMM36 (ligands)",
+        "INTERFACE (gold)",
+        "TIP3P (water)"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NVT",
+      "barostat": "Berendsen; Parrinello-Rahman",
+      "thermostat": "velocity-rescale",
+      "long_range_electrostatics": "smooth particle mesh Ewald (SPME/PME) with short-range cutoff 1.2 nm",
+      "independent_runs": null,
+      "protocol_method": [
+        "5 ns NPT equilibration (Berendsen barostat)",
+        "50 ns NPT production (Parrinello-Rahman barostat); last 40 ns used to select representative configurations",
+        "Two 2 ns restrained NPT simulations on representative configurations (Berendsen for first 2 ns; Parrinello-Rahman for next 2 ns)",
+        "50 ns restrained NVT production initiated from the last restrained NPT configuration; gold and sulfur atoms restrained (spring 500,000 kJ/(mol nm2)); ligand heavy atoms (except sulfur) restrained (spring 50 kJ/(mol nm2))"
+      ],
+      "run_simulation_length_ns": 50,
+      "max_run_simulation_length_ns": 50,
+      "total_simulation_length_ns": null,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "The methods state that restrained NVT production simulations for the representative GNP configurations are run for 50 ns.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "Total atom count is not explicitly reported and required inputs (complete box dimensions/volume and full ligand/gold atom counts) are not provided in the extracted text, so atom count cannot be determined.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count for the 2 nm saturated GNP systems is reported in the provided text."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "Molecular formulas and complete molecule counts for ligands (for each end group) and water in the specific simulation box are not provided in the extracted text."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No full simulation box side lengths or volume are given for the 2 nm GNP systems in the extracted text."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius candidates (Rg) are provided."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "Not applicable: residues count/model inputs for the globular protein-style estimation are not provided."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code is provided for this system."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "Although core size is given (2 nm gold core diameter), there is not enough additional information (exact number of ligands and atom-level composition) to infer total atom count."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    },
+    {
+      "system_id": "gnp_6nm_saturated",
+      "system_name": "6 nm faceted GNP with saturated ligands (CH3 and OH shown)",
+      "system_role": "secondary",
+      "system_description": "Faceted gold nanoparticles with 6 nm gold core diameter coated by saturated alkanethiol ligands; representative configurations simulated with restraints to maintain a well-defined SAM-water interface. Used to compare hydrophobicity trends vs 2 nm and planar systems.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "Gromacs"
+      ],
+      "md_software_version": [
+        "2016"
+      ],
+      "force_field": [
+        "CGenFF/CHARMM36 (ligands)",
+        "INTERFACE (gold)",
+        "TIP3P (water)"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NVT",
+      "barostat": "Berendsen; Parrinello-Rahman",
+      "thermostat": "velocity-rescale",
+      "long_range_electrostatics": "smooth particle mesh Ewald (SPME/PME) with short-range cutoff 1.2 nm",
+      "independent_runs": null,
+      "protocol_method": [
+        "5 ns NPT equilibration (Berendsen barostat)",
+        "50 ns NPT production (Parrinello-Rahman barostat)",
+        "Two 2 ns restrained NPT simulations using representative configurations (Berendsen then Parrinello-Rahman)",
+        "50 ns restrained NVT production initiated from the last restrained NPT configuration; gold and sulfur restrained (500,000 kJ/(mol nm2)); ligand heavy atoms (except sulfur) restrained (50 kJ/(mol nm2))"
+      ],
+      "run_simulation_length_ns": 50,
+      "max_run_simulation_length_ns": 50,
+      "total_simulation_length_ns": null,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "The methods state restrained NVT production simulations are run for 50 ns for GNP systems (after selection of representative configurations).",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "Atom count is not explicitly provided, and the extracted text lacks complete box dimensions/volume and full ligand/water counts for the 6 nm systems; total atom count remains undetermined.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count for the 6 nm saturated GNP system is reported in the provided text."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "Complete ligand and solvent molecule counts/formulas for total atom computation are not present in the extracted text."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No full simulation box side lengths or box volume are provided in the extracted text for the 6 nm GNP system."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius candidates are provided."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "Not applicable: no residue count for a globular model is given."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code is provided."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "Core size alone (6 nm gold core diameter) is insufficient to infer total atom count without ligand counts and box/solvent counts."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    },
+    {
+      "system_id": "gnp_2nm_unsaturated_OH",
+      "system_name": "2 nm faceted GNP with unsaturated OH-terminated ligands (disrupted bundles)",
+      "system_role": "secondary",
+      "system_description": "2 nm gold core coated with OH-terminated ligands containing an unsaturated bond in the alkanethiol backbone, reducing SAM ordering and disrupting bundle formation; used to assess hydrophobicity map heterogeneity changes.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "Gromacs"
+      ],
+      "md_software_version": [
+        "2016"
+      ],
+      "force_field": [
+        "CGenFF/CHARMM36 (ligands)",
+        "INTERFACE (gold)",
+        "TIP3P (water)"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NVT",
+      "barostat": "Berendsen; Parrinello-Rahman",
+      "thermostat": "velocity-rescale",
+      "long_range_electrostatics": "smooth particle mesh Ewald (SPME/PME) with short-range cutoff 1.2 nm",
+      "independent_runs": null,
+      "protocol_method": [
+        "2 nm faceted GNP construction and equilibration using the GNP workflow described in Methods",
+        "Selection of representative configurations (based on bundle formation behavior)",
+        "Restrained NVT production simulation for 50 ns with gold/sulfur and ligand heavy atoms restrained (spring constants 500,000 and 50 kJ/(mol nm2), respectively)"
+      ],
+      "run_simulation_length_ns": 50,
+      "max_run_simulation_length_ns": 50,
+      "total_simulation_length_ns": null,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "The GNP protocol for representative restrained NVT production is stated as 50 ns, and the unsaturated/branched cases are analyzed using the same μL/hydration map approach for 2 nm GNPs.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "Total atom count is not explicitly given and required extracted inputs (box volume/dimensions and complete ligand/water counts) are missing for this unsaturated OH-terminated configuration.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count for the unsaturated OH-terminated 2 nm GNP system is provided in the extracted text."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "Complete ligand formulas and total molecule counts (ligands + water + gold composition) are not available in the extracted text."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No full box side lengths or volume are provided for this configuration."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No Rg values are provided."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "Not applicable (no residue count or globular model input)."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code is provided."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "The extracted text does not include enough system-level counts (e.g., number of ligands and solvent counts) to infer total atoms."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    },
+    {
+      "system_id": "gnp_2nm_branched_OH",
+      "system_name": "2 nm faceted GNP with branched OH-terminated ligands (disrupted bundles)",
+      "system_role": "secondary",
+      "system_description": "2 nm gold core coated with OH-terminated ligands with branched methylene groups in the backbone, disrupting bundle formation and affecting hydrophobicity map spatial heterogeneity.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "Gromacs"
+      ],
+      "md_software_version": [
+        "2016"
+      ],
+      "force_field": [
+        "CGenFF/CHARMM36 (ligands)",
+        "INTERFACE (gold)",
+        "TIP3P (water)"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NVT",
+      "barostat": "Berendsen; Parrinello-Rahman",
+      "thermostat": "velocity-rescale",
+      "long_range_electrostatics": "smooth particle mesh Ewald (SPME/PME) with short-range cutoff 1.2 nm",
+      "independent_runs": null,
+      "protocol_method": [
+        "2 nm faceted GNP construction and equilibration using the GNP workflow described in Methods",
+        "Selection of representative configurations (bundle-disruption behavior for branched ligands)",
+        "Restrained NVT production for 50 ns with gold/sulfur and ligand heavy atoms restrained (spring constants 500,000 and 50 kJ/(mol nm2), respectively)"
+      ],
+      "run_simulation_length_ns": 50,
+      "max_run_simulation_length_ns": 50,
+      "total_simulation_length_ns": null,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "The GNP restrained NVT production length is stated as 50 ns, and the branched-ligand systems are analyzed in the same μL/hydration map framework for 2 nm GNPs.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "Total atom count is not explicitly reported and the extracted text lacks sufficient box volume/dimensions and full ligand/solvent counts to compute total atoms for this branched OH-terminated GNP.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count for the branched OH-terminated 2 nm GNP system is provided in the extracted text."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "Complete ligand formulas and total molecule counts (ligands + water + gold) are not available in the extracted text."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No full simulation box side lengths or volume are provided for this configuration."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No Rg values are provided."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "Not applicable (no residue count or globular model input)."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code is provided."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "Insufficient system-level counts (e.g., number of ligands and solvent counts) to infer total atoms."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    },
+    {
+      "system_id": "gnp_2nm_OH_propane_water",
+      "system_name": "2 nm saturated OH-terminated GNP in propane-water mixture (competitive binding)",
+      "system_role": "comparison",
+      "system_description": "GNP hydrophobic-site mapping via competitive binding: 2 nm saturated OH-terminated GNP solvated with 1 mol% propane and 99 mol% water; gold and SAM atoms restrained to keep a constant SAM-water interface. Five iterations with different solvent initial configurations; cavity occupancy analyzed (last 10 ns of 12 ns NPT production).",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "Gromacs"
+      ],
+      "md_software_version": [
+        "2016"
+      ],
+      "force_field": [
+        "CGenFF/CHARMM36 (ligands)",
+        "INTERFACE (gold)",
+        "TIP3P (water)"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": 10,
+      "production_ensemble": "NPT",
+      "barostat": "Berendsen (equilibration); Parrinello-Rahman (production)",
+      "thermostat": "velocity-rescale",
+      "long_range_electrostatics": "smooth particle mesh Ewald (SPME/PME) with short-range cutoff 1.2 nm",
+      "independent_runs": 5,
+      "protocol_method": [
+        "Resize cubic simulation box with 1 nm between edge of box and the GNP; solvate with Packmol",
+        "Solvent composition: 1 mol% propane (96 molecules) and 99 mol% water (9602 molecules)",
+        "Gold and ligand atoms restrained using the same restraints as restrained NVT simulations",
+        "2 ns NPT equilibration at P = 1 bar (Berendsen barostat) and T = 300 K",
+        "4 ns NVT temperature annealing (gold core and SAM ligand atoms frozen; temperature ramp 300 -> 600 K for 1 ns, hold at 600 K for 1 ns, ramp down 600 -> 300 K for 1 ns, hold at 300 K for 1 ns)",
+        "12 ns NPT production at P = 1 bar (Parrinello-Rahman barostat) and T = 300 K",
+        "Use last 10 ns of the 12 ns NPT production for analysis; output configurations every 10 ps",
+        "Iterate the simulation procedure five times with different initial solvent configurations"
+      ],
+      "run_simulation_length_ns": 18,
+      "max_run_simulation_length_ns": 18,
+      "total_simulation_length_ns": 90,
+      "simulation_length_identification_method": "Summed over segments",
+      "simulation_length_reasoning_summary": "Run length is taken as the sum of explicitly stated segments (2 ns NPT equilibration + 4 ns NVT annealing + 12 ns NPT production = 18 ns) and total length multiplied by 5 iterations.",
+      "atom_count": 29862,
+      "atoms_identification_method": "From Chemical Formula",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted chemical composition.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [
+          {
+            "name": "propane",
+            "count": 96,
+            "atoms_per_molecule": 11
+          },
+          {
+            "name": "water",
+            "count": 9602,
+            "atoms_per_molecule": 3
+          }
+        ],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count is reported for the full GNP+ligand+solvent system."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "Although propane and water molecule counts are given, ligand atom counts/formulas and gold atom counts are not provided in the extracted text, so total atom sum cannot be completed."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit box side lengths or volume are provided in the extracted text."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius (Rg) candidates are provided."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "Not applicable (no residue count for a globular protein-like model)."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code is provided."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "The extracted text provides solvent molecule counts but not full ligand and gold composition/atom counts needed for a complete system atom total."
+          }
+        ],
+        "chosen_method": "From Chemical Formula",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": [
+            {
+              "name": "propane",
+              "count": 96,
+              "atoms_per_molecule": 11
+            },
+            {
+              "name": "water",
+              "count": 9602,
+              "atoms_per_molecule": 3
+            }
+          ]
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Chemical Formula",
+            "estimate": 29862
+          }
+        ],
+        "failure_reason": null
+      }
+    }
+  ],
+  "evidence": {
+    "field_evidence": [
+      {
+        "field_path": "paper.title",
+        "system_id": null,
+        "page": 1,
+        "section": "Abstract/Title",
+        "snippet": "The Interplay of Ligand Properties and Core Size Dictates the Hydrophobicity of Monolayer-Protected Gold Nanoparticles"
+      },
+      {
+        "field_path": "paper.year",
+        "system_id": null,
+        "page": 1,
+        "section": "Publication info",
+        "snippet": "Published: February 23, 2021"
+      },
+      {
+        "field_path": "paper.doi",
+        "system_id": null,
+        "page": 1,
+        "section": "Publication info",
+        "snippet": "https://dx.doi.org/10.1021/acsnano.0c08623"
+      },
+      {
+        "field_path": "screening.article_type",
+        "system_id": null,
+        "page": 1,
+        "section": "Article",
+        "snippet": "Article (ACS Nano, 2021, 15, 4534−4545)"
+      },
+      {
+        "field_path": "screening.md_simulation_types",
+        "system_id": null,
+        "page": 1,
+        "section": "Abstract",
+        "snippet": "using atomistic molecular dynamics simulations to calculate local hydration free energies"
+      },
+      {
+        "field_path": "summary_metrics.md_software",
+        "system_id": null,
+        "page": 9,
+        "section": "Simulation Parameters",
+        "snippet": "All classical MD simulations were performed using Gromacs 2016"
+      },
+      {
+        "field_path": "summary_metrics.time_step_fs",
+        "system_id": null,
+        "page": 9,
+        "section": "Simulation Parameters",
+        "snippet": "using the leapfrog integrator with a 2 fs time step"
+      },
+      {
+        "field_path": "summary_metrics.force_field",
+        "system_id": null,
+        "page": 9,
+        "section": "Simulation Parameters",
+        "snippet": "Ligands were parametrized with the CGenFF/CHARM36 force field... gold atoms were parametrized with the INTERFACE force field. Water was modeled using the TIP3P model."
+      },
+      {
+        "field_path": "systems[0].run_simulation_length_ns",
+        "system_id": "planar_sam_saturated",
+        "page": 9,
+        "section": "Planar SAM Simulations",
+        "snippet": "and the resulting configuration was used to initiate a 50 ns restrained NVT production simulation."
+      },
+      {
+        "field_path": "systems[0].trajectory_recording_frequency_ps",
+        "system_id": "planar_sam_saturated",
+        "page": 9,
+        "section": "Planar SAM Simulations",
+        "snippet": "Configurations from all restrained 50 ns NVT production simulations were output every 1 ps."
+      },
+      {
+        "field_path": "systems[1].run_simulation_length_ns",
+        "system_id": "gnp_2nm_saturated",
+        "page": 9,
+        "section": "GNP Simulations",
+        "snippet": "The last configuration was used to initiate restrained NVT production simulations for 50 ns"
+      },
+      {
+        "field_path": "systems[2].run_simulation_length_ns",
+        "system_id": "gnp_6nm_saturated",
+        "page": 9,
+        "section": "GNP Simulations",
+        "snippet": "Faceted GNPs with 2 and 6 nm gold core diameters were constructed... then a 50 ns NPT production simulation... initiate restrained NVT production simulations for 50 ns"
+      },
+      {
+        "field_path": "systems[5].independent_runs",
+        "system_id": "gnp_2nm_OH_propane_water",
+        "page": 9,
+        "section": "Propane-Water Simulations",
+        "snippet": "The simulation procedure was iterated five times with different initial solvent configurations"
+      },
+      {
+        "field_path": "systems[5].protocol_method",
+        "system_id": "gnp_2nm_OH_propane_water",
+        "page": 9,
+        "section": "Propane-Water Simulations",
+        "snippet": "(1) 2 ns NPT equilibration... (2) 4 ns NVT temperature annealing... and (3) 12 ns NPT production"
+      },
+      {
+        "field_path": "systems[5].trajectory_recording_frequency_ps",
+        "system_id": "gnp_2nm_OH_propane_water",
+        "page": 9,
+        "section": "Propane-Water Simulations",
+        "snippet": "The last 10 ns of the 12 ns NPT production simulation was used for analysis with configurations output every 10 ps."
+      },
+      {
+        "field_path": "systems[5].atom_inference_debug.chemical_formula_components",
+        "system_id": "gnp_2nm_OH_propane_water",
+        "page": 9,
+        "section": "Propane-Water Simulations",
+        "snippet": "solvated using Packmol71 with 1 mol % propane (96 molecules) and 99 mol % water (9602 molecules)."
+      },
+      {
+        "field_path": "summary_metrics.hpc_center",
+        "system_id": null,
+        "page": 10,
+        "section": "Acknowledgments",
+        "snippet": "This work used the computing resources of the UW-Madison Center for High Throughput Computing (CHTC)"
+      },
+      {
+        "field_path": "summary_metrics.us_federal_funding_agencies",
+        "system_id": null,
+        "page": 10,
+        "section": "Acknowledgments",
+        "snippet": "supported by the National Science Foundation and ... U.S. Department of Energy’s Office of Science"
+      }
+    ]
+  }
+}

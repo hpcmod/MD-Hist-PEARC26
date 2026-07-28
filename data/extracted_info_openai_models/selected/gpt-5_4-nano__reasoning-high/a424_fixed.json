@@ -1,0 +1,751 @@
+{
+  "paper": {
+    "title": "Triple-Helix Conformation of a Polysaccharide Determined with Light Scattering, AFM, and Molecular Dynamics Simulation",
+    "year": 2018,
+    "doi": "10.1021/acs.macromol.8b02017"
+  },
+  "screening": {
+    "article_type": [
+      "Original Research"
+    ],
+    "md_simulation_types": [
+      "All-Atomic"
+    ],
+    "is_original_research": true,
+    "has_relevant_atomistic_md": true,
+    "eligible_for_full_extraction": true,
+    "extraction_status": "eligible_for_full_extraction",
+    "screening_reason": null
+  },
+  "summary_metrics": {
+    "md_focus": "Phenomena study",
+    "simulation_or_experiment": "Both",
+    "area": "Biomolecules",
+    "us_federal_funding_agencies": [],
+    "funding_award_ids": [],
+    "hpc_center": [],
+    "access_teragrid_xsede_award_ids": [],
+    "access_teragrid_xsede_resources": [],
+    "md_software": [
+      "GROMACS"
+    ],
+    "md_software_version": [
+      "2016.4"
+    ],
+    "force_field": [
+      "GLYCAM_06j-1"
+    ],
+    "time_step_fs": [
+      2
+    ],
+    "trajectory_recording_frequency_ps": [],
+    "production_ensemble": [
+      "NVT"
+    ],
+    "barostat": null,
+    "thermostat": null,
+    "long_range_electrostatics": "PME (water); 1.2 nm cutoff for Coulomb interactions (vacuum, as stated)",
+    "number_of_simulated_systems": 5,
+    "total_independent_runs": 22,
+    "typical_number_of_repetitions": 1,
+    "max_number_of_repetitions": 10,
+    "typical_run_simulation_length_ns": 60,
+    "max_simulation_length_ns": 200,
+    "total_simulation_length_ns": 4120,
+    "typical_atoms_count": 19392,
+    "max_atoms_count": 19392,
+    "atoms_identification_method": "From Volume",
+    "protocol_method": [
+      "Simulated annealing (NVT with PBC; 400→200 K over 200 ns; cooling rate 1 K/ns) to obtain lowest-energy helix structures",
+      "All-atom MD in water (TIP3P) in an explicit water box with NVT at 300 K; first relaxed 20 ns then production 40 ns; PME electrostatics; 1.2 nm van der Waals cutoff"
+    ],
+    "can_atoms_be_inferred": true,
+    "can_simulation_length_be_inferred": true,
+    "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+    "simulation_length_identification_method": "Direct",
+    "simulation_length_reasoning_summary": "Vacuum simulated annealing length was explicitly 200 ns per annealing run; water MD used an explicit 20 ns relaxation plus 40 ns production (total 60 ns) per system/run.",
+    "summary_derivation_note": "The primary system was chosen as the triple-helix BFP in pure water (most emphasized for stability confirmation). Typical run length and repetitions were taken from that system; total simulation length sums atomistic MD/annealing durations across all eligible AA systems and their stated independent runs."
+  },
+  "systems": [
+    {
+      "system_id": "vac_singlehelix_SA",
+      "system_name": "Single-helix BFP chain in vacuum (simulated annealing)",
+      "system_role": "comparison",
+      "system_description": "All-atom single BFP chain optimized in vacuum via simulated annealing after generating multiple random torsion-angle initial structures.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "2016.4"
+      ],
+      "force_field": [
+        "GLYCAM_06j-1"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NVT",
+      "barostat": null,
+      "thermostat": "Simulated annealing temperature ramp (400→200 K; cooling rate 1 K/ns)",
+      "long_range_electrostatics": "Cutoff for Coulomb interactions at 1.2 nm (PME not mentioned for vacuum)",
+      "independent_runs": 10,
+      "protocol_method": [
+        "Generate 500 initial structures with random Φ and Ψ torsion angles; steepest-descent optimization; select 10 lowest-energy structures for simulated annealing",
+        "Simulated annealing in vacuum: NVT ensemble with periodic boundary conditions",
+        "Temperature strategy: drop from 400 to 200 K over 200 ns (cooling rate 1 K/ns)",
+        "Integrator: Verlet-LeapFrog; timestep 2 fs",
+        "Cutoff distance: 1.2 nm for van der Waals and Coulomb interactions"
+      ],
+      "run_simulation_length_ns": 200,
+      "max_run_simulation_length_ns": 200,
+      "total_simulation_length_ns": 2000,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "Explicitly stated that simulated annealing ran from 400 to 200 K over 200 ns; 10 structures were selected to carry out annealing.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "Atom count for the modeled BFP chain was not explicitly reported; box dimensions for the vacuum/PBC simulation were not provided, and no chemical formula sufficient for stoichiometric atom counting was given.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count for the vacuum BFP chain is provided."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No chemical formula (or per-molecule composition) for the simulated BFP chain is provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit simulation box dimensions/volume for the vacuum/PBC simulation are provided."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No MD-derived gyration radius (Rg) candidates for this system are provided."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Globular-model atom estimate requires amino-acid residue count; none is stated."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code for the system is provided."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "Although repeating-unit counts are described, full chemical stoichiometry needed to compute total atoms is not provided; atom count would be speculative."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    },
+    {
+      "system_id": "vac_doublehelix_SA",
+      "system_name": "Double-helix BFP chains in vacuum (simulated annealing)",
+      "system_role": "comparison",
+      "system_description": "All-atom double-helix BFP chains constructed from rotating/combining single-chain helix structures and annealed in vacuum.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "2016.4"
+      ],
+      "force_field": [
+        "GLYCAM_06j-1"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NVT",
+      "barostat": null,
+      "thermostat": "Simulated annealing temperature ramp (400→200 K; cooling rate 1 K/ns)",
+      "long_range_electrostatics": "Cutoff for Coulomb interactions at 1.2 nm (PME not mentioned for vacuum)",
+      "independent_runs": 5,
+      "protocol_method": [
+        "Generate 5 initial structures for the double-helix type by rotating 180° around the helical axis and combining two chains with slight translations along the helical axis",
+        "Simulated annealing in vacuum: NVT ensemble with periodic boundary conditions",
+        "Temperature strategy: drop from 400 to 200 K over 200 ns (cooling rate 1 K/ns)",
+        "Integrator: Verlet-LeapFrog; timestep 2 fs",
+        "Cutoff distance: 1.2 nm for van der Waals and Coulomb interactions"
+      ],
+      "run_simulation_length_ns": 200,
+      "max_run_simulation_length_ns": 200,
+      "total_simulation_length_ns": 1000,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "The same annealing conditions described for the vacuum case were applied; the temperature ramp duration was explicitly 200 ns and 5 initial structures were annealed.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "No explicit total atom count or simulation box volume is provided for this vacuum/PBC setup, and chemical stoichiometry sufficient for atom counting is not given.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count for the vacuum double-helix setup is provided."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No chemical formula (or per-molecule composition) for the simulated double-helix BFP system is provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit simulation box dimensions/volume for the vacuum/PBC simulation are provided."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No MD-derived gyration radius (Rg) candidates for this system are provided."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Globular-model atom estimate requires amino-acid residue count; none is stated."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code is provided for this system."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "Repeating-unit/chain construction details are described, but full stoichiometric composition is not provided; computing total atoms would be speculative."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    },
+    {
+      "system_id": "vac_triplehelix_SA",
+      "system_name": "Triple-helix BFP chains in vacuum (simulated annealing)",
+      "system_role": "secondary",
+      "system_description": "All-atom triple-helix BFP constructed from rotating/combining single-chain helix structures and optimized/annealed in vacuum.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "2016.4"
+      ],
+      "force_field": [
+        "GLYCAM_06j-1"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NVT",
+      "barostat": null,
+      "thermostat": "Simulated annealing temperature ramp (400→200 K; cooling rate 1 K/ns)",
+      "long_range_electrostatics": "Cutoff for Coulomb interactions at 1.2 nm (PME not mentioned for vacuum)",
+      "independent_runs": 5,
+      "protocol_method": [
+        "Generate 5 initial structures for the triple-helix type by rotating 120°/240° around the helical axis and combining three chains with slight translations along the helical axis",
+        "Simulated annealing in vacuum: NVT ensemble with periodic boundary conditions",
+        "Temperature strategy: drop from 400 to 200 K over 200 ns (cooling rate 1 K/ns)",
+        "Integrator: Verlet-LeapFrog; timestep 2 fs",
+        "Cutoff distance: 1.2 nm for van der Waals and Coulomb interactions"
+      ],
+      "run_simulation_length_ns": 200,
+      "max_run_simulation_length_ns": 200,
+      "total_simulation_length_ns": 1000,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "Annealing duration is explicitly 200 ns for the vacuum simulated annealing conditions, and 5 initial triple-helix structures were annealed.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "Atom count is not explicitly provided and vacuum simulation box dimensions are not given; chemical composition for atom counting is not fully specified.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count for the vacuum triple-helix setup is provided."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No chemical formula (or per-molecule composition) for the simulated triple-helix BFP system is provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit simulation box dimensions/volume for the vacuum/PBC simulation are provided."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No MD-derived gyration radius (Rg) candidates for this system are provided."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Globular-model atom estimate requires amino-acid residue count; none is stated."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code is provided for this system."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "Repeating-unit/chain construction is described, but full stoichiometric composition is not provided; computing total atoms would be speculative."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    },
+    {
+      "system_id": "water_singlehelix_NVT",
+      "system_name": "Single-helix BFP in pure water (relaxation + production MD)",
+      "system_role": "comparison",
+      "system_description": "All-atom single-helix BFP placed into an explicit water box and simulated at 300 K using NVT.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "2016.4"
+      ],
+      "force_field": [
+        "GLYCAM_06j-1"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NVT",
+      "barostat": null,
+      "thermostat": null,
+      "long_range_electrostatics": "PME",
+      "independent_runs": 1,
+      "protocol_method": [
+        "Build an explicit water box around the optimized single-helix structure",
+        "Simulation box size: 12 × 4 × 4 nm^3 (PBC)",
+        "Water model: TIP3P",
+        "Ensemble: NVT at 300 K",
+        "Electrostatics: PME; van der Waals cutoff 1.2 nm",
+        "Relaxation at 300 K for 20 ns, then production for 40 ns"
+      ],
+      "run_simulation_length_ns": 60,
+      "max_run_simulation_length_ns": 60,
+      "total_simulation_length_ns": 60,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "Stated relaxation time (20 ns) plus production time (40 ns) for the water MD systems; total 60 ns.",
+      "atom_count": 19392,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          12,
+          4,
+          4
+        ],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count for the water simulation is provided."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No chemical formula/components for the simulated BFP chain are provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Atom-from-volume estimate requires box volume in nm^3; only side lengths are provided and box_volume_nm3 is left null per extraction rules."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No MD-derived gyration radius (Rg) candidates are provided for this system."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Globular-model atom estimate requires amino-acid residue count; none is stated."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code for the system is provided."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "Water molecule count is given, but polysaccharide atom counts are not explicitly provided and full chemical stoichiometry is not available."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 192.0,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 19392
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "water_triplehelix_NVT",
+      "system_name": "Triple-helix BFP in pure water (relaxation + production MD)",
+      "system_role": "primary",
+      "system_description": "All-atom triple-helix BFP placed into an explicit water box and simulated at 300 K using NVT.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "2016.4"
+      ],
+      "force_field": [
+        "GLYCAM_06j-1"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NVT",
+      "barostat": null,
+      "thermostat": null,
+      "long_range_electrostatics": "PME",
+      "independent_runs": 1,
+      "protocol_method": [
+        "Build an explicit water box around the optimized triple-helix structure",
+        "Simulation box size: 12 × 4 × 4 nm^3 (PBC)",
+        "Water model: TIP3P",
+        "Ensemble: NVT at 300 K",
+        "Electrostatics: PME; van der Waals cutoff 1.2 nm",
+        "Relaxation at 300 K for 20 ns, then production for 40 ns"
+      ],
+      "run_simulation_length_ns": 60,
+      "max_run_simulation_length_ns": 60,
+      "total_simulation_length_ns": 60,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "Stated relaxation time (20 ns) plus production time (40 ns) for the water MD systems; total 60 ns.",
+      "atom_count": 19392,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          12,
+          4,
+          4
+        ],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count for the water simulation is provided."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No chemical formula/components for the simulated BFP chain are provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Atom-from-volume estimate requires box volume in nm^3; only side lengths are provided and box_volume_nm3 is left null per extraction rules."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No MD-derived gyration radius (Rg) candidates are provided for this system."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Globular-model atom estimate requires amino-acid residue count; none is stated."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code for the system is provided."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "Water molecule count is given, but polysaccharide atom counts are not explicitly provided and full chemical stoichiometry is not available."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 192.0,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 19392
+          }
+        ],
+        "failure_reason": null
+      }
+    }
+  ],
+  "evidence": {
+    "field_evidence": [
+      {
+        "field_path": "paper.title",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "“Triple-Helix Conformation of a Polysaccharide Determined with Light Scattering, AFM, and Molecular Dynamics Simulation”"
+      },
+      {
+        "field_path": "paper.year",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "“Published: December 6, 2018”"
+      },
+      {
+        "field_path": "paper.doi",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "“DOI: 10.1021/acs.macromol.8b02017”"
+      },
+      {
+        "field_path": "screening.article_type",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "“Article” (and paper reports original experimental + MD simulation results)"
+      },
+      {
+        "field_path": "screening.md_simulation_types",
+        "system_id": null,
+        "page": 3,
+        "section": "Molecular Dynamics Simulation",
+        "snippet": "“Full atomic molecular dynamics (MD) simulation combined with simulated annealing (SA) algorithm…”"
+      },
+      {
+        "field_path": "summary_metrics.md_software",
+        "system_id": null,
+        "page": 3,
+        "section": "Molecular Dynamics Simulation: Simulation Software and Force Field",
+        "snippet": "“The Gromacs-2016.4 software package…”"
+      },
+      {
+        "field_path": "summary_metrics.md_software_version",
+        "system_id": null,
+        "page": 3,
+        "section": "Molecular Dynamics Simulation: Simulation Software and Force Field",
+        "snippet": "“Gromacs-2016.4”"
+      },
+      {
+        "field_path": "summary_metrics.force_field",
+        "system_id": null,
+        "page": 3,
+        "section": "Molecular Dynamics Simulation: Simulation Software and Force Field",
+        "snippet": "“The force field model is GLYCAM_06j-1 … based on the AMBER force field.”"
+      },
+      {
+        "field_path": "systems[0].time_step_fs",
+        "system_id": "vac_singlehelix_SA",
+        "page": 3,
+        "section": "Molecular Dynamics Simulation: Simulation Software and Force Field",
+        "snippet": "“the integral step length was 2 fs.”"
+      },
+      {
+        "field_path": "systems[0].protocol_method",
+        "system_id": "vac_singlehelix_SA",
+        "page": 3,
+        "section": "Molecular Dynamics Simulation: Simulation Software and Force Field",
+        "snippet": "“The temperature strategy of simulated annealing was set to drop from 400 to 200 K by 200 ns… 500 different initial structures… then… 10 structures with lowest energies… simulated annealing… ”"
+      },
+      {
+        "field_path": "systems[0].independent_runs",
+        "system_id": "vac_singlehelix_SA",
+        "page": 3,
+        "section": "Molecular Dynamics Simulation: Simulation Software and Force Field",
+        "snippet": "“10 structures with lowest energies was selected to carry out simulated annealing from 400 to 200 K by 200 ns.”"
+      },
+      {
+        "field_path": "systems[0].run_simulation_length_ns",
+        "system_id": "vac_singlehelix_SA",
+        "page": 3,
+        "section": "Molecular Dynamics Simulation: Simulation Software and Force Field",
+        "snippet": "“simulated annealing from 400 to 200 K by 200 ns”"
+      },
+      {
+        "field_path": "systems[1].independent_runs",
+        "system_id": "vac_doublehelix_SA",
+        "page": 3,
+        "section": "Molecular Dynamics Simulation: Simulation Software and Force Field",
+        "snippet": "“we generated five initial structures for both double-helix and triple-helix types”"
+      },
+      {
+        "field_path": "systems[1].run_simulation_length_ns",
+        "system_id": "vac_doublehelix_SA",
+        "page": 3,
+        "section": "Molecular Dynamics Simulation: Simulation Software and Force Field",
+        "snippet": "“After simulated annealing at the same conditions above…” (conditions include “by 200 ns”)"
+      },
+      {
+        "field_path": "systems[2].independent_runs",
+        "system_id": "vac_triplehelix_SA",
+        "page": 3,
+        "section": "Molecular Dynamics Simulation: Simulation Software and Force Field",
+        "snippet": "“we generated five initial structures for both double-helix and triple-helix types”"
+      },
+      {
+        "field_path": "systems[2].run_simulation_length_ns",
+        "system_id": "vac_triplehelix_SA",
+        "page": 3,
+        "section": "Molecular Dynamics Simulation: Simulation Software and Force Field",
+        "snippet": "“After simulated annealing at the same conditions above…” (conditions include “by 200 ns”)"
+      },
+      {
+        "field_path": "systems[3].atom_inference_debug.box_side_lengths_nm",
+        "system_id": "water_singlehelix_NVT",
+        "page": 3,
+        "section": "MD simulations in pure water of the triple-helix BFP chain",
+        "snippet": "“The size of the simulation box was 12 × 4 × 4 nm3”"
+      },
+      {
+        "field_path": "systems[3].long_range_electrostatics",
+        "system_id": "water_singlehelix_NVT",
+        "page": 3,
+        "section": "MD simulations in pure water of the triple-helix BFP chain",
+        "snippet": "“the long-range Coulomb interaction was calculated by the PME method.”"
+      },
+      {
+        "field_path": "systems[3].run_simulation_length_ns",
+        "system_id": "water_singlehelix_NVT",
+        "page": 3,
+        "section": "MD simulations in pure water of the triple-helix BFP chain",
+        "snippet": "“first relaxed at 300 K by 20 ns and then followed with a production simulation of 40 ns.”"
+      },
+      {
+        "field_path": "systems[4].atom_inference_debug.box_side_lengths_nm",
+        "system_id": "water_triplehelix_NVT",
+        "page": 3,
+        "section": "MD simulations in pure water of the triple-helix BFP chain",
+        "snippet": "“The size of the simulation box was 12 × 4 × 4 nm3”"
+      },
+      {
+        "field_path": "systems[4].independent_runs",
+        "system_id": "water_triplehelix_NVT",
+        "page": 3,
+        "section": "MD simulations in pure water of the triple-helix BFP chain",
+        "snippet": "“MD simulations in pure water… The systems were first relaxed… then… production…” (no multiple trajectories/repetitions specified)"
+      },
+      {
+        "field_path": "systems[4].run_simulation_length_ns",
+        "system_id": "water_triplehelix_NVT",
+        "page": 3,
+        "section": "MD simulations in pure water of the triple-helix BFP chain",
+        "snippet": "“first relaxed… 20 ns… then… production simulation of 40 ns.”"
+      },
+      {
+        "field_path": "summary_metrics.total_simulation_length_ns",
+        "system_id": null,
+        "page": 3,
+        "section": "Molecular Dynamics Simulation: Simulation Software and Force Field",
+        "snippet": "“simulated annealing… by 200 ns” and “relaxed… 20 ns and… production simulation of 40 ns.”"
+      }
+    ]
+  }
+}

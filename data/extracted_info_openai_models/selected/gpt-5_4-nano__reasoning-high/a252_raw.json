@@ -1,0 +1,1469 @@
+{
+  "result": {
+    "paper": {
+      "title": "Statistical Convergence of Equilibrium Properties in Simulations of Molecular Solutes Embedded in Lipid Bilayers",
+      "year": 2011,
+      "doi": "10.1021/ct200316w"
+    },
+    "screening": {
+      "article_type": [
+        "Original Research"
+      ],
+      "md_simulation_types": [
+        "All-Atomic"
+      ],
+      "is_original_research": true,
+      "has_relevant_atomistic_md": true,
+      "eligible_for_full_extraction": true,
+      "extraction_status": "eligible_for_full_extraction",
+      "screening_reason": "Paper is original research and uses atomistic MD (GROMACS with OPLS-AA/L and Berger parameters; all-atom solute models with explicit hydrogens implied by constraints and force fields)."
+    },
+    "summary_metrics": {
+      "md_focus": "Phenomena study",
+      "simulation_or_experiment": "Simulation",
+      "area": "Biomolecules",
+      "us_federal_funding_agencies": [],
+      "funding_award_ids": [
+        "CIHR MOP-43998"
+      ],
+      "hpc_center": [
+        "SciNet (GPC supercomputer)"
+      ],
+      "access_teragrid_xsede_award_ids": [],
+      "access_teragrid_xsede_resources": [],
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "4.0.7"
+      ],
+      "force_field": [
+        "OPLS-AA/L (solute models)",
+        "Berger parameters (DOPC)",
+        "TIP3P (water model)"
+      ],
+      "time_step_fs": [
+        2
+      ],
+      "trajectory_recording_frequency_ps": [
+        10
+      ],
+      "production_ensemble": [
+        "NPT"
+      ],
+      "barostat": "Semi-isotropic Berendsen barostat at 1 bar (coupling constant 1 ps)",
+      "thermostat": "Berendsen thermostat at 298 K (three separate thermostats for water, lipids, and solute; coupling constant 0.1 ps)",
+      "long_range_electrostatics": "Smooth PME (real-space cutoff 1 nm; Fourier grid spacing 0.12 nm)",
+      "number_of_simulated_systems": 2,
+      "total_independent_runs": 60,
+      "typical_number_of_repetitions": 24,
+      "max_number_of_repetitions": 36,
+      "typical_run_simulation_length_ns": 6765,
+      "max_simulation_length_ns": 6765,
+      "total_simulation_length_ns": 405900,
+      "typical_atoms_count": null,
+      "max_atoms_count": null,
+      "atoms_identification_method": "Unknown",
+      "protocol_method": [
+        "Umbrella sampling (WHAM) of solute insertion along bilayer normal z into hydrated DOPC (32 lipids per leaflet) using harmonic restraints (force constant 3000 kJ/mol/nm^2)",
+        "Umbrella windows across bulk water to bilayer center; solute insertion depth restrained/stored every 1 ps; coordinates saved every 10 ps",
+        "NPT MD with semi-isotropic Berendsen pressure coupling and Berendsen temperature coupling at 298 K; SETTLE/P-LINCS constraints",
+        "Long-range electrostatics via smooth particle-mesh Ewald (PME)"
+      ],
+      "can_atoms_be_inferred": null,
+      "can_simulation_length_be_inferred": true,
+      "atoms_reasoning_summary": null,
+      "simulation_length_identification_method": "From repetitions and per-run length",
+      "simulation_length_reasoning_summary": "For each solute system, PMF profiles are computed from US where each independent set contains 205 ns per umbrella across 33 umbrella windows (bulk water to bilayer center). Total length per independent set is 33×205 ns = 6765 ns, multiplied by 24 (methylpropane) or 36 (n-propylguanidinium) independent sets; totals sum to 405900 ns.",
+      "summary_derivation_note": "typical/max values are taken from the primary system (methylpropane) since both systems use the same per-set US length (33 umbrellas × 205 ns). Total simulation length is the sum over eligible AA/UA systems."
+    },
+    "systems": [
+      {
+        "system_id": "sys_methylpropane_dopc_us",
+        "system_name": "Methylpropane (leucine side-chain analog) in hydrated DOPC bilayer (umbrella sampling along z)",
+        "system_role": "primary",
+        "system_description": "Atomistic hydrated DOPC bilayer (32 lipids per leaflet) with one methylpropane solute embedded and restrained at multiple immersion depths z via US; multiple independent US sets generated from different starting bilayer conformations and solute orientations.",
+        "md_simulation_type": "All-Atomic",
+        "is_relevant_atomistic_md": true,
+        "md_software": [
+          "GROMACS"
+        ],
+        "md_software_version": [
+          "4.0.7"
+        ],
+        "force_field": [
+          "OPLS-AA/L (methylpropane)",
+          "Berger parameters (DOPC)",
+          "TIP3P (water model)"
+        ],
+        "time_step_fs": 2,
+        "trajectory_recording_frequency_ps": 10,
+        "production_ensemble": "NPT",
+        "barostat": "Semi-isotropic Berendsen barostat at 1 bar (coupling constant 1 ps)",
+        "thermostat": "Berendsen thermostat at 298 K (three separate thermostats for water, lipids, and solute; coupling constant 0.1 ps)",
+        "long_range_electrostatics": "Smooth PME (real-space cutoff 1 nm; Fourier grid spacing 0.12 nm)",
+        "independent_runs": 24,
+        "protocol_method": [
+          "Initial hydrated DOPC bilayer obtained from prior simulations; DOPC has 32 lipids per leaflet; box elongated along bilayer normal (z); excess water added to reach 4555 waters.",
+          "Umbrella sampling: solute insertion depth z harmonically restrained to umbrella center zi0 with force constant 3000 kJ/mol/nm^2; insertion depth stored every 1 ps; coordinates saved every 10 ps.",
+          "Umbrella windows: 205 ns per umbrella across 33 umbrellas spanning bulk water to bilayer center; PMFs computed via WHAM.",
+          "Independent evaluations: 24 distinct sets of US simulations for methylpropane (different bilayer conformations and two solute initial orientations)."
+        ],
+        "run_simulation_length_ns": 6765,
+        "max_run_simulation_length_ns": 6765,
+        "total_simulation_length_ns": 162360,
+        "simulation_length_identification_method": "From repetitions and per-run length",
+        "simulation_length_reasoning_summary": "From Results: PMFs computed from US with 205 ns at each of 33 umbrellas. Total per independent US set = 33×205 ns = 6765 ns. Independent sets repeated 24 times, giving total 6765×24 = 162360 ns.",
+        "atom_count": null,
+        "atoms_identification_method": "Unknown",
+        "atoms_reasoning_summary": "The article does not directly report total atom counts for the solvated bilayer+solute systems, and this extraction pass does not have sufficient explicit inputs (full box dimensions/volume and molecular formulas for all components) to compute atom counts reliably from chemical composition.",
+        "can_atoms_be_inferred": false,
+        "can_simulation_length_be_inferred": true,
+        "atom_inference_debug": {
+          "direct_atom_count": null,
+          "box_side_lengths_nm": [
+            10.8
+          ],
+          "box_volume_nm3": null,
+          "rg_candidates_nm": [],
+          "residue_count_from_text": null,
+          "residue_count_from_figures": null,
+          "pdb_code_candidates": [],
+          "residue_count_from_pdb": null,
+          "chemical_formula_components": [],
+          "method_attempts": [
+            {
+              "method": "Direct",
+              "status": "missing_inputs",
+              "reason": "No explicit total atom count for the simulated methylpropane/DOPC system is stated in the provided text."
+            },
+            {
+              "method": "From Chemical Formula",
+              "status": "missing_inputs",
+              "reason": "Molecular formulas of methylpropane/OPLS-AA/L solute variant and DOPC are not explicitly provided in the extracted text; chemical composition terms are not given in a form suitable for atom counting."
+            },
+            {
+              "method": "From Volume",
+              "status": "missing_inputs",
+              "reason": "Box volume (nm^3) is not explicitly provided; only the z-extent (10.8 nm) is stated without x/y dimensions."
+            },
+            {
+              "method": "Gyration Radius - From Volume",
+              "status": "missing_inputs",
+              "reason": "No gyration radius candidates (Rg) are provided."
+            },
+            {
+              "method": "Globular Model - From Volume",
+              "status": "missing_inputs",
+              "reason": "No amino-acid residue count is provided for the simulated system."
+            },
+            {
+              "method": "From PDB-Bank - Globular Model - From Volume",
+              "status": "missing_inputs",
+              "reason": "No PDB code and no residue count from PDB are provided."
+            },
+            {
+              "method": "Inferenced from text",
+              "status": "missing_inputs",
+              "reason": "The text does not provide sufficient numeric information to infer atom count confidently."
+            }
+          ],
+          "chosen_method": "Unknown",
+          "chosen_inputs": null,
+          "candidate_atom_estimates": [],
+          "failure_reason": "Insufficient information to calculate atom count in this extraction pass (no explicit total atom count, missing full box dimensions/volume, and missing molecular formula details for all components)."
+        }
+      },
+      {
+        "system_id": "sys_npropylguanidinium_dopc_us",
+        "system_name": "n-Propylguanidinium (arginine side-chain analog) in hydrated DOPC bilayer (umbrella sampling along z)",
+        "system_role": "secondary",
+        "system_description": "Atomistic hydrated DOPC bilayer (32 lipids per leaflet) with one n-propylguanidinium solute embedded and restrained at multiple immersion depths z via US; multiple independent US sets generated from different starting bilayer conformations and solute orientations; no counterion added.",
+        "md_simulation_type": "All-Atomic",
+        "is_relevant_atomistic_md": true,
+        "md_software": [
+          "GROMACS"
+        ],
+        "md_software_version": [
+          "4.0.7"
+        ],
+        "force_field": [
+          "OPLS-AA/L (n-propylguanidinium)",
+          "Berger parameters (DOPC)",
+          "TIP3P (water model)"
+        ],
+        "time_step_fs": 2,
+        "trajectory_recording_frequency_ps": 10,
+        "production_ensemble": "NPT",
+        "barostat": "Semi-isotropic Berendsen barostat at 1 bar (coupling constant 1 ps)",
+        "thermostat": "Berendsen thermostat at 298 K (three separate thermostats for water, lipids, and solute; coupling constant 0.1 ps)",
+        "long_range_electrostatics": "Smooth PME (real-space cutoff 1 nm; Fourier grid spacing 0.12 nm)",
+        "independent_runs": 36,
+        "protocol_method": [
+          "Initial hydrated DOPC bilayer obtained from prior simulations; DOPC has 32 lipids per leaflet; box elongated along bilayer normal (z); excess water added to reach 4555 waters.",
+          "Umbrella sampling: solute insertion depth z harmonically restrained to umbrella center zi0 with force constant 3000 kJ/mol/nm^2; insertion depth stored every 1 ps; coordinates saved every 10 ps.",
+          "Umbrella windows: 205 ns per umbrella across 33 umbrellas spanning bulk water to bilayer center; PMFs computed via WHAM.",
+          "Independent evaluations: 36 distinct sets of US simulations for n-propylguanidinium (different bilayer conformations and three solute initial orientations).",
+          "No counterion added; system retains +1 net charge."
+        ],
+        "run_simulation_length_ns": 6765,
+        "max_run_simulation_length_ns": 6765,
+        "total_simulation_length_ns": 243540,
+        "simulation_length_identification_method": "From repetitions and per-run length",
+        "simulation_length_reasoning_summary": "From Results: PMFs computed from US with 205 ns at each of 33 umbrellas. Total per independent US set = 33×205 ns = 6765 ns. Independent sets repeated 36 times, giving total 6765×36 = 243540 ns.",
+        "atom_count": null,
+        "atoms_identification_method": "Unknown",
+        "atoms_reasoning_summary": "The article does not directly report total atom counts for the solvated bilayer+solute systems, and this extraction pass does not have sufficient explicit inputs (full box dimensions/volume and molecular formulas for all components) to compute atom counts reliably from chemical composition.",
+        "can_atoms_be_inferred": false,
+        "can_simulation_length_be_inferred": true,
+        "atom_inference_debug": {
+          "direct_atom_count": null,
+          "box_side_lengths_nm": [
+            10.8
+          ],
+          "box_volume_nm3": null,
+          "rg_candidates_nm": [],
+          "residue_count_from_text": null,
+          "residue_count_from_figures": null,
+          "pdb_code_candidates": [],
+          "residue_count_from_pdb": null,
+          "chemical_formula_components": [],
+          "method_attempts": [
+            {
+              "method": "Direct",
+              "status": "missing_inputs",
+              "reason": "No explicit total atom count for the simulated n-propylguanidinium/DOPC system is stated in the provided text."
+            },
+            {
+              "method": "From Chemical Formula",
+              "status": "missing_inputs",
+              "reason": "Molecular formulas of the OPLS-AA/L n-propylguanidinium variant and DOPC are not explicitly provided in the extracted text; chemical composition terms are not given in a suitable format for atom counting."
+            },
+            {
+              "method": "From Volume",
+              "status": "missing_inputs",
+              "reason": "Box volume (nm^3) is not explicitly provided; only the z-extent (10.8 nm) is stated without x/y dimensions."
+            },
+            {
+              "method": "Gyration Radius - From Volume",
+              "status": "missing_inputs",
+              "reason": "No gyration radius candidates (Rg) are provided."
+            },
+            {
+              "method": "Globular Model - From Volume",
+              "status": "missing_inputs",
+              "reason": "No amino-acid residue count is provided for the simulated system."
+            },
+            {
+              "method": "From PDB-Bank - Globular Model - From Volume",
+              "status": "missing_inputs",
+              "reason": "No PDB code and no residue count from PDB are provided."
+            },
+            {
+              "method": "Inferenced from text",
+              "status": "missing_inputs",
+              "reason": "The text does not provide sufficient numeric information to infer atom count confidently."
+            }
+          ],
+          "chosen_method": "Unknown",
+          "chosen_inputs": null,
+          "candidate_atom_estimates": [],
+          "failure_reason": "Insufficient information to calculate atom count in this extraction pass (no explicit total atom count, missing full box dimensions/volume, and missing molecular formula details for all components)."
+        }
+      }
+    ],
+    "evidence": {
+      "field_evidence": [
+        {
+          "field_path": "paper.title",
+          "system_id": null,
+          "page": 1,
+          "section": null,
+          "snippet": "“Statistical Convergence of Equilibrium Properties in Simulations of Molecular Solutes Embedded in Lipid Bilayers”"
+        },
+        {
+          "field_path": "paper.year",
+          "system_id": null,
+          "page": 1,
+          "section": null,
+          "snippet": "Published: October 05, 2011"
+        },
+        {
+          "field_path": "paper.doi",
+          "system_id": null,
+          "page": 1,
+          "section": null,
+          "snippet": "doi.org/10.1021/ct200316w"
+        },
+        {
+          "field_path": "screening.article_type",
+          "system_id": null,
+          "page": 1,
+          "section": "Abstract",
+          "snippet": "“Here, we critically examine the statistical convergence…”"
+        },
+        {
+          "field_path": "screening.md_simulation_types",
+          "system_id": null,
+          "page": 2,
+          "section": "Simulation Protocol",
+          "snippet": "“MD simulations were conducted with version 4.0.7 of the GROMACS simulation package… Methylpropane and n-propylguanidinium were modeled by the OPLS-AA/L parameters… DOPC was modeled by the Berger parameters.”"
+        },
+        {
+          "field_path": "summary_metrics.total_simulation_length_ns",
+          "system_id": null,
+          "page": 1,
+          "section": "Abstract",
+          "snippet": "“...for a total simulation time exceeding 400 μs.”"
+        },
+        {
+          "field_path": "systems[0].md_software",
+          "system_id": "sys_methylpropane_dopc_us",
+          "page": 2,
+          "section": "Simulation Protocol",
+          "snippet": "“MD simulations were conducted with version 4.0.7 of the GROMACS simulation package.”"
+        },
+        {
+          "field_path": "systems[0].force_field",
+          "system_id": "sys_methylpropane_dopc_us",
+          "page": 2,
+          "section": "Simulation Protocol",
+          "snippet": "“Methylpropane and n-propylguanidinium were modeled by the OPLS-AA/L parameters… DOPC was modeled by the Berger parameters.”"
+        },
+        {
+          "field_path": "systems[1].force_field",
+          "system_id": "sys_npropylguanidinium_dopc_us",
+          "page": 3,
+          "section": "Simulation Protocol",
+          "snippet": "“These simulations extend two earlier studies… (vi) Our n-propylguanidinium simulations did not contain a counterion.”"
+        },
+        {
+          "field_path": "systems[0].run_simulation_length_ns",
+          "system_id": "sys_methylpropane_dopc_us",
+          "page": 5,
+          "section": "Results",
+          "snippet": "“PMF profiles were computed from US simulations with 205 ns at each of 33 umbrellas… repeated 24… times for methylpropane”"
+        },
+        {
+          "field_path": "systems[1].run_simulation_length_ns",
+          "system_id": "sys_npropylguanidinium_dopc_us",
+          "page": 5,
+          "section": "Results",
+          "snippet": "“PMF profiles were computed from US simulations with 205 ns at each of 33 umbrellas… repeated 36… times for n-propylguanidinium”"
+        },
+        {
+          "field_path": "systems[0].time_step_fs",
+          "system_id": "sys_methylpropane_dopc_us",
+          "page": 2,
+          "section": "Simulation Protocol",
+          "snippet": "“The integration time step was 2 fs.”"
+        },
+        {
+          "field_path": "systems[0].trajectory_recording_frequency_ps",
+          "system_id": "sys_methylpropane_dopc_us",
+          "page": 2,
+          "section": "Simulation Protocol",
+          "snippet": "“Coordinates were saved every 10 ps.”"
+        },
+        {
+          "field_path": "systems[0].protocol_method",
+          "system_id": "sys_methylpropane_dopc_us",
+          "page": 3,
+          "section": "System Setup and Umbrella Sampling",
+          "snippet": "“During these simulations… solute insertion depth, z, was harmonically restrained… force constant of 3000 kJ/mol/nm2… and was stored every 1 ps.”"
+        },
+        {
+          "field_path": "systems[0].atom_inference_debug.box_side_lengths_nm",
+          "system_id": "sys_methylpropane_dopc_us",
+          "page": 2,
+          "section": "System Setup and Umbrella Sampling",
+          "snippet": "“...the spatial extent of the box along z was 10.8 (σ = 0.2) nm.”"
+        },
+        {
+          "field_path": "systems[0].barostat",
+          "system_id": "sys_methylpropane_dopc_us",
+          "page": 2,
+          "section": "Simulation Protocol",
+          "snippet": "“Simulation in the NpT ensemble was achieved by semi-isotropic coupling to Berendsen barostats at 1 bar…”"
+        },
+        {
+          "field_path": "systems[0].thermostat",
+          "system_id": "sys_methylpropane_dopc_us",
+          "page": 2,
+          "section": "Simulation Protocol",
+          "snippet": "“…coupling the water, lipids, and solute to three separate Berendsen thermostats at 298 K with coupling constants of 0.1 ps…”"
+        },
+        {
+          "field_path": "systems[0].long_range_electrostatics",
+          "system_id": "sys_methylpropane_dopc_us",
+          "page": 2,
+          "section": "Simulation Protocol",
+          "snippet": "“Coulomb interactions were calculated using the smooth particle-mesh Ewald method with a real-space cutoff of 1 nm and a Fourier grid spacing of 0.12 nm.”"
+        },
+        {
+          "field_path": "evidence.field_evidence",
+          "system_id": null,
+          "page": 12,
+          "section": "Acknowledgment",
+          "snippet": "“Computations were performed on the GPC supercomputer at the SciNet HPC Consortium.”"
+        }
+      ]
+    }
+  },
+  "metrics": {
+    "input_tokens": 31139,
+    "cached_input_tokens": 3840,
+    "output_tokens": 12578,
+    "reasoning_tokens": 7654,
+    "total_tokens": 43717,
+    "response_id": "resp_0736adf09974474e0169c1c6900c708196bc87b6859a4d656b",
+    "status": "completed",
+    "model": "gpt-5.4-nano-2026-03-17",
+    "wall_seconds": 65.59528482472524
+  },
+  "uploaded_file_id": "file-WKsQyjyyYRZNTp2cdMxtQM",
+  "raw_response": {
+    "id": "resp_0736adf09974474e0169c1c6900c708196bc87b6859a4d656b",
+    "created_at": 1774306961.0,
+    "error": null,
+    "incomplete_details": null,
+    "instructions": null,
+    "metadata": {},
+    "model": "gpt-5.4-nano-2026-03-17",
+    "object": "response",
+    "output": [
+      {
+        "id": "rs_0736adf09974474e0169c1c692acc88196aedddef747132057",
+        "summary": [],
+        "type": "reasoning",
+        "content": null,
+        "encrypted_content": null,
+        "status": null
+      },
+      {
+        "id": "msg_0736adf09974474e0169c1c6b8a9a4819696a52fbb6afe648f",
+        "content": [
+          {
+            "annotations": [],
+            "text": "{\n  \"paper\": {\n    \"title\": \"Statistical Convergence of Equilibrium Properties in Simulations of Molecular Solutes Embedded in Lipid Bilayers\",\n    \"year\": 2011,\n    \"doi\": \"10.1021/ct200316w\"\n  },\n  \"screening\": {\n    \"article_type\": [\n      \"Original Research\"\n    ],\n    \"md_simulation_types\": [\n      \"All-Atomic\"\n    ],\n    \"is_original_research\": true,\n    \"has_relevant_atomistic_md\": true,\n    \"eligible_for_full_extraction\": true,\n    \"extraction_status\": \"eligible_for_full_extraction\",\n    \"screening_reason\": \"Paper is original research and uses atomistic MD (GROMACS with OPLS-AA/L and Berger parameters; all-atom solute models with explicit hydrogens implied by constraints and force fields).\"\n  },\n  \"summary_metrics\": {\n    \"md_focus\": \"Phenomena study\",\n    \"simulation_or_experiment\": \"Simulation\",\n    \"area\": \"Biomolecules\",\n    \"us_federal_funding_agencies\": [],\n    \"funding_award_ids\": [\n      \"CIHR MOP-43998\"\n    ],\n    \"hpc_center\": [\n      \"SciNet (GPC supercomputer)\"\n    ],\n    \"access_teragrid_xsede_award_ids\": [],\n    \"access_teragrid_xsede_resources\": [],\n    \"md_software\": [\n      \"GROMACS\"\n    ],\n    \"md_software_version\": [\n      \"4.0.7\"\n    ],\n    \"force_field\": [\n      \"OPLS-AA/L (solute models)\",\n      \"Berger parameters (DOPC)\",\n      \"TIP3P (water model)\"\n    ],\n    \"time_step_fs\": [\n      2\n    ],\n    \"trajectory_recording_frequency_ps\": [\n      10\n    ],\n    \"production_ensemble\": [\n      \"NPT\"\n    ],\n    \"barostat\": \"Semi-isotropic Berendsen barostat at 1 bar (coupling constant 1 ps)\",\n    \"thermostat\": \"Berendsen thermostat at 298 K (three separate thermostats for water, lipids, and solute; coupling constant 0.1 ps)\",\n    \"long_range_electrostatics\": \"Smooth PME (real-space cutoff 1 nm; Fourier grid spacing 0.12 nm)\",\n    \"number_of_simulated_systems\": 2,\n    \"total_independent_runs\": 60,\n    \"typical_number_of_repetitions\": 24,\n    \"max_number_of_repetitions\": 36,\n    \"typical_run_simulation_length_ns\": 6765,\n    \"max_simulation_length_ns\": 6765,\n    \"total_simulation_length_ns\": 405900,\n    \"typical_atoms_count\": null,\n    \"max_atoms_count\": null,\n    \"atoms_identification_method\": \"Unknown\",\n    \"protocol_method\": [\n      \"Umbrella sampling (WHAM) of solute insertion along bilayer normal z into hydrated DOPC (32 lipids per leaflet) using harmonic restraints (force constant 3000 kJ/mol/nm^2)\",\n      \"Umbrella windows across bulk water to bilayer center; solute insertion depth restrained/stored every 1 ps; coordinates saved every 10 ps\",\n      \"NPT MD with semi-isotropic Berendsen pressure coupling and Berendsen temperature coupling at 298 K; SETTLE/P-LINCS constraints\",\n      \"Long-range electrostatics via smooth particle-mesh Ewald (PME)\"\n    ],\n    \"can_atoms_be_inferred\": null,\n    \"can_simulation_length_be_inferred\": true,\n    \"atoms_reasoning_summary\": null,\n    \"simulation_length_identification_method\": \"From repetitions and per-run length\",\n    \"simulation_length_reasoning_summary\": \"For each solute system, PMF profiles are computed from US where each independent set contains 205 ns per umbrella across 33 umbrella windows (bulk water to bilayer center). Total length per independent set is 33×205 ns = 6765 ns, multiplied by 24 (methylpropane) or 36 (n-propylguanidinium) independent sets; totals sum to 405900 ns.\",\n    \"summary_derivation_note\": \"typical/max values are taken from the primary system (methylpropane) since both systems use the same per-set US length (33 umbrellas × 205 ns). Total simulation length is the sum over eligible AA/UA systems.\"\n  },\n  \"systems\": [\n    {\n      \"system_id\": \"sys_methylpropane_dopc_us\",\n      \"system_name\": \"Methylpropane (leucine side-chain analog) in hydrated DOPC bilayer (umbrella sampling along z)\",\n      \"system_role\": \"primary\",\n      \"system_description\": \"Atomistic hydrated DOPC bilayer (32 lipids per leaflet) with one methylpropane solute embedded and restrained at multiple immersion depths z via US; multiple independent US sets generated from different starting bilayer conformations and solute orientations.\",\n      \"md_simulation_type\": \"All-Atomic\",\n      \"is_relevant_atomistic_md\": true,\n      \"md_software\": [\n        \"GROMACS\"\n      ],\n      \"md_software_version\": [\n        \"4.0.7\"\n      ],\n      \"force_field\": [\n        \"OPLS-AA/L (methylpropane)\",\n        \"Berger parameters (DOPC)\",\n        \"TIP3P (water model)\"\n      ],\n      \"time_step_fs\": 2,\n      \"trajectory_recording_frequency_ps\": 10,\n      \"production_ensemble\": \"NPT\",\n      \"barostat\": \"Semi-isotropic Berendsen barostat at 1 bar (coupling constant 1 ps)\",\n      \"thermostat\": \"Berendsen thermostat at 298 K (three separate thermostats for water, lipids, and solute; coupling constant 0.1 ps)\",\n      \"long_range_electrostatics\": \"Smooth PME (real-space cutoff 1 nm; Fourier grid spacing 0.12 nm)\",\n      \"independent_runs\": 24,\n      \"protocol_method\": [\n        \"Initial hydrated DOPC bilayer obtained from prior simulations; DOPC has 32 lipids per leaflet; box elongated along bilayer normal (z); excess water added to reach 4555 waters.\",\n        \"Umbrella sampling: solute insertion depth z harmonically restrained to umbrella center zi0 with force constant 3000 kJ/mol/nm^2; insertion depth stored every 1 ps; coordinates saved every 10 ps.\",\n        \"Umbrella windows: 205 ns per umbrella across 33 umbrellas spanning bulk water to bilayer center; PMFs computed via WHAM.\",\n        \"Independent evaluations: 24 distinct sets of US simulations for methylpropane (different bilayer conformations and two solute initial orientations).\"\n      ],\n      \"run_simulation_length_ns\": 6765,\n      \"max_run_simulation_length_ns\": 6765,\n      \"total_simulation_length_ns\": 162360,\n      \"simulation_length_identification_method\": \"From repetitions and per-run length\",\n      \"simulation_length_reasoning_summary\": \"From Results: PMFs computed from US with 205 ns at each of 33 umbrellas. Total per independent US set = 33×205 ns = 6765 ns. Independent sets repeated 24 times, giving total 6765×24 = 162360 ns.\",\n      \"atom_count\": null,\n      \"atoms_identification_method\": \"Unknown\",\n      \"atoms_reasoning_summary\": \"The article does not directly report total atom counts for the solvated bilayer+solute systems, and this extraction pass does not have sufficient explicit inputs (full box dimensions/volume and molecular formulas for all components) to compute atom counts reliably from chemical composition.\",\n      \"can_atoms_be_inferred\": false,\n      \"can_simulation_length_be_inferred\": true,\n      \"atom_inference_debug\": {\n        \"direct_atom_count\": null,\n        \"box_side_lengths_nm\": [\n          10.8\n        ],\n        \"box_volume_nm3\": null,\n        \"rg_candidates_nm\": [],\n        \"residue_count_from_text\": null,\n        \"residue_count_from_figures\": null,\n        \"pdb_code_candidates\": [],\n        \"residue_count_from_pdb\": null,\n        \"chemical_formula_components\": [],\n        \"method_attempts\": [\n          {\n            \"method\": \"Direct\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No explicit total atom count for the simulated methylpropane/DOPC system is stated in the provided text.\"\n          },\n          {\n            \"method\": \"From Chemical Formula\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"Molecular formulas of methylpropane/OPLS-AA/L solute variant and DOPC are not explicitly provided in the extracted text; chemical composition terms are not given in a form suitable for atom counting.\"\n          },\n          {\n            \"method\": \"From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"Box volume (nm^3) is not explicitly provided; only the z-extent (10.8 nm) is stated without x/y dimensions.\"\n          },\n          {\n            \"method\": \"Gyration Radius - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No gyration radius candidates (Rg) are provided.\"\n          },\n          {\n            \"method\": \"Globular Model - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No amino-acid residue count is provided for the simulated system.\"\n          },\n          {\n            \"method\": \"From PDB-Bank - Globular Model - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No PDB code and no residue count from PDB are provided.\"\n          },\n          {\n            \"method\": \"Inferenced from text\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"The text does not provide sufficient numeric information to infer atom count confidently.\"\n          }\n        ],\n        \"chosen_method\": \"Unknown\",\n        \"chosen_inputs\": null,\n        \"candidate_atom_estimates\": [],\n        \"failure_reason\": \"Insufficient information to calculate atom count in this extraction pass (no explicit total atom count, missing full box dimensions/volume, and missing molecular formula details for all components).\"\n      }\n    },\n    {\n      \"system_id\": \"sys_npropylguanidinium_dopc_us\",\n      \"system_name\": \"n-Propylguanidinium (arginine side-chain analog) in hydrated DOPC bilayer (umbrella sampling along z)\",\n      \"system_role\": \"secondary\",\n      \"system_description\": \"Atomistic hydrated DOPC bilayer (32 lipids per leaflet) with one n-propylguanidinium solute embedded and restrained at multiple immersion depths z via US; multiple independent US sets generated from different starting bilayer conformations and solute orientations; no counterion added.\",\n      \"md_simulation_type\": \"All-Atomic\",\n      \"is_relevant_atomistic_md\": true,\n      \"md_software\": [\n        \"GROMACS\"\n      ],\n      \"md_software_version\": [\n        \"4.0.7\"\n      ],\n      \"force_field\": [\n        \"OPLS-AA/L (n-propylguanidinium)\",\n        \"Berger parameters (DOPC)\",\n        \"TIP3P (water model)\"\n      ],\n      \"time_step_fs\": 2,\n      \"trajectory_recording_frequency_ps\": 10,\n      \"production_ensemble\": \"NPT\",\n      \"barostat\": \"Semi-isotropic Berendsen barostat at 1 bar (coupling constant 1 ps)\",\n      \"thermostat\": \"Berendsen thermostat at 298 K (three separate thermostats for water, lipids, and solute; coupling constant 0.1 ps)\",\n      \"long_range_electrostatics\": \"Smooth PME (real-space cutoff 1 nm; Fourier grid spacing 0.12 nm)\",\n      \"independent_runs\": 36,\n      \"protocol_method\": [\n        \"Initial hydrated DOPC bilayer obtained from prior simulations; DOPC has 32 lipids per leaflet; box elongated along bilayer normal (z); excess water added to reach 4555 waters.\",\n        \"Umbrella sampling: solute insertion depth z harmonically restrained to umbrella center zi0 with force constant 3000 kJ/mol/nm^2; insertion depth stored every 1 ps; coordinates saved every 10 ps.\",\n        \"Umbrella windows: 205 ns per umbrella across 33 umbrellas spanning bulk water to bilayer center; PMFs computed via WHAM.\",\n        \"Independent evaluations: 36 distinct sets of US simulations for n-propylguanidinium (different bilayer conformations and three solute initial orientations).\",\n        \"No counterion added; system retains +1 net charge.\"\n      ],\n      \"run_simulation_length_ns\": 6765,\n      \"max_run_simulation_length_ns\": 6765,\n      \"total_simulation_length_ns\": 243540,\n      \"simulation_length_identification_method\": \"From repetitions and per-run length\",\n      \"simulation_length_reasoning_summary\": \"From Results: PMFs computed from US with 205 ns at each of 33 umbrellas. Total per independent US set = 33×205 ns = 6765 ns. Independent sets repeated 36 times, giving total 6765×36 = 243540 ns.\",\n      \"atom_count\": null,\n      \"atoms_identification_method\": \"Unknown\",\n      \"atoms_reasoning_summary\": \"The article does not directly report total atom counts for the solvated bilayer+solute systems, and this extraction pass does not have sufficient explicit inputs (full box dimensions/volume and molecular formulas for all components) to compute atom counts reliably from chemical composition.\",\n      \"can_atoms_be_inferred\": false,\n      \"can_simulation_length_be_inferred\": true,\n      \"atom_inference_debug\": {\n        \"direct_atom_count\": null,\n        \"box_side_lengths_nm\": [\n          10.8\n        ],\n        \"box_volume_nm3\": null,\n        \"rg_candidates_nm\": [],\n        \"residue_count_from_text\": null,\n        \"residue_count_from_figures\": null,\n        \"pdb_code_candidates\": [],\n        \"residue_count_from_pdb\": null,\n        \"chemical_formula_components\": [],\n        \"method_attempts\": [\n          {\n            \"method\": \"Direct\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No explicit total atom count for the simulated n-propylguanidinium/DOPC system is stated in the provided text.\"\n          },\n          {\n            \"method\": \"From Chemical Formula\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"Molecular formulas of the OPLS-AA/L n-propylguanidinium variant and DOPC are not explicitly provided in the extracted text; chemical composition terms are not given in a suitable format for atom counting.\"\n          },\n          {\n            \"method\": \"From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"Box volume (nm^3) is not explicitly provided; only the z-extent (10.8 nm) is stated without x/y dimensions.\"\n          },\n          {\n            \"method\": \"Gyration Radius - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No gyration radius candidates (Rg) are provided.\"\n          },\n          {\n            \"method\": \"Globular Model - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No amino-acid residue count is provided for the simulated system.\"\n          },\n          {\n            \"method\": \"From PDB-Bank - Globular Model - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No PDB code and no residue count from PDB are provided.\"\n          },\n          {\n            \"method\": \"Inferenced from text\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"The text does not provide sufficient numeric information to infer atom count confidently.\"\n          }\n        ],\n        \"chosen_method\": \"Unknown\",\n        \"chosen_inputs\": null,\n        \"candidate_atom_estimates\": [],\n        \"failure_reason\": \"Insufficient information to calculate atom count in this extraction pass (no explicit total atom count, missing full box dimensions/volume, and missing molecular formula details for all components).\"\n      }\n    }\n  ],\n  \"evidence\": {\n    \"field_evidence\": [\n      {\n        \"field_path\": \"paper.title\",\n        \"system_id\": null,\n        \"page\": 1,\n        \"section\": null,\n        \"snippet\": \"“Statistical Convergence of Equilibrium Properties in Simulations of Molecular Solutes Embedded in Lipid Bilayers”\"\n      },\n      {\n        \"field_path\": \"paper.year\",\n        \"system_id\": null,\n        \"page\": 1,\n        \"section\": null,\n        \"snippet\": \"Published: October 05, 2011\"\n      },\n      {\n        \"field_path\": \"paper.doi\",\n        \"system_id\": null,\n        \"page\": 1,\n        \"section\": null,\n        \"snippet\": \"doi.org/10.1021/ct200316w\"\n      },\n      {\n        \"field_path\": \"screening.article_type\",\n        \"system_id\": null,\n        \"page\": 1,\n        \"section\": \"Abstract\",\n        \"snippet\": \"“Here, we critically examine the statistical convergence…”\"\n      },\n      {\n        \"field_path\": \"screening.md_simulation_types\",\n        \"system_id\": null,\n        \"page\": 2,\n        \"section\": \"Simulation Protocol\",\n        \"snippet\": \"“MD simulations were conducted with version 4.0.7 of the GROMACS simulation package… Methylpropane and n-propylguanidinium were modeled by the OPLS-AA/L parameters… DOPC was modeled by the Berger parameters.”\"\n      },\n      {\n        \"field_path\": \"summary_metrics.total_simulation_length_ns\",\n        \"system_id\": null,\n        \"page\": 1,\n        \"section\": \"Abstract\",\n        \"snippet\": \"“...for a total simulation time exceeding 400 μs.”\"\n      },\n      {\n        \"field_path\": \"systems[0].md_software\",\n        \"system_id\": \"sys_methylpropane_dopc_us\",\n        \"page\": 2,\n        \"section\": \"Simulation Protocol\",\n        \"snippet\": \"“MD simulations were conducted with version 4.0.7 of the GROMACS simulation package.”\"\n      },\n      {\n        \"field_path\": \"systems[0].force_field\",\n        \"system_id\": \"sys_methylpropane_dopc_us\",\n        \"page\": 2,\n        \"section\": \"Simulation Protocol\",\n        \"snippet\": \"“Methylpropane and n-propylguanidinium were modeled by the OPLS-AA/L parameters… DOPC was modeled by the Berger parameters.”\"\n      },\n      {\n        \"field_path\": \"systems[1].force_field\",\n        \"system_id\": \"sys_npropylguanidinium_dopc_us\",\n        \"page\": 3,\n        \"section\": \"Simulation Protocol\",\n        \"snippet\": \"“These simulations extend two earlier studies… (vi) Our n-propylguanidinium simulations did not contain a counterion.”\"\n      },\n      {\n        \"field_path\": \"systems[0].run_simulation_length_ns\",\n        \"system_id\": \"sys_methylpropane_dopc_us\",\n        \"page\": 5,\n        \"section\": \"Results\",\n        \"snippet\": \"“PMF profiles were computed from US simulations with 205 ns at each of 33 umbrellas… repeated 24… times for methylpropane”\"\n      },\n      {\n        \"field_path\": \"systems[1].run_simulation_length_ns\",\n        \"system_id\": \"sys_npropylguanidinium_dopc_us\",\n        \"page\": 5,\n        \"section\": \"Results\",\n        \"snippet\": \"“PMF profiles were computed from US simulations with 205 ns at each of 33 umbrellas… repeated 36… times for n-propylguanidinium”\"\n      },\n      {\n        \"field_path\": \"systems[0].time_step_fs\",\n        \"system_id\": \"sys_methylpropane_dopc_us\",\n        \"page\": 2,\n        \"section\": \"Simulation Protocol\",\n        \"snippet\": \"“The integration time step was 2 fs.”\"\n      },\n      {\n        \"field_path\": \"systems[0].trajectory_recording_frequency_ps\",\n        \"system_id\": \"sys_methylpropane_dopc_us\",\n        \"page\": 2,\n        \"section\": \"Simulation Protocol\",\n        \"snippet\": \"“Coordinates were saved every 10 ps.”\"\n      },\n      {\n        \"field_path\": \"systems[0].protocol_method\",\n        \"system_id\": \"sys_methylpropane_dopc_us\",\n        \"page\": 3,\n        \"section\": \"System Setup and Umbrella Sampling\",\n        \"snippet\": \"“During these simulations… solute insertion depth, z, was harmonically restrained… force constant of 3000 kJ/mol/nm2… and was stored every 1 ps.”\"\n      },\n      {\n        \"field_path\": \"systems[0].atom_inference_debug.box_side_lengths_nm\",\n        \"system_id\": \"sys_methylpropane_dopc_us\",\n        \"page\": 2,\n        \"section\": \"System Setup and Umbrella Sampling\",\n        \"snippet\": \"“...the spatial extent of the box along z was 10.8 (σ = 0.2) nm.”\"\n      },\n      {\n        \"field_path\": \"systems[0].barostat\",\n        \"system_id\": \"sys_methylpropane_dopc_us\",\n        \"page\": 2,\n        \"section\": \"Simulation Protocol\",\n        \"snippet\": \"“Simulation in the NpT ensemble was achieved by semi-isotropic coupling to Berendsen barostats at 1 bar…”\"\n      },\n      {\n        \"field_path\": \"systems[0].thermostat\",\n        \"system_id\": \"sys_methylpropane_dopc_us\",\n        \"page\": 2,\n        \"section\": \"Simulation Protocol\",\n        \"snippet\": \"“…coupling the water, lipids, and solute to three separate Berendsen thermostats at 298 K with coupling constants of 0.1 ps…”\"\n      },\n      {\n        \"field_path\": \"systems[0].long_range_electrostatics\",\n        \"system_id\": \"sys_methylpropane_dopc_us\",\n        \"page\": 2,\n        \"section\": \"Simulation Protocol\",\n        \"snippet\": \"“Coulomb interactions were calculated using the smooth particle-mesh Ewald method with a real-space cutoff of 1 nm and a Fourier grid spacing of 0.12 nm.”\"\n      },\n      {\n        \"field_path\": \"evidence.field_evidence\",\n        \"system_id\": null,\n        \"page\": 12,\n        \"section\": \"Acknowledgment\",\n        \"snippet\": \"“Computations were performed on the GPC supercomputer at the SciNet HPC Consortium.”\"\n      }\n    ]\n  }\n}",
+            "type": "output_text",
+            "logprobs": []
+          }
+        ],
+        "role": "assistant",
+        "status": "completed",
+        "type": "message",
+        "phase": "final_answer"
+      }
+    ],
+    "parallel_tool_calls": true,
+    "temperature": 1.0,
+    "tool_choice": "auto",
+    "tools": [],
+    "top_p": 0.98,
+    "background": false,
+    "completed_at": 1774307025.0,
+    "conversation": null,
+    "max_output_tokens": null,
+    "max_tool_calls": null,
+    "previous_response_id": null,
+    "prompt": null,
+    "prompt_cache_key": null,
+    "prompt_cache_retention": null,
+    "reasoning": {
+      "effort": "high",
+      "generate_summary": null,
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "status": "completed",
+    "text": {
+      "format": {
+        "name": "md_simulation_characteristics",
+        "schema_": {
+          "title": "md_simulation_characteristics",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "paper",
+            "screening",
+            "summary_metrics",
+            "systems",
+            "evidence"
+          ],
+          "properties": {
+            "paper": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "title",
+                "year",
+                "doi"
+              ],
+              "properties": {
+                "title": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "year": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "doi": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            },
+            "screening": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "article_type",
+                "md_simulation_types",
+                "is_original_research",
+                "has_relevant_atomistic_md",
+                "eligible_for_full_extraction",
+                "extraction_status",
+                "screening_reason"
+              ],
+              "properties": {
+                "article_type": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "Original Research",
+                      "Review",
+                      "Book"
+                    ]
+                  }
+                },
+                "md_simulation_types": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "No",
+                      "All-Atomic",
+                      "United-Atom",
+                      "CG",
+                      "QCMM"
+                    ]
+                  }
+                },
+                "is_original_research": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "has_relevant_atomistic_md": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "eligible_for_full_extraction": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "extraction_status": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "enum": [
+                    "eligible_for_full_extraction",
+                    "stop_review_article",
+                    "stop_not_original_research",
+                    "stop_no_relevant_md",
+                    "stop_only_non_atomistic_md",
+                    "stop_insufficient_evidence",
+                    null
+                  ]
+                },
+                "screening_reason": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            },
+            "summary_metrics": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "additionalProperties": false,
+              "required": [
+                "md_focus",
+                "simulation_or_experiment",
+                "area",
+                "us_federal_funding_agencies",
+                "funding_award_ids",
+                "hpc_center",
+                "access_teragrid_xsede_award_ids",
+                "access_teragrid_xsede_resources",
+                "md_software",
+                "md_software_version",
+                "force_field",
+                "time_step_fs",
+                "trajectory_recording_frequency_ps",
+                "production_ensemble",
+                "barostat",
+                "thermostat",
+                "long_range_electrostatics",
+                "number_of_simulated_systems",
+                "total_independent_runs",
+                "typical_number_of_repetitions",
+                "max_number_of_repetitions",
+                "typical_run_simulation_length_ns",
+                "max_simulation_length_ns",
+                "total_simulation_length_ns",
+                "typical_atoms_count",
+                "max_atoms_count",
+                "atoms_identification_method",
+                "protocol_method",
+                "can_atoms_be_inferred",
+                "can_simulation_length_be_inferred",
+                "atoms_reasoning_summary",
+                "simulation_length_identification_method",
+                "simulation_length_reasoning_summary",
+                "summary_derivation_note"
+              ],
+              "properties": {
+                "md_focus": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "enum": [
+                    "Phenomena study",
+                    "Methods",
+                    "Software",
+                    null
+                  ]
+                },
+                "simulation_or_experiment": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "enum": [
+                    "Simulation",
+                    "Experiment",
+                    "Both",
+                    "Unknown",
+                    null
+                  ]
+                },
+                "area": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "enum": [
+                    "Biomolecules",
+                    "Chemistry",
+                    "Materials Science",
+                    null
+                  ]
+                },
+                "us_federal_funding_agencies": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "NSF",
+                      "NIH",
+                      "DoE",
+                      "No"
+                    ]
+                  }
+                },
+                "funding_award_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "hpc_center": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "access_teragrid_xsede_award_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "access_teragrid_xsede_resources": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "md_software": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "md_software_version": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "force_field": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "time_step_fs": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  }
+                },
+                "trajectory_recording_frequency_ps": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  }
+                },
+                "production_ensemble": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "NPT",
+                      "NVT",
+                      "NVE"
+                    ]
+                  }
+                },
+                "barostat": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "thermostat": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "long_range_electrostatics": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "number_of_simulated_systems": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "total_independent_runs": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "typical_number_of_repetitions": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "max_number_of_repetitions": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "typical_run_simulation_length_ns": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "max_simulation_length_ns": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "total_simulation_length_ns": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "typical_atoms_count": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "max_atoms_count": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "atoms_identification_method": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "enum": [
+                    "Direct",
+                    "From Volume",
+                    "Gyration Radius - From Volume",
+                    "Globular Model - From Volume",
+                    "From Chemical Formula",
+                    "From PDB-Bank - Globular Model - From Volume",
+                    "Inferenced from text",
+                    "Unknown",
+                    null
+                  ]
+                },
+                "protocol_method": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "can_atoms_be_inferred": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "can_simulation_length_be_inferred": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "atoms_reasoning_summary": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "simulation_length_identification_method": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "enum": [
+                    "Direct",
+                    "From steps and timestep",
+                    "From repetitions and per-run length",
+                    "Summed over segments",
+                    "Inferenced from text",
+                    "Unknown",
+                    null
+                  ]
+                },
+                "simulation_length_reasoning_summary": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "summary_derivation_note": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            },
+            "systems": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "system_id",
+                  "system_name",
+                  "system_role",
+                  "system_description",
+                  "md_simulation_type",
+                  "is_relevant_atomistic_md",
+                  "md_software",
+                  "md_software_version",
+                  "force_field",
+                  "time_step_fs",
+                  "trajectory_recording_frequency_ps",
+                  "production_ensemble",
+                  "barostat",
+                  "thermostat",
+                  "long_range_electrostatics",
+                  "independent_runs",
+                  "protocol_method",
+                  "run_simulation_length_ns",
+                  "max_run_simulation_length_ns",
+                  "total_simulation_length_ns",
+                  "simulation_length_identification_method",
+                  "simulation_length_reasoning_summary",
+                  "atom_count",
+                  "atoms_identification_method",
+                  "atoms_reasoning_summary",
+                  "can_atoms_be_inferred",
+                  "can_simulation_length_be_inferred",
+                  "atom_inference_debug"
+                ],
+                "properties": {
+                  "system_id": {
+                    "type": "string"
+                  },
+                  "system_name": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "system_role": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "enum": [
+                      "primary",
+                      "secondary",
+                      "control",
+                      "comparison",
+                      null
+                    ]
+                  },
+                  "system_description": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "md_simulation_type": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "enum": [
+                      "All-Atomic",
+                      "United-Atom",
+                      null
+                    ]
+                  },
+                  "is_relevant_atomistic_md": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  },
+                  "md_software": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "md_software_version": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "force_field": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "time_step_fs": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "trajectory_recording_frequency_ps": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "production_ensemble": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "enum": [
+                      "NPT",
+                      "NVT",
+                      "NVE",
+                      null
+                    ]
+                  },
+                  "barostat": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "thermostat": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "long_range_electrostatics": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "independent_runs": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "protocol_method": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "run_simulation_length_ns": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "max_run_simulation_length_ns": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "total_simulation_length_ns": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "simulation_length_identification_method": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "enum": [
+                      "Direct",
+                      "From steps and timestep",
+                      "From repetitions and per-run length",
+                      "Summed over segments",
+                      "Inferenced from text",
+                      "Unknown",
+                      null
+                    ]
+                  },
+                  "simulation_length_reasoning_summary": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "atom_count": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "atoms_identification_method": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "enum": [
+                      "Direct",
+                      "From Volume",
+                      "Gyration Radius - From Volume",
+                      "Globular Model - From Volume",
+                      "From PDB-Bank - Globular Model - From Volume",
+                      "From Chemical Formula",
+                      "Inferenced from text",
+                      "Unknown",
+                      null
+                    ]
+                  },
+                  "atoms_reasoning_summary": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "can_atoms_be_inferred": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  },
+                  "can_simulation_length_be_inferred": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  },
+                  "atom_inference_debug": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "direct_atom_count",
+                      "box_side_lengths_nm",
+                      "box_volume_nm3",
+                      "rg_candidates_nm",
+                      "residue_count_from_text",
+                      "residue_count_from_figures",
+                      "pdb_code_candidates",
+                      "residue_count_from_pdb",
+                      "chemical_formula_components",
+                      "method_attempts",
+                      "chosen_method",
+                      "chosen_inputs",
+                      "candidate_atom_estimates",
+                      "failure_reason"
+                    ],
+                    "properties": {
+                      "direct_atom_count": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "box_side_lengths_nm": {
+                        "type": "array",
+                        "items": {
+                          "type": "number"
+                        }
+                      },
+                      "box_volume_nm3": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "rg_candidates_nm": {
+                        "type": "array",
+                        "items": {
+                          "type": "number"
+                        }
+                      },
+                      "residue_count_from_text": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "residue_count_from_figures": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "pdb_code_candidates": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "residue_count_from_pdb": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "chemical_formula_components": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "name",
+                            "count",
+                            "atoms_per_molecule"
+                          ],
+                          "properties": {
+                            "name": {
+                              "type": "string"
+                            },
+                            "count": {
+                              "type": [
+                                "integer",
+                                "null"
+                              ]
+                            },
+                            "atoms_per_molecule": {
+                              "type": [
+                                "integer",
+                                "null"
+                              ]
+                            }
+                          }
+                        }
+                      },
+                      "method_attempts": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "method",
+                            "status",
+                            "reason"
+                          ],
+                          "properties": {
+                            "method": {
+                              "type": "string",
+                              "enum": [
+                                "Direct",
+                                "From Chemical Formula",
+                                "From Volume",
+                                "Gyration Radius - From Volume",
+                                "Globular Model - From Volume",
+                                "From PDB-Bank - Globular Model - From Volume",
+                                "Inferenced from text"
+                              ]
+                            },
+                            "status": {
+                              "type": "string",
+                              "enum": [
+                                "usable",
+                                "missing_inputs",
+                                "rejected"
+                              ]
+                            },
+                            "reason": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            }
+                          }
+                        }
+                      },
+                      "chosen_method": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "enum": [
+                          "Direct",
+                          "From Chemical Formula",
+                          "From Volume",
+                          "Gyration Radius - From Volume",
+                          "Globular Model - From Volume",
+                          "From PDB-Bank - Globular Model - From Volume",
+                          "Inferenced from text",
+                          "Unknown",
+                          null
+                        ]
+                      },
+                      "chosen_inputs": {
+                        "type": [
+                          "object",
+                          "null"
+                        ],
+                        "additionalProperties": false,
+                        "required": [
+                          "direct_atom_count",
+                          "box_volume_nm3",
+                          "rg_nm",
+                          "residues",
+                          "chemical_formula_components_used"
+                        ],
+                        "properties": {
+                          "direct_atom_count": {
+                            "type": [
+                              "integer",
+                              "null"
+                            ]
+                          },
+                          "box_volume_nm3": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "rg_nm": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "residues": {
+                            "type": [
+                              "integer",
+                              "null"
+                            ]
+                          },
+                          "chemical_formula_components_used": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "required": [
+                                "name",
+                                "count",
+                                "atoms_per_molecule"
+                              ],
+                              "properties": {
+                                "name": {
+                                  "type": "string"
+                                },
+                                "count": {
+                                  "type": [
+                                    "integer",
+                                    "null"
+                                  ]
+                                },
+                                "atoms_per_molecule": {
+                                  "type": [
+                                    "integer",
+                                    "null"
+                                  ]
+                                }
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "candidate_atom_estimates": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "method",
+                            "estimate"
+                          ],
+                          "properties": {
+                            "method": {
+                              "type": "string"
+                            },
+                            "estimate": {
+                              "type": [
+                                "integer",
+                                "null"
+                              ]
+                            }
+                          }
+                        }
+                      },
+                      "failure_reason": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "evidence": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "field_evidence"
+              ],
+              "properties": {
+                "field_evidence": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "field_path",
+                      "system_id",
+                      "page",
+                      "section",
+                      "snippet"
+                    ],
+                    "properties": {
+                      "field_path": {
+                        "type": "string"
+                      },
+                      "system_id": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "page": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "section": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "snippet": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "type": "json_schema",
+        "description": null,
+        "strict": true
+      },
+      "verbosity": "medium"
+    },
+    "top_logprobs": 0,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 31139,
+      "input_tokens_details": {
+        "cached_tokens": 3840
+      },
+      "output_tokens": 12578,
+      "output_tokens_details": {
+        "reasoning_tokens": 7654
+      },
+      "total_tokens": 43717
+    },
+    "user": null,
+    "billing": {
+      "payer": "developer"
+    },
+    "frequency_penalty": 0.0,
+    "presence_penalty": 0.0,
+    "store": false
+  }
+}

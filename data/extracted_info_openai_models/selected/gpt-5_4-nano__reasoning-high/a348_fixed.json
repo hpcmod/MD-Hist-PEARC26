@@ -1,0 +1,593 @@
+{
+  "paper": {
+    "title": "GPUMD: A package for constructing accurate machine-learned potentials and performing highly efficient atomistic simulations",
+    "year": 2022,
+    "doi": null
+  },
+  "screening": {
+    "article_type": [
+      "Original Research"
+    ],
+    "md_simulation_types": [
+      "All-Atomic"
+    ],
+    "is_original_research": true,
+    "has_relevant_atomistic_md": true,
+    "eligible_for_full_extraction": true,
+    "extraction_status": "eligible_for_full_extraction",
+    "screening_reason": null
+  },
+  "summary_metrics": {
+    "md_focus": "Software",
+    "simulation_or_experiment": "Simulation",
+    "area": "Materials Science",
+    "us_federal_funding_agencies": [],
+    "funding_award_ids": [],
+    "hpc_center": [
+      "High Performance Computing Center of Collabatory Innovation Center of Advanced Microstructures (Nanjing University)",
+      "ITS, HKU",
+      "SNIC (NSC, C3SE, PDC)"
+    ],
+    "access_teragrid_xsede_award_ids": [],
+    "access_teragrid_xsede_resources": [],
+    "md_software": [
+      "gpumd",
+      "nep"
+    ],
+    "md_software_version": [],
+    "force_field": [
+      "NEP3 (potentials/nep/C_2022_NEP3.txt)"
+    ],
+    "time_step_fs": [
+      1
+    ],
+    "trajectory_recording_frequency_ps": [
+      1
+    ],
+    "production_ensemble": [
+      "NVT"
+    ],
+    "barostat": null,
+    "thermostat": "Langevin thermostat (nvt_lan)",
+    "long_range_electrostatics": null,
+    "number_of_simulated_systems": 4,
+    "total_independent_runs": 8,
+    "typical_number_of_repetitions": 1,
+    "max_number_of_repetitions": 5,
+    "typical_run_simulation_length_ns": 0.1005,
+    "max_simulation_length_ns": 5.1,
+    "total_simulation_length_ns": 15.8105,
+    "typical_atoms_count": 64000,
+    "max_atoms_count": 64000,
+    "atoms_identification_method": "Direct",
+    "protocol_method": [],
+    "can_atoms_be_inferred": true,
+    "can_simulation_length_be_inferred": null,
+    "atoms_reasoning_summary": "Directly reported atom count: 64000.",
+    "simulation_length_identification_method": "Summed over segments",
+    "simulation_length_reasoning_summary": "Simulation durations were computed from the provided gpumd run.in blocks (time_step = 1 fs and each 'run N' interpreted as N steps), summing equilibration/production segments; for thermal conductivity, the summed per-run time was multiplied by the stated 5 independent runs.",
+    "summary_derivation_note": "Typical atoms/duration and typical repetitions were taken from the primary system (amorphous-carbon quench with explicitly stated 64,000 atoms). Totals and maxima were computed across all eligible AA/MD systems included in systems[]."
+  },
+  "systems": [
+    {
+      "system_id": "S1_tensile_loading_diamond_NPT_deform",
+      "system_name": "Diamond tensile loading (uniaxial deformation)",
+      "system_role": "secondary",
+      "system_description": "Periodic supercell (5×5×40 conventional cubic unit cells) under uniaxial tensile loading; NPT equilibration then NPT production with box deformation in z.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "gpumd"
+      ],
+      "md_software_version": [],
+      "force_field": [
+        "NEP3 model potentials/nep/C_2022_NEP3.txt"
+      ],
+      "time_step_fs": 1,
+      "trajectory_recording_frequency_ps": 10,
+      "production_ensemble": "NPT",
+      "barostat": "Berendsen (equilibration) + Bernetti-Bussi (production)",
+      "thermostat": "Berendsen (equilibration) + Bussi-Donadio-Parrinello (production)",
+      "long_range_electrostatics": null,
+      "independent_runs": 1,
+      "protocol_method": [
+        "Equilibrate at 300 K and zero pressure using NPT with Berendsen thermostat/barostat for 100 ps.",
+        "Switch to NPT with Bussi-Donadio-Parrinello thermostat and Bernetti-Bussi barostat; deform the simulation box in z at strain rate 1×10^8 /s for 5 ns."
+      ],
+      "run_simulation_length_ns": 5.1,
+      "max_run_simulation_length_ns": 5.1,
+      "total_simulation_length_ns": 5.1,
+      "simulation_length_identification_method": "Summed over segments",
+      "simulation_length_reasoning_summary": "time_step = 1 fs. Equilibration: run 100000 steps (100 ps = 0.1 ns). Production: run 5000000 steps (5 ns). Total = 0.1 + 5 = 5.1 ns.",
+      "atom_count": 8000,
+      "atoms_identification_method": "Direct",
+      "atoms_reasoning_summary": "Directly reported atom count: 8000.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": 8000,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "usable",
+            "reason": "Atom count explicitly stated as 8,000 atoms for the simulated supercell."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No explicit molecular/chemical formula and molecule counts provided for the simulated supercell."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Box side lengths/volume not provided in the extracted text."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius values provided."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Residue count not applicable/available for this solid-state supercell."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code or PDB-derived residue count provided."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "Direct atom count already available; no need to infer."
+          }
+        ],
+        "chosen_method": "Direct",
+        "chosen_inputs": {
+          "direct_atom_count": 8000,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "Direct",
+            "estimate": 8000
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "S2_melt_quench_anneal_amorphous_carbon_NVT_lan",
+      "system_name": "Amorphous carbon melt-quench-anneal",
+      "system_role": "primary",
+      "system_description": "Cubic diamond supercell melted at high temperature and quenched to generate amorphous carbon; Langevin NVT relaxation at multiple temperatures.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "gpumd"
+      ],
+      "md_software_version": [],
+      "force_field": [
+        "NEP3 model potentials/nep/C_2022_NEP3.txt"
+      ],
+      "time_step_fs": 1,
+      "trajectory_recording_frequency_ps": 1,
+      "production_ensemble": "NVT",
+      "barostat": null,
+      "thermostat": "Langevin thermostat (nvt_lan)",
+      "long_range_electrostatics": null,
+      "independent_runs": 1,
+      "protocol_method": [
+        "Melt at 9000 K (NVT Langevin) and equilibrate.",
+        "Relax at 5000 K (NVT Langevin).",
+        "Quench from 5000 K to 1000 K (NVT Langevin).",
+        "Relax at 1000 K (NVT Langevin).",
+        "Relax at 300 K (NVT Langevin)."
+      ],
+      "run_simulation_length_ns": 0.1005,
+      "max_run_simulation_length_ns": 0.1005,
+      "total_simulation_length_ns": 0.1005,
+      "simulation_length_identification_method": "Summed over segments",
+      "simulation_length_reasoning_summary": "time_step = 1 fs. Total steps = 30000 + 30000 + 500 + 30000 + 30000 = 100500 steps. Total time = 100500 fs = 0.1005 ns.",
+      "atom_count": 64000,
+      "atoms_identification_method": "Direct",
+      "atoms_reasoning_summary": "Directly reported atom count: 64000.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": 64000,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "usable",
+            "reason": "Atom count explicitly stated as 64,000 atoms for the initial diamond supercell used for amorphous-carbon generation."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No explicit chemical formula and molecule counts for the simulated supercell provided in the extracted text."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Box side lengths/volume not provided."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius values provided."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Residue count not available/applicable."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code provided."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "Direct atom count already available."
+          }
+        ],
+        "chosen_method": "Direct",
+        "chosen_inputs": {
+          "direct_atom_count": 64000,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "Direct",
+            "estimate": 64000
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "S3_vdos_heat_capacity_amorphous_carbon",
+      "system_name": "Amorphous carbon VDOS and heat capacity",
+      "system_role": "secondary",
+      "system_description": "Compute VDOS from velocity autocorrelation and then compute per-atom heat capacity with quantum corrections for an amorphous carbon structure.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "gpumd"
+      ],
+      "md_software_version": [],
+      "force_field": [
+        "NEP3 model potentials/nep/C_2022_NEP3.txt"
+      ],
+      "time_step_fs": 1,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NVE",
+      "barostat": null,
+      "thermostat": "Berendsen thermostat (nvt_ber) used in equilibration stage",
+      "long_range_electrostatics": null,
+      "independent_runs": 1,
+      "protocol_method": [
+        "Equilibrate at 300 K using NVT Berendsen thermostat.",
+        "Switch to NVE and compute VDOS via compute_dos, then compute heat capacity from VDOS."
+      ],
+      "run_simulation_length_ns": 0.11,
+      "max_run_simulation_length_ns": 0.11,
+      "total_simulation_length_ns": 0.11,
+      "simulation_length_identification_method": "Summed over segments",
+      "simulation_length_reasoning_summary": "time_step = 1 fs. NVT stage: run 10000 steps = 10 ps = 0.01 ns. NVE stage: run 100000 steps = 100 ps = 0.1 ns. Total = 0.01 + 0.1 = 0.11 ns.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "In the extracted text for the VDOS/heat-capacity calculation, the atom count N is not explicitly stated for the specific amorphous structure used.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit atom count for the VDOS/heat-capacity run is stated in the provided text."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No chemical formula and molecule counts provided for this amorphous carbon supercell."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No simulation box volume/side lengths provided."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius values provided."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Residue count not available/applicable."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code provided."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "Only a generic statement about N (used in normalization) is given; N is not explicitly specified."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    },
+    {
+      "system_id": "S4_hnemd_thermal_conductivity_amorphous_carbon",
+      "system_name": "Amorphous carbon thermal conductivity via HNEMD",
+      "system_role": "secondary",
+      "system_description": "Thermal conductivity calculation using the HNEMD method with spectral decomposition; 5 independent runs with production time of 2 ns each.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "gpumd"
+      ],
+      "md_software_version": [],
+      "force_field": [
+        "NEP3 model potentials/nep/C_2022_NEP3.txt"
+      ],
+      "time_step_fs": 1,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NVT",
+      "barostat": null,
+      "thermostat": "Nosé-Hoover chain thermostat (nvt_nhc)",
+      "long_range_electrostatics": null,
+      "independent_runs": 5,
+      "protocol_method": [
+        "Equilibrate at 300 K using NVT Nosé-Hoover chain.",
+        "Run HNEMD with compute_hnemd and compute_shc under NVT for production.",
+        "Repeat using different pseudo-random velocity seeds for independent runs."
+      ],
+      "run_simulation_length_ns": 2.1,
+      "max_run_simulation_length_ns": 2.1,
+      "total_simulation_length_ns": 10.5,
+      "simulation_length_identification_method": "Summed over segments",
+      "simulation_length_reasoning_summary": "time_step = 1 fs. Per run: equilibration run 100000 steps = 0.1 ns; production run 2000000 steps = 2.0 ns. Total per run = 2.1 ns. Total across 5 independent runs = 5×2.1 = 10.5 ns.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "The extracted text states the sample mass density and the production protocol and independent-run count, but does not explicitly give the number of atoms N for the HNEMD thermal-conductivity simulation.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "Atom count for the HNEMD run is not explicitly stated in the provided text."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No chemical formula and molecule counts for the amorphous carbon supercell are provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No simulation box volume/side lengths provided."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius values provided."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Residue count not available/applicable."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code provided."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "The text does not explicitly specify N for this thermal conductivity simulation; inference from the prior quench section is not unambiguously supported in the extracted content."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    }
+  ],
+  "evidence": {
+    "field_evidence": [
+      {
+        "field_path": "paper.title",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "“GPUMD: A package for constructing accurate machine-learned potentials and performing highly efficient atomistic simulations”"
+      },
+      {
+        "field_path": "paper.year",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "(Dated: 30 June 2022)"
+      },
+      {
+        "field_path": "screening.article_type",
+        "system_id": null,
+        "page": 2,
+        "section": "I. Introduction",
+        "snippet": "“In this paper, we present recent developments of the NEP approach that further improve its accuracy without reducing the efficiency. … we demonstrate their application in large-scale atomistic simulations.”"
+      },
+      {
+        "field_path": "systems[0].atom_count",
+        "system_id": "S1_tensile_loading_diamond_NPT_deform",
+        "page": 15,
+        "section": "C. Tensile loading of diamond",
+        "snippet": "“The simulated model is a periodic supercell comprising of 5×5×40 conventional cubic unit cells and hence 8,000 atoms.”"
+      },
+      {
+        "field_path": "systems[0].time_step_fs",
+        "system_id": "S1_tensile_loading_diamond_NPT_deform",
+        "page": 15,
+        "section": "C. Tensile loading of diamond",
+        "snippet": "“time_step 1”"
+      },
+      {
+        "field_path": "systems[0].trajectory_recording_frequency_ps",
+        "system_id": "S1_tensile_loading_diamond_NPT_deform",
+        "page": 15,
+        "section": "C. Tensile loading of diamond",
+        "snippet": "“dump_position 10000”"
+      },
+      {
+        "field_path": "systems[0].total_simulation_length_ns",
+        "system_id": "S1_tensile_loading_diamond_NPT_deform",
+        "page": 15,
+        "section": "C. Tensile loading of diamond",
+        "snippet": "“run 100000” … “run 5000000”"
+      },
+      {
+        "field_path": "systems[0].thermostat",
+        "system_id": "S1_tensile_loading_diamond_NPT_deform",
+        "page": 15,
+        "section": "C. Tensile loading of diamond",
+        "snippet": "“Then we switch to the Bussi-Donadio-Parrinello thermostat …”"
+      },
+      {
+        "field_path": "systems[1].atom_count",
+        "system_id": "S2_melt_quench_anneal_amorphous_carbon_NVT_lan",
+        "page": 15,
+        "section": "D. Quenching",
+        "snippet": "“The initial simulation model is a cubic diamond supercell containing 64,000 atoms …”"
+      },
+      {
+        "field_path": "systems[1].time_step_fs",
+        "system_id": "S2_melt_quench_anneal_amorphous_carbon_NVT_lan",
+        "page": 15,
+        "section": "D. Quenching",
+        "snippet": "“time_step 1”"
+      },
+      {
+        "field_path": "systems[1].trajectory_recording_frequency_ps",
+        "system_id": "S2_melt_quench_anneal_amorphous_carbon_NVT_lan",
+        "page": 15,
+        "section": "D. Quenching",
+        "snippet": "“dump_position 1000”"
+      },
+      {
+        "field_path": "systems[1].total_simulation_length_ns",
+        "system_id": "S2_melt_quench_anneal_amorphous_carbon_NVT_lan",
+        "page": 15,
+        "section": "D. Quenching",
+        "snippet": "“run 30000 … run 30000 … run 500 … run 30000 … run 30000”"
+      },
+      {
+        "field_path": "systems[2].time_step_fs",
+        "system_id": "S3_vdos_heat_capacity_amorphous_carbon",
+        "page": 15,
+        "section": "E. Density of states and heat capacity of amorphous carbon",
+        "snippet": "“time_step 1”"
+      },
+      {
+        "field_path": "systems[2].total_simulation_length_ns",
+        "system_id": "S3_vdos_heat_capacity_amorphous_carbon",
+        "page": 15,
+        "section": "E. Density of states and heat capacity of amorphous carbon",
+        "snippet": "“ensemble nvt_ber … run 10000 … ensemble nve … run 100000”"
+      },
+      {
+        "field_path": "systems[2].atom_count",
+        "system_id": "S3_vdos_heat_capacity_amorphous_carbon",
+        "page": 15,
+        "section": "E. Density of states and heat capacity of amorphous carbon",
+        "snippet": "“The VACF and VDOS are normalized to 3N, where N is the number of atoms.”"
+      },
+      {
+        "field_path": "systems[3].independent_runs",
+        "system_id": "S4_hnemd_thermal_conductivity_amorphous_carbon",
+        "page": 16,
+        "section": "F. Thermal conductivity of amorphous carbon",
+        "snippet": "“Using the efficient HNEMD method, 5 independent runs (each with a production time of 2 ns) are sufficient …”"
+      },
+      {
+        "field_path": "systems[3].total_simulation_length_ns",
+        "system_id": "S4_hnemd_thermal_conductivity_amorphous_carbon",
+        "page": 16,
+        "section": "F. Thermal conductivity of amorphous carbon",
+        "snippet": "“run 100000 … run 2000000”"
+      },
+      {
+        "field_path": "summary_metrics.total_simulation_length_ns",
+        "system_id": null,
+        "page": 15,
+        "section": "C/D/E/F (run.in blocks)",
+        "snippet": "Run lengths used for totals: tensile “run 100000” + “run 5000000”; quench “run 30000/30000/500/30000/30000”; VDOS “run 10000” + “run 100000”; HNEMD “run 100000” + “run 2000000” with “5 independent runs”."
+      }
+    ]
+  }
+}

@@ -1,0 +1,410 @@
+{
+  "paper": {
+    "title": "Y225A induces long-range conformational changes in human prion protein that are protective in Drosophila",
+    "year": 2023,
+    "doi": "10.1016/j.jbc.2023.104881"
+  },
+  "screening": {
+    "article_type": [
+      "Original Research"
+    ],
+    "md_simulation_types": [
+      "All-Atomic"
+    ],
+    "is_original_research": true,
+    "has_relevant_atomistic_md": true,
+    "eligible_for_full_extraction": true,
+    "extraction_status": "eligible_for_full_extraction",
+    "screening_reason": "The paper reports temperature replica exchange molecular dynamics (T-REMD) using explicit-atom force field CHARMM36m in GROMACS."
+  },
+  "summary_metrics": {
+    "md_focus": "Phenomena study",
+    "simulation_or_experiment": "Both",
+    "area": "Biomolecules",
+    "us_federal_funding_agencies": [
+      "NIH"
+    ],
+    "funding_award_ids": [
+      "7R21NS096627-02"
+    ],
+    "hpc_center": [
+      "Minnesota Supercomputing Institute (MSI), University of Minnesota"
+    ],
+    "access_teragrid_xsede_award_ids": [],
+    "access_teragrid_xsede_resources": [],
+    "md_software": [
+      "GROMACS"
+    ],
+    "md_software_version": [
+      "2018.3"
+    ],
+    "force_field": [
+      "CHARMM36m"
+    ],
+    "time_step_fs": [
+      2
+    ],
+    "trajectory_recording_frequency_ps": [
+      5
+    ],
+    "production_ensemble": [
+      "NPT"
+    ],
+    "barostat": "Parrinello-Rahman",
+    "thermostat": "Velocity-rescaling (initial, decay constant 0.1 ps) and Nosé–Hoover (subsequently, decay constant 2 ps)",
+    "long_range_electrostatics": "Particle Mesh Ewald (PME) with 0.12 nm grid spacing and fourth-order spline interpolation",
+    "number_of_simulated_systems": 2,
+    "total_independent_runs": 94,
+    "typical_number_of_repetitions": 2,
+    "max_number_of_repetitions": 2,
+    "typical_run_simulation_length_ns": 200,
+    "max_simulation_length_ns": 200,
+    "total_simulation_length_ns": 14008,
+    "typical_atoms_count": 37875,
+    "max_atoms_count": 37875,
+    "atoms_identification_method": "From Volume",
+    "protocol_method": [
+      "Solvation of human PrP (residues 125-228; PDB 1QM2) in a 375 nm^3 rhombic dodecahedron box with CHARMM-modified TIP3P water; K+/Cl- added for ionic strength 150 mM",
+      "Energy minimization with harmonic restraints on heavy atoms, then 1 ns NVT, then gradual restraint release over 3 ns in NPT followed by 100 ns unrestrained dynamics",
+      "Temperature replica exchange MD between 310 K and 360 K with 23 replicas; first 5 ns with no exchanges, then 200 ns with exchanges attempted every 1 ps",
+      "Discard initial 100 ns of T-REMD trajectories and analyze last 100 ns of the 310 K replica with structures saved every 5 ps; perform a second 100 ns T-REMD round starting from 23 random structures and merge 310 K replica data"
+    ],
+    "can_atoms_be_inferred": true,
+    "can_simulation_length_be_inferred": true,
+    "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+    "simulation_length_identification_method": "From repetitions and per-run length",
+    "simulation_length_reasoning_summary": "Total atomistic time per eligible system computed from described MD segment lengths (1 ns NVT + 3 ns restraint release in NPT + 100 ns unrestrained = 104 ns) plus T-REMD replica durations: 23 replicas × 200 ns (round 1) and 23 replicas × 100 ns (round 2).",
+    "summary_derivation_note": "Typical/max run length and typical atoms count were taken from the primary eligible system (Y225A). Total simulation length sums atomistic durations across both eligible systems, treating each T-REMD replica as an independent run."
+  },
+  "systems": [
+    {
+      "system_id": "Y225A",
+      "system_name": "Human PrP mutant Y225A (V129 backbone); MD residues 125-228",
+      "system_role": "primary",
+      "system_description": "MD target for replacing Y225 in human PrP with A225 (starting from PDB 1QM2 residues 125-228; M129->V129 mutation included prior to Y225A).",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "2018.3"
+      ],
+      "force_field": [
+        "CHARMM36m"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": 5,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello-Rahman",
+      "thermostat": "Velocity-rescaling (initial, decay constant 0.1 ps) and Nosé–Hoover (subsequently, decay constant 2 ps)",
+      "long_range_electrostatics": "PME (0.12 nm grid spacing; fourth-order spline interpolation)",
+      "independent_runs": 47,
+      "protocol_method": [
+        "Starting structure from PDB 1QM2 for residues 125-228, then M129->V129 mutation and ring rotation; generate Y225A mutant via mutation of the prepared WT structure in PyMOL",
+        "Solvate in a 375 nm^3 rhombic dodecahedron box with 11,966 CHARMM-modified TIP3P waters and add 36 K+ and 35 Cl- (ionic strength 150 mM)",
+        "Minimize with harmonic restraints (1000 kJ mol−1 nm−2) on heavy atoms (steepest descent until largest force < 1000 kJ mol−1 nm−1)",
+        "Equilibration: 1 ns NVT with harmonic restraints",
+        "Restraint release: 3 ns NPT with restraints released gradually",
+        "Unrestrained dynamics: 100 ns",
+        "T-REMD: 310-360 K, 23 replicas; first 5 ns no exchanges, then propagate for 200 ns with exchanges attempted every 1 ps",
+        "Analysis setup: discard initial 100 ns of each T-REMD; use last 100 ns of the 310 K replica; save structures every 5 ps",
+        "Reproducibility: select 23 random structures from last 100 ns and run another round of 100 ns T-REMD with reinitialized velocities; merge 310 K replica data"
+      ],
+      "run_simulation_length_ns": 200,
+      "max_run_simulation_length_ns": 200,
+      "total_simulation_length_ns": 7004,
+      "simulation_length_identification_method": "From repetitions and per-run length",
+      "simulation_length_reasoning_summary": "Per system: equilibration/unrestrained = 1 ns (NVT) + 3 ns (restraint release in NPT) + 100 ns (unrestrained) = 104 ns. T-REMD round 1 = 23 replicas × 200 ns = 4600 ns. T-REMD round 2 = 23 replicas × 100 ns = 2300 ns. Total = 104 + 4600 + 2300 = 7004 ns.",
+      "atom_count": 37875,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": 375,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 104,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "1QM2"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count for the solvated system is reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No full molecular formula of the entire simulated system (protein+solvent+ions) is provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "usable",
+            "reason": null
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No radius of gyration (Rg) values are reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "usable",
+            "reason": null
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "A PDB code is given, but no PDB-derived residue count for atom counting is explicitly provided beyond the text-reported residue range."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "Atom count is not directly inferable from qualitative descriptions alone; volume-based estimation was used instead."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 375.0,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 37875
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "WT",
+      "system_name": "Human PrP-WT (V129 backbone); MD residues 125-228",
+      "system_role": "comparison",
+      "system_description": "Baseline human PrP (WT) trajectory used for comparison with Y225A; starting structure from PDB 1QM2 residues 125-228.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "2018.3"
+      ],
+      "force_field": [
+        "CHARMM36m"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": 5,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello-Rahman",
+      "thermostat": "Velocity-rescaling (initial, decay constant 0.1 ps) and Nosé–Hoover (subsequently, decay constant 2 ps)",
+      "long_range_electrostatics": "PME (0.12 nm grid spacing; fourth-order spline interpolation)",
+      "independent_runs": 47,
+      "protocol_method": [
+        "Starting structure from PDB 1QM2 for residues 125-228, then M129->V129 mutation and ring rotation",
+        "Solvate in a 375 nm^3 rhombic dodecahedron box with 11,966 CHARMM-modified TIP3P waters and add 36 K+ and 35 Cl- (ionic strength 150 mM)",
+        "Minimize with harmonic restraints (1000 kJ mol−1 nm−2) on heavy atoms (steepest descent until largest force < 1000 kJ mol−1 nm−1)",
+        "Equilibration: 1 ns NVT with harmonic restraints",
+        "Restraint release: 3 ns NPT with restraints released gradually",
+        "Unrestrained dynamics: 100 ns",
+        "T-REMD: 310-360 K, 23 replicas; first 5 ns no exchanges, then propagate for 200 ns with exchanges attempted every 1 ps",
+        "Analysis setup: discard initial 100 ns of each T-REMD; use last 100 ns of the 310 K replica; save structures every 5 ps",
+        "Reproducibility: select 23 random structures from last 100 ns and run another round of 100 ns T-REMD with reinitialized velocities; merge 310 K replica data"
+      ],
+      "run_simulation_length_ns": 200,
+      "max_run_simulation_length_ns": 200,
+      "total_simulation_length_ns": 7004,
+      "simulation_length_identification_method": "From repetitions and per-run length",
+      "simulation_length_reasoning_summary": "Per system: equilibration/unrestrained = 1 ns (NVT) + 3 ns (restraint release in NPT) + 100 ns (unrestrained) = 104 ns. T-REMD round 1 = 23 replicas × 200 ns = 4600 ns. T-REMD round 2 = 23 replicas × 100 ns = 2300 ns. Total = 104 + 4600 + 2300 = 7004 ns.",
+      "atom_count": 37875,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": 375,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 104,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "1QM2"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count for the solvated system is reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No full molecular formula of the entire simulated system (protein+solvent+ions) is provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "usable",
+            "reason": null
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No radius of gyration (Rg) values are reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "usable",
+            "reason": null
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "A PDB code is given, but no PDB-derived residue count for atom counting is explicitly provided beyond the text-reported residue range."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "Atom count is not directly inferable from qualitative descriptions alone; volume-based estimation was used instead."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 375.0,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 37875
+          }
+        ],
+        "failure_reason": null
+      }
+    }
+  ],
+  "evidence": {
+    "field_evidence": [
+      {
+        "field_path": "paper.title",
+        "system_id": null,
+        "page": 1,
+        "section": "Title",
+        "snippet": "Y225A induces long-range conformational changes in human prion protein that are protective in Drosophila"
+      },
+      {
+        "field_path": "paper.year",
+        "system_id": null,
+        "page": 1,
+        "section": "Citation",
+        "snippet": "J. Biol. Chem. (2023) 299(7) 104881"
+      },
+      {
+        "field_path": "paper.doi",
+        "system_id": null,
+        "page": 1,
+        "section": "DOI",
+        "snippet": "https://doi.org/10.1016/j.jbc.2023.104881"
+      },
+      {
+        "field_path": "screening.article_type",
+        "system_id": null,
+        "page": 1,
+        "section": "Article type",
+        "snippet": "RESEARCH ARTICLE"
+      },
+      {
+        "field_path": "screening.md_simulation_types",
+        "system_id": null,
+        "page": 3,
+        "section": "Results",
+        "snippet": "To sample the accessible conformational space, we performed temperature replica exchange MD simulations (T-REMD)."
+      },
+      {
+        "field_path": "systems[0].md_simulation_type",
+        "system_id": "Y225A",
+        "page": 14,
+        "section": "MD simulations",
+        "snippet": "MD simulations were carried out with the GROMACS software version 2018.3 ... using the CHARMM 36m force field"
+      },
+      {
+        "field_path": "systems[0].force_field",
+        "system_id": "Y225A",
+        "page": 14,
+        "section": "MD simulations",
+        "snippet": "using the CHARMM 36m force field"
+      },
+      {
+        "field_path": "systems[0].md_software",
+        "system_id": "Y225A",
+        "page": 14,
+        "section": "MD simulations",
+        "snippet": "GROMACS software version 2018.3"
+      },
+      {
+        "field_path": "systems[0].atom_inference_debug.box_volume_nm3",
+        "system_id": "Y225A",
+        "page": 14,
+        "section": "MD simulations",
+        "snippet": "Both systems were solvated in a 375 nm3 rhombic dodecahedron box"
+      },
+      {
+        "field_path": "systems[0].atom_inference_debug.residue_count_from_text",
+        "system_id": "Y225A",
+        "page": 14,
+        "section": "MD simulations",
+        "snippet": "starting structure for the human PrP-WT encompassing residues 125 to 228"
+      },
+      {
+        "field_path": "systems[0].atom_inference_debug.pdb_code_candidates",
+        "system_id": "Y225A",
+        "page": 14,
+        "section": "MD simulations",
+        "snippet": "obtained from the Protein Data Bank, PDB (1QM2)"
+      },
+      {
+        "field_path": "systems[0].time_step_fs",
+        "system_id": "Y225A",
+        "page": 14,
+        "section": "MD simulations",
+        "snippet": "Dynamics were propagated ... with a time step of 2 fs"
+      },
+      {
+        "field_path": "systems[0].trajectory_recording_frequency_ps",
+        "system_id": "Y225A",
+        "page": 14,
+        "section": "MD simulations",
+        "snippet": "structures saved every 5 ps."
+      },
+      {
+        "field_path": "systems[0].total_simulation_length_ns",
+        "system_id": "Y225A",
+        "page": 14,
+        "section": "MD simulations",
+        "snippet": "followed by 1 ns ... in the NVT ensemble ... over 3 ns ... in the NPT ensemble, followed by 100 ns of unrestrained dynamics ... 23 replicas ... propagated for 200 ns ... another round of 100 ns T-REMD simulations"
+      },
+      {
+        "field_path": "summary_metrics.total_simulation_length_ns",
+        "system_id": null,
+        "page": 14,
+        "section": "MD simulations",
+        "snippet": "23 replicas ... propagated for 200 ns ... another round of 100 ns T-REMD simulations"
+      }
+    ]
+  }
+}

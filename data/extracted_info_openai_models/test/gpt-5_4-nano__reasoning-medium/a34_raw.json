@@ -1,0 +1,1906 @@
+{
+  "result": {
+    "paper": {
+      "title": "Molecular Origin of Piezo- and Pyroelectric Properties in Collagen Investigated by Molecular Dynamics Simulations",
+      "year": 2012,
+      "doi": "10.1021/jp208436j"
+    },
+    "screening": {
+      "article_type": [
+        "Original Research"
+      ],
+      "md_simulation_types": [
+        "All-Atomic"
+      ],
+      "is_original_research": true,
+      "has_relevant_atomistic_md": true,
+      "eligible_for_full_extraction": true,
+      "extraction_status": "eligible_for_full_extraction",
+      "screening_reason": "This is an Article reporting atomistic molecular dynamics simulations of collagen model helices using an all-atom Amber/FF99SB force field with explicit solvent and (added) hydrogens."
+    },
+    "summary_metrics": {
+      "md_focus": "Phenomena study",
+      "simulation_or_experiment": "Simulation",
+      "area": "Biomolecules",
+      "us_federal_funding_agencies": [],
+      "funding_award_ids": [
+        "PP02_118930",
+        "200021_129472/1"
+      ],
+      "hpc_center": [],
+      "access_teragrid_xsede_award_ids": [],
+      "access_teragrid_xsede_resources": [],
+      "md_software": [
+        "NAMD"
+      ],
+      "md_software_version": [],
+      "force_field": [
+        "FF99SB"
+      ],
+      "time_step_fs": [
+        1.5
+      ],
+      "trajectory_recording_frequency_ps": [],
+      "production_ensemble": [
+        "NPT"
+      ],
+      "barostat": null,
+      "thermostat": "Langevin chain thermostats",
+      "long_range_electrostatics": "Particle Mesh Ewald (PME)",
+      "number_of_simulated_systems": 6,
+      "total_independent_runs": 12,
+      "typical_number_of_repetitions": null,
+      "max_number_of_repetitions": null,
+      "typical_run_simulation_length_ns": 10,
+      "max_simulation_length_ns": 10,
+      "total_simulation_length_ns": null,
+      "typical_atoms_count": 72570,
+      "max_atoms_count": 72570,
+      "atoms_identification_method": "Direct",
+      "protocol_method": [
+        "Energy minimization (protein fixed solvent minimization: steepest descent 300 steps then conjugate gradient 7200 steps; then whole-system minimization).",
+        "Heating from 10 to 300 K over 0.3 ns (time step 1.5 fs).",
+        "Equilibration for 10 ns at 300 K in NpT with Langevin chain thermostats; SHAKE (protein) and SETTLE (water).",
+        "Mechanical strain: apply harmonic restraints to collagen length; reach target deformation in 1.0 ns then production run of 10 ns.",
+        "Thermal effect: simulated annealing to 320/340/360 K in about 3 ns then production runs of 10 ns (for each deformation condition)."
+      ],
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atoms_reasoning_summary": "The paper explicitly states the solvated system contains 72,570 atoms; this is used as the per-system atom count for each all-atom collagen model.",
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "Production MD runs under both mechanical and thermal influence are explicitly reported as 10 ns; thermal annealing is stated as ~3 ns and mechanical ramp as 1.0 ns, but the extracted per-run simulation length is the 10 ns production length.",
+      "summary_derivation_note": "Eligible systems correspond to the 3 collagen sequence models (GPP/GOO/GPO) times 2 end-cap charge schemes (zwitterionic termini vs acetyl/N-methylamine). Independent runs: 2 sets per system. Typical and max atoms/runtimes are taken from the primary (GOO-capped) system where atom count and production run length are explicitly given and consistent across systems."
+    },
+    "systems": [
+      {
+        "system_id": "GOO_capped",
+        "system_name": "GOO collagen model (fourth repeat prolines hydroxylated), termini capped with acetyl and N-methylamine",
+        "system_role": "primary",
+        "system_description": "GOO collagen triple-helix model; results focus on GOO with capping groups at termini. All-atom collagen model in explicit TIP3P water in periodic box with PME electrostatics.",
+        "md_simulation_type": "All-Atomic",
+        "is_relevant_atomistic_md": true,
+        "md_software": [
+          "NAMD",
+          "Gromacs"
+        ],
+        "md_software_version": [],
+        "force_field": [
+          "FF99SB"
+        ],
+        "time_step_fs": 1.5,
+        "trajectory_recording_frequency_ps": null,
+        "production_ensemble": "NPT",
+        "barostat": null,
+        "thermostat": "Langevin chain thermostats",
+        "long_range_electrostatics": "Particle Mesh Ewald (PME)",
+        "independent_runs": 2,
+        "protocol_method": [
+          "Initial geometries built from PDB 3A08 (GOO); missing hydrogens added via xleap default protonation (Amber10).",
+          "FF99SB used with RESP-derived charges for hydroxyprolines.",
+          "Solvated with 23,931 water molecules in an 80 × 80 × 135 Å3 periodic box (TIP3P); PME for long-range electrostatics; 12 Å cutoff for LJ and real-space electrostatics.",
+          "Energy minimization: steepest descent 300 steps then conjugate gradient 7200 steps (solvent with protein fixed), then repeated for whole system.",
+          "Heating 10→300 K over 0.3 ns (dt=1.5 fs), followed by equilibration for 10 ns at 300 K in NpT.",
+          "Mechanical strain: apply harmonic restraints to length to target compression/stretching (±3.5%, ±7%, ±10.5%); deformation reached in 1.0 ns then production for 10 ns.",
+          "Thermal effect: for the deformation conditions, heat to 320/340/360 K using simulated annealing (~3 ns) followed by production runs of 10 ns."
+        ],
+        "run_simulation_length_ns": 10,
+        "max_run_simulation_length_ns": 10,
+        "total_simulation_length_ns": null,
+        "simulation_length_identification_method": "Direct",
+        "simulation_length_reasoning_summary": "The paper explicitly reports production runs of 10 ns for both mechanical-stress and thermal-influence simulations; thermal simulated annealing is ~3 ns and mechanical deformation ramp is 1.0 ns, but the extracted run length is the explicit 10 ns production duration.",
+        "atom_count": 72570,
+        "atoms_identification_method": "Direct",
+        "atoms_reasoning_summary": "The paper explicitly states the solvated whole system is composed of 72,570 atoms; used as the atom count for the GOO-capped model.",
+        "can_atoms_be_inferred": true,
+        "can_simulation_length_be_inferred": true,
+        "atom_inference_debug": {
+          "direct_atom_count": 72570,
+          "box_side_lengths_nm": [
+            8,
+            8,
+            13.5
+          ],
+          "box_volume_nm3": 864,
+          "rg_candidates_nm": [],
+          "residue_count_from_text": null,
+          "residue_count_from_figures": null,
+          "pdb_code_candidates": [
+            "3A08"
+          ],
+          "residue_count_from_pdb": null,
+          "chemical_formula_components": [],
+          "method_attempts": [
+            {
+              "method": "Direct",
+              "status": "usable",
+              "reason": "Total atom count is explicitly reported: 72,570 atoms."
+            },
+            {
+              "method": "From Chemical Formula",
+              "status": "missing_inputs",
+              "reason": "No full molecular/mixture chemical formula is provided."
+            },
+            {
+              "method": "From Volume",
+              "status": "rejected",
+              "reason": "Volume-based atom estimation requires the authors' intended mapping; the paper already reports explicit atom count."
+            },
+            {
+              "method": "Gyration Radius - From Volume",
+              "status": "missing_inputs",
+              "reason": "No gyration radius values are provided."
+            },
+            {
+              "method": "Globular Model - From Volume",
+              "status": "missing_inputs",
+              "reason": "Residue count used by this method is not explicitly provided."
+            },
+            {
+              "method": "From PDB-Bank - Globular Model - From Volume",
+              "status": "missing_inputs",
+              "reason": "Residue count from PDB is not explicitly stated."
+            },
+            {
+              "method": "Inferenced from text",
+              "status": "rejected",
+              "reason": "Explicit atom count is available; inferring is unnecessary and could introduce errors."
+            }
+          ],
+          "chosen_method": "Direct",
+          "chosen_inputs": {
+            "direct_atom_count": 72570,
+            "box_volume_nm3": 864,
+            "rg_nm": null,
+            "residues": null,
+            "chemical_formula_components_used": []
+          },
+          "candidate_atom_estimates": [
+            {
+              "method": "Direct",
+              "estimate": 72570
+            }
+          ],
+          "failure_reason": null
+        }
+      },
+      {
+        "system_id": "GOO_zwitterionic",
+        "system_name": "GOO collagen model (fourth repeat prolines hydroxylated), zwitterionic termini charges",
+        "system_role": "comparison",
+        "system_description": "Same GOO model as the primary system but with standard zwitterionic charges at N- and C- termini instead of acetyl/N-methylamine capping.",
+        "md_simulation_type": "All-Atomic",
+        "is_relevant_atomistic_md": true,
+        "md_software": [
+          "NAMD",
+          "Gromacs"
+        ],
+        "md_software_version": [],
+        "force_field": [
+          "FF99SB"
+        ],
+        "time_step_fs": 1.5,
+        "trajectory_recording_frequency_ps": null,
+        "production_ensemble": "NPT",
+        "barostat": null,
+        "thermostat": "Langevin chain thermostats",
+        "long_range_electrostatics": "Particle Mesh Ewald (PME)",
+        "independent_runs": 2,
+        "protocol_method": [
+          "Initial geometry built from PDB 3A08 (GOO); missing hydrogens added via xleap default protonation (Amber10).",
+          "FF99SB and RESP-derived hydroxyproline charges.",
+          "Solvation and periodic box: 23,931 TIP3P waters in 80 × 80 × 135 Å3; PME; 12 Å cutoff.",
+          "Minimization (steepest descent 300 steps + conjugate gradient 7200 steps; then whole-system minimization).",
+          "Heating 10→300 K over 0.3 ns (dt=1.5 fs) and equilibration for 10 ns at 300 K in NpT.",
+          "Mechanical strain and thermal heating follow the same protocols as described for the GOO-capped system."
+        ],
+        "run_simulation_length_ns": 10,
+        "max_run_simulation_length_ns": 10,
+        "total_simulation_length_ns": null,
+        "simulation_length_identification_method": "Direct",
+        "simulation_length_reasoning_summary": "Production MD duration is explicitly reported as 10 ns for the mechanical and thermal production runs; other segments (minimization/heating/equilibration) are reported but not aggregated into a single total run length here.",
+        "atom_count": 72570,
+        "atoms_identification_method": "Direct",
+        "atoms_reasoning_summary": "The paper explicitly states the solvated whole system contains 72,570 atoms; used as the atom count for this GOO variant system as well.",
+        "can_atoms_be_inferred": true,
+        "can_simulation_length_be_inferred": true,
+        "atom_inference_debug": {
+          "direct_atom_count": 72570,
+          "box_side_lengths_nm": [
+            8,
+            8,
+            13.5
+          ],
+          "box_volume_nm3": 864,
+          "rg_candidates_nm": [],
+          "residue_count_from_text": null,
+          "residue_count_from_figures": null,
+          "pdb_code_candidates": [
+            "3A08"
+          ],
+          "residue_count_from_pdb": null,
+          "chemical_formula_components": [],
+          "method_attempts": [
+            {
+              "method": "Direct",
+              "status": "usable",
+              "reason": "Total atom count is explicitly reported: 72,570 atoms."
+            },
+            {
+              "method": "From Chemical Formula",
+              "status": "missing_inputs",
+              "reason": "No full molecular/mixture chemical formula is provided."
+            },
+            {
+              "method": "From Volume",
+              "status": "rejected",
+              "reason": "Volume-based atom estimation is not needed because explicit atom count is provided."
+            },
+            {
+              "method": "Gyration Radius - From Volume",
+              "status": "missing_inputs",
+              "reason": "No gyration radius values are provided."
+            },
+            {
+              "method": "Globular Model - From Volume",
+              "status": "missing_inputs",
+              "reason": "Residue count is not explicitly provided."
+            },
+            {
+              "method": "From PDB-Bank - Globular Model - From Volume",
+              "status": "missing_inputs",
+              "reason": "Residue count from PDB is not explicitly stated."
+            },
+            {
+              "method": "Inferenced from text",
+              "status": "rejected",
+              "reason": "Explicit atom count is available."
+            }
+          ],
+          "chosen_method": "Direct",
+          "chosen_inputs": {
+            "direct_atom_count": 72570,
+            "box_volume_nm3": 864,
+            "rg_nm": null,
+            "residues": null,
+            "chemical_formula_components_used": []
+          },
+          "candidate_atom_estimates": [
+            {
+              "method": "Direct",
+              "estimate": 72570
+            }
+          ],
+          "failure_reason": null
+        }
+      },
+      {
+        "system_id": "GPP_capped",
+        "system_name": "GPP collagen model, termini capped with acetyl and N-methylamine",
+        "system_role": "secondary",
+        "system_description": "GPP collagen triple-helix model [(GPP)7]3; all-atom in explicit TIP3P water. Termini are capped with acetyl (N-terminus) and N-methylamine (C-terminus).",
+        "md_simulation_type": "All-Atomic",
+        "is_relevant_atomistic_md": true,
+        "md_software": [
+          "NAMD",
+          "Gromacs"
+        ],
+        "md_software_version": [],
+        "force_field": [
+          "FF99SB"
+        ],
+        "time_step_fs": 1.5,
+        "trajectory_recording_frequency_ps": null,
+        "production_ensemble": "NPT",
+        "barostat": null,
+        "thermostat": "Langevin chain thermostats",
+        "long_range_electrostatics": "Particle Mesh Ewald (PME)",
+        "independent_runs": 2,
+        "protocol_method": [
+          "Initial geometry built from deposited 1K6F PDB (GPP model).",
+          "Amber10 xleap default protonation to add missing hydrogens.",
+          "FF99SB force field.",
+          "Solvation in 80 × 80 × 135 Å3 periodic box with TIP3P water (23,931 waters); PME electrostatics; 12 Å cutoff.",
+          "Energy minimization; heating 10→300 K over 0.3 ns; equilibration 10 ns at 300 K in NpT with Langevin chain thermostats.",
+          "Mechanical strain: harmonic restraints on length, 1.0 ns to reach target deformation then 10 ns production.",
+          "Thermal effect: simulated annealing to 320/340/360 K (~3 ns) then 10 ns production (for each deformation condition)."
+        ],
+        "run_simulation_length_ns": 10,
+        "max_run_simulation_length_ns": 10,
+        "total_simulation_length_ns": null,
+        "simulation_length_identification_method": "Direct",
+        "simulation_length_reasoning_summary": "Explicitly stated production run length for the mechanical and thermal simulations is 10 ns; thus run_simulation_length_ns is set to 10 ns.",
+        "atom_count": 72570,
+        "atoms_identification_method": "Direct",
+        "atoms_reasoning_summary": "The paper explicitly states the whole solvated system has 72,570 atoms; used as the atom count for the GPP-capped system.",
+        "can_atoms_be_inferred": true,
+        "can_simulation_length_be_inferred": true,
+        "atom_inference_debug": {
+          "direct_atom_count": 72570,
+          "box_side_lengths_nm": [
+            8,
+            8,
+            13.5
+          ],
+          "box_volume_nm3": 864,
+          "rg_candidates_nm": [],
+          "residue_count_from_text": null,
+          "residue_count_from_figures": null,
+          "pdb_code_candidates": [
+            "1K6F"
+          ],
+          "residue_count_from_pdb": null,
+          "chemical_formula_components": [],
+          "method_attempts": [
+            {
+              "method": "Direct",
+              "status": "usable",
+              "reason": "Total atom count is explicitly reported: 72,570 atoms."
+            },
+            {
+              "method": "From Chemical Formula",
+              "status": "missing_inputs",
+              "reason": "No full molecular/mixture chemical formula is provided."
+            },
+            {
+              "method": "From Volume",
+              "status": "rejected",
+              "reason": "Explicit atom count is provided; no need for volume-based estimation."
+            },
+            {
+              "method": "Gyration Radius - From Volume",
+              "status": "missing_inputs",
+              "reason": "No gyration radius values are provided."
+            },
+            {
+              "method": "Globular Model - From Volume",
+              "status": "missing_inputs",
+              "reason": "Residue count is not explicitly provided."
+            },
+            {
+              "method": "From PDB-Bank - Globular Model - From Volume",
+              "status": "missing_inputs",
+              "reason": "Residue count from PDB is not explicitly stated."
+            },
+            {
+              "method": "Inferenced from text",
+              "status": "rejected",
+              "reason": "Explicit atom count is available."
+            }
+          ],
+          "chosen_method": "Direct",
+          "chosen_inputs": {
+            "direct_atom_count": 72570,
+            "box_volume_nm3": 864,
+            "rg_nm": null,
+            "residues": null,
+            "chemical_formula_components_used": []
+          },
+          "candidate_atom_estimates": [
+            {
+              "method": "Direct",
+              "estimate": 72570
+            }
+          ],
+          "failure_reason": null
+        }
+      },
+      {
+        "system_id": "GPP_zwitterionic",
+        "system_name": "GPP collagen model, zwitterionic termini charges",
+        "system_role": "secondary",
+        "system_description": "GPP collagen triple-helix model [(GPP)7]3; same atomistic setup as other models but with standard zwitterionic charges at N- and C- termini.",
+        "md_simulation_type": "All-Atomic",
+        "is_relevant_atomistic_md": true,
+        "md_software": [
+          "NAMD",
+          "Gromacs"
+        ],
+        "md_software_version": [],
+        "force_field": [
+          "FF99SB"
+        ],
+        "time_step_fs": 1.5,
+        "trajectory_recording_frequency_ps": null,
+        "production_ensemble": "NPT",
+        "barostat": null,
+        "thermostat": "Langevin chain thermostats",
+        "long_range_electrostatics": "Particle Mesh Ewald (PME)",
+        "independent_runs": 2,
+        "protocol_method": [
+          "Initial geometry from deposited 1K6F PDB (GPP model).",
+          "Hydrogens added using xleap default protonation (Amber10).",
+          "FF99SB force field.",
+          "Solvation with 23,931 TIP3P waters in 80 × 80 × 135 Å3; PME electrostatics; 12 Å cutoff.",
+          "Minimization, heating (0.3 ns from 10→300 K), and equilibration (10 ns at 300 K) as described in Methods.",
+          "Mechanical and thermal protocols follow the same schedules as described for the GOO system."
+        ],
+        "run_simulation_length_ns": 10,
+        "max_run_simulation_length_ns": 10,
+        "total_simulation_length_ns": null,
+        "simulation_length_identification_method": "Direct",
+        "simulation_length_reasoning_summary": "The production run length for relevant mechanical/thermal MD is explicitly given as 10 ns.",
+        "atom_count": 72570,
+        "atoms_identification_method": "Direct",
+        "atoms_reasoning_summary": "The explicit total atom count for the solvated system is 72,570 atoms; used as the atom count for this system variant.",
+        "can_atoms_be_inferred": true,
+        "can_simulation_length_be_inferred": true,
+        "atom_inference_debug": {
+          "direct_atom_count": 72570,
+          "box_side_lengths_nm": [
+            8,
+            8,
+            13.5
+          ],
+          "box_volume_nm3": 864,
+          "rg_candidates_nm": [],
+          "residue_count_from_text": null,
+          "residue_count_from_figures": null,
+          "pdb_code_candidates": [
+            "1K6F"
+          ],
+          "residue_count_from_pdb": null,
+          "chemical_formula_components": [],
+          "method_attempts": [
+            {
+              "method": "Direct",
+              "status": "usable",
+              "reason": "Total atom count is explicitly reported: 72,570 atoms."
+            },
+            {
+              "method": "From Chemical Formula",
+              "status": "missing_inputs",
+              "reason": "No full molecular/mixture chemical formula is provided."
+            },
+            {
+              "method": "From Volume",
+              "status": "rejected",
+              "reason": "Volume-based estimation is not required because explicit atom count is provided."
+            },
+            {
+              "method": "Gyration Radius - From Volume",
+              "status": "missing_inputs",
+              "reason": "No gyration radius values are provided."
+            },
+            {
+              "method": "Globular Model - From Volume",
+              "status": "missing_inputs",
+              "reason": "Residue count is not explicitly provided."
+            },
+            {
+              "method": "From PDB-Bank - Globular Model - From Volume",
+              "status": "missing_inputs",
+              "reason": "Residue count from PDB is not explicitly stated."
+            },
+            {
+              "method": "Inferenced from text",
+              "status": "rejected",
+              "reason": "Explicit atom count is available."
+            }
+          ],
+          "chosen_method": "Direct",
+          "chosen_inputs": {
+            "direct_atom_count": 72570,
+            "box_volume_nm3": 864,
+            "rg_nm": null,
+            "residues": null,
+            "chemical_formula_components_used": []
+          },
+          "candidate_atom_estimates": [
+            {
+              "method": "Direct",
+              "estimate": 72570
+            }
+          ],
+          "failure_reason": null
+        }
+      },
+      {
+        "system_id": "GPO_capped",
+        "system_name": "GPO collagen model (alternating proline/hydroxyproline), termini capped with acetyl and N-methylamine",
+        "system_role": "secondary",
+        "system_description": "GPO collagen triple-helix model [(GPO)7]3 (alternating proline and hydroxyproline sequences); termini capped with acetyl/N-methylamine.",
+        "md_simulation_type": "All-Atomic",
+        "is_relevant_atomistic_md": true,
+        "md_software": [
+          "NAMD",
+          "Gromacs"
+        ],
+        "md_software_version": [],
+        "force_field": [
+          "FF99SB"
+        ],
+        "time_step_fs": 1.5,
+        "trajectory_recording_frequency_ps": null,
+        "production_ensemble": "NPT",
+        "barostat": null,
+        "thermostat": "Langevin chain thermostats",
+        "long_range_electrostatics": "Particle Mesh Ewald (PME)",
+        "independent_runs": 2,
+        "protocol_method": [
+          "GPO initial structure built by molecular replacement from a relaxed structure of the GOO model.",
+          "Hydrogens added using xleap default protonation (Amber10).",
+          "FF99SB force field and RESP charges for hydroxyprolines (as described for models containing hydroxyproline).",
+          "Solvation in 80 × 80 × 135 Å3 periodic box with TIP3P water (23,931 waters); PME electrostatics; 12 Å cutoff.",
+          "Minimization, heating (0.3 ns from 10→300 K), and equilibration (10 ns at 300 K) as described in Methods.",
+          "Mechanical strain and thermal protocols follow the same schedule as other models."
+        ],
+        "run_simulation_length_ns": 10,
+        "max_run_simulation_length_ns": 10,
+        "total_simulation_length_ns": null,
+        "simulation_length_identification_method": "Direct",
+        "simulation_length_reasoning_summary": "Production MD runs are explicitly 10 ns for the deformation/temperature regimes; thus run_simulation_length_ns is set to 10 ns.",
+        "atom_count": 72570,
+        "atoms_identification_method": "Direct",
+        "atoms_reasoning_summary": "The paper explicitly states the whole solvated system contains 72,570 atoms; applied to this GPO system as well.",
+        "can_atoms_be_inferred": true,
+        "can_simulation_length_be_inferred": true,
+        "atom_inference_debug": {
+          "direct_atom_count": 72570,
+          "box_side_lengths_nm": [
+            8,
+            8,
+            13.5
+          ],
+          "box_volume_nm3": 864,
+          "rg_candidates_nm": [],
+          "residue_count_from_text": null,
+          "residue_count_from_figures": null,
+          "pdb_code_candidates": [],
+          "residue_count_from_pdb": null,
+          "chemical_formula_components": [],
+          "method_attempts": [
+            {
+              "method": "Direct",
+              "status": "usable",
+              "reason": "Total atom count is explicitly reported: 72,570 atoms."
+            },
+            {
+              "method": "From Chemical Formula",
+              "status": "missing_inputs",
+              "reason": "No full molecular/mixture chemical formula is provided."
+            },
+            {
+              "method": "From Volume",
+              "status": "rejected",
+              "reason": "Explicit atom count is provided; no need for volume-based estimation."
+            },
+            {
+              "method": "Gyration Radius - From Volume",
+              "status": "missing_inputs",
+              "reason": "No gyration radius values are provided."
+            },
+            {
+              "method": "Globular Model - From Volume",
+              "status": "missing_inputs",
+              "reason": "Residue count is not explicitly provided."
+            },
+            {
+              "method": "From PDB-Bank - Globular Model - From Volume",
+              "status": "missing_inputs",
+              "reason": "Residue count from PDB is not explicitly stated."
+            },
+            {
+              "method": "Inferenced from text",
+              "status": "rejected",
+              "reason": "Explicit atom count is available."
+            }
+          ],
+          "chosen_method": "Direct",
+          "chosen_inputs": {
+            "direct_atom_count": 72570,
+            "box_volume_nm3": 864,
+            "rg_nm": null,
+            "residues": null,
+            "chemical_formula_components_used": []
+          },
+          "candidate_atom_estimates": [
+            {
+              "method": "Direct",
+              "estimate": 72570
+            }
+          ],
+          "failure_reason": null
+        }
+      },
+      {
+        "system_id": "GPO_zwitterionic",
+        "system_name": "GPO collagen model (alternating proline/hydroxyproline), zwitterionic termini charges",
+        "system_role": "secondary",
+        "system_description": "GPO collagen triple-helix model [(GPO)7]3 with standard zwitterionic charges at N- and C- termini.",
+        "md_simulation_type": "All-Atomic",
+        "is_relevant_atomistic_md": true,
+        "md_software": [
+          "NAMD",
+          "Gromacs"
+        ],
+        "md_software_version": [],
+        "force_field": [
+          "FF99SB"
+        ],
+        "time_step_fs": 1.5,
+        "trajectory_recording_frequency_ps": null,
+        "production_ensemble": "NPT",
+        "barostat": null,
+        "thermostat": "Langevin chain thermostats",
+        "long_range_electrostatics": "Particle Mesh Ewald (PME)",
+        "independent_runs": 2,
+        "protocol_method": [
+          "GPO initial structure built by molecular replacement from a relaxed GOO structure.",
+          "FF99SB force field; hydroxyproline charges via RESP.",
+          "TIP3P solvation in 80 × 80 × 135 Å3 box (23,931 waters); PME electrostatics; 12 Å cutoff.",
+          "Minimization, heating (0.3 ns from 10→300 K), and equilibration (10 ns at 300 K) in NpT with Langevin chain thermostats.",
+          "Mechanical strain and thermal protocols follow those used for other eligible collagen models."
+        ],
+        "run_simulation_length_ns": 10,
+        "max_run_simulation_length_ns": 10,
+        "total_simulation_length_ns": null,
+        "simulation_length_identification_method": "Direct",
+        "simulation_length_reasoning_summary": "The production phase for mechanical stress and heated simulations is explicitly stated to be 10 ns.",
+        "atom_count": 72570,
+        "atoms_identification_method": "Direct",
+        "atoms_reasoning_summary": "The paper explicitly reports 72,570 atoms for the solvated system; used as atom_count for this GPO system.",
+        "can_atoms_be_inferred": true,
+        "can_simulation_length_be_inferred": true,
+        "atom_inference_debug": {
+          "direct_atom_count": 72570,
+          "box_side_lengths_nm": [
+            8,
+            8,
+            13.5
+          ],
+          "box_volume_nm3": 864,
+          "rg_candidates_nm": [],
+          "residue_count_from_text": null,
+          "residue_count_from_figures": null,
+          "pdb_code_candidates": [],
+          "residue_count_from_pdb": null,
+          "chemical_formula_components": [],
+          "method_attempts": [
+            {
+              "method": "Direct",
+              "status": "usable",
+              "reason": "Total atom count is explicitly reported: 72,570 atoms."
+            },
+            {
+              "method": "From Chemical Formula",
+              "status": "missing_inputs",
+              "reason": "No full molecular/mixture chemical formula is provided."
+            },
+            {
+              "method": "From Volume",
+              "status": "rejected",
+              "reason": "Explicit atom count is available."
+            },
+            {
+              "method": "Gyration Radius - From Volume",
+              "status": "missing_inputs",
+              "reason": "No gyration radius values are provided."
+            },
+            {
+              "method": "Globular Model - From Volume",
+              "status": "missing_inputs",
+              "reason": "Residue count is not explicitly provided."
+            },
+            {
+              "method": "From PDB-Bank - Globular Model - From Volume",
+              "status": "missing_inputs",
+              "reason": "Residue count from PDB is not explicitly stated."
+            },
+            {
+              "method": "Inferenced from text",
+              "status": "rejected",
+              "reason": "Explicit atom count is available."
+            }
+          ],
+          "chosen_method": "Direct",
+          "chosen_inputs": {
+            "direct_atom_count": 72570,
+            "box_volume_nm3": 864,
+            "rg_nm": null,
+            "residues": null,
+            "chemical_formula_components_used": []
+          },
+          "candidate_atom_estimates": [
+            {
+              "method": "Direct",
+              "estimate": 72570
+            }
+          ],
+          "failure_reason": null
+        }
+      }
+    ],
+    "evidence": {
+      "field_evidence": [
+        {
+          "field_path": "paper.title",
+          "system_id": null,
+          "page": 1,
+          "section": null,
+          "snippet": "Molecular Origin of Piezo- and Pyroelectric Properties in Collagen Investigated by Molecular Dynamics Simulations"
+        },
+        {
+          "field_path": "paper.year",
+          "system_id": null,
+          "page": 1,
+          "section": null,
+          "snippet": "Published: January 13, 2012"
+        },
+        {
+          "field_path": "paper.doi",
+          "system_id": null,
+          "page": 1,
+          "section": null,
+          "snippet": "doi.org/10.1021/jp208436j"
+        },
+        {
+          "field_path": "screening.article_type",
+          "system_id": null,
+          "page": 1,
+          "section": null,
+          "snippet": "Article"
+        },
+        {
+          "field_path": "screening.md_simulation_types",
+          "system_id": null,
+          "page": 1,
+          "section": "ABSTRACT",
+          "snippet": "Molecular dynamics simulations were used to study the effect of mechanical and thermal stimuli on the electrostatic properties of collagen model helices."
+        },
+        {
+          "field_path": "systems[0].atom_count",
+          "system_id": "GOO_capped",
+          "page": 2,
+          "section": "THEORETICAL METHODS",
+          "snippet": "The whole system was composed of 72 570 atoms."
+        },
+        {
+          "field_path": "systems[0].atom_inference_debug.box_side_lengths_nm",
+          "system_id": "GOO_capped",
+          "page": 2,
+          "section": "THEORETICAL METHODS",
+          "snippet": "placed in a 80 × 80 × 135 Å3 periodic box."
+        },
+        {
+          "field_path": "summary_metrics.time_step_fs",
+          "system_id": null,
+          "page": 2,
+          "section": "THEORETICAL METHODS",
+          "snippet": "using a time step of 1.5 fs."
+        },
+        {
+          "field_path": "systems[0].md_software",
+          "system_id": "GOO_capped",
+          "page": 2,
+          "section": "THEORETICAL METHODS",
+          "snippet": "The simulations were performed using the NAMD program and the trajectories were analyzed using the Gromacs package."
+        },
+        {
+          "field_path": "systems[0].force_field",
+          "system_id": "GOO_capped",
+          "page": 2,
+          "section": "THEORETICAL METHODS",
+          "snippet": "The amber force field (FF99SB) was used."
+        },
+        {
+          "field_path": "systems[0].long_range_electrostatics",
+          "system_id": "GOO_capped",
+          "page": 2,
+          "section": "THEORETICAL METHODS",
+          "snippet": "Particle Mesh Ewald routines were used to treat long-range electrostatic interactions."
+        },
+        {
+          "field_path": "systems[0].independent_runs",
+          "system_id": "GOO_capped",
+          "page": 2,
+          "section": "THEORETICAL METHODS",
+          "snippet": "For each system, two independent sets of simulations were performed..."
+        },
+        {
+          "field_path": "systems[0].run_simulation_length_ns",
+          "system_id": "GOO_capped",
+          "page": 2,
+          "section": "2.1. Simulations under Physical or Thermal Influence. Mechanical Strain.",
+          "snippet": "The desired levels of compression and stretching were achieved in a 1.0 ns long simulation, and then kept for a production run of 10 ns."
+        },
+        {
+          "field_path": "systems[0].max_run_simulation_length_ns",
+          "system_id": "GOO_capped",
+          "page": 2,
+          "section": "2.1. Simulations under Physical or Thermal Influence. Thermal Effect.",
+          "snippet": "after thermalization, production runs of 10 ns simulations were performed."
+        },
+        {
+          "field_path": "systems[0].atom_inference_debug.pdb_code_candidates",
+          "system_id": "GOO_capped",
+          "page": 2,
+          "section": "THEORETICAL METHODS",
+          "snippet": "starting from the deposited 1K6F ... and 3A0824 PDB structures respectively."
+        },
+        {
+          "field_path": "systems[0].production_ensemble",
+          "system_id": "GOO_capped",
+          "page": 2,
+          "section": "THEORETICAL METHODS",
+          "snippet": "The simulations were performed in the NpT ensemble with a Langevin chain of thermostats."
+        }
+      ]
+    }
+  },
+  "metrics": {
+    "input_tokens": 16620,
+    "cached_input_tokens": 3840,
+    "output_tokens": 12966,
+    "reasoning_tokens": 4583,
+    "total_tokens": 29586,
+    "response_id": "resp_01fd4614e3b43f080169bfe82fc0cc8195a40c5da963b1e7fd",
+    "status": "completed",
+    "model": "gpt-5.4-nano-2026-03-17",
+    "wall_seconds": 71.55402932642028
+  },
+  "uploaded_file_id": "file-PKjfRRngNZ2LxywpopPkwg",
+  "raw_response": {
+    "id": "resp_01fd4614e3b43f080169bfe82fc0cc8195a40c5da963b1e7fd",
+    "created_at": 1774184496.0,
+    "error": null,
+    "incomplete_details": null,
+    "instructions": null,
+    "metadata": {},
+    "model": "gpt-5.4-nano-2026-03-17",
+    "object": "response",
+    "output": [
+      {
+        "id": "rs_01fd4614e3b43f080169bfe8314b508195aabec5dadb5410a1",
+        "summary": [],
+        "type": "reasoning",
+        "content": null,
+        "encrypted_content": null,
+        "status": null
+      },
+      {
+        "id": "msg_01fd4614e3b43f080169bfe8499e8081959031f4e04c5023c3",
+        "content": [
+          {
+            "annotations": [],
+            "text": "{\n  \"paper\": {\n    \"title\": \"Molecular Origin of Piezo- and Pyroelectric Properties in Collagen Investigated by Molecular Dynamics Simulations\",\n    \"year\": 2012,\n    \"doi\": \"10.1021/jp208436j\"\n  },\n  \"screening\": {\n    \"article_type\": [\n      \"Original Research\"\n    ],\n    \"md_simulation_types\": [\n      \"All-Atomic\"\n    ],\n    \"is_original_research\": true,\n    \"has_relevant_atomistic_md\": true,\n    \"eligible_for_full_extraction\": true,\n    \"extraction_status\": \"eligible_for_full_extraction\",\n    \"screening_reason\": \"This is an Article reporting atomistic molecular dynamics simulations of collagen model helices using an all-atom Amber/FF99SB force field with explicit solvent and (added) hydrogens.\"\n  },\n  \"summary_metrics\": {\n    \"md_focus\": \"Phenomena study\",\n    \"simulation_or_experiment\": \"Simulation\",\n    \"area\": \"Biomolecules\",\n    \"us_federal_funding_agencies\": [],\n    \"funding_award_ids\": [\n      \"PP02_118930\",\n      \"200021_129472/1\"\n    ],\n    \"hpc_center\": [],\n    \"access_teragrid_xsede_award_ids\": [],\n    \"access_teragrid_xsede_resources\": [],\n    \"md_software\": [\n      \"NAMD\"\n    ],\n    \"md_software_version\": [],\n    \"force_field\": [\n      \"FF99SB\"\n    ],\n    \"time_step_fs\": [\n      1.5\n    ],\n    \"trajectory_recording_frequency_ps\": [],\n    \"production_ensemble\": [\n      \"NPT\"\n    ],\n    \"barostat\": null,\n    \"thermostat\": \"Langevin chain thermostats\",\n    \"long_range_electrostatics\": \"Particle Mesh Ewald (PME)\",\n    \"number_of_simulated_systems\": 6,\n    \"total_independent_runs\": 12,\n    \"typical_number_of_repetitions\": null,\n    \"max_number_of_repetitions\": null,\n    \"typical_run_simulation_length_ns\": 10,\n    \"max_simulation_length_ns\": 10,\n    \"total_simulation_length_ns\": null,\n    \"typical_atoms_count\": 72570,\n    \"max_atoms_count\": 72570,\n    \"atoms_identification_method\": \"Direct\",\n    \"protocol_method\": [\n      \"Energy minimization (protein fixed solvent minimization: steepest descent 300 steps then conjugate gradient 7200 steps; then whole-system minimization).\",\n      \"Heating from 10 to 300 K over 0.3 ns (time step 1.5 fs).\",\n      \"Equilibration for 10 ns at 300 K in NpT with Langevin chain thermostats; SHAKE (protein) and SETTLE (water).\",\n      \"Mechanical strain: apply harmonic restraints to collagen length; reach target deformation in 1.0 ns then production run of 10 ns.\",\n      \"Thermal effect: simulated annealing to 320/340/360 K in about 3 ns then production runs of 10 ns (for each deformation condition).\"\n    ],\n    \"can_atoms_be_inferred\": true,\n    \"can_simulation_length_be_inferred\": true,\n    \"atoms_reasoning_summary\": \"The paper explicitly states the solvated system contains 72,570 atoms; this is used as the per-system atom count for each all-atom collagen model.\",\n    \"simulation_length_identification_method\": \"Direct\",\n    \"simulation_length_reasoning_summary\": \"Production MD runs under both mechanical and thermal influence are explicitly reported as 10 ns; thermal annealing is stated as ~3 ns and mechanical ramp as 1.0 ns, but the extracted per-run simulation length is the 10 ns production length.\",\n    \"summary_derivation_note\": \"Eligible systems correspond to the 3 collagen sequence models (GPP/GOO/GPO) times 2 end-cap charge schemes (zwitterionic termini vs acetyl/N-methylamine). Independent runs: 2 sets per system. Typical and max atoms/runtimes are taken from the primary (GOO-capped) system where atom count and production run length are explicitly given and consistent across systems.\"\n  },\n  \"systems\": [\n    {\n      \"system_id\": \"GOO_capped\",\n      \"system_name\": \"GOO collagen model (fourth repeat prolines hydroxylated), termini capped with acetyl and N-methylamine\",\n      \"system_role\": \"primary\",\n      \"system_description\": \"GOO collagen triple-helix model; results focus on GOO with capping groups at termini. All-atom collagen model in explicit TIP3P water in periodic box with PME electrostatics.\",\n      \"md_simulation_type\": \"All-Atomic\",\n      \"is_relevant_atomistic_md\": true,\n      \"md_software\": [\n        \"NAMD\",\n        \"Gromacs\"\n      ],\n      \"md_software_version\": [],\n      \"force_field\": [\n        \"FF99SB\"\n      ],\n      \"time_step_fs\": 1.5,\n      \"trajectory_recording_frequency_ps\": null,\n      \"production_ensemble\": \"NPT\",\n      \"barostat\": null,\n      \"thermostat\": \"Langevin chain thermostats\",\n      \"long_range_electrostatics\": \"Particle Mesh Ewald (PME)\",\n      \"independent_runs\": 2,\n      \"protocol_method\": [\n        \"Initial geometries built from PDB 3A08 (GOO); missing hydrogens added via xleap default protonation (Amber10).\",\n        \"FF99SB used with RESP-derived charges for hydroxyprolines.\",\n        \"Solvated with 23,931 water molecules in an 80 × 80 × 135 Å3 periodic box (TIP3P); PME for long-range electrostatics; 12 Å cutoff for LJ and real-space electrostatics.\",\n        \"Energy minimization: steepest descent 300 steps then conjugate gradient 7200 steps (solvent with protein fixed), then repeated for whole system.\",\n        \"Heating 10→300 K over 0.3 ns (dt=1.5 fs), followed by equilibration for 10 ns at 300 K in NpT.\",\n        \"Mechanical strain: apply harmonic restraints to length to target compression/stretching (±3.5%, ±7%, ±10.5%); deformation reached in 1.0 ns then production for 10 ns.\",\n        \"Thermal effect: for the deformation conditions, heat to 320/340/360 K using simulated annealing (~3 ns) followed by production runs of 10 ns.\"\n      ],\n      \"run_simulation_length_ns\": 10,\n      \"max_run_simulation_length_ns\": 10,\n      \"total_simulation_length_ns\": null,\n      \"simulation_length_identification_method\": \"Direct\",\n      \"simulation_length_reasoning_summary\": \"The paper explicitly reports production runs of 10 ns for both mechanical-stress and thermal-influence simulations; thermal simulated annealing is ~3 ns and mechanical deformation ramp is 1.0 ns, but the extracted run length is the explicit 10 ns production duration.\",\n      \"atom_count\": 72570,\n      \"atoms_identification_method\": \"Direct\",\n      \"atoms_reasoning_summary\": \"The paper explicitly states the solvated whole system is composed of 72,570 atoms; used as the atom count for the GOO-capped model.\",\n      \"can_atoms_be_inferred\": true,\n      \"can_simulation_length_be_inferred\": true,\n      \"atom_inference_debug\": {\n        \"direct_atom_count\": 72570,\n        \"box_side_lengths_nm\": [\n          8,\n          8,\n          13.5\n        ],\n        \"box_volume_nm3\": 864,\n        \"rg_candidates_nm\": [],\n        \"residue_count_from_text\": null,\n        \"residue_count_from_figures\": null,\n        \"pdb_code_candidates\": [\n          \"3A08\"\n        ],\n        \"residue_count_from_pdb\": null,\n        \"chemical_formula_components\": [],\n        \"method_attempts\": [\n          {\n            \"method\": \"Direct\",\n            \"status\": \"usable\",\n            \"reason\": \"Total atom count is explicitly reported: 72,570 atoms.\"\n          },\n          {\n            \"method\": \"From Chemical Formula\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No full molecular/mixture chemical formula is provided.\"\n          },\n          {\n            \"method\": \"From Volume\",\n            \"status\": \"rejected\",\n            \"reason\": \"Volume-based atom estimation requires the authors' intended mapping; the paper already reports explicit atom count.\"\n          },\n          {\n            \"method\": \"Gyration Radius - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No gyration radius values are provided.\"\n          },\n          {\n            \"method\": \"Globular Model - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"Residue count used by this method is not explicitly provided.\"\n          },\n          {\n            \"method\": \"From PDB-Bank - Globular Model - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"Residue count from PDB is not explicitly stated.\"\n          },\n          {\n            \"method\": \"Inferenced from text\",\n            \"status\": \"rejected\",\n            \"reason\": \"Explicit atom count is available; inferring is unnecessary and could introduce errors.\"\n          }\n        ],\n        \"chosen_method\": \"Direct\",\n        \"chosen_inputs\": {\n          \"direct_atom_count\": 72570,\n          \"box_volume_nm3\": 864,\n          \"rg_nm\": null,\n          \"residues\": null,\n          \"chemical_formula_components_used\": []\n        },\n        \"candidate_atom_estimates\": [\n          {\n            \"method\": \"Direct\",\n            \"estimate\": 72570\n          }\n        ],\n        \"failure_reason\": null\n      }\n    },\n    {\n      \"system_id\": \"GOO_zwitterionic\",\n      \"system_name\": \"GOO collagen model (fourth repeat prolines hydroxylated), zwitterionic termini charges\",\n      \"system_role\": \"comparison\",\n      \"system_description\": \"Same GOO model as the primary system but with standard zwitterionic charges at N- and C- termini instead of acetyl/N-methylamine capping.\",\n      \"md_simulation_type\": \"All-Atomic\",\n      \"is_relevant_atomistic_md\": true,\n      \"md_software\": [\n        \"NAMD\",\n        \"Gromacs\"\n      ],\n      \"md_software_version\": [],\n      \"force_field\": [\n        \"FF99SB\"\n      ],\n      \"time_step_fs\": 1.5,\n      \"trajectory_recording_frequency_ps\": null,\n      \"production_ensemble\": \"NPT\",\n      \"barostat\": null,\n      \"thermostat\": \"Langevin chain thermostats\",\n      \"long_range_electrostatics\": \"Particle Mesh Ewald (PME)\",\n      \"independent_runs\": 2,\n      \"protocol_method\": [\n        \"Initial geometry built from PDB 3A08 (GOO); missing hydrogens added via xleap default protonation (Amber10).\",\n        \"FF99SB and RESP-derived hydroxyproline charges.\",\n        \"Solvation and periodic box: 23,931 TIP3P waters in 80 × 80 × 135 Å3; PME; 12 Å cutoff.\",\n        \"Minimization (steepest descent 300 steps + conjugate gradient 7200 steps; then whole-system minimization).\",\n        \"Heating 10→300 K over 0.3 ns (dt=1.5 fs) and equilibration for 10 ns at 300 K in NpT.\",\n        \"Mechanical strain and thermal heating follow the same protocols as described for the GOO-capped system.\"\n      ],\n      \"run_simulation_length_ns\": 10,\n      \"max_run_simulation_length_ns\": 10,\n      \"total_simulation_length_ns\": null,\n      \"simulation_length_identification_method\": \"Direct\",\n      \"simulation_length_reasoning_summary\": \"Production MD duration is explicitly reported as 10 ns for the mechanical and thermal production runs; other segments (minimization/heating/equilibration) are reported but not aggregated into a single total run length here.\",\n      \"atom_count\": 72570,\n      \"atoms_identification_method\": \"Direct\",\n      \"atoms_reasoning_summary\": \"The paper explicitly states the solvated whole system contains 72,570 atoms; used as the atom count for this GOO variant system as well.\",\n      \"can_atoms_be_inferred\": true,\n      \"can_simulation_length_be_inferred\": true,\n      \"atom_inference_debug\": {\n        \"direct_atom_count\": 72570,\n        \"box_side_lengths_nm\": [\n          8,\n          8,\n          13.5\n        ],\n        \"box_volume_nm3\": 864,\n        \"rg_candidates_nm\": [],\n        \"residue_count_from_text\": null,\n        \"residue_count_from_figures\": null,\n        \"pdb_code_candidates\": [\n          \"3A08\"\n        ],\n        \"residue_count_from_pdb\": null,\n        \"chemical_formula_components\": [],\n        \"method_attempts\": [\n          {\n            \"method\": \"Direct\",\n            \"status\": \"usable\",\n            \"reason\": \"Total atom count is explicitly reported: 72,570 atoms.\"\n          },\n          {\n            \"method\": \"From Chemical Formula\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No full molecular/mixture chemical formula is provided.\"\n          },\n          {\n            \"method\": \"From Volume\",\n            \"status\": \"rejected\",\n            \"reason\": \"Volume-based atom estimation is not needed because explicit atom count is provided.\"\n          },\n          {\n            \"method\": \"Gyration Radius - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No gyration radius values are provided.\"\n          },\n          {\n            \"method\": \"Globular Model - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"Residue count is not explicitly provided.\"\n          },\n          {\n            \"method\": \"From PDB-Bank - Globular Model - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"Residue count from PDB is not explicitly stated.\"\n          },\n          {\n            \"method\": \"Inferenced from text\",\n            \"status\": \"rejected\",\n            \"reason\": \"Explicit atom count is available.\"\n          }\n        ],\n        \"chosen_method\": \"Direct\",\n        \"chosen_inputs\": {\n          \"direct_atom_count\": 72570,\n          \"box_volume_nm3\": 864,\n          \"rg_nm\": null,\n          \"residues\": null,\n          \"chemical_formula_components_used\": []\n        },\n        \"candidate_atom_estimates\": [\n          {\n            \"method\": \"Direct\",\n            \"estimate\": 72570\n          }\n        ],\n        \"failure_reason\": null\n      }\n    },\n    {\n      \"system_id\": \"GPP_capped\",\n      \"system_name\": \"GPP collagen model, termini capped with acetyl and N-methylamine\",\n      \"system_role\": \"secondary\",\n      \"system_description\": \"GPP collagen triple-helix model [(GPP)7]3; all-atom in explicit TIP3P water. Termini are capped with acetyl (N-terminus) and N-methylamine (C-terminus).\",\n      \"md_simulation_type\": \"All-Atomic\",\n      \"is_relevant_atomistic_md\": true,\n      \"md_software\": [\n        \"NAMD\",\n        \"Gromacs\"\n      ],\n      \"md_software_version\": [],\n      \"force_field\": [\n        \"FF99SB\"\n      ],\n      \"time_step_fs\": 1.5,\n      \"trajectory_recording_frequency_ps\": null,\n      \"production_ensemble\": \"NPT\",\n      \"barostat\": null,\n      \"thermostat\": \"Langevin chain thermostats\",\n      \"long_range_electrostatics\": \"Particle Mesh Ewald (PME)\",\n      \"independent_runs\": 2,\n      \"protocol_method\": [\n        \"Initial geometry built from deposited 1K6F PDB (GPP model).\",\n        \"Amber10 xleap default protonation to add missing hydrogens.\",\n        \"FF99SB force field.\",\n        \"Solvation in 80 × 80 × 135 Å3 periodic box with TIP3P water (23,931 waters); PME electrostatics; 12 Å cutoff.\",\n        \"Energy minimization; heating 10→300 K over 0.3 ns; equilibration 10 ns at 300 K in NpT with Langevin chain thermostats.\",\n        \"Mechanical strain: harmonic restraints on length, 1.0 ns to reach target deformation then 10 ns production.\",\n        \"Thermal effect: simulated annealing to 320/340/360 K (~3 ns) then 10 ns production (for each deformation condition).\"\n      ],\n      \"run_simulation_length_ns\": 10,\n      \"max_run_simulation_length_ns\": 10,\n      \"total_simulation_length_ns\": null,\n      \"simulation_length_identification_method\": \"Direct\",\n      \"simulation_length_reasoning_summary\": \"Explicitly stated production run length for the mechanical and thermal simulations is 10 ns; thus run_simulation_length_ns is set to 10 ns.\",\n      \"atom_count\": 72570,\n      \"atoms_identification_method\": \"Direct\",\n      \"atoms_reasoning_summary\": \"The paper explicitly states the whole solvated system has 72,570 atoms; used as the atom count for the GPP-capped system.\",\n      \"can_atoms_be_inferred\": true,\n      \"can_simulation_length_be_inferred\": true,\n      \"atom_inference_debug\": {\n        \"direct_atom_count\": 72570,\n        \"box_side_lengths_nm\": [\n          8,\n          8,\n          13.5\n        ],\n        \"box_volume_nm3\": 864,\n        \"rg_candidates_nm\": [],\n        \"residue_count_from_text\": null,\n        \"residue_count_from_figures\": null,\n        \"pdb_code_candidates\": [\n          \"1K6F\"\n        ],\n        \"residue_count_from_pdb\": null,\n        \"chemical_formula_components\": [],\n        \"method_attempts\": [\n          {\n            \"method\": \"Direct\",\n            \"status\": \"usable\",\n            \"reason\": \"Total atom count is explicitly reported: 72,570 atoms.\"\n          },\n          {\n            \"method\": \"From Chemical Formula\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No full molecular/mixture chemical formula is provided.\"\n          },\n          {\n            \"method\": \"From Volume\",\n            \"status\": \"rejected\",\n            \"reason\": \"Explicit atom count is provided; no need for volume-based estimation.\"\n          },\n          {\n            \"method\": \"Gyration Radius - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No gyration radius values are provided.\"\n          },\n          {\n            \"method\": \"Globular Model - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"Residue count is not explicitly provided.\"\n          },\n          {\n            \"method\": \"From PDB-Bank - Globular Model - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"Residue count from PDB is not explicitly stated.\"\n          },\n          {\n            \"method\": \"Inferenced from text\",\n            \"status\": \"rejected\",\n            \"reason\": \"Explicit atom count is available.\"\n          }\n        ],\n        \"chosen_method\": \"Direct\",\n        \"chosen_inputs\": {\n          \"direct_atom_count\": 72570,\n          \"box_volume_nm3\": 864,\n          \"rg_nm\": null,\n          \"residues\": null,\n          \"chemical_formula_components_used\": []\n        },\n        \"candidate_atom_estimates\": [\n          {\n            \"method\": \"Direct\",\n            \"estimate\": 72570\n          }\n        ],\n        \"failure_reason\": null\n      }\n    },\n    {\n      \"system_id\": \"GPP_zwitterionic\",\n      \"system_name\": \"GPP collagen model, zwitterionic termini charges\",\n      \"system_role\": \"secondary\",\n      \"system_description\": \"GPP collagen triple-helix model [(GPP)7]3; same atomistic setup as other models but with standard zwitterionic charges at N- and C- termini.\",\n      \"md_simulation_type\": \"All-Atomic\",\n      \"is_relevant_atomistic_md\": true,\n      \"md_software\": [\n        \"NAMD\",\n        \"Gromacs\"\n      ],\n      \"md_software_version\": [],\n      \"force_field\": [\n        \"FF99SB\"\n      ],\n      \"time_step_fs\": 1.5,\n      \"trajectory_recording_frequency_ps\": null,\n      \"production_ensemble\": \"NPT\",\n      \"barostat\": null,\n      \"thermostat\": \"Langevin chain thermostats\",\n      \"long_range_electrostatics\": \"Particle Mesh Ewald (PME)\",\n      \"independent_runs\": 2,\n      \"protocol_method\": [\n        \"Initial geometry from deposited 1K6F PDB (GPP model).\",\n        \"Hydrogens added using xleap default protonation (Amber10).\",\n        \"FF99SB force field.\",\n        \"Solvation with 23,931 TIP3P waters in 80 × 80 × 135 Å3; PME electrostatics; 12 Å cutoff.\",\n        \"Minimization, heating (0.3 ns from 10→300 K), and equilibration (10 ns at 300 K) as described in Methods.\",\n        \"Mechanical and thermal protocols follow the same schedules as described for the GOO system.\"\n      ],\n      \"run_simulation_length_ns\": 10,\n      \"max_run_simulation_length_ns\": 10,\n      \"total_simulation_length_ns\": null,\n      \"simulation_length_identification_method\": \"Direct\",\n      \"simulation_length_reasoning_summary\": \"The production run length for relevant mechanical/thermal MD is explicitly given as 10 ns.\",\n      \"atom_count\": 72570,\n      \"atoms_identification_method\": \"Direct\",\n      \"atoms_reasoning_summary\": \"The explicit total atom count for the solvated system is 72,570 atoms; used as the atom count for this system variant.\",\n      \"can_atoms_be_inferred\": true,\n      \"can_simulation_length_be_inferred\": true,\n      \"atom_inference_debug\": {\n        \"direct_atom_count\": 72570,\n        \"box_side_lengths_nm\": [\n          8,\n          8,\n          13.5\n        ],\n        \"box_volume_nm3\": 864,\n        \"rg_candidates_nm\": [],\n        \"residue_count_from_text\": null,\n        \"residue_count_from_figures\": null,\n        \"pdb_code_candidates\": [\n          \"1K6F\"\n        ],\n        \"residue_count_from_pdb\": null,\n        \"chemical_formula_components\": [],\n        \"method_attempts\": [\n          {\n            \"method\": \"Direct\",\n            \"status\": \"usable\",\n            \"reason\": \"Total atom count is explicitly reported: 72,570 atoms.\"\n          },\n          {\n            \"method\": \"From Chemical Formula\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No full molecular/mixture chemical formula is provided.\"\n          },\n          {\n            \"method\": \"From Volume\",\n            \"status\": \"rejected\",\n            \"reason\": \"Volume-based estimation is not required because explicit atom count is provided.\"\n          },\n          {\n            \"method\": \"Gyration Radius - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No gyration radius values are provided.\"\n          },\n          {\n            \"method\": \"Globular Model - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"Residue count is not explicitly provided.\"\n          },\n          {\n            \"method\": \"From PDB-Bank - Globular Model - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"Residue count from PDB is not explicitly stated.\"\n          },\n          {\n            \"method\": \"Inferenced from text\",\n            \"status\": \"rejected\",\n            \"reason\": \"Explicit atom count is available.\"\n          }\n        ],\n        \"chosen_method\": \"Direct\",\n        \"chosen_inputs\": {\n          \"direct_atom_count\": 72570,\n          \"box_volume_nm3\": 864,\n          \"rg_nm\": null,\n          \"residues\": null,\n          \"chemical_formula_components_used\": []\n        },\n        \"candidate_atom_estimates\": [\n          {\n            \"method\": \"Direct\",\n            \"estimate\": 72570\n          }\n        ],\n        \"failure_reason\": null\n      }\n    },\n    {\n      \"system_id\": \"GPO_capped\",\n      \"system_name\": \"GPO collagen model (alternating proline/hydroxyproline), termini capped with acetyl and N-methylamine\",\n      \"system_role\": \"secondary\",\n      \"system_description\": \"GPO collagen triple-helix model [(GPO)7]3 (alternating proline and hydroxyproline sequences); termini capped with acetyl/N-methylamine.\",\n      \"md_simulation_type\": \"All-Atomic\",\n      \"is_relevant_atomistic_md\": true,\n      \"md_software\": [\n        \"NAMD\",\n        \"Gromacs\"\n      ],\n      \"md_software_version\": [],\n      \"force_field\": [\n        \"FF99SB\"\n      ],\n      \"time_step_fs\": 1.5,\n      \"trajectory_recording_frequency_ps\": null,\n      \"production_ensemble\": \"NPT\",\n      \"barostat\": null,\n      \"thermostat\": \"Langevin chain thermostats\",\n      \"long_range_electrostatics\": \"Particle Mesh Ewald (PME)\",\n      \"independent_runs\": 2,\n      \"protocol_method\": [\n        \"GPO initial structure built by molecular replacement from a relaxed structure of the GOO model.\",\n        \"Hydrogens added using xleap default protonation (Amber10).\",\n        \"FF99SB force field and RESP charges for hydroxyprolines (as described for models containing hydroxyproline).\",\n        \"Solvation in 80 × 80 × 135 Å3 periodic box with TIP3P water (23,931 waters); PME electrostatics; 12 Å cutoff.\",\n        \"Minimization, heating (0.3 ns from 10→300 K), and equilibration (10 ns at 300 K) as described in Methods.\",\n        \"Mechanical strain and thermal protocols follow the same schedule as other models.\"\n      ],\n      \"run_simulation_length_ns\": 10,\n      \"max_run_simulation_length_ns\": 10,\n      \"total_simulation_length_ns\": null,\n      \"simulation_length_identification_method\": \"Direct\",\n      \"simulation_length_reasoning_summary\": \"Production MD runs are explicitly 10 ns for the deformation/temperature regimes; thus run_simulation_length_ns is set to 10 ns.\",\n      \"atom_count\": 72570,\n      \"atoms_identification_method\": \"Direct\",\n      \"atoms_reasoning_summary\": \"The paper explicitly states the whole solvated system contains 72,570 atoms; applied to this GPO system as well.\",\n      \"can_atoms_be_inferred\": true,\n      \"can_simulation_length_be_inferred\": true,\n      \"atom_inference_debug\": {\n        \"direct_atom_count\": 72570,\n        \"box_side_lengths_nm\": [\n          8,\n          8,\n          13.5\n        ],\n        \"box_volume_nm3\": 864,\n        \"rg_candidates_nm\": [],\n        \"residue_count_from_text\": null,\n        \"residue_count_from_figures\": null,\n        \"pdb_code_candidates\": [],\n        \"residue_count_from_pdb\": null,\n        \"chemical_formula_components\": [],\n        \"method_attempts\": [\n          {\n            \"method\": \"Direct\",\n            \"status\": \"usable\",\n            \"reason\": \"Total atom count is explicitly reported: 72,570 atoms.\"\n          },\n          {\n            \"method\": \"From Chemical Formula\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No full molecular/mixture chemical formula is provided.\"\n          },\n          {\n            \"method\": \"From Volume\",\n            \"status\": \"rejected\",\n            \"reason\": \"Explicit atom count is provided; no need for volume-based estimation.\"\n          },\n          {\n            \"method\": \"Gyration Radius - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No gyration radius values are provided.\"\n          },\n          {\n            \"method\": \"Globular Model - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"Residue count is not explicitly provided.\"\n          },\n          {\n            \"method\": \"From PDB-Bank - Globular Model - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"Residue count from PDB is not explicitly stated.\"\n          },\n          {\n            \"method\": \"Inferenced from text\",\n            \"status\": \"rejected\",\n            \"reason\": \"Explicit atom count is available.\"\n          }\n        ],\n        \"chosen_method\": \"Direct\",\n        \"chosen_inputs\": {\n          \"direct_atom_count\": 72570,\n          \"box_volume_nm3\": 864,\n          \"rg_nm\": null,\n          \"residues\": null,\n          \"chemical_formula_components_used\": []\n        },\n        \"candidate_atom_estimates\": [\n          {\n            \"method\": \"Direct\",\n            \"estimate\": 72570\n          }\n        ],\n        \"failure_reason\": null\n      }\n    },\n    {\n      \"system_id\": \"GPO_zwitterionic\",\n      \"system_name\": \"GPO collagen model (alternating proline/hydroxyproline), zwitterionic termini charges\",\n      \"system_role\": \"secondary\",\n      \"system_description\": \"GPO collagen triple-helix model [(GPO)7]3 with standard zwitterionic charges at N- and C- termini.\",\n      \"md_simulation_type\": \"All-Atomic\",\n      \"is_relevant_atomistic_md\": true,\n      \"md_software\": [\n        \"NAMD\",\n        \"Gromacs\"\n      ],\n      \"md_software_version\": [],\n      \"force_field\": [\n        \"FF99SB\"\n      ],\n      \"time_step_fs\": 1.5,\n      \"trajectory_recording_frequency_ps\": null,\n      \"production_ensemble\": \"NPT\",\n      \"barostat\": null,\n      \"thermostat\": \"Langevin chain thermostats\",\n      \"long_range_electrostatics\": \"Particle Mesh Ewald (PME)\",\n      \"independent_runs\": 2,\n      \"protocol_method\": [\n        \"GPO initial structure built by molecular replacement from a relaxed GOO structure.\",\n        \"FF99SB force field; hydroxyproline charges via RESP.\",\n        \"TIP3P solvation in 80 × 80 × 135 Å3 box (23,931 waters); PME electrostatics; 12 Å cutoff.\",\n        \"Minimization, heating (0.3 ns from 10→300 K), and equilibration (10 ns at 300 K) in NpT with Langevin chain thermostats.\",\n        \"Mechanical strain and thermal protocols follow those used for other eligible collagen models.\"\n      ],\n      \"run_simulation_length_ns\": 10,\n      \"max_run_simulation_length_ns\": 10,\n      \"total_simulation_length_ns\": null,\n      \"simulation_length_identification_method\": \"Direct\",\n      \"simulation_length_reasoning_summary\": \"The production phase for mechanical stress and heated simulations is explicitly stated to be 10 ns.\",\n      \"atom_count\": 72570,\n      \"atoms_identification_method\": \"Direct\",\n      \"atoms_reasoning_summary\": \"The paper explicitly reports 72,570 atoms for the solvated system; used as atom_count for this GPO system.\",\n      \"can_atoms_be_inferred\": true,\n      \"can_simulation_length_be_inferred\": true,\n      \"atom_inference_debug\": {\n        \"direct_atom_count\": 72570,\n        \"box_side_lengths_nm\": [\n          8,\n          8,\n          13.5\n        ],\n        \"box_volume_nm3\": 864,\n        \"rg_candidates_nm\": [],\n        \"residue_count_from_text\": null,\n        \"residue_count_from_figures\": null,\n        \"pdb_code_candidates\": [],\n        \"residue_count_from_pdb\": null,\n        \"chemical_formula_components\": [],\n        \"method_attempts\": [\n          {\n            \"method\": \"Direct\",\n            \"status\": \"usable\",\n            \"reason\": \"Total atom count is explicitly reported: 72,570 atoms.\"\n          },\n          {\n            \"method\": \"From Chemical Formula\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No full molecular/mixture chemical formula is provided.\"\n          },\n          {\n            \"method\": \"From Volume\",\n            \"status\": \"rejected\",\n            \"reason\": \"Explicit atom count is available.\"\n          },\n          {\n            \"method\": \"Gyration Radius - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"No gyration radius values are provided.\"\n          },\n          {\n            \"method\": \"Globular Model - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"Residue count is not explicitly provided.\"\n          },\n          {\n            \"method\": \"From PDB-Bank - Globular Model - From Volume\",\n            \"status\": \"missing_inputs\",\n            \"reason\": \"Residue count from PDB is not explicitly stated.\"\n          },\n          {\n            \"method\": \"Inferenced from text\",\n            \"status\": \"rejected\",\n            \"reason\": \"Explicit atom count is available.\"\n          }\n        ],\n        \"chosen_method\": \"Direct\",\n        \"chosen_inputs\": {\n          \"direct_atom_count\": 72570,\n          \"box_volume_nm3\": 864,\n          \"rg_nm\": null,\n          \"residues\": null,\n          \"chemical_formula_components_used\": []\n        },\n        \"candidate_atom_estimates\": [\n          {\n            \"method\": \"Direct\",\n            \"estimate\": 72570\n          }\n        ],\n        \"failure_reason\": null\n      }\n    }\n  ],\n  \"evidence\": {\n    \"field_evidence\": [\n      {\n        \"field_path\": \"paper.title\",\n        \"system_id\": null,\n        \"page\": 1,\n        \"section\": null,\n        \"snippet\": \"Molecular Origin of Piezo- and Pyroelectric Properties in Collagen Investigated by Molecular Dynamics Simulations\"\n      },\n      {\n        \"field_path\": \"paper.year\",\n        \"system_id\": null,\n        \"page\": 1,\n        \"section\": null,\n        \"snippet\": \"Published: January 13, 2012\"\n      },\n      {\n        \"field_path\": \"paper.doi\",\n        \"system_id\": null,\n        \"page\": 1,\n        \"section\": null,\n        \"snippet\": \"doi.org/10.1021/jp208436j\"\n      },\n      {\n        \"field_path\": \"screening.article_type\",\n        \"system_id\": null,\n        \"page\": 1,\n        \"section\": null,\n        \"snippet\": \"Article\"\n      },\n      {\n        \"field_path\": \"screening.md_simulation_types\",\n        \"system_id\": null,\n        \"page\": 1,\n        \"section\": \"ABSTRACT\",\n        \"snippet\": \"Molecular dynamics simulations were used to study the effect of mechanical and thermal stimuli on the electrostatic properties of collagen model helices.\"\n      },\n      {\n        \"field_path\": \"systems[0].atom_count\",\n        \"system_id\": \"GOO_capped\",\n        \"page\": 2,\n        \"section\": \"THEORETICAL METHODS\",\n        \"snippet\": \"The whole system was composed of 72 570 atoms.\"\n      },\n      {\n        \"field_path\": \"systems[0].atom_inference_debug.box_side_lengths_nm\",\n        \"system_id\": \"GOO_capped\",\n        \"page\": 2,\n        \"section\": \"THEORETICAL METHODS\",\n        \"snippet\": \"placed in a 80 × 80 × 135 Å3 periodic box.\"\n      },\n      {\n        \"field_path\": \"summary_metrics.time_step_fs\",\n        \"system_id\": null,\n        \"page\": 2,\n        \"section\": \"THEORETICAL METHODS\",\n        \"snippet\": \"using a time step of 1.5 fs.\"\n      },\n      {\n        \"field_path\": \"systems[0].md_software\",\n        \"system_id\": \"GOO_capped\",\n        \"page\": 2,\n        \"section\": \"THEORETICAL METHODS\",\n        \"snippet\": \"The simulations were performed using the NAMD program and the trajectories were analyzed using the Gromacs package.\"\n      },\n      {\n        \"field_path\": \"systems[0].force_field\",\n        \"system_id\": \"GOO_capped\",\n        \"page\": 2,\n        \"section\": \"THEORETICAL METHODS\",\n        \"snippet\": \"The amber force field (FF99SB) was used.\"\n      },\n      {\n        \"field_path\": \"systems[0].long_range_electrostatics\",\n        \"system_id\": \"GOO_capped\",\n        \"page\": 2,\n        \"section\": \"THEORETICAL METHODS\",\n        \"snippet\": \"Particle Mesh Ewald routines were used to treat long-range electrostatic interactions.\"\n      },\n      {\n        \"field_path\": \"systems[0].independent_runs\",\n        \"system_id\": \"GOO_capped\",\n        \"page\": 2,\n        \"section\": \"THEORETICAL METHODS\",\n        \"snippet\": \"For each system, two independent sets of simulations were performed...\"\n      },\n      {\n        \"field_path\": \"systems[0].run_simulation_length_ns\",\n        \"system_id\": \"GOO_capped\",\n        \"page\": 2,\n        \"section\": \"2.1. Simulations under Physical or Thermal Influence. Mechanical Strain.\",\n        \"snippet\": \"The desired levels of compression and stretching were achieved in a 1.0 ns long simulation, and then kept for a production run of 10 ns.\"\n      },\n      {\n        \"field_path\": \"systems[0].max_run_simulation_length_ns\",\n        \"system_id\": \"GOO_capped\",\n        \"page\": 2,\n        \"section\": \"2.1. Simulations under Physical or Thermal Influence. Thermal Effect.\",\n        \"snippet\": \"after thermalization, production runs of 10 ns simulations were performed.\"\n      },\n      {\n        \"field_path\": \"systems[0].atom_inference_debug.pdb_code_candidates\",\n        \"system_id\": \"GOO_capped\",\n        \"page\": 2,\n        \"section\": \"THEORETICAL METHODS\",\n        \"snippet\": \"starting from the deposited 1K6F ... and 3A0824 PDB structures respectively.\"\n      },\n      {\n        \"field_path\": \"systems[0].production_ensemble\",\n        \"system_id\": \"GOO_capped\",\n        \"page\": 2,\n        \"section\": \"THEORETICAL METHODS\",\n        \"snippet\": \"The simulations were performed in the NpT ensemble with a Langevin chain of thermostats.\"\n      }\n    ]\n  }\n}",
+            "type": "output_text",
+            "logprobs": []
+          }
+        ],
+        "role": "assistant",
+        "status": "completed",
+        "type": "message",
+        "phase": "final_answer"
+      }
+    ],
+    "parallel_tool_calls": true,
+    "temperature": 1.0,
+    "tool_choice": "auto",
+    "tools": [],
+    "top_p": 0.98,
+    "background": false,
+    "completed_at": 1774184566.0,
+    "conversation": null,
+    "max_output_tokens": null,
+    "max_tool_calls": null,
+    "previous_response_id": null,
+    "prompt": null,
+    "prompt_cache_key": null,
+    "prompt_cache_retention": null,
+    "reasoning": {
+      "effort": "medium",
+      "generate_summary": null,
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "status": "completed",
+    "text": {
+      "format": {
+        "name": "md_simulation_characteristics",
+        "schema_": {
+          "title": "md_simulation_characteristics",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "paper",
+            "screening",
+            "summary_metrics",
+            "systems",
+            "evidence"
+          ],
+          "properties": {
+            "paper": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "title",
+                "year",
+                "doi"
+              ],
+              "properties": {
+                "title": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "year": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "doi": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            },
+            "screening": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "article_type",
+                "md_simulation_types",
+                "is_original_research",
+                "has_relevant_atomistic_md",
+                "eligible_for_full_extraction",
+                "extraction_status",
+                "screening_reason"
+              ],
+              "properties": {
+                "article_type": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "Original Research",
+                      "Review",
+                      "Book"
+                    ]
+                  }
+                },
+                "md_simulation_types": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "No",
+                      "All-Atomic",
+                      "United-Atom",
+                      "CG",
+                      "QCMM"
+                    ]
+                  }
+                },
+                "is_original_research": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "has_relevant_atomistic_md": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "eligible_for_full_extraction": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "extraction_status": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "enum": [
+                    "eligible_for_full_extraction",
+                    "stop_review_article",
+                    "stop_not_original_research",
+                    "stop_no_relevant_md",
+                    "stop_only_non_atomistic_md",
+                    "stop_insufficient_evidence",
+                    null
+                  ]
+                },
+                "screening_reason": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            },
+            "summary_metrics": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "additionalProperties": false,
+              "required": [
+                "md_focus",
+                "simulation_or_experiment",
+                "area",
+                "us_federal_funding_agencies",
+                "funding_award_ids",
+                "hpc_center",
+                "access_teragrid_xsede_award_ids",
+                "access_teragrid_xsede_resources",
+                "md_software",
+                "md_software_version",
+                "force_field",
+                "time_step_fs",
+                "trajectory_recording_frequency_ps",
+                "production_ensemble",
+                "barostat",
+                "thermostat",
+                "long_range_electrostatics",
+                "number_of_simulated_systems",
+                "total_independent_runs",
+                "typical_number_of_repetitions",
+                "max_number_of_repetitions",
+                "typical_run_simulation_length_ns",
+                "max_simulation_length_ns",
+                "total_simulation_length_ns",
+                "typical_atoms_count",
+                "max_atoms_count",
+                "atoms_identification_method",
+                "protocol_method",
+                "can_atoms_be_inferred",
+                "can_simulation_length_be_inferred",
+                "atoms_reasoning_summary",
+                "simulation_length_identification_method",
+                "simulation_length_reasoning_summary",
+                "summary_derivation_note"
+              ],
+              "properties": {
+                "md_focus": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "enum": [
+                    "Phenomena study",
+                    "Methods",
+                    "Software",
+                    null
+                  ]
+                },
+                "simulation_or_experiment": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "enum": [
+                    "Simulation",
+                    "Experiment",
+                    "Both",
+                    "Unknown",
+                    null
+                  ]
+                },
+                "area": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "enum": [
+                    "Biomolecules",
+                    "Chemistry",
+                    "Materials Science",
+                    null
+                  ]
+                },
+                "us_federal_funding_agencies": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "NSF",
+                      "NIH",
+                      "DoE",
+                      "No"
+                    ]
+                  }
+                },
+                "funding_award_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "hpc_center": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "access_teragrid_xsede_award_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "access_teragrid_xsede_resources": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "md_software": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "md_software_version": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "force_field": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "time_step_fs": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  }
+                },
+                "trajectory_recording_frequency_ps": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  }
+                },
+                "production_ensemble": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "NPT",
+                      "NVT",
+                      "NVE"
+                    ]
+                  }
+                },
+                "barostat": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "thermostat": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "long_range_electrostatics": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "number_of_simulated_systems": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "total_independent_runs": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "typical_number_of_repetitions": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "max_number_of_repetitions": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "typical_run_simulation_length_ns": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "max_simulation_length_ns": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "total_simulation_length_ns": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "typical_atoms_count": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "max_atoms_count": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "atoms_identification_method": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "enum": [
+                    "Direct",
+                    "From Volume",
+                    "Gyration Radius - From Volume",
+                    "Globular Model - From Volume",
+                    "From Chemical Formula",
+                    "From PDB-Bank - Globular Model - From Volume",
+                    "Inferenced from text",
+                    "Unknown",
+                    null
+                  ]
+                },
+                "protocol_method": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "can_atoms_be_inferred": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "can_simulation_length_be_inferred": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "atoms_reasoning_summary": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "simulation_length_identification_method": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "enum": [
+                    "Direct",
+                    "From steps and timestep",
+                    "From repetitions and per-run length",
+                    "Summed over segments",
+                    "Inferenced from text",
+                    "Unknown",
+                    null
+                  ]
+                },
+                "simulation_length_reasoning_summary": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "summary_derivation_note": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            },
+            "systems": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "system_id",
+                  "system_name",
+                  "system_role",
+                  "system_description",
+                  "md_simulation_type",
+                  "is_relevant_atomistic_md",
+                  "md_software",
+                  "md_software_version",
+                  "force_field",
+                  "time_step_fs",
+                  "trajectory_recording_frequency_ps",
+                  "production_ensemble",
+                  "barostat",
+                  "thermostat",
+                  "long_range_electrostatics",
+                  "independent_runs",
+                  "protocol_method",
+                  "run_simulation_length_ns",
+                  "max_run_simulation_length_ns",
+                  "total_simulation_length_ns",
+                  "simulation_length_identification_method",
+                  "simulation_length_reasoning_summary",
+                  "atom_count",
+                  "atoms_identification_method",
+                  "atoms_reasoning_summary",
+                  "can_atoms_be_inferred",
+                  "can_simulation_length_be_inferred",
+                  "atom_inference_debug"
+                ],
+                "properties": {
+                  "system_id": {
+                    "type": "string"
+                  },
+                  "system_name": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "system_role": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "enum": [
+                      "primary",
+                      "secondary",
+                      "control",
+                      "comparison",
+                      null
+                    ]
+                  },
+                  "system_description": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "md_simulation_type": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "enum": [
+                      "All-Atomic",
+                      "United-Atom",
+                      null
+                    ]
+                  },
+                  "is_relevant_atomistic_md": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  },
+                  "md_software": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "md_software_version": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "force_field": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "time_step_fs": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "trajectory_recording_frequency_ps": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "production_ensemble": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "enum": [
+                      "NPT",
+                      "NVT",
+                      "NVE",
+                      null
+                    ]
+                  },
+                  "barostat": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "thermostat": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "long_range_electrostatics": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "independent_runs": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "protocol_method": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "run_simulation_length_ns": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "max_run_simulation_length_ns": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "total_simulation_length_ns": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "simulation_length_identification_method": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "enum": [
+                      "Direct",
+                      "From steps and timestep",
+                      "From repetitions and per-run length",
+                      "Summed over segments",
+                      "Inferenced from text",
+                      "Unknown",
+                      null
+                    ]
+                  },
+                  "simulation_length_reasoning_summary": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "atom_count": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "atoms_identification_method": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "enum": [
+                      "Direct",
+                      "From Volume",
+                      "Gyration Radius - From Volume",
+                      "Globular Model - From Volume",
+                      "From PDB-Bank - Globular Model - From Volume",
+                      "From Chemical Formula",
+                      "Inferenced from text",
+                      "Unknown",
+                      null
+                    ]
+                  },
+                  "atoms_reasoning_summary": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "can_atoms_be_inferred": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  },
+                  "can_simulation_length_be_inferred": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  },
+                  "atom_inference_debug": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "direct_atom_count",
+                      "box_side_lengths_nm",
+                      "box_volume_nm3",
+                      "rg_candidates_nm",
+                      "residue_count_from_text",
+                      "residue_count_from_figures",
+                      "pdb_code_candidates",
+                      "residue_count_from_pdb",
+                      "chemical_formula_components",
+                      "method_attempts",
+                      "chosen_method",
+                      "chosen_inputs",
+                      "candidate_atom_estimates",
+                      "failure_reason"
+                    ],
+                    "properties": {
+                      "direct_atom_count": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "box_side_lengths_nm": {
+                        "type": "array",
+                        "items": {
+                          "type": "number"
+                        }
+                      },
+                      "box_volume_nm3": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "rg_candidates_nm": {
+                        "type": "array",
+                        "items": {
+                          "type": "number"
+                        }
+                      },
+                      "residue_count_from_text": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "residue_count_from_figures": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "pdb_code_candidates": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "residue_count_from_pdb": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "chemical_formula_components": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "name",
+                            "count",
+                            "atoms_per_molecule"
+                          ],
+                          "properties": {
+                            "name": {
+                              "type": "string"
+                            },
+                            "count": {
+                              "type": [
+                                "integer",
+                                "null"
+                              ]
+                            },
+                            "atoms_per_molecule": {
+                              "type": [
+                                "integer",
+                                "null"
+                              ]
+                            }
+                          }
+                        }
+                      },
+                      "method_attempts": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "method",
+                            "status",
+                            "reason"
+                          ],
+                          "properties": {
+                            "method": {
+                              "type": "string",
+                              "enum": [
+                                "Direct",
+                                "From Chemical Formula",
+                                "From Volume",
+                                "Gyration Radius - From Volume",
+                                "Globular Model - From Volume",
+                                "From PDB-Bank - Globular Model - From Volume",
+                                "Inferenced from text"
+                              ]
+                            },
+                            "status": {
+                              "type": "string",
+                              "enum": [
+                                "usable",
+                                "missing_inputs",
+                                "rejected"
+                              ]
+                            },
+                            "reason": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            }
+                          }
+                        }
+                      },
+                      "chosen_method": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "enum": [
+                          "Direct",
+                          "From Chemical Formula",
+                          "From Volume",
+                          "Gyration Radius - From Volume",
+                          "Globular Model - From Volume",
+                          "From PDB-Bank - Globular Model - From Volume",
+                          "Inferenced from text",
+                          "Unknown",
+                          null
+                        ]
+                      },
+                      "chosen_inputs": {
+                        "type": [
+                          "object",
+                          "null"
+                        ],
+                        "additionalProperties": false,
+                        "required": [
+                          "direct_atom_count",
+                          "box_volume_nm3",
+                          "rg_nm",
+                          "residues",
+                          "chemical_formula_components_used"
+                        ],
+                        "properties": {
+                          "direct_atom_count": {
+                            "type": [
+                              "integer",
+                              "null"
+                            ]
+                          },
+                          "box_volume_nm3": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "rg_nm": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "residues": {
+                            "type": [
+                              "integer",
+                              "null"
+                            ]
+                          },
+                          "chemical_formula_components_used": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "required": [
+                                "name",
+                                "count",
+                                "atoms_per_molecule"
+                              ],
+                              "properties": {
+                                "name": {
+                                  "type": "string"
+                                },
+                                "count": {
+                                  "type": [
+                                    "integer",
+                                    "null"
+                                  ]
+                                },
+                                "atoms_per_molecule": {
+                                  "type": [
+                                    "integer",
+                                    "null"
+                                  ]
+                                }
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "candidate_atom_estimates": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "method",
+                            "estimate"
+                          ],
+                          "properties": {
+                            "method": {
+                              "type": "string"
+                            },
+                            "estimate": {
+                              "type": [
+                                "integer",
+                                "null"
+                              ]
+                            }
+                          }
+                        }
+                      },
+                      "failure_reason": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "evidence": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "field_evidence"
+              ],
+              "properties": {
+                "field_evidence": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "field_path",
+                      "system_id",
+                      "page",
+                      "section",
+                      "snippet"
+                    ],
+                    "properties": {
+                      "field_path": {
+                        "type": "string"
+                      },
+                      "system_id": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "page": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "section": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "snippet": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "type": "json_schema",
+        "description": null,
+        "strict": true
+      },
+      "verbosity": "medium"
+    },
+    "top_logprobs": 0,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 16620,
+      "input_tokens_details": {
+        "cached_tokens": 3840
+      },
+      "output_tokens": 12966,
+      "output_tokens_details": {
+        "reasoning_tokens": 4583
+      },
+      "total_tokens": 29586
+    },
+    "user": null,
+    "billing": {
+      "payer": "developer"
+    },
+    "frequency_penalty": 0.0,
+    "presence_penalty": 0.0,
+    "store": false
+  }
+}

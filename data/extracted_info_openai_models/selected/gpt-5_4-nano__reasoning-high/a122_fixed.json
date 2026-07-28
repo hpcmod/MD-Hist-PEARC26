@@ -1,0 +1,407 @@
+{
+  "paper": {
+    "title": "Impact of Different Drying Techniques on Parkia timoriana Pods: Physicochemical, Nutritional, and Bioactive Insights Through In Vitro and In Silico Approaches",
+    "year": 2025,
+    "doi": "10.1111/1750-3841.70228"
+  },
+  "screening": {
+    "article_type": [
+      "Original Research"
+    ],
+    "md_simulation_types": [
+      "All-Atomic"
+    ],
+    "is_original_research": true,
+    "has_relevant_atomistic_md": true,
+    "eligible_for_full_extraction": true,
+    "extraction_status": "eligible_for_full_extraction",
+    "screening_reason": null
+  },
+  "summary_metrics": {
+    "md_focus": "Phenomena study",
+    "simulation_or_experiment": "Both",
+    "area": "Chemistry",
+    "us_federal_funding_agencies": [],
+    "funding_award_ids": [
+      "MLP0041",
+      "P-07"
+    ],
+    "hpc_center": [],
+    "access_teragrid_xsede_award_ids": [],
+    "access_teragrid_xsede_resources": [],
+    "md_software": [
+      "GROMACS",
+      "GMX_MMPBSA"
+    ],
+    "md_software_version": [
+      "2022"
+    ],
+    "force_field": [
+      "CHARMM27"
+    ],
+    "time_step_fs": [],
+    "trajectory_recording_frequency_ps": [],
+    "production_ensemble": [
+      "NPT"
+    ],
+    "barostat": "Parrinello-Rahman",
+    "thermostat": null,
+    "long_range_electrostatics": null,
+    "number_of_simulated_systems": 2,
+    "total_independent_runs": null,
+    "typical_number_of_repetitions": null,
+    "max_number_of_repetitions": null,
+    "typical_run_simulation_length_ns": 100,
+    "max_simulation_length_ns": 100,
+    "total_simulation_length_ns": 200,
+    "typical_atoms_count": 62465,
+    "max_atoms_count": 64242,
+    "atoms_identification_method": "Gyration Radius - From Volume",
+    "protocol_method": [
+      "Create protein/ligand topologies with hydrogens added; generate topology files using ACPYPE (ligands) and CHARMM27 (force field).",
+      "Solvate complex in SPC water in triclinic boxes; add Na+, Cl−, and Mg++ for neutralization.",
+      "Energy minimization using steepest descent (5000 steps).",
+      "Equilibrate under NVT at 300 K for 100 ps.",
+      "Equilibrate under NPT at 1.0 bar for 100 ps.",
+      "Production MD simulated at 300 K and 1.0 bar for 100 ns using leap-frog integrator.",
+      "Compute MM-PBSA binding free energies using GMX_MMPBSA for frames every 2 ns over the 100 ns trajectory (as described)."
+    ],
+    "can_atoms_be_inferred": true,
+    "can_simulation_length_be_inferred": true,
+    "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted gyration radius using the Rg-to-volume model.",
+    "simulation_length_identification_method": "Direct",
+    "simulation_length_reasoning_summary": "Production length is explicitly stated as 100 ns for the complexes. NVT (100 ps) and NPT (100 ps) equilibration segments are described, but run_simulation_length_ns and total_simulation_length_ns use the production (100 ns) lengths.",
+    "summary_derivation_note": "Eligible eligible atomistic systems are the α-amylase–stigmasterol and α-amylase–acarbose complexes. Typical/max run lengths are taken from these systems (100 ns each), and total atomistic MD duration is 2 × 100 ns = 200 ns (production)."
+  },
+  "systems": [
+    {
+      "system_id": "alpha-amylase_stigmasterol",
+      "system_name": "α-amylase_stigmasterol complex (target PDB ID: 4W93)",
+      "system_role": "primary",
+      "system_description": "Protein–ligand complex used as the main promising inhibitor candidate (stigmasterol) against human pancreatic α-amylase.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS",
+        "GMX_MMPBSA"
+      ],
+      "md_software_version": [
+        "2022"
+      ],
+      "force_field": [
+        "CHARMM27"
+      ],
+      "time_step_fs": null,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello-Rahman",
+      "thermostat": null,
+      "long_range_electrostatics": null,
+      "independent_runs": null,
+      "protocol_method": [
+        "Generate topologies for target protein and ligand (hydrogens added; CHARMM27 + ACPYPE).",
+        "Solvate complex in SPC water with Na+, Cl−, and Mg++ for neutralization.",
+        "Minimize energy with steepest descent (5000 steps).",
+        "Equilibrate under NVT at 300 K for 100 ps, then under NPT at 1.0 bar for 100 ps.",
+        "Run production MD for 100 ns at 300 K and 1.0 bar (leap-frog integrator).",
+        "Perform MM-PBSA (GMX_MMPBSA) for frames every 2 ns over the 100 ns trajectory."
+      ],
+      "run_simulation_length_ns": 100,
+      "max_run_simulation_length_ns": 100,
+      "total_simulation_length_ns": 100,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "The paper explicitly states production MD for 100 ns for the complexes; equilibration segments (NVT 100 ps, NPT 100 ps) are also described but not included in run_simulation_length_ns.",
+      "atom_count": 62465,
+      "atoms_identification_method": "Gyration Radius - From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted gyration radius using the Rg-to-volume model.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [
+          2.36
+        ],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "4W93"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "The paper does not report an explicit total atom count for the complex."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "Molecular formulas and counts for all components in the simulated system are not provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No simulation box side lengths or box volume are reported."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "usable",
+            "reason": "Average Rg is reported for the complex (Figure 8C description)."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Residue count for the modeled protein is not provided."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Although a PDB ID is provided (4W93), the residue count from PDB is not stated in the article."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "Insufficient text evidence to reliably infer atom count."
+          }
+        ],
+        "chosen_method": "Gyration Radius - From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": 2.36,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "Gyration Radius - From Volume",
+            "estimate": 62465
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "alpha-amylase_acarbose",
+      "system_name": "α-amylase_acarbose complex (target PDB ID: 4W93)",
+      "system_role": "control",
+      "system_description": "Reference/control complex using acarbose for comparison against stigmasterol binding and stability.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS",
+        "GMX_MMPBSA"
+      ],
+      "md_software_version": [
+        "2022"
+      ],
+      "force_field": [
+        "CHARMM27"
+      ],
+      "time_step_fs": null,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello-Rahman",
+      "thermostat": null,
+      "long_range_electrostatics": null,
+      "independent_runs": null,
+      "protocol_method": [
+        "Generate topologies for target protein and ligand (hydrogens added; CHARMM27 + ACPYPE).",
+        "Solvate complex in SPC water with Na+, Cl−, and Mg++ for neutralization.",
+        "Minimize energy with steepest descent (5000 steps).",
+        "Equilibrate under NVT at 300 K for 100 ps, then under NPT at 1.0 bar for 100 ps.",
+        "Run production MD for 100 ns at 300 K and 1.0 bar (leap-frog integrator).",
+        "Perform MM-PBSA (GMX_MMPBSA) for frames every 2 ns over the 100 ns trajectory."
+      ],
+      "run_simulation_length_ns": 100,
+      "max_run_simulation_length_ns": 100,
+      "total_simulation_length_ns": 100,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "The paper explicitly states production MD for 100 ns for the complexes; equilibration segments (NVT 100 ps, NPT 100 ps) are also described but not included in run_simulation_length_ns.",
+      "atom_count": 64242,
+      "atoms_identification_method": "Gyration Radius - From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted gyration radius using the Rg-to-volume model.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [
+          2.4
+        ],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "4W93"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "The paper does not report an explicit total atom count for the complex."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "Molecular formulas and counts for all components in the simulated system are not provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No simulation box side lengths or box volume are reported."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "usable",
+            "reason": "Average Rg is reported for the complex (Figure 8C description)."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Residue count for the modeled protein is not provided."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Although a PDB ID is provided (4W93), the residue count from PDB is not stated in the article."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "Insufficient text evidence to reliably infer atom count."
+          }
+        ],
+        "chosen_method": "Gyration Radius - From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": 2.4,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "Gyration Radius - From Volume",
+            "estimate": 64242
+          }
+        ],
+        "failure_reason": null
+      }
+    }
+  ],
+  "evidence": {
+    "field_evidence": [
+      {
+        "field_path": "paper.title",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "Impact of Different Drying Techniques on Parkia timoriana Pods: Physicochemical, Nutritional, and Bioactive Insights Through In Vitro and In Silico Approaches"
+      },
+      {
+        "field_path": "paper.year",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "Journal of Food Science, 2025; 90:e70228"
+      },
+      {
+        "field_path": "paper.doi",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "https://doi.org/10.1111/1750-3841.70228"
+      },
+      {
+        "field_path": "screening.article_type",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "ORIGINAL ARTICLE"
+      },
+      {
+        "field_path": "screening.md_simulation_types",
+        "system_id": null,
+        "page": 6,
+        "section": "2.10.5 MD Simulation",
+        "snippet": "MD simulation was performed... The complex system was solvated... The energy of the processed complex was minimized... equilibrated... Finally, the complexes were simulated for 100 ns..."
+      },
+      {
+        "field_path": "systems[0].md_software",
+        "system_id": "alpha-amylase_stigmasterol",
+        "page": 6,
+        "section": "2.10.5 MD Simulation",
+        "snippet": "The GROMACS, 2022 package-based online server, SiBioLead was used to simulate the protein–ligand complex"
+      },
+      {
+        "field_path": "systems[0].force_field",
+        "system_id": "alpha-amylase_stigmasterol",
+        "page": 6,
+        "section": "2.10.5 MD Simulation",
+        "snippet": "Forcefield Charmm27 and ACPYPE were used to generate the topology files of the target protein and ligands"
+      },
+      {
+        "field_path": "systems[0].atom_inference_debug.pdb_code_candidates",
+        "system_id": "alpha-amylase_stigmasterol",
+        "page": 6,
+        "section": "2.10.2 Prediction and Preparation of Target Protein",
+        "snippet": "The 3D structure of the human pancreatic α-amylase (PDB ID: 4W93), in complex with montbretin A"
+      },
+      {
+        "field_path": "systems[0].atom_inference_debug.rg_candidates_nm",
+        "system_id": "alpha-amylase_stigmasterol",
+        "page": 16,
+        "section": "3.4.4 MD Simulation",
+        "snippet": "α-Amylase_stigmasterol complex showed an average Rg value of 2.36 nm, which is lower than the Rg value of 2.40 nm observed for α-amylase_acarbose complex"
+      },
+      {
+        "field_path": "systems[0].total_simulation_length_ns",
+        "system_id": "alpha-amylase_stigmasterol",
+        "page": 7,
+        "section": "2.10.5 MD Simulation",
+        "snippet": "Finally, the complexes were simulated for 100 ns using the leap-frog integrator at 300 K and 1.0 bar"
+      },
+      {
+        "field_path": "systems[1].md_software",
+        "system_id": "alpha-amylase_acarbose",
+        "page": 6,
+        "section": "2.10.5 MD Simulation",
+        "snippet": "The GROMACS, 2022 package-based online server, SiBioLead was used to simulate the protein–ligand complex"
+      },
+      {
+        "field_path": "systems[1].force_field",
+        "system_id": "alpha-amylase_acarbose",
+        "page": 6,
+        "section": "2.10.5 MD Simulation",
+        "snippet": "Forcefield Charmm27 and ACPYPE were used to generate the topology files of the target protein and ligands"
+      },
+      {
+        "field_path": "systems[1].atom_inference_debug.rg_candidates_nm",
+        "system_id": "alpha-amylase_acarbose",
+        "page": 16,
+        "section": "3.4.4 MD Simulation",
+        "snippet": "α-Amylase_stigmasterol complex showed an average Rg value of 2.36 nm... lower than the Rg value of 2.40 nm observed for α-amylase_acarbose complex"
+      },
+      {
+        "field_path": "systems[1].total_simulation_length_ns",
+        "system_id": "alpha-amylase_acarbose",
+        "page": 7,
+        "section": "2.10.5 MD Simulation",
+        "snippet": "Finally, the complexes were simulated for 100 ns using the leap-frog integrator at 300 K and 1.0 bar"
+      },
+      {
+        "field_path": "summary_metrics.total_simulation_length_ns",
+        "system_id": null,
+        "page": 7,
+        "section": "2.10.5 MD Simulation",
+        "snippet": "Finally, the complexes were simulated for 100 ns using the leap-frog integrator at 300 K and 1.0 bar"
+      }
+    ]
+  }
+}

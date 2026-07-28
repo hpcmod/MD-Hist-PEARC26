@@ -1,0 +1,550 @@
+{
+  "paper": {
+    "title": "Is Ring Breaking Feasible in Relative Binding Free Energy Calculations?",
+    "year": 2015,
+    "doi": "10.1021/acs.jcim.5b00057"
+  },
+  "screening": {
+    "article_type": [
+      "Original Research"
+    ],
+    "md_simulation_types": [
+      "All-Atomic"
+    ],
+    "is_original_research": true,
+    "has_relevant_atomistic_md": true,
+    "eligible_for_full_extraction": true,
+    "extraction_status": "eligible_for_full_extraction",
+    "screening_reason": null
+  },
+  "summary_metrics": {
+    "md_focus": "Phenomena study",
+    "simulation_or_experiment": "Simulation",
+    "area": "Chemistry",
+    "us_federal_funding_agencies": [
+      "NSF",
+      "NIH"
+    ],
+    "funding_award_ids": [
+      "1R15GM096257-01A1",
+      "1R01GM108889-01",
+      "CHE-0840513"
+    ],
+    "hpc_center": [
+      "UCI GreenPlanet Cluster"
+    ],
+    "access_teragrid_xsede_award_ids": [],
+    "access_teragrid_xsede_resources": [],
+    "md_software": [
+      "GROMACS"
+    ],
+    "md_software_version": [
+      "4.6"
+    ],
+    "force_field": [
+      "GAFF",
+      "TIP3P"
+    ],
+    "time_step_fs": [
+      1
+    ],
+    "trajectory_recording_frequency_ps": [],
+    "production_ensemble": [
+      "NPT"
+    ],
+    "barostat": "Parrinello-Rahman",
+    "thermostat": "Langevin dynamics",
+    "long_range_electrostatics": "Particle mesh Ewald (PME)",
+    "number_of_simulated_systems": 3,
+    "total_independent_runs": 59,
+    "typical_number_of_repetitions": null,
+    "max_number_of_repetitions": null,
+    "typical_run_simulation_length_ns": 5,
+    "max_simulation_length_ns": 5,
+    "total_simulation_length_ns": null,
+    "typical_atoms_count": null,
+    "max_atoms_count": null,
+    "atoms_identification_method": "Unknown",
+    "protocol_method": [
+      "Steepest-descent minimization (up to 2500 steps) at each λ value",
+      "Langevin dynamics with LINCS constraints to hydrogen",
+      "NPT equilibration using Parrinello–Rahman barostat (box sizes adjusted per λ to target pressure)",
+      "NPT production: 5 ns per λ with first 100 ps discarded as additional equilibration",
+      "Electrostatics: PME with real-space cutoff 1.2 nm; Lennard-Jones switching off between 0.9 and 1.0 nm (with analytical corrections)"
+    ],
+    "can_atoms_be_inferred": false,
+    "can_simulation_length_be_inferred": true,
+    "atoms_reasoning_summary": "No explicit total atom count, box side lengths/volume, or ligand molecular formulas were provided in the extracted text; therefore atom_count is left null. Water counts are mentioned, but ligand atom counts are not explicitly specified.",
+    "simulation_length_identification_method": "Direct",
+    "simulation_length_reasoning_summary": "The text states an additional 5 ns of constant-pressure production simulation at each λ value (discarding the first 100 ps). Since the number of λ windows is not provided in the extracted text, the per-run production length is taken as 5 ns.",
+    "summary_derivation_note": "number_of_simulated_systems counts the three eligible all-atom model binding systems described (naphthalene→benzene, decalin→cyclohexane, adamantane→bicyclo[3.3.1]nonane). typical/max run length come directly from the stated 5 ns NPT production per λ; total_simulation_length_ns is left null because λ-window count is not available in the extracted text."
+  },
+  "systems": [
+    {
+      "system_id": "naphthalene_to_benzene",
+      "system_name": "Naphthalene ⇄ Benzene (planar ring system; includes ring-breaking vs. gold-standard absolute calculations)",
+      "system_role": "primary",
+      "system_description": "Modeled binding as transfer of ligand from water to a gas-phase binding site with conformational restraints; cycle closure error studied as a function of an added special bond that controls ligand strain.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "4.6"
+      ],
+      "force_field": [
+        "GAFF",
+        "TIP3P"
+      ],
+      "time_step_fs": 1,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello-Rahman",
+      "thermostat": "Langevin dynamics",
+      "long_range_electrostatics": "Particle mesh Ewald (PME) with real-space cutoff 1.2 nm",
+      "independent_runs": 18,
+      "protocol_method": [
+        "Initial structure generation (MarvinSketch → mol2 via OpenEye OEChem; 3D conformations with Omega; AM1-BCC partial charges)",
+        "GAFF atom types (Antechamber) and conversion for GROMACS (acpype)",
+        "Solvation in TIP3P water in a dodecahedral box with at least 1.2 nm to nearest box edge (water count provided for benzene and naphthalene)",
+        "Per λ: steepest-descent minimization (up to 2500 steps) and affine box-size adjustment to match target pressure",
+        "NPT production: 5 ns per λ, discarding first 100 ps"
+      ],
+      "run_simulation_length_ns": 5,
+      "max_run_simulation_length_ns": 5,
+      "total_simulation_length_ns": null,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "The paper states 5 ns of constant-pressure production at each λ value (with first 100 ps discarded); total time across all λ windows is not determinable from the extracted text.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "No explicit total atom count, box side lengths/volume, or ligand molecular formulas were provided in the extracted text; therefore atom_count is left null. Water counts are mentioned, but ligand atom counts are not explicitly specified.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "Explicit total atom count for the simulated system is not reported in the extracted text."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "Ligand molecular formulas and atom counts are not provided in the extracted text."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Box side lengths or box volume are not provided in the extracted text."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius values are provided in the extracted text."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No residue count is provided (ligand is not described via amino-acid residue index)."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB codes are provided."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "Although water molecule counts are provided, the extracted text does not provide enough additional system composition to infer total atom count for the whole simulated setup."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    },
+    {
+      "system_id": "decalin_to_cyclohexane",
+      "system_name": "Decalin ⇄ Cyclohexane (planar ring system; includes ring-breaking vs. gold-standard absolute calculations)",
+      "system_role": "secondary",
+      "system_description": "Same modeling approach as other ligands: ligand transfer from water to a gas-phase binding site with conformational restraints; ring-breaking cycle closure error evaluated as ligand strain varies via an added special bond.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "4.6"
+      ],
+      "force_field": [
+        "GAFF",
+        "TIP3P"
+      ],
+      "time_step_fs": 1,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello-Rahman",
+      "thermostat": "Langevin dynamics",
+      "long_range_electrostatics": "Particle mesh Ewald (PME) with real-space cutoff 1.2 nm",
+      "independent_runs": 18,
+      "protocol_method": [
+        "Initial structure generation (MarvinSketch → mol2 via OpenEye OEChem; 3D conformations with Omega; AM1-BCC partial charges)",
+        "GAFF atom types (Antechamber) and conversion for GROMACS (acpype)",
+        "Solvation in TIP3P water in a dodecahedral box with at least 1.2 nm to nearest box edge (water count provided for cyclohexane and decalin)",
+        "Per λ: steepest-descent minimization (up to 2500 steps) and affine box-size adjustment to match target pressure",
+        "NPT production: 5 ns per λ, discarding first 100 ps"
+      ],
+      "run_simulation_length_ns": 5,
+      "max_run_simulation_length_ns": 5,
+      "total_simulation_length_ns": null,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "The paper states 5 ns of constant-pressure production at each λ value (with first 100 ps discarded); total time across all λ windows is not determinable from the extracted text.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "No explicit total atom count, box side lengths/volume, or ligand molecular formulas were provided in the extracted text; therefore atom_count is left null.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "Explicit total atom count for the simulated system is not reported in the extracted text."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "Ligand molecular formulas and atom counts are not provided in the extracted text."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Box side lengths or box volume are not provided in the extracted text."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius values are provided in the extracted text."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No residue count is provided (ligand is not described via amino-acid residue index)."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB codes are provided."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "Although water molecule counts are provided, the extracted text does not provide enough additional system composition to infer total atom count for the whole simulated setup."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    },
+    {
+      "system_id": "adamantane_to_bicyclononane",
+      "system_name": "Adamantane ⇄ Bicyclo[3.3.1]nonane (bridged/cagelike ring system; includes ring-breaking vs. gold-standard absolute calculations and NDE comparison setup)",
+      "system_role": "comparison",
+      "system_description": "Bridged ring case; includes an additional comparison run variant designed to control nonbonded discrepancy error (NDE) via topology/exclusion modifications while studying strain-dependent ring-breaking cycle closure error.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "4.6"
+      ],
+      "force_field": [
+        "GAFF",
+        "TIP3P"
+      ],
+      "time_step_fs": 1,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello-Rahman",
+      "thermostat": "Langevin dynamics",
+      "long_range_electrostatics": "Particle mesh Ewald (PME) with real-space cutoff 1.2 nm",
+      "independent_runs": 23,
+      "protocol_method": [
+        "Initial structure generation (MarvinSketch → mol2 via OpenEye OEChem; 3D conformations with Omega; AM1-BCC partial charges)",
+        "GAFF atom types (Antechamber) and conversion for GROMACS (acpype)",
+        "Solvation in TIP3P water in a dodecahedral box with at least 1.2 nm to nearest box edge (water count provided for adamantane and bicyclo[3.3.1]nonane)",
+        "Per λ: steepest-descent minimization (up to 2500 steps) and affine box-size adjustment to match target pressure",
+        "NPT production: 5 ns per λ, discarding first 100 ps",
+        "Topology/exclusion adjustments used to avoid NDE for the primary comparison case"
+      ],
+      "run_simulation_length_ns": 5,
+      "max_run_simulation_length_ns": 5,
+      "total_simulation_length_ns": null,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "The paper states 5 ns of constant-pressure production at each λ value (with first 100 ps discarded); total time across all λ windows is not determinable from the extracted text.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "No explicit total atom count, box side lengths/volume, or ligand molecular formulas were provided in the extracted text; therefore atom_count is left null.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "Explicit total atom count for the simulated system is not reported in the extracted text."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "Ligand molecular formulas and atom counts are not provided in the extracted text."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Box side lengths or box volume are not provided in the extracted text."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius values are provided in the extracted text."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No residue count is provided (ligand is not described via amino-acid residue index)."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB codes are provided."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "Although water molecule counts are provided, the extracted text does not provide enough additional system composition to infer total atom count for the whole simulated setup."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    }
+  ],
+  "evidence": {
+    "field_evidence": [
+      {
+        "field_path": "paper.title",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "Is Ring Breaking Feasible in Relative Binding Free Energy Calculations?"
+      },
+      {
+        "field_path": "paper.year",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "Published: April 2, 2015"
+      },
+      {
+        "field_path": "paper.doi",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "DOI: 10.1021/acs.jcim.5b00057"
+      },
+      {
+        "field_path": "screening.article_type",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "2. METHOD ... 3. RESULTS ... 4. CONCLUSIONS"
+      },
+      {
+        "field_path": "screening.md_simulation_types",
+        "system_id": null,
+        "page": 5,
+        "section": "METHOD",
+        "snippet": "For all the simulations, we used GROMACS 4.6 ... solvated in TIP3P water ... simulations were run using Langevin dynamics"
+      },
+      {
+        "field_path": "systems[0].md_software",
+        "system_id": "naphthalene_to_benzene",
+        "page": 4,
+        "section": "METHOD",
+        "snippet": "For all the simulations, we used GROMACS 4.6"
+      },
+      {
+        "field_path": "systems[0].md_software_version",
+        "system_id": "naphthalene_to_benzene",
+        "page": 4,
+        "section": "METHOD",
+        "snippet": "For all the simulations, we used GROMACS 4.6"
+      },
+      {
+        "field_path": "systems[0].time_step_fs",
+        "system_id": "naphthalene_to_benzene",
+        "page": 5,
+        "section": "METHOD",
+        "snippet": "Simulations were run using Langevin dynamics, as previously, and the simulation time step was 1 fs."
+      },
+      {
+        "field_path": "systems[0].thermostat",
+        "system_id": "naphthalene_to_benzene",
+        "page": 5,
+        "section": "METHOD",
+        "snippet": "Simulations were run using Langevin dynamics"
+      },
+      {
+        "field_path": "systems[0].barostat",
+        "system_id": "naphthalene_to_benzene",
+        "page": 5,
+        "section": "METHOD",
+        "snippet": "Here we used Parrinello−Rahman barostat to modulate the pressure."
+      },
+      {
+        "field_path": "systems[0].long_range_electrostatics",
+        "system_id": "naphthalene_to_benzene",
+        "page": 5,
+        "section": "METHOD",
+        "snippet": "Particle mesh Ewald was used for electrostatics, as previously, with a real-space cutoff of 1.2 nm."
+      },
+      {
+        "field_path": "systems[0].run_simulation_length_ns",
+        "system_id": "naphthalene_to_benzene",
+        "page": 5,
+        "section": "METHOD",
+        "snippet": "we conducted an additional 5 ns of constant-pressure production simulation at each λ, discarding the first 100 ps as additional “equilibration”"
+      },
+      {
+        "field_path": "systems[0].force_field",
+        "system_id": "naphthalene_to_benzene",
+        "page": 4,
+        "section": "METHOD",
+        "snippet": "Antechamber from AmberTools 13 was used to assign GAFF atom types"
+      },
+      {
+        "field_path": "systems[0].force_field",
+        "system_id": "naphthalene_to_benzene",
+        "page": 5,
+        "section": "METHOD",
+        "snippet": "solvated in TIP3P water"
+      },
+      {
+        "field_path": "systems[0].independent_runs",
+        "system_id": "naphthalene_to_benzene",
+        "page": 4,
+        "section": "METHOD",
+        "snippet": "We have eight, five, and five simulations for sets 1, 2, and 3, respectively, for the planar ring systems."
+      },
+      {
+        "field_path": "systems[2].independent_runs",
+        "system_id": "adamantane_to_bicyclononane",
+        "page": 4,
+        "section": "METHOD",
+        "snippet": "In the adamantane−bicyclononane case, we add an additional five simulations for set 2 to obtain better coverage of the space of the bond length."
+      },
+      {
+        "field_path": "systems[0].protocol_method",
+        "system_id": "naphthalene_to_benzene",
+        "page": 5,
+        "section": "METHOD",
+        "snippet": "solvated in TIP3P water in a dodecahedral simulation box with at least 1.2 nm from the solute to the nearest box edge."
+      },
+      {
+        "field_path": "systems[0].protocol_method",
+        "system_id": "naphthalene_to_benzene",
+        "page": 5,
+        "section": "METHOD",
+        "snippet": "The numbers of water molecules were 690 for benzene, 554 for napthalene"
+      },
+      {
+        "field_path": "systems[1].protocol_method",
+        "system_id": "decalin_to_cyclohexane",
+        "page": 5,
+        "section": "METHOD",
+        "snippet": "678 for cyclohexane, 552 for decalin"
+      },
+      {
+        "field_path": "systems[2].protocol_method",
+        "system_id": "adamantane_to_bicyclononane",
+        "page": 5,
+        "section": "METHOD",
+        "snippet": "553 for adamantane, and 597 for bicyclo[3.3.1]nonane."
+      },
+      {
+        "field_path": "summary_metrics.us_federal_funding_agencies",
+        "system_id": null,
+        "page": 8,
+        "section": "ACKNOWLEDGMENTS",
+        "snippet": "We appreciate financial support from the National Institutes of Health ... and computing support from the UCI GreenPlanet Cluster, supported in part by NSF Grant CHE-0840513."
+      },
+      {
+        "field_path": "summary_metrics.funding_award_ids",
+        "system_id": null,
+        "page": 8,
+        "section": "ACKNOWLEDGMENTS",
+        "snippet": "National Institutes of Health (1R15GM096257-01A1 and 1R01GM108889-01) ... NSF Grant CHE-0840513."
+      },
+      {
+        "field_path": "summary_metrics.hpc_center",
+        "system_id": null,
+        "page": 8,
+        "section": "ACKNOWLEDGMENTS",
+        "snippet": "computing support from the UCI GreenPlanet Cluster"
+      }
+    ]
+  }
+}

@@ -1,0 +1,302 @@
+{
+  "paper": {
+    "title": "ACE2 Peptide Fragment Interaction with Different S1 Protein Sites",
+    "year": 2022,
+    "doi": "10.1007/s10989-021-10324-7"
+  },
+  "screening": {
+    "article_type": [
+      "Original Research"
+    ],
+    "md_simulation_types": [
+      "United-Atom"
+    ],
+    "is_original_research": true,
+    "has_relevant_atomistic_md": true,
+    "eligible_for_full_extraction": true,
+    "extraction_status": "eligible_for_full_extraction",
+    "screening_reason": "The paper reports computational peptide docking that includes atomistic molecular dynamics simulations in GROMACS (version 4.6.1) using the GROMOS 53a6 force field, along with an experimental bio-layer interferometry study; therefore it is eligible for full extraction of atomistic MD systems."
+  },
+  "summary_metrics": {
+    "md_focus": "Phenomena study",
+    "simulation_or_experiment": "Both",
+    "area": "Biomolecules",
+    "us_federal_funding_agencies": [
+      "No"
+    ],
+    "funding_award_ids": [
+      "LLTLT20014"
+    ],
+    "hpc_center": [
+      "High-Performance Computing Center"
+    ],
+    "access_teragrid_xsede_award_ids": [],
+    "access_teragrid_xsede_resources": [],
+    "md_software": [
+      "GROMACS"
+    ],
+    "md_software_version": [
+      "4.6.1"
+    ],
+    "force_field": [
+      "GROMOS 53a6"
+    ],
+    "time_step_fs": [],
+    "trajectory_recording_frequency_ps": [],
+    "production_ensemble": [
+      "NPT"
+    ],
+    "barostat": "Parrinello-Rahman",
+    "thermostat": "modified Berendsen thermostat",
+    "long_range_electrostatics": null,
+    "number_of_simulated_systems": 1,
+    "total_independent_runs": 1,
+    "typical_number_of_repetitions": null,
+    "max_number_of_repetitions": null,
+    "typical_run_simulation_length_ns": 10,
+    "max_simulation_length_ns": 10,
+    "total_simulation_length_ns": 10,
+    "typical_atoms_count": 12625,
+    "max_atoms_count": 12625,
+    "atoms_identification_method": "From Volume",
+    "protocol_method": [
+      "Build S1-ACE2 complex input structure from PDB (6LZG) X-ray coordinates.",
+      "Protonate protein at pH 7 using GROMACS pdb2gmx; assign parameters using GROMOS 53a6.",
+      "Neutralize with Na+/Cl−, solvate in a 5 nm cubic box with SPC water; run NPT equilibration at 1 atm and 300 K using modified Berendsen thermostat.",
+      "Run equilibrated MD for 10 ns and extract the relaxed protein structure for subsequent peptide docking."
+    ],
+    "can_atoms_be_inferred": true,
+    "can_simulation_length_be_inferred": true,
+    "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+    "simulation_length_identification_method": "Direct",
+    "simulation_length_reasoning_summary": "The Methods section states that equilibrated MD simulations were performed for ten nanoseconds before extracting the protein structure for docking.",
+    "summary_derivation_note": "Only one eligible atomistic MD system is described (S1–ACE2 complex MD relaxation). The MD duration is stated directly as 10 ns, so typical/max/total simulation length values are all 10 ns. Atom counts are not explicitly reported."
+  },
+  "systems": [
+    {
+      "system_id": "sys1",
+      "system_name": "SARS-CoV-2 spike S1–ACE2 complex (PDB 6LZG) for peptide docking preparation",
+      "system_role": "primary",
+      "system_description": "Atomistic MD relaxation of the SARS-CoV-2 spike protein S1 bound to ACE2 (input structure from PDB code 6LZG), used as the starting structure for subsequent AutoDock Vina peptide docking (including allosteric sites).",
+      "md_simulation_type": "United-Atom",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "4.6.1"
+      ],
+      "force_field": [
+        "GROMOS 53a6"
+      ],
+      "time_step_fs": null,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello-Rahman",
+      "thermostat": "modified Berendsen thermostat",
+      "long_range_electrostatics": null,
+      "independent_runs": 1,
+      "protocol_method": [
+        "Construct the S1–ACE2 complex model from PDB X-ray coordinates (6LZG).",
+        "Protonate the protein at pH 7 using GROMACS pdb2gmx.",
+        "Assign force-field parameters using GROMOS 53a6.",
+        "Neutralize the system by adding Na+ and Cl− ions and solvate in a 5 nm cubic box filled with SPC water.",
+        "Equilibrate at constant pressure (1 atm) and temperature (300 K) using the modified Berendsen thermostat algorithm.",
+        "Run equilibrated MD for 10 ns and extract the relaxed protein structure for docking."
+      ],
+      "run_simulation_length_ns": 10,
+      "max_run_simulation_length_ns": 10,
+      "total_simulation_length_ns": 10,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "The text explicitly states equilibrated simulations were performed for ten nanoseconds for the solvated S1–ACE2 complex prior to structure extraction for docking; no additional production/repetition segments are described.",
+      "atom_count": 12625,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          5
+        ],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "6LZG"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "The article does not report the total number of atoms in the simulated system."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No chemical formula or explicit component-wise molecular formulas are provided for the simulated system."
+          },
+          {
+            "method": "From Volume",
+            "status": "usable",
+            "reason": "The solvation box is specified as a 5 nm cubic box; box volume can be derived from the side length (explicit nm^3 volume is not stated)."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No radius of gyration (Rg) values are reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No residue count is provided, preventing a globular-model-based estimate."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "A PDB code (6LZG) is provided, but the residue count from PDB is not explicitly stated in the article text."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "missing_inputs",
+            "reason": "The available text does not contain enough information to infer an explicit atom count directly."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 125.0,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 12625
+          }
+        ],
+        "failure_reason": null
+      }
+    }
+  ],
+  "evidence": {
+    "field_evidence": [
+      {
+        "field_path": "paper.title",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "ACE2 Peptide Fragment Interaction with Different S1 Protein Sites"
+      },
+      {
+        "field_path": "paper.year",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "International Journal of Peptide Research and Therapeutics (2022) 28:7"
+      },
+      {
+        "field_path": "paper.doi",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "https://doi.org/10.1007/s10989-021-10324-7"
+      },
+      {
+        "field_path": "screening.md_simulation_types",
+        "system_id": null,
+        "page": 3,
+        "section": "Computational Peptide Docking",
+        "snippet": "The GROMACS package (version 4.6.1) was used for molecular dynamics simulations"
+      },
+      {
+        "field_path": "systems[0].md_software",
+        "system_id": "sys1",
+        "page": 3,
+        "section": "Computational Peptide Docking",
+        "snippet": "The GROMACS package (version 4.6.1) was used for molecular dynamics simulations"
+      },
+      {
+        "field_path": "systems[0].md_software_version",
+        "system_id": "sys1",
+        "page": 3,
+        "section": "Computational Peptide Docking",
+        "snippet": "GROMACS package (version 4.6.1)"
+      },
+      {
+        "field_path": "systems[0].force_field",
+        "system_id": "sys1",
+        "page": 3,
+        "section": "Computational Peptide Docking",
+        "snippet": "assigned using the GROMOS 53a6 force field parameter set"
+      },
+      {
+        "field_path": "systems[0].atom_inference_debug.pdb_code_candidates",
+        "system_id": "sys1",
+        "page": 3,
+        "section": "Computational Peptide Docking",
+        "snippet": "deposited in the PDB database ... with the code 6LZG"
+      },
+      {
+        "field_path": "systems[0].atom_inference_debug.box_volume_nm3",
+        "system_id": "sys1",
+        "page": 3,
+        "section": "Computational Peptide Docking",
+        "snippet": "solvated in a 5 nm cubic box, filled with SPC water as solvent"
+      },
+      {
+        "field_path": "systems[0].thermostat",
+        "system_id": "sys1",
+        "page": 3,
+        "section": "Computational Peptide Docking",
+        "snippet": "temperature (300 K) was controlled by the modified Berendsen thermostat algorithm"
+      },
+      {
+        "field_path": "systems[0].barostat",
+        "system_id": "sys1",
+        "page": 3,
+        "section": "Computational Peptide Docking",
+        "snippet": "equilibrium at constant pressure 1 atm (Parrinello and Rahman 1981)"
+      },
+      {
+        "field_path": "systems[0].total_simulation_length_ns",
+        "system_id": "sys1",
+        "page": 3,
+        "section": "Computational Peptide Docking",
+        "snippet": "Equilibrated simulations were performed on the systems for ten nanoseconds"
+      },
+      {
+        "field_path": "summary_metrics.total_simulation_length_ns",
+        "system_id": null,
+        "page": 3,
+        "section": "Computational Peptide Docking",
+        "snippet": "Equilibrated simulations were performed on the systems for ten nanoseconds"
+      },
+      {
+        "field_path": "systems[0].atoms_identification_method",
+        "system_id": "sys1",
+        "page": 3,
+        "section": "Computational Peptide Docking",
+        "snippet": "solvated in a 5 nm cubic box"
+      },
+      {
+        "field_path": "summary_metrics.hpc_center",
+        "system_id": null,
+        "page": 7,
+        "section": "Acknowledgements",
+        "snippet": "Computational analysis was performed in the High-Performance Computing Center"
+      },
+      {
+        "field_path": "summary_metrics.funding_award_ids",
+        "system_id": null,
+        "page": 7,
+        "section": "Funding",
+        "snippet": "supported by QanikDX OÜ ... Grant LLTLT20014"
+      }
+    ]
+  }
+}

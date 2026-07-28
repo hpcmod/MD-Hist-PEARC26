@@ -1,0 +1,433 @@
+{
+  "paper": {
+    "title": "Statistical Convergence of Equilibrium Properties in Simulations of Molecular Solutes Embedded in Lipid Bilayers",
+    "year": 2011,
+    "doi": "10.1021/ct200316w"
+  },
+  "screening": {
+    "article_type": [
+      "Original Research"
+    ],
+    "md_simulation_types": [
+      "All-Atomic"
+    ],
+    "is_original_research": true,
+    "has_relevant_atomistic_md": true,
+    "eligible_for_full_extraction": true,
+    "extraction_status": "eligible_for_full_extraction",
+    "screening_reason": "Paper is original research and uses atomistic MD (GROMACS with OPLS-AA/L and Berger parameters; all-atom solute models with explicit hydrogens implied by constraints and force fields)."
+  },
+  "summary_metrics": {
+    "md_focus": "Phenomena study",
+    "simulation_or_experiment": "Simulation",
+    "area": "Biomolecules",
+    "us_federal_funding_agencies": [],
+    "funding_award_ids": [
+      "CIHR MOP-43998"
+    ],
+    "hpc_center": [
+      "SciNet (GPC supercomputer)"
+    ],
+    "access_teragrid_xsede_award_ids": [],
+    "access_teragrid_xsede_resources": [],
+    "md_software": [
+      "GROMACS"
+    ],
+    "md_software_version": [
+      "4.0.7"
+    ],
+    "force_field": [
+      "OPLS-AA/L (solute models)",
+      "Berger parameters (DOPC)",
+      "TIP3P (water model)"
+    ],
+    "time_step_fs": [
+      2
+    ],
+    "trajectory_recording_frequency_ps": [
+      10
+    ],
+    "production_ensemble": [
+      "NPT"
+    ],
+    "barostat": "Semi-isotropic Berendsen barostat at 1 bar (coupling constant 1 ps)",
+    "thermostat": "Berendsen thermostat at 298 K (three separate thermostats for water, lipids, and solute; coupling constant 0.1 ps)",
+    "long_range_electrostatics": "Smooth PME (real-space cutoff 1 nm; Fourier grid spacing 0.12 nm)",
+    "number_of_simulated_systems": 2,
+    "total_independent_runs": 60,
+    "typical_number_of_repetitions": 24,
+    "max_number_of_repetitions": 36,
+    "typical_run_simulation_length_ns": 6765,
+    "max_simulation_length_ns": 6765,
+    "total_simulation_length_ns": 405900,
+    "typical_atoms_count": 127231,
+    "max_atoms_count": 127231,
+    "atoms_identification_method": "From Volume",
+    "protocol_method": [
+      "Umbrella sampling (WHAM) of solute insertion along bilayer normal z into hydrated DOPC (32 lipids per leaflet) using harmonic restraints (force constant 3000 kJ/mol/nm^2)",
+      "Umbrella windows across bulk water to bilayer center; solute insertion depth restrained/stored every 1 ps; coordinates saved every 10 ps",
+      "NPT MD with semi-isotropic Berendsen pressure coupling and Berendsen temperature coupling at 298 K; SETTLE/P-LINCS constraints",
+      "Long-range electrostatics via smooth particle-mesh Ewald (PME)"
+    ],
+    "can_atoms_be_inferred": true,
+    "can_simulation_length_be_inferred": true,
+    "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+    "simulation_length_identification_method": "From repetitions and per-run length",
+    "simulation_length_reasoning_summary": "For each solute system, PMF profiles are computed from US where each independent set contains 205 ns per umbrella across 33 umbrella windows (bulk water to bilayer center). Total length per independent set is 33×205 ns = 6765 ns, multiplied by 24 (methylpropane) or 36 (n-propylguanidinium) independent sets; totals sum to 405900 ns.",
+    "summary_derivation_note": "typical/max values are taken from the primary system (methylpropane) since both systems use the same per-set US length (33 umbrellas × 205 ns). Total simulation length is the sum over eligible AA/UA systems."
+  },
+  "systems": [
+    {
+      "system_id": "sys_methylpropane_dopc_us",
+      "system_name": "Methylpropane (leucine side-chain analog) in hydrated DOPC bilayer (umbrella sampling along z)",
+      "system_role": "primary",
+      "system_description": "Atomistic hydrated DOPC bilayer (32 lipids per leaflet) with one methylpropane solute embedded and restrained at multiple immersion depths z via US; multiple independent US sets generated from different starting bilayer conformations and solute orientations.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "4.0.7"
+      ],
+      "force_field": [
+        "OPLS-AA/L (methylpropane)",
+        "Berger parameters (DOPC)",
+        "TIP3P (water model)"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": 10,
+      "production_ensemble": "NPT",
+      "barostat": "Semi-isotropic Berendsen barostat at 1 bar (coupling constant 1 ps)",
+      "thermostat": "Berendsen thermostat at 298 K (three separate thermostats for water, lipids, and solute; coupling constant 0.1 ps)",
+      "long_range_electrostatics": "Smooth PME (real-space cutoff 1 nm; Fourier grid spacing 0.12 nm)",
+      "independent_runs": 24,
+      "protocol_method": [
+        "Initial hydrated DOPC bilayer obtained from prior simulations; DOPC has 32 lipids per leaflet; box elongated along bilayer normal (z); excess water added to reach 4555 waters.",
+        "Umbrella sampling: solute insertion depth z harmonically restrained to umbrella center zi0 with force constant 3000 kJ/mol/nm^2; insertion depth stored every 1 ps; coordinates saved every 10 ps.",
+        "Umbrella windows: 205 ns per umbrella across 33 umbrellas spanning bulk water to bilayer center; PMFs computed via WHAM.",
+        "Independent evaluations: 24 distinct sets of US simulations for methylpropane (different bilayer conformations and two solute initial orientations)."
+      ],
+      "run_simulation_length_ns": 6765,
+      "max_run_simulation_length_ns": 6765,
+      "total_simulation_length_ns": 162360,
+      "simulation_length_identification_method": "From repetitions and per-run length",
+      "simulation_length_reasoning_summary": "From Results: PMFs computed from US with 205 ns at each of 33 umbrellas. Total per independent US set = 33×205 ns = 6765 ns. Independent sets repeated 24 times, giving total 6765×24 = 162360 ns.",
+      "atom_count": 127231,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          10.8
+        ],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count for the simulated methylpropane/DOPC system is stated in the provided text."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "Molecular formulas of methylpropane/OPLS-AA/L solute variant and DOPC are not explicitly provided in the extracted text; chemical composition terms are not given in a form suitable for atom counting."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Box volume (nm^3) is not explicitly provided; only the z-extent (10.8 nm) is stated without x/y dimensions."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius candidates (Rg) are provided."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No amino-acid residue count is provided for the simulated system."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code and no residue count from PDB are provided."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "missing_inputs",
+            "reason": "The text does not provide sufficient numeric information to infer atom count confidently."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 1259.7120000000002,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 127231
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "sys_npropylguanidinium_dopc_us",
+      "system_name": "n-Propylguanidinium (arginine side-chain analog) in hydrated DOPC bilayer (umbrella sampling along z)",
+      "system_role": "secondary",
+      "system_description": "Atomistic hydrated DOPC bilayer (32 lipids per leaflet) with one n-propylguanidinium solute embedded and restrained at multiple immersion depths z via US; multiple independent US sets generated from different starting bilayer conformations and solute orientations; no counterion added.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "4.0.7"
+      ],
+      "force_field": [
+        "OPLS-AA/L (n-propylguanidinium)",
+        "Berger parameters (DOPC)",
+        "TIP3P (water model)"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": 10,
+      "production_ensemble": "NPT",
+      "barostat": "Semi-isotropic Berendsen barostat at 1 bar (coupling constant 1 ps)",
+      "thermostat": "Berendsen thermostat at 298 K (three separate thermostats for water, lipids, and solute; coupling constant 0.1 ps)",
+      "long_range_electrostatics": "Smooth PME (real-space cutoff 1 nm; Fourier grid spacing 0.12 nm)",
+      "independent_runs": 36,
+      "protocol_method": [
+        "Initial hydrated DOPC bilayer obtained from prior simulations; DOPC has 32 lipids per leaflet; box elongated along bilayer normal (z); excess water added to reach 4555 waters.",
+        "Umbrella sampling: solute insertion depth z harmonically restrained to umbrella center zi0 with force constant 3000 kJ/mol/nm^2; insertion depth stored every 1 ps; coordinates saved every 10 ps.",
+        "Umbrella windows: 205 ns per umbrella across 33 umbrellas spanning bulk water to bilayer center; PMFs computed via WHAM.",
+        "Independent evaluations: 36 distinct sets of US simulations for n-propylguanidinium (different bilayer conformations and three solute initial orientations).",
+        "No counterion added; system retains +1 net charge."
+      ],
+      "run_simulation_length_ns": 6765,
+      "max_run_simulation_length_ns": 6765,
+      "total_simulation_length_ns": 243540,
+      "simulation_length_identification_method": "From repetitions and per-run length",
+      "simulation_length_reasoning_summary": "From Results: PMFs computed from US with 205 ns at each of 33 umbrellas. Total per independent US set = 33×205 ns = 6765 ns. Independent sets repeated 36 times, giving total 6765×36 = 243540 ns.",
+      "atom_count": 127231,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          10.8
+        ],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count for the simulated n-propylguanidinium/DOPC system is stated in the provided text."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "Molecular formulas of the OPLS-AA/L n-propylguanidinium variant and DOPC are not explicitly provided in the extracted text; chemical composition terms are not given in a suitable format for atom counting."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Box volume (nm^3) is not explicitly provided; only the z-extent (10.8 nm) is stated without x/y dimensions."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius candidates (Rg) are provided."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No amino-acid residue count is provided for the simulated system."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code and no residue count from PDB are provided."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "missing_inputs",
+            "reason": "The text does not provide sufficient numeric information to infer atom count confidently."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 1259.7120000000002,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 127231
+          }
+        ],
+        "failure_reason": null
+      }
+    }
+  ],
+  "evidence": {
+    "field_evidence": [
+      {
+        "field_path": "paper.title",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "“Statistical Convergence of Equilibrium Properties in Simulations of Molecular Solutes Embedded in Lipid Bilayers”"
+      },
+      {
+        "field_path": "paper.year",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "Published: October 05, 2011"
+      },
+      {
+        "field_path": "paper.doi",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "doi.org/10.1021/ct200316w"
+      },
+      {
+        "field_path": "screening.article_type",
+        "system_id": null,
+        "page": 1,
+        "section": "Abstract",
+        "snippet": "“Here, we critically examine the statistical convergence…”"
+      },
+      {
+        "field_path": "screening.md_simulation_types",
+        "system_id": null,
+        "page": 2,
+        "section": "Simulation Protocol",
+        "snippet": "“MD simulations were conducted with version 4.0.7 of the GROMACS simulation package… Methylpropane and n-propylguanidinium were modeled by the OPLS-AA/L parameters… DOPC was modeled by the Berger parameters.”"
+      },
+      {
+        "field_path": "summary_metrics.total_simulation_length_ns",
+        "system_id": null,
+        "page": 1,
+        "section": "Abstract",
+        "snippet": "“...for a total simulation time exceeding 400 μs.”"
+      },
+      {
+        "field_path": "systems[0].md_software",
+        "system_id": "sys_methylpropane_dopc_us",
+        "page": 2,
+        "section": "Simulation Protocol",
+        "snippet": "“MD simulations were conducted with version 4.0.7 of the GROMACS simulation package.”"
+      },
+      {
+        "field_path": "systems[0].force_field",
+        "system_id": "sys_methylpropane_dopc_us",
+        "page": 2,
+        "section": "Simulation Protocol",
+        "snippet": "“Methylpropane and n-propylguanidinium were modeled by the OPLS-AA/L parameters… DOPC was modeled by the Berger parameters.”"
+      },
+      {
+        "field_path": "systems[1].force_field",
+        "system_id": "sys_npropylguanidinium_dopc_us",
+        "page": 3,
+        "section": "Simulation Protocol",
+        "snippet": "“These simulations extend two earlier studies… (vi) Our n-propylguanidinium simulations did not contain a counterion.”"
+      },
+      {
+        "field_path": "systems[0].run_simulation_length_ns",
+        "system_id": "sys_methylpropane_dopc_us",
+        "page": 5,
+        "section": "Results",
+        "snippet": "“PMF profiles were computed from US simulations with 205 ns at each of 33 umbrellas… repeated 24… times for methylpropane”"
+      },
+      {
+        "field_path": "systems[1].run_simulation_length_ns",
+        "system_id": "sys_npropylguanidinium_dopc_us",
+        "page": 5,
+        "section": "Results",
+        "snippet": "“PMF profiles were computed from US simulations with 205 ns at each of 33 umbrellas… repeated 36… times for n-propylguanidinium”"
+      },
+      {
+        "field_path": "systems[0].time_step_fs",
+        "system_id": "sys_methylpropane_dopc_us",
+        "page": 2,
+        "section": "Simulation Protocol",
+        "snippet": "“The integration time step was 2 fs.”"
+      },
+      {
+        "field_path": "systems[0].trajectory_recording_frequency_ps",
+        "system_id": "sys_methylpropane_dopc_us",
+        "page": 2,
+        "section": "Simulation Protocol",
+        "snippet": "“Coordinates were saved every 10 ps.”"
+      },
+      {
+        "field_path": "systems[0].protocol_method",
+        "system_id": "sys_methylpropane_dopc_us",
+        "page": 3,
+        "section": "System Setup and Umbrella Sampling",
+        "snippet": "“During these simulations… solute insertion depth, z, was harmonically restrained… force constant of 3000 kJ/mol/nm2… and was stored every 1 ps.”"
+      },
+      {
+        "field_path": "systems[0].atom_inference_debug.box_side_lengths_nm",
+        "system_id": "sys_methylpropane_dopc_us",
+        "page": 2,
+        "section": "System Setup and Umbrella Sampling",
+        "snippet": "“...the spatial extent of the box along z was 10.8 (σ = 0.2) nm.”"
+      },
+      {
+        "field_path": "systems[0].barostat",
+        "system_id": "sys_methylpropane_dopc_us",
+        "page": 2,
+        "section": "Simulation Protocol",
+        "snippet": "“Simulation in the NpT ensemble was achieved by semi-isotropic coupling to Berendsen barostats at 1 bar…”"
+      },
+      {
+        "field_path": "systems[0].thermostat",
+        "system_id": "sys_methylpropane_dopc_us",
+        "page": 2,
+        "section": "Simulation Protocol",
+        "snippet": "“…coupling the water, lipids, and solute to three separate Berendsen thermostats at 298 K with coupling constants of 0.1 ps…”"
+      },
+      {
+        "field_path": "systems[0].long_range_electrostatics",
+        "system_id": "sys_methylpropane_dopc_us",
+        "page": 2,
+        "section": "Simulation Protocol",
+        "snippet": "“Coulomb interactions were calculated using the smooth particle-mesh Ewald method with a real-space cutoff of 1 nm and a Fourier grid spacing of 0.12 nm.”"
+      },
+      {
+        "field_path": "evidence.field_evidence",
+        "system_id": null,
+        "page": 12,
+        "section": "Acknowledgment",
+        "snippet": "“Computations were performed on the GPC supercomputer at the SciNet HPC Consortium.”"
+      }
+    ]
+  }
+}

@@ -1,0 +1,3097 @@
+{
+  "paper": {
+    "title": "Steered molecular dynamics simulation as a post-process to optimize the iBRAB-designed Fab model",
+    "year": 2024,
+    "doi": "10.1007/s10822-024-00575-z"
+  },
+  "screening": {
+    "article_type": [
+      "Original Research"
+    ],
+    "md_simulation_types": [
+      "United-Atom"
+    ],
+    "is_original_research": true,
+    "has_relevant_atomistic_md": true,
+    "eligible_for_full_extraction": true,
+    "extraction_status": "eligible_for_full_extraction",
+    "screening_reason": null
+  },
+  "summary_metrics": {
+    "md_focus": "Methods",
+    "simulation_or_experiment": "Simulation",
+    "area": "Biomolecules",
+    "us_federal_funding_agencies": [],
+    "funding_award_ids": [],
+    "hpc_center": [],
+    "access_teragrid_xsede_award_ids": [],
+    "access_teragrid_xsede_resources": [],
+    "md_software": [
+      "GROMACS"
+    ],
+    "md_software_version": [
+      "2018.3"
+    ],
+    "force_field": [
+      "GROMOS96 54A7"
+    ],
+    "time_step_fs": [],
+    "trajectory_recording_frequency_ps": [],
+    "production_ensemble": [],
+    "barostat": "Berendsen weak coupling (isotropic at 1.0 bar)",
+    "thermostat": "Berendsen weak coupling (310 K)",
+    "long_range_electrostatics": null,
+    "number_of_simulated_systems": 29,
+    "total_independent_runs": 87,
+    "typical_number_of_repetitions": 3,
+    "max_number_of_repetitions": 3,
+    "typical_run_simulation_length_ns": 0.7,
+    "max_simulation_length_ns": 0.7,
+    "total_simulation_length_ns": 118.9,
+    "typical_atoms_count": null,
+    "max_atoms_count": null,
+    "atoms_identification_method": "Unknown",
+    "protocol_method": [],
+    "can_atoms_be_inferred": false,
+    "can_simulation_length_be_inferred": true,
+    "atoms_reasoning_summary": "No explicit total atom count, box dimensions/volume, gyration radius, molecular formula, or full residue count for the complete Fab-HA complex is provided; atom_count is not computed.",
+    "simulation_length_identification_method": "Inferenced from text",
+    "simulation_length_reasoning_summary": "Equilibration included 1000 ps NVT + 1000 ps NPT (2.0 ns) per system, followed by steered pulling of HA1 over 700 ps per replica; the pulling was performed triplicately (3 independent trajectories). Thus run length per replica is 0.7 ns, and total per system is 2.0 + 3*0.7 = 4.1 ns.",
+    "summary_derivation_note": "Primary run length (0.7 ns) and repetitions (3) were taken from the described SMD protocol. Total length per system included equilibration once (2.0 ns) plus triplicated pulling (3*0.7 ns), and then summed across 29 eligible systems to give 118.9 ns."
+  },
+  "systems": [
+    {
+      "system_id": "sys_iBRAB_BM_1_18",
+      "system_name": "iBRAB_IAV_H1 Fab + HA BM-1/18",
+      "system_role": "secondary",
+      "system_description": "iBRAB-designed broad-spectrum Fab bound to HA from A/Brevig Mission/1/1918; SMD pulling of HA1 away along the x-axis.",
+      "md_simulation_type": "United-Atom",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "2018.3"
+      ],
+      "force_field": [
+        "GROMOS96 54A7"
+      ],
+      "time_step_fs": null,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": null,
+      "barostat": "Berendsen weak coupling (isotropic at 1.0 bar)",
+      "thermostat": "Berendsen weak coupling (310 K)",
+      "long_range_electrostatics": null,
+      "independent_runs": 3,
+      "protocol_method": [
+        "Build triclinic simulation box with simple point charge water; add 100 nM NaCl and neutralizing counterions.",
+        "Energy minimization followed by 2-step equilibration: 1000 ps NVT then 1000 ps NPT (Berendsen thermostat at 310 K; Berendsen barostat at 1.0 bar isotropic).",
+        "Remove restraints from HA1; keep heavy chain and light chain immobile.",
+        "Pull HA1 away from the Fab along the x-axis for 700 ps using a spring (optimized force/rate); compute rupture force and pulling work (W).",
+        "Perform triplicated independent trajectories for each system."
+      ],
+      "run_simulation_length_ns": 0.7,
+      "max_run_simulation_length_ns": 0.7,
+      "total_simulation_length_ns": 4.1,
+      "simulation_length_identification_method": "Inferenced from text",
+      "simulation_length_reasoning_summary": "Equilibration: 1000 ps NVT + 1000 ps NPT = 2.0 ns per system (once). Pulling: HA1 pulled over 700 ps per replica; 3 independent replicas => 0.7 ns per run and 3*0.7 ns total pulling. Total per system = 2.0 + 2.1 = 4.1 ns.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "No explicit total atom count, box dimensions/volume, gyration radius, molecular formula, or full residue count for the complete Fab-HA complex is provided; atom_count is not computed.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count for the Fab-HA system is reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular formula for the complete Fab-HA system is provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No box volume (nm^3) is reported."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius (Rg) value is reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Globular-model atom estimation requires number of amino-acid residues for the whole system; only loop/CDR lengths and residue positions are discussed."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB residue count is explicitly provided for this specific iBRAB HA-Fab complex."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "missing_inputs",
+            "reason": "The text provides CDR lengths and residue positions but not sufficient information to derive total atoms for the full complex."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    },
+    {
+      "system_id": "sys_iBRAB_NY_1_18",
+      "system_name": "iBRAB_IAV_H1 Fab + HA NY-1/18",
+      "system_role": "secondary",
+      "system_description": "iBRAB-designed broad-spectrum Fab bound to HA from A/N... strain labeled NY-1/18 in the paper's SMD figures; SMD pulling of HA1 away along the x-axis.",
+      "md_simulation_type": "United-Atom",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "2018.3"
+      ],
+      "force_field": [
+        "GROMOS96 54A7"
+      ],
+      "time_step_fs": null,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": null,
+      "barostat": "Berendsen weak coupling (isotropic at 1.0 bar)",
+      "thermostat": "Berendsen weak coupling (310 K)",
+      "long_range_electrostatics": null,
+      "independent_runs": 3,
+      "protocol_method": [
+        "Build triclinic simulation box with simple point charge water; add 100 nM NaCl and neutralizing counterions.",
+        "Energy minimization followed by 2-step equilibration: 1000 ps NVT then 1000 ps NPT (Berendsen thermostat at 310 K; Berendsen barostat at 1.0 bar isotropic).",
+        "Remove restraints from HA1; keep heavy chain and light chain immobile.",
+        "Pull HA1 away from the Fab along the x-axis for 700 ps using a spring (optimized force/rate); compute rupture force and pulling work (W).",
+        "Perform triplicated independent trajectories for each system."
+      ],
+      "run_simulation_length_ns": 0.7,
+      "max_run_simulation_length_ns": 0.7,
+      "total_simulation_length_ns": 4.1,
+      "simulation_length_identification_method": "Inferenced from text",
+      "simulation_length_reasoning_summary": "Equilibration: 1000 ps NVT + 1000 ps NPT = 2.0 ns per system (once). Pulling: HA1 pulled over 700 ps per replica; 3 independent replicas => 0.7 ns per run and 3*0.7 ns total pulling. Total per system = 2.0 + 2.1 = 4.1 ns.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "No explicit total atom count, box dimensions/volume, gyration radius, molecular formula, or full residue count for the complete Fab-HA complex is provided; atom_count is not computed.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count for the Fab-HA system is reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular formula for the complete Fab-HA system is provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No box volume (nm^3) is reported."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius (Rg) value is reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Globular-model atom estimation requires number of amino-acid residues for the whole system; only loop/CDR lengths and residue positions are discussed."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB residue count is explicitly provided for this specific iBRAB HA-Fab complex."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "missing_inputs",
+            "reason": "The text provides CDR lengths and residue positions but not sufficient information to derive total atoms for the full complex."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    },
+    {
+      "system_id": "sys_iBRAB_WS_03",
+      "system_name": "iBRAB_IAV_H1 Fab + HA WS/03",
+      "system_role": "secondary",
+      "system_description": "iBRAB-designed broad-spectrum Fab bound to HA labeled WS/03 in the paper's SMD figures; SMD pulling of HA1 away along the x-axis.",
+      "md_simulation_type": "United-Atom",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "2018.3"
+      ],
+      "force_field": [
+        "GROMOS96 54A7"
+      ],
+      "time_step_fs": null,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": null,
+      "barostat": "Berendsen weak coupling (isotropic at 1.0 bar)",
+      "thermostat": "Berendsen weak coupling (310 K)",
+      "long_range_electrostatics": null,
+      "independent_runs": 3,
+      "protocol_method": [
+        "Build triclinic simulation box with simple point charge water; add 100 nM NaCl and neutralizing counterions.",
+        "Energy minimization followed by 2-step equilibration: 1000 ps NVT then 1000 ps NPT (Berendsen thermostat at 310 K; Berendsen barostat at 1.0 bar isotropic).",
+        "Remove restraints from HA1; keep heavy chain and light chain immobile.",
+        "Pull HA1 away from the Fab along the x-axis for 700 ps using a spring (optimized force/rate); compute rupture force and pulling work (W).",
+        "Perform triplicated independent trajectories for each system."
+      ],
+      "run_simulation_length_ns": 0.7,
+      "max_run_simulation_length_ns": 0.7,
+      "total_simulation_length_ns": 4.1,
+      "simulation_length_identification_method": "Inferenced from text",
+      "simulation_length_reasoning_summary": "Equilibration: 1000 ps NVT + 1000 ps NPT = 2.0 ns per system (once). Pulling: HA1 pulled over 700 ps per replica; 3 independent replicas => 0.7 ns per run and 3*0.7 ns total pulling. Total per system = 2.0 + 2.1 = 4.1 ns.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "No explicit total atom count, box dimensions/volume, gyration radius, molecular formula, or full residue count for the complete Fab-HA complex is provided; atom_count is not computed.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count for the Fab-HA system is reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular formula for the complete Fab-HA system is provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No box volume (nm^3) is reported."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius (Rg) value is reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Globular-model atom estimation requires number of amino-acid residues for the whole system; only loop/CDR lengths and residue positions are discussed."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB residue count is explicitly provided for this specific iBRAB HA-Fab complex."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "missing_inputs",
+            "reason": "The text provides CDR lengths and residue positions but not sufficient information to derive total atoms for the full complex."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    },
+    {
+      "system_id": "sys_iBRAB_PR_8_34",
+      "system_name": "iBRAB_IAV_H1 Fab + HA PR-8/34",
+      "system_role": "secondary",
+      "system_description": "iBRAB-designed broad-spectrum Fab bound to HA labeled PR-8/34 in the paper's SMD figures; SMD pulling of HA1 away along the x-axis.",
+      "md_simulation_type": "United-Atom",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "2018.3"
+      ],
+      "force_field": [
+        "GROMOS96 54A7"
+      ],
+      "time_step_fs": null,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": null,
+      "barostat": "Berendsen weak coupling (isotropic at 1.0 bar)",
+      "thermostat": "Berendsen weak coupling (310 K)",
+      "long_range_electrostatics": null,
+      "independent_runs": 3,
+      "protocol_method": [
+        "Build triclinic simulation box with simple point charge water; add 100 nM NaCl and neutralizing counterions.",
+        "Energy minimization followed by 2-step equilibration: 1000 ps NVT then 1000 ps NPT (Berendsen thermostat at 310 K; Berendsen barostat at 1.0 bar isotropic).",
+        "Remove restraints from HA1; keep heavy chain and light chain immobile.",
+        "Pull HA1 away from the Fab along the x-axis for 700 ps using a spring (optimized force/rate); compute rupture force and pulling work (W).",
+        "Perform triplicated independent trajectories for each system."
+      ],
+      "run_simulation_length_ns": 0.7,
+      "max_run_simulation_length_ns": 0.7,
+      "total_simulation_length_ns": 4.1,
+      "simulation_length_identification_method": "Inferenced from text",
+      "simulation_length_reasoning_summary": "Equilibration: 1000 ps NVT + 1000 ps NPT = 2.0 ns per system (once). Pulling: HA1 pulled over 700 ps per replica; 3 independent replicas => 0.7 ns per run and 3*0.7 ns total pulling. Total per system = 2.0 + 2.1 = 4.1 ns.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "No explicit total atom count, box dimensions/volume, gyration radius, molecular formula, or full residue count for the complete Fab-HA complex is provided; atom_count is not computed.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count for the Fab-HA system is reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular formula for the complete Fab-HA system is provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No box volume (nm^3) is reported."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius (Rg) value is reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Globular-model atom estimation requires number of amino-acid residues for the whole system; only loop/CDR lengths and residue positions are discussed."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB residue count is explicitly provided for this specific iBRAB HA-Fab complex."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "missing_inputs",
+            "reason": "The text provides CDR lengths and residue positions but not sufficient information to derive total atoms for the full complex."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    },
+    {
+      "system_id": "sys_iBRAB_Hic_JY2_40",
+      "system_name": "iBRAB_IAV_H1 Fab + HA Hic-JY2/40",
+      "system_role": "secondary",
+      "system_description": "iBRAB-designed broad-spectrum Fab bound to HA labeled Hic-JY2/40 in the paper's SMD figures; SMD pulling of HA1 away along the x-axis.",
+      "md_simulation_type": "United-Atom",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "2018.3"
+      ],
+      "force_field": [
+        "GROMOS96 54A7"
+      ],
+      "time_step_fs": null,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": null,
+      "barostat": "Berendsen weak coupling (isotropic at 1.0 bar)",
+      "thermostat": "Berendsen weak coupling (310 K)",
+      "long_range_electrostatics": null,
+      "independent_runs": 3,
+      "protocol_method": [
+        "Build triclinic simulation box with simple point charge water; add 100 nM NaCl and neutralizing counterions.",
+        "Energy minimization followed by 2-step equilibration: 1000 ps NVT then 1000 ps NPT (Berendsen thermostat at 310 K; Berendsen barostat at 1.0 bar isotropic).",
+        "Remove restraints from HA1; keep heavy chain and light chain immobile.",
+        "Pull HA1 away from the Fab along the x-axis for 700 ps using a spring (optimized force/rate); compute rupture force and pulling work (W).",
+        "Perform triplicated independent trajectories for each system."
+      ],
+      "run_simulation_length_ns": 0.7,
+      "max_run_simulation_length_ns": 0.7,
+      "total_simulation_length_ns": 4.1,
+      "simulation_length_identification_method": "Inferenced from text",
+      "simulation_length_reasoning_summary": "Equilibration: 1000 ps NVT + 1000 ps NPT = 2.0 ns per system (once). Pulling: HA1 pulled over 700 ps per replica; 3 independent replicas => 0.7 ns per run and 3*0.7 ns total pulling. Total per system = 2.0 + 2.1 = 4.1 ns.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "No explicit total atom count, box dimensions/volume, gyration radius, molecular formula, or full residue count for the complete Fab-HA complex is provided; atom_count is not computed.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count for the Fab-HA system is reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular formula for the complete Fab-HA system is provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No box volume (nm^3) is reported."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius (Rg) value is reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Globular-model atom estimation requires number of amino-acid residues for the whole system; only loop/CDR lengths and residue positions are discussed."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB residue count is explicitly provided for this specific iBRAB HA-Fab complex."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "missing_inputs",
+            "reason": "The text provides CDR lengths and residue positions but not sufficient information to derive total atoms for the full complex."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    },
+    {
+      "system_id": "sys_iBRAB_Mei_1_46",
+      "system_name": "iBRAB_IAV_H1 Fab + HA Mei-1/46",
+      "system_role": "secondary",
+      "system_description": "iBRAB-designed broad-spectrum Fab bound to HA labeled Mei-1/46 in the paper's SMD figures; SMD pulling of HA1 away along the x-axis.",
+      "md_simulation_type": "United-Atom",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "2018.3"
+      ],
+      "force_field": [
+        "GROMOS96 54A7"
+      ],
+      "time_step_fs": null,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": null,
+      "barostat": "Berendsen weak coupling (isotropic at 1.0 bar)",
+      "thermostat": "Berendsen weak coupling (310 K)",
+      "long_range_electrostatics": null,
+      "independent_runs": 3,
+      "protocol_method": [
+        "Build triclinic simulation box with simple point charge water; add 100 nM NaCl and neutralizing counterions.",
+        "Energy minimization followed by 2-step equilibration: 1000 ps NVT then 1000 ps NPT (Berendsen thermostat at 310 K; Berendsen barostat at 1.0 bar isotropic).",
+        "Remove restraints from HA1; keep heavy chain and light chain immobile.",
+        "Pull HA1 away from the Fab along the x-axis for 700 ps using a spring (optimized force/rate); compute rupture force and pulling work (W).",
+        "Perform triplicated independent trajectories for each system."
+      ],
+      "run_simulation_length_ns": 0.7,
+      "max_run_simulation_length_ns": 0.7,
+      "total_simulation_length_ns": 4.1,
+      "simulation_length_identification_method": "Inferenced from text",
+      "simulation_length_reasoning_summary": "Equilibration: 1000 ps NVT + 1000 ps NPT = 2.0 ns per system (once). Pulling: HA1 pulled over 700 ps per replica; 3 independent replicas => 0.7 ns per run and 3*0.7 ns total pulling. Total per system = 2.0 + 2.1 = 4.1 ns.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "No explicit total atom count, box dimensions/volume, gyration radius, molecular formula, or full residue count for the complete Fab-HA complex is provided; atom_count is not computed.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count for the Fab-HA system is reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular formula for the complete Fab-HA system is provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No box volume (nm^3) is reported."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius (Rg) value is reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Globular-model atom estimation requires number of amino-acid residues for the whole system; only loop/CDR lengths and residue positions are discussed."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB residue count is explicitly provided for this specific iBRAB HA-Fab complex."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "missing_inputs",
+            "reason": "The text provides CDR lengths and residue positions but not sufficient information to derive total atoms for the full complex."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    },
+    {
+      "system_id": "sys_iBRAB_Net_002P1_51",
+      "system_name": "iBRAB_IAV_H1 Fab + HA Net-002P1/51",
+      "system_role": "secondary",
+      "system_description": "iBRAB-designed broad-spectrum Fab bound to HA labeled Net-002P1/51 in the paper's SMD figures; SMD pulling of HA1 away along the x-axis.",
+      "md_simulation_type": "United-Atom",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "2018.3"
+      ],
+      "force_field": [
+        "GROMOS96 54A7"
+      ],
+      "time_step_fs": null,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": null,
+      "barostat": "Berendsen weak coupling (isotropic at 1.0 bar)",
+      "thermostat": "Berendsen weak coupling (310 K)",
+      "long_range_electrostatics": null,
+      "independent_runs": 3,
+      "protocol_method": [
+        "Build triclinic simulation box with simple point charge water; add 100 nM NaCl and neutralizing counterions.",
+        "Energy minimization followed by 2-step equilibration: 1000 ps NVT then 1000 ps NPT (Berendsen thermostat at 310 K; Berendsen barostat at 1.0 bar isotropic).",
+        "Remove restraints from HA1; keep heavy chain and light chain immobile.",
+        "Pull HA1 away from the Fab along the x-axis for 700 ps using a spring (optimized force/rate); compute rupture force and pulling work (W).",
+        "Perform triplicated independent trajectories for each system."
+      ],
+      "run_simulation_length_ns": 0.7,
+      "max_run_simulation_length_ns": 0.7,
+      "total_simulation_length_ns": 4.1,
+      "simulation_length_identification_method": "Inferenced from text",
+      "simulation_length_reasoning_summary": "Equilibration: 1000 ps NVT + 1000 ps NPT = 2.0 ns per system (once). Pulling: HA1 pulled over 700 ps per replica; 3 independent replicas => 0.7 ns per run and 3*0.7 ns total pulling. Total per system = 2.0 + 2.1 = 4.1 ns.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "No explicit total atom count, box dimensions/volume, gyration radius, molecular formula, or full residue count for the complete Fab-HA complex is provided; atom_count is not computed.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count for the Fab-HA system is reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular formula for the complete Fab-HA system is provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No box volume (nm^3) is reported."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius (Rg) value is reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Globular-model atom estimation requires number of amino-acid residues for the whole system; only loop/CDR lengths and residue positions are discussed."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB residue count is explicitly provided for this specific iBRAB HA-Fab complex."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "missing_inputs",
+            "reason": "The text provides CDR lengths and residue positions but not sufficient information to derive total atoms for the full complex."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    },
+    {
+      "system_id": "sys_iBRAB_Den_57",
+      "system_name": "iBRAB_IAV_H1 Fab + HA Den/57",
+      "system_role": "secondary",
+      "system_description": "iBRAB-designed broad-spectrum Fab bound to HA labeled Den/57 in the paper's SMD figures; SMD pulling of HA1 away along the x-axis.",
+      "md_simulation_type": "United-Atom",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "2018.3"
+      ],
+      "force_field": [
+        "GROMOS96 54A7"
+      ],
+      "time_step_fs": null,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": null,
+      "barostat": "Berendsen weak coupling (isotropic at 1.0 bar)",
+      "thermostat": "Berendsen weak coupling (310 K)",
+      "long_range_electrostatics": null,
+      "independent_runs": 3,
+      "protocol_method": [
+        "Build triclinic simulation box with simple point charge water; add 100 nM NaCl and neutralizing counterions.",
+        "Energy minimization followed by 2-step equilibration: 1000 ps NVT then 1000 ps NPT (Berendsen thermostat at 310 K; Berendsen barostat at 1.0 bar isotropic).",
+        "Remove restraints from HA1; keep heavy chain and light chain immobile.",
+        "Pull HA1 away from the Fab along the x-axis for 700 ps using a spring (optimized force/rate); compute rupture force and pulling work (W).",
+        "Perform triplicated independent trajectories for each system."
+      ],
+      "run_simulation_length_ns": 0.7,
+      "max_run_simulation_length_ns": 0.7,
+      "total_simulation_length_ns": 4.1,
+      "simulation_length_identification_method": "Inferenced from text",
+      "simulation_length_reasoning_summary": "Equilibration: 1000 ps NVT + 1000 ps NPT = 2.0 ns per system (once). Pulling: HA1 pulled over 700 ps per replica; 3 independent replicas => 0.7 ns per run and 3*0.7 ns total pulling. Total per system = 2.0 + 2.1 = 4.1 ns.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "No explicit total atom count, box dimensions/volume, gyration radius, molecular formula, or full residue count for the complete Fab-HA complex is provided; atom_count is not computed.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count for the Fab-HA system is reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular formula for the complete Fab-HA system is provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No box volume (nm^3) is reported."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius (Rg) value is reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Globular-model atom estimation requires number of amino-acid residues for the whole system; only loop/CDR lengths and residue positions are discussed."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB residue count is explicitly provided for this specific iBRAB HA-Fab complex."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "missing_inputs",
+            "reason": "The text provides CDR lengths and residue positions but not sufficient information to derive total atoms for the full complex."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    },
+    {
+      "system_id": "sys_iBRAB_Bei_262_95",
+      "system_name": "iBRAB_IAV_H1 Fab + HA Bei-262/95",
+      "system_role": "primary",
+      "system_description": "iBRAB-designed broad-spectrum Fab bound to HA from A/Beijing/262/1995 (Bei-262/95); SMD pulling of HA1 away along the x-axis. Reported as highest affinity among the tested strains.",
+      "md_simulation_type": "United-Atom",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "2018.3"
+      ],
+      "force_field": [
+        "GROMOS96 54A7"
+      ],
+      "time_step_fs": null,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": null,
+      "barostat": "Berendsen weak coupling (isotropic at 1.0 bar)",
+      "thermostat": "Berendsen weak coupling (310 K)",
+      "long_range_electrostatics": null,
+      "independent_runs": 3,
+      "protocol_method": [
+        "Build triclinic simulation box with simple point charge water; add 100 nM NaCl and neutralizing counterions.",
+        "Energy minimization followed by 2-step equilibration: 1000 ps NVT then 1000 ps NPT (Berendsen thermostat at 310 K; Berendsen barostat at 1.0 bar isotropic).",
+        "Remove restraints from HA1; keep heavy chain and light chain immobile.",
+        "Pull HA1 away from the Fab along the x-axis for 700 ps using a spring (optimized force/rate); compute rupture force and pulling work (W).",
+        "Perform triplicated independent trajectories for each system."
+      ],
+      "run_simulation_length_ns": 0.7,
+      "max_run_simulation_length_ns": 0.7,
+      "total_simulation_length_ns": 4.1,
+      "simulation_length_identification_method": "Inferenced from text",
+      "simulation_length_reasoning_summary": "Equilibration: 1000 ps NVT + 1000 ps NPT = 2.0 ns per system (once). Pulling: HA1 pulled over 700 ps per replica; 3 independent replicas => 0.7 ns per run and 3*0.7 ns total pulling. Total per system = 2.0 + 2.1 = 4.1 ns.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "No explicit total atom count, box dimensions/volume, gyration radius, molecular formula, or full residue count for the complete Fab-HA complex is provided; atom_count is not computed.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count for the Fab-HA system is reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular formula for the complete Fab-HA system is provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No box volume (nm^3) is reported."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius (Rg) value is reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Globular-model atom estimation requires number of amino-acid residues for the whole system; only loop/CDR lengths and residue positions are discussed."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB residue count is explicitly provided for this specific iBRAB HA-Fab complex."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "missing_inputs",
+            "reason": "The text provides CDR lengths and residue positions but not sufficient information to derive total atoms for the full complex."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    },
+    {
+      "system_id": "sys_iBRAB_Tha_CU44_06",
+      "system_name": "iBRAB_IAV_H1 Fab + HA Tha-CU44/06",
+      "system_role": "secondary",
+      "system_description": "iBRAB-designed broad-spectrum Fab bound to HA labeled Tha-CU44/06 in the paper's SMD figures; SMD pulling of HA1 away along the x-axis.",
+      "md_simulation_type": "United-Atom",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "2018.3"
+      ],
+      "force_field": [
+        "GROMOS96 54A7"
+      ],
+      "time_step_fs": null,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": null,
+      "barostat": "Berendsen weak coupling (isotropic at 1.0 bar)",
+      "thermostat": "Berendsen weak coupling (310 K)",
+      "long_range_electrostatics": null,
+      "independent_runs": 3,
+      "protocol_method": [
+        "Build triclinic simulation box with simple point charge water; add 100 nM NaCl and neutralizing counterions.",
+        "Energy minimization followed by 2-step equilibration: 1000 ps NVT then 1000 ps NPT (Berendsen thermostat at 310 K; Berendsen barostat at 1.0 bar isotropic).",
+        "Remove restraints from HA1; keep heavy chain and light chain immobile.",
+        "Pull HA1 away from the Fab along the x-axis for 700 ps using a spring (optimized force/rate); compute rupture force and pulling work (W).",
+        "Perform triplicated independent trajectories for each system."
+      ],
+      "run_simulation_length_ns": 0.7,
+      "max_run_simulation_length_ns": 0.7,
+      "total_simulation_length_ns": 4.1,
+      "simulation_length_identification_method": "Inferenced from text",
+      "simulation_length_reasoning_summary": "Equilibration: 1000 ps NVT + 1000 ps NPT = 2.0 ns per system (once). Pulling: HA1 pulled over 700 ps per replica; 3 independent replicas => 0.7 ns per run and 3*0.7 ns total pulling. Total per system = 2.0 + 2.1 = 4.1 ns.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "No explicit total atom count, box dimensions/volume, gyration radius, molecular formula, or full residue count for the complete Fab-HA complex is provided; atom_count is not computed.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count for the Fab-HA system is reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular formula for the complete Fab-HA system is provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No box volume (nm^3) is reported."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius (Rg) value is reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Globular-model atom estimation requires number of amino-acid residues for the whole system; only loop/CDR lengths and residue positions are discussed."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB residue count is explicitly provided for this specific iBRAB HA-Fab complex."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "missing_inputs",
+            "reason": "The text provides CDR lengths and residue positions but not sufficient information to derive total atoms for the full complex."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    },
+    {
+      "system_id": "sys_iBRAB_SI_3_06",
+      "system_name": "iBRAB_IAV_H1 Fab + HA SI-3/06",
+      "system_role": "secondary",
+      "system_description": "iBRAB-designed broad-spectrum Fab bound to HA labeled SI-3/06 in the paper's SMD figures; SMD pulling of HA1 away along the x-axis.",
+      "md_simulation_type": "United-Atom",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "2018.3"
+      ],
+      "force_field": [
+        "GROMOS96 54A7"
+      ],
+      "time_step_fs": null,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": null,
+      "barostat": "Berendsen weak coupling (isotropic at 1.0 bar)",
+      "thermostat": "Berendsen weak coupling (310 K)",
+      "long_range_electrostatics": null,
+      "independent_runs": 3,
+      "protocol_method": [
+        "Build triclinic simulation box with simple point charge water; add 100 nM NaCl and neutralizing counterions.",
+        "Energy minimization followed by 2-step equilibration: 1000 ps NVT then 1000 ps NPT (Berendsen thermostat at 310 K; Berendsen barostat at 1.0 bar isotropic).",
+        "Remove restraints from HA1; keep heavy chain and light chain immobile.",
+        "Pull HA1 away from the Fab along the x-axis for 700 ps using a spring (optimized force/rate); compute rupture force and pulling work (W).",
+        "Perform triplicated independent trajectories for each system."
+      ],
+      "run_simulation_length_ns": 0.7,
+      "max_run_simulation_length_ns": 0.7,
+      "total_simulation_length_ns": 4.1,
+      "simulation_length_identification_method": "Inferenced from text",
+      "simulation_length_reasoning_summary": "Equilibration: 1000 ps NVT + 1000 ps NPT = 2.0 ns per system (once). Pulling: HA1 pulled over 700 ps per replica; 3 independent replicas => 0.7 ns per run and 3*0.7 ns total pulling. Total per system = 2.0 + 2.1 = 4.1 ns.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "No explicit total atom count, box dimensions/volume, gyration radius, molecular formula, or full residue count for the complete Fab-HA complex is provided; atom_count is not computed.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count for the Fab-HA system is reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular formula for the complete Fab-HA system is provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No box volume (nm^3) is reported."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius (Rg) value is reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Globular-model atom estimation requires number of amino-acid residues for the whole system; only loop/CDR lengths and residue positions are discussed."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB residue count is explicitly provided for this specific iBRAB HA-Fab complex."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "missing_inputs",
+            "reason": "The text provides CDR lengths and residue positions but not sufficient information to derive total atoms for the full complex."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    },
+    {
+      "system_id": "sys_iBRAB_Jul_FLU3969_06",
+      "system_name": "iBRAB_IAV_H1 Fab + HA Jul-FLU3969/06",
+      "system_role": "secondary",
+      "system_description": "iBRAB-designed broad-spectrum Fab bound to HA labeled Jul-FLU3969/96/06 in the paper's SMD figures; SMD pulling of HA1 away along the x-axis.",
+      "md_simulation_type": "United-Atom",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "2018.3"
+      ],
+      "force_field": [
+        "GROMOS96 54A7"
+      ],
+      "time_step_fs": null,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": null,
+      "barostat": "Berendsen weak coupling (isotropic at 1.0 bar)",
+      "thermostat": "Berendsen weak coupling (310 K)",
+      "long_range_electrostatics": null,
+      "independent_runs": 3,
+      "protocol_method": [
+        "Build triclinic simulation box with simple point charge water; add 100 nM NaCl and neutralizing counterions.",
+        "Energy minimization followed by 2-step equilibration: 1000 ps NVT then 1000 ps NPT (Berendsen thermostat at 310 K; Berendsen barostat at 1.0 bar isotropic).",
+        "Remove restraints from HA1; keep heavy chain and light chain immobile.",
+        "Pull HA1 away from the Fab along the x-axis for 700 ps using a spring (optimized force/rate); compute rupture force and pulling work (W).",
+        "Perform triplicated independent trajectories for each system."
+      ],
+      "run_simulation_length_ns": 0.7,
+      "max_run_simulation_length_ns": 0.7,
+      "total_simulation_length_ns": 4.1,
+      "simulation_length_identification_method": "Inferenced from text",
+      "simulation_length_reasoning_summary": "Equilibration: 1000 ps NVT + 1000 ps NPT = 2.0 ns per system (once). Pulling: HA1 pulled over 700 ps per replica; 3 independent replicas => 0.7 ns per run and 3*0.7 ns total pulling. Total per system = 2.0 + 2.1 = 4.1 ns.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "No explicit total atom count, box dimensions/volume, gyration radius, molecular formula, or full residue count for the complete Fab-HA complex is provided; atom_count is not computed.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count for the Fab-HA system is reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular formula for the complete Fab-HA system is provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No box volume (nm^3) is reported."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius (Rg) value is reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Globular-model atom estimation requires number of amino-acid residues for the whole system; only loop/CDR lengths and residue positions are discussed."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB residue count is explicitly provided for this specific iBRAB HA-Fab complex."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "missing_inputs",
+            "reason": "The text provides CDR lengths and residue positions but not sufficient information to derive total atoms for the full complex."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    },
+    {
+      "system_id": "sys_iBRAB_Dar_2001_09",
+      "system_name": "iBRAB_IAV_H1 Fab + HA Dar-2001/09",
+      "system_role": "secondary",
+      "system_description": "iBRAB-designed broad-spectrum Fab bound to HA labeled Dar-2001/09 in the paper's SMD figures; SMD pulling of HA1 away along the x-axis.",
+      "md_simulation_type": "United-Atom",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "2018.3"
+      ],
+      "force_field": [
+        "GROMOS96 54A7"
+      ],
+      "time_step_fs": null,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": null,
+      "barostat": "Berendsen weak coupling (isotropic at 1.0 bar)",
+      "thermostat": "Berendsen weak coupling (310 K)",
+      "long_range_electrostatics": null,
+      "independent_runs": 3,
+      "protocol_method": [
+        "Build triclinic simulation box with simple point charge water; add 100 nM NaCl and neutralizing counterions.",
+        "Energy minimization followed by 2-step equilibration: 1000 ps NVT then 1000 ps NPT (Berendsen thermostat at 310 K; Berendsen barostat at 1.0 bar isotropic).",
+        "Remove restraints from HA1; keep heavy chain and light chain immobile.",
+        "Pull HA1 away from the Fab along the x-axis for 700 ps using a spring (optimized force/rate); compute rupture force and pulling work (W).",
+        "Perform triplicated independent trajectories for each system."
+      ],
+      "run_simulation_length_ns": 0.7,
+      "max_run_simulation_length_ns": 0.7,
+      "total_simulation_length_ns": 4.1,
+      "simulation_length_identification_method": "Inferenced from text",
+      "simulation_length_reasoning_summary": "Equilibration: 1000 ps NVT + 1000 ps NPT = 2.0 ns per system (once). Pulling: HA1 pulled over 700 ps per replica; 3 independent replicas => 0.7 ns per run and 3*0.7 ns total pulling. Total per system = 2.0 + 2.1 = 4.1 ns.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "No explicit total atom count, box dimensions/volume, gyration radius, molecular formula, or full residue count for the complete Fab-HA complex is provided; atom_count is not computed.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count for the Fab-HA system is reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular formula for the complete Fab-HA system is provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No box volume (nm^3) is reported."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius (Rg) value is reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Globular-model atom estimation requires number of amino-acid residues for the whole system; only loop/CDR lengths and residue positions are discussed."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB residue count is explicitly provided for this specific iBRAB HA-Fab complex."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "missing_inputs",
+            "reason": "The text provides CDR lengths and residue positions but not sufficient information to derive total atoms for the full complex."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    },
+    {
+      "system_id": "sys_iBRAB_Cal_04_09",
+      "system_name": "iBRAB_IAV_H1 Fab + HA Cal-04/09",
+      "system_role": "secondary",
+      "system_description": "iBRAB-designed broad-spectrum Fab bound to HA labeled Cal-04/09 in the paper's SMD figures; SMD pulling of HA1 away along the x-axis.",
+      "md_simulation_type": "United-Atom",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "2018.3"
+      ],
+      "force_field": [
+        "GROMOS96 54A7"
+      ],
+      "time_step_fs": null,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": null,
+      "barostat": "Berendsen weak coupling (isotropic at 1.0 bar)",
+      "thermostat": "Berendsen weak coupling (310 K)",
+      "long_range_electrostatics": null,
+      "independent_runs": 3,
+      "protocol_method": [
+        "Build triclinic simulation box with simple point charge water; add 100 nM NaCl and neutralizing counterions.",
+        "Energy minimization followed by 2-step equilibration: 1000 ps NVT then 1000 ps NPT (Berendsen thermostat at 310 K; Berendsen barostat at 1.0 bar isotropic).",
+        "Remove restraints from HA1; keep heavy chain and light chain immobile.",
+        "Pull HA1 away from the Fab along the x-axis for 700 ps using a spring (optimized force/rate); compute rupture force and pulling work (W).",
+        "Perform triplicated independent trajectories for each system."
+      ],
+      "run_simulation_length_ns": 0.7,
+      "max_run_simulation_length_ns": 0.7,
+      "total_simulation_length_ns": 4.1,
+      "simulation_length_identification_method": "Inferenced from text",
+      "simulation_length_reasoning_summary": "Equilibration: 1000 ps NVT + 1000 ps NPT = 2.0 ns per system (once). Pulling: HA1 pulled over 700 ps per replica; 3 independent replicas => 0.7 ns per run and 3*0.7 ns total pulling. Total per system = 2.0 + 2.1 = 4.1 ns.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "No explicit total atom count, box dimensions/volume, gyration radius, molecular formula, or full residue count for the complete Fab-HA complex is provided; atom_count is not computed.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count for the Fab-HA system is reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular formula for the complete Fab-HA system is provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No box volume (nm^3) is reported."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius (Rg) value is reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Globular-model atom estimation requires number of amino-acid residues for the whole system; only loop/CDR lengths and residue positions are discussed."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB residue count is explicitly provided for this specific iBRAB HA-Fab complex."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "missing_inputs",
+            "reason": "The text provides CDR lengths and residue positions but not sufficient information to derive total atoms for the full complex."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    },
+    {
+      "system_id": "sys_iBRAB_Mex_4603_09",
+      "system_name": "iBRAB_IAV_H1 Fab + HA Mex-4603/09",
+      "system_role": "secondary",
+      "system_description": "iBRAB-designed broad-spectrum Fab bound to HA labeled Mex-4603/09 in the paper's SMD figures; SMD pulling of HA1 away along the x-axis.",
+      "md_simulation_type": "United-Atom",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "2018.3"
+      ],
+      "force_field": [
+        "GROMOS96 54A7"
+      ],
+      "time_step_fs": null,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": null,
+      "barostat": "Berendsen weak coupling (isotropic at 1.0 bar)",
+      "thermostat": "Berendsen weak coupling (310 K)",
+      "long_range_electrostatics": null,
+      "independent_runs": 3,
+      "protocol_method": [
+        "Build triclinic simulation box with simple point charge water; add 100 nM NaCl and neutralizing counterions.",
+        "Energy minimization followed by 2-step equilibration: 1000 ps NVT then 1000 ps NPT (Berendsen thermostat at 310 K; Berendsen barostat at 1.0 bar isotropic).",
+        "Remove restraints from HA1; keep heavy chain and light chain immobile.",
+        "Pull HA1 away from the Fab along the x-axis for 700 ps using a spring (optimized force/rate); compute rupture force and pulling work (W).",
+        "Perform triplicated independent trajectories for each system."
+      ],
+      "run_simulation_length_ns": 0.7,
+      "max_run_simulation_length_ns": 0.7,
+      "total_simulation_length_ns": 4.1,
+      "simulation_length_identification_method": "Inferenced from text",
+      "simulation_length_reasoning_summary": "Equilibration: 1000 ps NVT + 1000 ps NPT = 2.0 ns per system (once). Pulling: HA1 pulled over 700 ps per replica; 3 independent replicas => 0.7 ns per run and 3*0.7 ns total pulling. Total per system = 2.0 + 2.1 = 4.1 ns.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "No explicit total atom count, box dimensions/volume, gyration radius, molecular formula, or full residue count for the complete Fab-HA complex is provided; atom_count is not computed.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count for the Fab-HA system is reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular formula for the complete Fab-HA system is provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No box volume (nm^3) is reported."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius (Rg) value is reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Globular-model atom estimation requires number of amino-acid residues for the whole system; only loop/CDR lengths and residue positions are discussed."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB residue count is explicitly provided for this specific iBRAB HA-Fab complex."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "missing_inputs",
+            "reason": "The text provides CDR lengths and residue positions but not sufficient information to derive total atoms for the full complex."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    },
+    {
+      "system_id": "sys_iBRAB_Nag_09N83_09",
+      "system_name": "iBRAB_IAV_H1 Fab + HA Nag-09N83/09",
+      "system_role": "secondary",
+      "system_description": "iBRAB-designed broad-spectrum Fab bound to HA labeled Nag-09N83/09 in the paper's SMD figures; SMD pulling of HA1 away along the x-axis.",
+      "md_simulation_type": "United-Atom",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "2018.3"
+      ],
+      "force_field": [
+        "GROMOS96 54A7"
+      ],
+      "time_step_fs": null,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": null,
+      "barostat": "Berendsen weak coupling (isotropic at 1.0 bar)",
+      "thermostat": "Berendsen weak coupling (310 K)",
+      "long_range_electrostatics": null,
+      "independent_runs": 3,
+      "protocol_method": [
+        "Build triclinic simulation box with simple point charge water; add 100 nM NaCl and neutralizing counterions.",
+        "Energy minimization followed by 2-step equilibration: 1000 ps NVT then 1000 ps NPT (Berendsen thermostat at 310 K; Berendsen barostat at 1.0 bar isotropic).",
+        "Remove restraints from HA1; keep heavy chain and light chain immobile.",
+        "Pull HA1 away from the Fab along the x-axis for 700 ps using a spring (optimized force/rate); compute rupture force and pulling work (W).",
+        "Perform triplicated independent trajectories for each system."
+      ],
+      "run_simulation_length_ns": 0.7,
+      "max_run_simulation_length_ns": 0.7,
+      "total_simulation_length_ns": 4.1,
+      "simulation_length_identification_method": "Inferenced from text",
+      "simulation_length_reasoning_summary": "Equilibration: 1000 ps NVT + 1000 ps NPT = 2.0 ns per system (once). Pulling: HA1 pulled over 700 ps per replica; 3 independent replicas => 0.7 ns per run and 3*0.7 ns total pulling. Total per system = 2.0 + 2.1 = 4.1 ns.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "No explicit total atom count, box dimensions/volume, gyration radius, molecular formula, or full residue count for the complete Fab-HA complex is provided; atom_count is not computed.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count for the Fab-HA system is reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular formula for the complete Fab-HA system is provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No box volume (nm^3) is reported."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius (Rg) value is reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Globular-model atom estimation requires number of amino-acid residues for the whole system; only loop/CDR lengths and residue positions are discussed."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB residue count is explicitly provided for this specific iBRAB HA-Fab complex."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "missing_inputs",
+            "reason": "The text provides CDR lengths and residue positions but not sufficient information to derive total atoms for the full complex."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    },
+    {
+      "system_id": "sys_iBRAB_Kor_01_09",
+      "system_name": "iBRAB_IAV_H1 Fab + HA Kor-01/09",
+      "system_role": "secondary",
+      "system_description": "iBRAB-designed broad-spectrum Fab bound to HA labeled Kor-01/09 in the paper's SMD figures; SMD pulling of HA1 away along the x-axis.",
+      "md_simulation_type": "United-Atom",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "2018.3"
+      ],
+      "force_field": [
+        "GROMOS96 54A7"
+      ],
+      "time_step_fs": null,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": null,
+      "barostat": "Berendsen weak coupling (isotropic at 1.0 bar)",
+      "thermostat": "Berendsen weak coupling (310 K)",
+      "long_range_electrostatics": null,
+      "independent_runs": 3,
+      "protocol_method": [
+        "Build triclinic simulation box with simple point charge water; add 100 nM NaCl and neutralizing counterions.",
+        "Energy minimization followed by 2-step equilibration: 1000 ps NVT then 1000 ps NPT (Berendsen thermostat at 310 K; Berendsen barostat at 1.0 bar isotropic).",
+        "Remove restraints from HA1; keep heavy chain and light chain immobile.",
+        "Pull HA1 away from the Fab along the x-axis for 700 ps using a spring (optimized force/rate); compute rupture force and pulling work (W).",
+        "Perform triplicated independent trajectories for each system."
+      ],
+      "run_simulation_length_ns": 0.7,
+      "max_run_simulation_length_ns": 0.7,
+      "total_simulation_length_ns": 4.1,
+      "simulation_length_identification_method": "Inferenced from text",
+      "simulation_length_reasoning_summary": "Equilibration: 1000 ps NVT + 1000 ps NPT = 2.0 ns per system (once). Pulling: HA1 pulled over 700 ps per replica; 3 independent replicas => 0.7 ns per run and 3*0.7 ns total pulling. Total per system = 2.0 + 2.1 = 4.1 ns.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "No explicit total atom count, box dimensions/volume, gyration radius, molecular formula, or full residue count for the complete Fab-HA complex is provided; atom_count is not computed.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count for the Fab-HA system is reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular formula for the complete Fab-HA system is provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No box volume (nm^3) is reported."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius (Rg) value is reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Globular-model atom estimation requires number of amino-acid residues for the whole system; only loop/CDR lengths and residue positions are discussed."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB residue count is explicitly provided for this specific iBRAB HA-Fab complex."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "missing_inputs",
+            "reason": "The text provides CDR lengths and residue positions but not sufficient information to derive total atoms for the full complex."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    },
+    {
+      "system_id": "sys_iBRAB_Was_05_01",
+      "system_name": "iBRAB_IAV_H1 Fab + HA Was-05/01",
+      "system_role": "secondary",
+      "system_description": "iBRAB-designed broad-spectrum Fab bound to HA labeled Was-05/01 in the paper's SMD figures; SMD pulling of HA1 away along the x-axis.",
+      "md_simulation_type": "United-Atom",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "2018.3"
+      ],
+      "force_field": [
+        "GROMOS96 54A7"
+      ],
+      "time_step_fs": null,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": null,
+      "barostat": "Berendsen weak coupling (isotropic at 1.0 bar)",
+      "thermostat": "Berendsen weak coupling (310 K)",
+      "long_range_electrostatics": null,
+      "independent_runs": 3,
+      "protocol_method": [
+        "Build triclinic simulation box with simple point charge water; add 100 nM NaCl and neutralizing counterions.",
+        "Energy minimization followed by 2-step equilibration: 1000 ps NVT then 1000 ps NPT (Berendsen thermostat at 310 K; Berendsen barostat at 1.0 bar isotropic).",
+        "Remove restraints from HA1; keep heavy chain and light chain immobile.",
+        "Pull HA1 away from the Fab along the x-axis for 700 ps using a spring (optimized force/rate); compute rupture force and pulling work (W).",
+        "Perform triplicated independent trajectories for each system."
+      ],
+      "run_simulation_length_ns": 0.7,
+      "max_run_simulation_length_ns": 0.7,
+      "total_simulation_length_ns": 4.1,
+      "simulation_length_identification_method": "Inferenced from text",
+      "simulation_length_reasoning_summary": "Equilibration: 1000 ps NVT + 1000 ps NPT = 2.0 ns per system (once). Pulling: HA1 pulled over 700 ps per replica; 3 independent replicas => 0.7 ns per run and 3*0.7 ns total pulling. Total per system = 2.0 + 2.1 = 4.1 ns.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "No explicit total atom count, box dimensions/volume, gyration radius, molecular formula, or full residue count for the complete Fab-HA complex is provided; atom_count is not computed.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count for the Fab-HA system is reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular formula for the complete Fab-HA system is provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No box volume (nm^3) is reported."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius (Rg) value is reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Globular-model atom estimation requires number of amino-acid residues for the whole system; only loop/CDR lengths and residue positions are discussed."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB residue count is explicitly provided for this specific iBRAB HA-Fab complex."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "missing_inputs",
+            "reason": "The text provides CDR lengths and residue positions but not sufficient information to derive total atoms for the full complex."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    },
+    {
+      "system_id": "sys_iBRAB_Tot_YK012_11",
+      "system_name": "iBRAB_IAV_H1 Fab + HA Tot-YK012/11",
+      "system_role": "secondary",
+      "system_description": "iBRAB-designed broad-spectrum Fab bound to HA labeled Tot-YK012/11 in the paper's SMD figures; SMD pulling of HA1 away along the x-axis.",
+      "md_simulation_type": "United-Atom",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "2018.3"
+      ],
+      "force_field": [
+        "GROMOS96 54A7"
+      ],
+      "time_step_fs": null,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": null,
+      "barostat": "Berendsen weak coupling (isotropic at 1.0 bar)",
+      "thermostat": "Berendsen weak coupling (310 K)",
+      "long_range_electrostatics": null,
+      "independent_runs": 3,
+      "protocol_method": [
+        "Build triclinic simulation box with simple point charge water; add 100 nM NaCl and neutralizing counterions.",
+        "Energy minimization followed by 2-step equilibration: 1000 ps NVT then 1000 ps NPT (Berendsen thermostat at 310 K; Berendsen barostat at 1.0 bar isotropic).",
+        "Remove restraints from HA1; keep heavy chain and light chain immobile.",
+        "Pull HA1 away from the Fab along the x-axis for 700 ps using a spring (optimized force/rate); compute rupture force and pulling work (W).",
+        "Perform triplicated independent trajectories for each system."
+      ],
+      "run_simulation_length_ns": 0.7,
+      "max_run_simulation_length_ns": 0.7,
+      "total_simulation_length_ns": 4.1,
+      "simulation_length_identification_method": "Inferenced from text",
+      "simulation_length_reasoning_summary": "Equilibration: 1000 ps NVT + 1000 ps NPT = 2.0 ns per system (once). Pulling: HA1 pulled over 700 ps per replica; 3 independent replicas => 0.7 ns per run and 3*0.7 ns total pulling. Total per system = 2.0 + 2.1 = 4.1 ns.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "No explicit total atom count, box dimensions/volume, gyration radius, molecular formula, or full residue count for the complete Fab-HA complex is provided; atom_count is not computed.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count for the Fab-HA system is reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular formula for the complete Fab-HA system is provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No box volume (nm^3) is reported."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius (Rg) value is reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Globular-model atom estimation requires number of amino-acid residues for the whole system; only loop/CDR lengths and residue positions are discussed."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB residue count is explicitly provided for this specific iBRAB HA-Fab complex."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "missing_inputs",
+            "reason": "The text provides CDR lengths and residue positions but not sufficient information to derive total atoms for the full complex."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    },
+    {
+      "system_id": "sys_iBRAB_Jia_ALSI_11",
+      "system_name": "iBRAB_IAV_H1 Fab + HA Jia-ALSI/11",
+      "system_role": "secondary",
+      "system_description": "iBRAB-designed broad-spectrum Fab bound to HA labeled Jia-ALSI/11 in the paper's SMD figures; SMD pulling of HA1 away along the x-axis.",
+      "md_simulation_type": "United-Atom",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "2018.3"
+      ],
+      "force_field": [
+        "GROMOS96 54A7"
+      ],
+      "time_step_fs": null,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": null,
+      "barostat": "Berendsen weak coupling (isotropic at 1.0 bar)",
+      "thermostat": "Berendsen weak coupling (310 K)",
+      "long_range_electrostatics": null,
+      "independent_runs": 3,
+      "protocol_method": [
+        "Build triclinic simulation box with simple point charge water; add 100 nM NaCl and neutralizing counterions.",
+        "Energy minimization followed by 2-step equilibration: 1000 ps NVT then 1000 ps NPT (Berendsen thermostat at 310 K; Berendsen barostat at 1.0 bar isotropic).",
+        "Remove restraints from HA1; keep heavy chain and light chain immobile.",
+        "Pull HA1 away from the Fab along the x-axis for 700 ps using a spring (optimized force/rate); compute rupture force and pulling work (W).",
+        "Perform triplicated independent trajectories for each system."
+      ],
+      "run_simulation_length_ns": 0.7,
+      "max_run_simulation_length_ns": 0.7,
+      "total_simulation_length_ns": 4.1,
+      "simulation_length_identification_method": "Inferenced from text",
+      "simulation_length_reasoning_summary": "Equilibration: 1000 ps NVT + 1000 ps NPT = 2.0 ns per system (once). Pulling: HA1 pulled over 700 ps per replica; 3 independent replicas => 0.7 ns per run and 3*0.7 ns total pulling. Total per system = 2.0 + 2.1 = 4.1 ns.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "No explicit total atom count, box dimensions/volume, gyration radius, molecular formula, or full residue count for the complete Fab-HA complex is provided; atom_count is not computed.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count for the Fab-HA system is reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular formula for the complete Fab-HA system is provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No box volume (nm^3) is reported."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius (Rg) value is reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Globular-model atom estimation requires number of amino-acid residues for the whole system; only loop/CDR lengths and residue positions are discussed."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB residue count is explicitly provided for this specific iBRAB HA-Fab complex."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "missing_inputs",
+            "reason": "The text provides CDR lengths and residue positions but not sufficient information to derive total atoms for the full complex."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    },
+    {
+      "system_id": "sys_control_2D1_BM_1_18",
+      "system_name": "Control: 2D1 Fab (PDB 3LZF) + HA BM-1/18",
+      "system_role": "control",
+      "system_description": "Control Fab-HA complex from PDB; SMD pulling used as reference (rupture force/work).",
+      "md_simulation_type": "United-Atom",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "2018.3"
+      ],
+      "force_field": [
+        "GROMOS96 54A7"
+      ],
+      "time_step_fs": null,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": null,
+      "barostat": "Berendsen weak coupling (isotropic at 1.0 bar)",
+      "thermostat": "Berendsen weak coupling (310 K)",
+      "long_range_electrostatics": null,
+      "independent_runs": 3,
+      "protocol_method": [
+        "Build triclinic simulation box with simple point charge water; add 100 nM NaCl and neutralizing counterions.",
+        "Energy minimization followed by 2-step equilibration: 1000 ps NVT then 1000 ps NPT (Berendsen thermostat at 310 K; Berendsen barostat at 1.0 bar isotropic).",
+        "Remove restraints from HA1; keep heavy chain and light chain immobile.",
+        "Pull HA1 away from the Fab along the x-axis for 700 ps using a spring (optimized force/rate); compute rupture force and pulling work (W).",
+        "Perform triplicated independent trajectories for each system."
+      ],
+      "run_simulation_length_ns": 0.7,
+      "max_run_simulation_length_ns": 0.7,
+      "total_simulation_length_ns": 4.1,
+      "simulation_length_identification_method": "Inferenced from text",
+      "simulation_length_reasoning_summary": "Equilibration: 1000 ps NVT + 1000 ps NPT = 2.0 ns per system (once). Pulling: HA1 pulled over 700 ps per replica; 3 independent replicas => 0.7 ns per run and 3*0.7 ns total pulling. Total per system = 2.0 + 2.1 = 4.1 ns.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "No explicit total atom count, box volume, gyration radius, molecular formula, or whole-system residue count is provided; atom_count remains null.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "3LZF"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count for the Fab-HA system is reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular formula for the complete Fab-HA system is provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No box volume (nm^3) is reported."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius (Rg) value is reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Globular-model atom estimation requires number of amino-acid residues for the whole system; the paper does not provide total residue counts for the complex."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "PDB code is provided (3LZF) but residue count from PDB is not explicitly stated in the article."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "missing_inputs",
+            "reason": "Only loop/CDR-related residue positions/lengths are discussed; not sufficient to compute total atom count for the full complex."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    },
+    {
+      "system_id": "sys_control_1F1_BM_1_18",
+      "system_name": "Control: 1F1 Fab (PDB 4GXU) + HA BM-1/18",
+      "system_role": "control",
+      "system_description": "Control Fab-HA complex from PDB; SMD pulling used as reference.",
+      "md_simulation_type": "United-Atom",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "2018.3"
+      ],
+      "force_field": [
+        "GROMOS96 54A7"
+      ],
+      "time_step_fs": null,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": null,
+      "barostat": "Berendsen weak coupling (isotropic at 1.0 bar)",
+      "thermostat": "Berendsen weak coupling (310 K)",
+      "long_range_electrostatics": null,
+      "independent_runs": 3,
+      "protocol_method": [
+        "Build triclinic simulation box with simple point charge water; add 100 nM NaCl and neutralizing counterions.",
+        "Energy minimization followed by 2-step equilibration: 1000 ps NVT then 1000 ps NPT (Berendsen thermostat at 310 K; Berendsen barostat at 1.0 bar isotropic).",
+        "Remove restraints from HA1; keep heavy chain and light chain immobile.",
+        "Pull HA1 away from the Fab along the x-axis for 700 ps using a spring (optimized force/rate); compute rupture force and pulling work (W).",
+        "Perform triplicated independent trajectories for each system."
+      ],
+      "run_simulation_length_ns": 0.7,
+      "max_run_simulation_length_ns": 0.7,
+      "total_simulation_length_ns": 4.1,
+      "simulation_length_identification_method": "Inferenced from text",
+      "simulation_length_reasoning_summary": "Equilibration: 1000 ps NVT + 1000 ps NPT = 2.0 ns per system (once). Pulling: HA1 pulled over 700 ps per replica; 3 independent replicas => 0.7 ns per run and 3*0.7 ns total pulling. Total per system = 2.0 + 2.1 = 4.1 ns.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "No explicit total atom count, box volume, gyration radius, molecular formula, or whole-system residue count is provided; atom_count remains null.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "4GXU"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count for the Fab-HA system is reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular formula for the complete Fab-HA system is provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No box volume (nm^3) is reported."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius (Rg) value is reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Globular-model atom estimation requires number of amino-acid residues for the whole system; the paper does not provide total residue counts for the complex."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "PDB code is provided (4GXU) but residue count from PDB is not explicitly stated in the article."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "missing_inputs",
+            "reason": "Only loop/CDR-related residue positions/lengths are discussed; not sufficient to compute total atom count for the full complex."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    },
+    {
+      "system_id": "sys_control_CH67_SI_3_06",
+      "system_name": "Control: CH67 Fab (PDB 4HKX) + HA SI-3/06",
+      "system_role": "control",
+      "system_description": "Control Fab-HA complex from PDB; SMD pulling used as reference.",
+      "md_simulation_type": "United-Atom",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "2018.3"
+      ],
+      "force_field": [
+        "GROMOS96 54A7"
+      ],
+      "time_step_fs": null,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": null,
+      "barostat": "Berendsen weak coupling (isotropic at 1.0 bar)",
+      "thermostat": "Berendsen weak coupling (310 K)",
+      "long_range_electrostatics": null,
+      "independent_runs": 3,
+      "protocol_method": [
+        "Build triclinic simulation box with simple point charge water; add 100 nM NaCl and neutralizing counterions.",
+        "Energy minimization followed by 2-step equilibration: 1000 ps NVT then 1000 ps NPT (Berendsen thermostat at 310 K; Berendsen barostat at 1.0 bar isotropic).",
+        "Remove restraints from HA1; keep heavy chain and light chain immobile.",
+        "Pull HA1 away from the Fab along the x-axis for 700 ps using a spring (optimized force/rate); compute rupture force and pulling work (W).",
+        "Perform triplicated independent trajectories for each system."
+      ],
+      "run_simulation_length_ns": 0.7,
+      "max_run_simulation_length_ns": 0.7,
+      "total_simulation_length_ns": 4.1,
+      "simulation_length_identification_method": "Inferenced from text",
+      "simulation_length_reasoning_summary": "Equilibration: 1000 ps NVT + 1000 ps NPT = 2.0 ns per system (once). Pulling: HA1 pulled over 700 ps per replica; 3 independent replicas => 0.7 ns per run and 3*0.7 ns total pulling. Total per system = 2.0 + 2.1 = 4.1 ns.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "No explicit total atom count, box volume, gyration radius, molecular formula, or whole-system residue count is provided; atom_count remains null.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "4HKX"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count for the Fab-HA system is reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular formula for the complete Fab-HA system is provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No box volume (nm^3) is reported."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius (Rg) value is reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Globular-model atom estimation requires number of amino-acid residues for the whole system; the paper does not provide total residue counts for the complex."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "PDB code is provided (4HKX) but residue count from PDB is not explicitly stated in the article."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "missing_inputs",
+            "reason": "Only loop/CDR-related residue positions/lengths are discussed; not sufficient to compute total atom count for the full complex."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    },
+    {
+      "system_id": "sys_control_5J8_Nag_09N83_09",
+      "system_name": "Control: 5J8 Fab (PDB 4M5Z) + HA Nag-09N83/09",
+      "system_role": "control",
+      "system_description": "Control Fab-HA complex from PDB; SMD pulling used as reference.",
+      "md_simulation_type": "United-Atom",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "2018.3"
+      ],
+      "force_field": [
+        "GROMOS96 54A7"
+      ],
+      "time_step_fs": null,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": null,
+      "barostat": "Berendsen weak coupling (isotropic at 1.0 bar)",
+      "thermostat": "Berendsen weak coupling (310 K)",
+      "long_range_electrostatics": null,
+      "independent_runs": 3,
+      "protocol_method": [
+        "Build triclinic simulation box with simple point charge water; add 100 nM NaCl and neutralizing counterions.",
+        "Energy minimization followed by 2-step equilibration: 1000 ps NVT then 1000 ps NPT (Berendsen thermostat at 310 K; Berendsen barostat at 1.0 bar isotropic).",
+        "Remove restraints from HA1; keep heavy chain and light chain immobile.",
+        "Pull HA1 away from the Fab along the x-axis for 700 ps using a spring (optimized force/rate); compute rupture force and pulling work (W).",
+        "Perform triplicated independent trajectories for each system."
+      ],
+      "run_simulation_length_ns": 0.7,
+      "max_run_simulation_length_ns": 0.7,
+      "total_simulation_length_ns": 4.1,
+      "simulation_length_identification_method": "Inferenced from text",
+      "simulation_length_reasoning_summary": "Equilibration: 1000 ps NVT + 1000 ps NPT = 2.0 ns per system (once). Pulling: HA1 pulled over 700 ps per replica; 3 independent replicas => 0.7 ns per run and 3*0.7 ns total pulling. Total per system = 2.0 + 2.1 = 4.1 ns.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "No explicit total atom count, box volume, gyration radius, molecular formula, or whole-system residue count is provided; atom_count remains null.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "4M5Z"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count for the Fab-HA system is reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular formula for the complete Fab-HA system is provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No box volume (nm^3) is reported."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius (Rg) value is reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Globular-model atom estimation requires number of amino-acid residues for the whole system; the paper does not provide total residue counts for the complex."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "PDB code is provided (4M5Z) but residue count from PDB is not explicitly stated in the article."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "missing_inputs",
+            "reason": "Only loop/CDR-related residue positions/lengths are discussed; not sufficient to compute total atom count for the full complex."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    },
+    {
+      "system_id": "sys_control_H2897_SI_3_06",
+      "system_name": "Control: H2897 Fab (PDB 5UG0) + HA SI-3/06",
+      "system_role": "control",
+      "system_description": "Control Fab-HA complex from PDB; SMD pulling used as reference.",
+      "md_simulation_type": "United-Atom",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "2018.3"
+      ],
+      "force_field": [
+        "GROMOS96 54A7"
+      ],
+      "time_step_fs": null,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": null,
+      "barostat": "Berendsen weak coupling (isotropic at 1.0 bar)",
+      "thermostat": "Berendsen weak coupling (310 K)",
+      "long_range_electrostatics": null,
+      "independent_runs": 3,
+      "protocol_method": [
+        "Build triclinic simulation box with simple point charge water; add 100 nM NaCl and neutralizing counterions.",
+        "Energy minimization followed by 2-step equilibration: 1000 ps NVT then 1000 ps NPT (Berendsen thermostat at 310 K; Berendsen barostat at 1.0 bar isotropic).",
+        "Remove restraints from HA1; keep heavy chain and light chain immobile.",
+        "Pull HA1 away from the Fab along the x-axis for 700 ps using a spring (optimized force/rate); compute rupture force and pulling work (W).",
+        "Perform triplicated independent trajectories for each system."
+      ],
+      "run_simulation_length_ns": 0.7,
+      "max_run_simulation_length_ns": 0.7,
+      "total_simulation_length_ns": 4.1,
+      "simulation_length_identification_method": "Inferenced from text",
+      "simulation_length_reasoning_summary": "Equilibration: 1000 ps NVT + 1000 ps NPT = 2.0 ns per system (once). Pulling: HA1 pulled over 700 ps per replica; 3 independent replicas => 0.7 ns per run and 3*0.7 ns total pulling. Total per system = 2.0 + 2.1 = 4.1 ns.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "No explicit total atom count, box volume, gyration radius, molecular formula, or whole-system residue count is provided; atom_count remains null.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "5UG0"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count for the Fab-HA system is reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular formula for the complete Fab-HA system is provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No box volume (nm^3) is reported."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius (Rg) value is reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Globular-model atom estimation requires number of amino-acid residues for the whole system; the paper does not provide total residue counts for the complex."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "PDB code is provided (5UG0) but residue count from PDB is not explicitly stated in the article."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "missing_inputs",
+            "reason": "Only loop/CDR-related residue positions/lengths are discussed; not sufficient to compute total atom count for the full complex."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    },
+    {
+      "system_id": "sys_control_CH65_SI_3_06",
+      "system_name": "Control: CH65 Fab (PDB 5UGY) + HA SI-3/06",
+      "system_role": "control",
+      "system_description": "Control Fab-HA complex from PDB; SMD pulling used as reference.",
+      "md_simulation_type": "United-Atom",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "2018.3"
+      ],
+      "force_field": [
+        "GROMOS96 54A7"
+      ],
+      "time_step_fs": null,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": null,
+      "barostat": "Berendsen weak coupling (isotropic at 1.0 bar)",
+      "thermostat": "Berendsen weak coupling (310 K)",
+      "long_range_electrostatics": null,
+      "independent_runs": 3,
+      "protocol_method": [
+        "Build triclinic simulation box with simple point charge water; add 100 nM NaCl and neutralizing counterions.",
+        "Energy minimization followed by 2-step equilibration: 1000 ps NVT then 1000 ps NPT (Berendsen thermostat at 310 K; Berendsen barostat at 1.0 bar isotropic).",
+        "Remove restraints from HA1; keep heavy chain and light chain immobile.",
+        "Pull HA1 away from the Fab along the x-axis for 700 ps using a spring (optimized force/rate); compute rupture force and pulling work (W).",
+        "Perform triplicated independent trajectories for each system."
+      ],
+      "run_simulation_length_ns": 0.7,
+      "max_run_simulation_length_ns": 0.7,
+      "total_simulation_length_ns": 4.1,
+      "simulation_length_identification_method": "Inferenced from text",
+      "simulation_length_reasoning_summary": "Equilibration: 1000 ps NVT + 1000 ps NPT = 2.0 ns per system (once). Pulling: HA1 pulled over 700 ps per replica; 3 independent replicas => 0.7 ns per run and 3*0.7 ns total pulling. Total per system = 2.0 + 2.1 = 4.1 ns.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "No explicit total atom count, box volume, gyration radius, molecular formula, or whole-system residue count is provided; atom_count remains null.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "5UGY"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count for the Fab-HA system is reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular formula for the complete Fab-HA system is provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No box volume (nm^3) is reported."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius (Rg) value is reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Globular-model atom estimation requires number of amino-acid residues for the whole system; the paper does not provide total residue counts for the complex."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "PDB code is provided (5UGY) but residue count from PDB is not explicitly stated in the article."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "missing_inputs",
+            "reason": "Only loop/CDR-related residue positions/lengths are discussed; not sufficient to compute total atom count for the full complex."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    },
+    {
+      "system_id": "sys_control_6639_reX181",
+      "system_name": "Control: 6639 Fab (PDB 5IBL) + HA reassortant/NYMC X-181",
+      "system_role": "control",
+      "system_description": "Control Fab-HA complex from PDB; SMD pulling used as reference.",
+      "md_simulation_type": "United-Atom",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "2018.3"
+      ],
+      "force_field": [
+        "GROMOS96 54A7"
+      ],
+      "time_step_fs": null,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": null,
+      "barostat": "Berendsen weak coupling (isotropic at 1.0 bar)",
+      "thermostat": "Berendsen weak coupling (310 K)",
+      "long_range_electrostatics": null,
+      "independent_runs": 3,
+      "protocol_method": [
+        "Build triclinic simulation box with simple point charge water; add 100 nM NaCl and neutralizing counterions.",
+        "Energy minimization followed by 2-step equilibration: 1000 ps NVT then 1000 ps NPT (Berendsen thermostat at 310 K; Berendsen barostat at 1.0 bar isotropic).",
+        "Remove restraints from HA1; keep heavy chain and light chain immobile.",
+        "Pull HA1 away from the Fab along the x-axis for 700 ps using a spring (optimized force/rate); compute rupture force and pulling work (W).",
+        "Perform triplicated independent trajectories for each system."
+      ],
+      "run_simulation_length_ns": 0.7,
+      "max_run_simulation_length_ns": 0.7,
+      "total_simulation_length_ns": 4.1,
+      "simulation_length_identification_method": "Inferenced from text",
+      "simulation_length_reasoning_summary": "Equilibration: 1000 ps NVT + 1000 ps NPT = 2.0 ns per system (once). Pulling: HA1 pulled over 700 ps per replica; 3 independent replicas => 0.7 ns per run and 3*0.7 ns total pulling. Total per system = 2.0 + 2.1 = 4.1 ns.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "No explicit total atom count, box volume, gyration radius, molecular formula, or whole-system residue count is provided; atom_count remains null.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "5IBL"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count for the Fab-HA system is reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular formula for the complete Fab-HA system is provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No box volume (nm^3) is reported."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius (Rg) value is reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Globular-model atom estimation requires number of amino-acid residues for the whole system; the paper does not provide total residue counts for the complex."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "PDB code is provided (5IBL) but residue count from PDB is not explicitly stated in the article."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "missing_inputs",
+            "reason": "Only loop/CDR-related residue positions/lengths are discussed; not sufficient to compute total atom count for the full complex."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    },
+    {
+      "system_id": "sys_control_H2227_SI_3_06",
+      "system_name": "Control: H2227 Fab (PDB 6Q0O) + HA SI-3/06",
+      "system_role": "control",
+      "system_description": "Control Fab-HA complex from PDB; SMD pulling used as reference.",
+      "md_simulation_type": "United-Atom",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "2018.3"
+      ],
+      "force_field": [
+        "GROMOS96 54A7"
+      ],
+      "time_step_fs": null,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": null,
+      "barostat": "Berendsen weak coupling (isotropic at 1.0 bar)",
+      "thermostat": "Berendsen weak coupling (310 K)",
+      "long_range_electrostatics": null,
+      "independent_runs": 3,
+      "protocol_method": [
+        "Build triclinic simulation box with simple point charge water; add 100 nM NaCl and neutralizing counterions.",
+        "Energy minimization followed by 2-step equilibration: 1000 ps NVT then 1000 ps NPT (Berendsen thermostat at 310 K; Berendsen barostat at 1.0 bar isotropic).",
+        "Remove restraints from HA1; keep heavy chain and light chain immobile.",
+        "Pull HA1 away from the Fab along the x-axis for 700 ps using a spring (optimized force/rate); compute rupture force and pulling work (W).",
+        "Perform triplicated independent trajectories for each system."
+      ],
+      "run_simulation_length_ns": 0.7,
+      "max_run_simulation_length_ns": 0.7,
+      "total_simulation_length_ns": 4.1,
+      "simulation_length_identification_method": "Inferenced from text",
+      "simulation_length_reasoning_summary": "Equilibration: 1000 ps NVT + 1000 ps NPT = 2.0 ns per system (once). Pulling: HA1 pulled over 700 ps per replica; 3 independent replicas => 0.7 ns per run and 3*0.7 ns total pulling. Total per system = 2.0 + 2.1 = 4.1 ns.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "No explicit total atom count, box volume, gyration radius, molecular formula, or whole-system residue count is provided; atom_count remains null.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "6Q0O"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count for the Fab-HA system is reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular formula for the complete Fab-HA system is provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No box volume (nm^3) is reported."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius (Rg) value is reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Globular-model atom estimation requires number of amino-acid residues for the whole system; the paper does not provide total residue counts for the complex."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "PDB code is provided (6Q0O) but residue count from PDB is not explicitly stated in the article."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "missing_inputs",
+            "reason": "Only loop/CDR-related residue positions/lengths are discussed; not sufficient to compute total atom count for the full complex."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    },
+    {
+      "system_id": "sys_control_H1244_Bei_262_95",
+      "system_name": "Control: H1244 Fab (PDB 6Q18) + HA Bei-262/95",
+      "system_role": "control",
+      "system_description": "Control Fab-HA complex from PDB; SMD pulling used as reference.",
+      "md_simulation_type": "United-Atom",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "2018.3"
+      ],
+      "force_field": [
+        "GROMOS96 54A7"
+      ],
+      "time_step_fs": null,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": null,
+      "barostat": "Berendsen weak coupling (isotropic at 1.0 bar)",
+      "thermostat": "Berendsen weak coupling (310 K)",
+      "long_range_electrostatics": null,
+      "independent_runs": 3,
+      "protocol_method": [
+        "Build triclinic simulation box with simple point charge water; add 100 nM NaCl and neutralizing counterions.",
+        "Energy minimization followed by 2-step equilibration: 1000 ps NVT then 1000 ps NPT (Berendsen thermostat at 310 K; Berendsen barostat at 1.0 bar isotropic).",
+        "Remove restraints from HA1; keep heavy chain and light chain immobile.",
+        "Pull HA1 away from the Fab along the x-axis for 700 ps using a spring (optimized force/rate); compute rupture force and pulling work (W).",
+        "Perform triplicated independent trajectories for each system."
+      ],
+      "run_simulation_length_ns": 0.7,
+      "max_run_simulation_length_ns": 0.7,
+      "total_simulation_length_ns": 4.1,
+      "simulation_length_identification_method": "Inferenced from text",
+      "simulation_length_reasoning_summary": "Equilibration: 1000 ps NVT + 1000 ps NPT = 2.0 ns per system (once). Pulling: HA1 pulled over 700 ps per replica; 3 independent replicas => 0.7 ns per run and 3*0.7 ns total pulling. Total per system = 2.0 + 2.1 = 4.1 ns.",
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": "No explicit total atom count, box volume, gyration radius, molecular formula, or whole-system residue count is provided; atom_count remains null.",
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "6Q18"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count for the Fab-HA system is reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular formula for the complete Fab-HA system is provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No box volume (nm^3) is reported."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius (Rg) value is reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "Globular-model atom estimation requires number of amino-acid residues for the whole system; the paper does not provide total residue counts for the complex."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "PDB code is provided (6Q18) but residue count from PDB is not explicitly stated in the article."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "missing_inputs",
+            "reason": "Only loop/CDR-related residue positions/lengths are discussed; not sufficient to compute total atom count for the full complex."
+          }
+        ],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    }
+  ],
+  "evidence": {
+    "field_evidence": [
+      {
+        "field_path": "paper.title",
+        "system_id": null,
+        "page": 1,
+        "section": "Title",
+        "snippet": "Steered molecular dynamics simulation as a post-process to optimize the iBRAB-designed Fab model"
+      },
+      {
+        "field_path": "paper.year",
+        "system_id": null,
+        "page": 1,
+        "section": "Journal header",
+        "snippet": "Journal of Computer-Aided Molecular Design (2024) 38:34"
+      },
+      {
+        "field_path": "paper.doi",
+        "system_id": null,
+        "page": 1,
+        "section": "DOI",
+        "snippet": "https://doi.org/10.1007/s10822-024-00575-z"
+      },
+      {
+        "field_path": "screening.article_type",
+        "system_id": null,
+        "page": 2,
+        "section": "Abstract",
+        "snippet": "using the steered molecular dynamics (SMD) simulation ... the profile of interacted amino acids ... is established for modified reference."
+      },
+      {
+        "field_path": "summary_metrics.total_simulation_length_ns",
+        "system_id": null,
+        "page": 4,
+        "section": "Steered molecular dynamic simulation (Methods)",
+        "snippet": "For both processes, the simulating phases were 1000 ps under each NVT ensemble and NPT equilibration... HA1 was pulled away from the Fab along the x-axis over 700 ps for each structure... The experiment was done triplicately."
+      },
+      {
+        "field_path": "systems[0].md_software",
+        "system_id": "sys_iBRAB_BM_1_18",
+        "page": 4,
+        "section": "Steered molecular dynamic simulation (Methods)",
+        "snippet": "The simulation of SMD, ... uses the GROMACS package, version 2018.3"
+      },
+      {
+        "field_path": "systems[0].force_field",
+        "system_id": "sys_iBRAB_BM_1_18",
+        "page": 4,
+        "section": "Steered molecular dynamic simulation (Methods)",
+        "snippet": "Parameters from the GROMOS96 54A7 force field were applied to all the systems"
+      },
+      {
+        "field_path": "systems[0].thermostat",
+        "system_id": "sys_iBRAB_BM_1_18",
+        "page": 4,
+        "section": "Steered molecular dynamic simulation (Methods)",
+        "snippet": "Protein and nonprotein atoms were coupled to a separate temperature coupling bath maintained at 310 K using the Berendsen weak coupling method."
+      },
+      {
+        "field_path": "systems[0].barostat",
+        "system_id": "sys_iBRAB_BM_1_18",
+        "page": 4,
+        "section": "Steered molecular dynamic simulation (Methods)",
+        "snippet": "The pressure was isotropically maintained at 1.0 bar with a similar weak coupling method."
+      },
+      {
+        "field_path": "systems[0].run_simulation_length_ns",
+        "system_id": "sys_iBRAB_BM_1_18",
+        "page": 4,
+        "section": "Steered molecular dynamic simulation (Methods)",
+        "snippet": "HA1 was pulled away from the Fab along the x-axis over 700 ps for each structure"
+      },
+      {
+        "field_path": "systems[0].independent_runs",
+        "system_id": "sys_iBRAB_BM_1_18",
+        "page": 4,
+        "section": "Steered molecular dynamic simulation (Methods)",
+        "snippet": "The experiment was done triplicately."
+      },
+      {
+        "field_path": "systems[20].atom_inference_debug.pdb_code_candidates",
+        "system_id": "sys_control_2D1_BM_1_18",
+        "page": 3,
+        "section": "Table 1 List of control systems",
+        "snippet": "Table 1 ... No 1 PDB ID 3LZF Selected chains Fab/Ab A/Brevig Mission/1/1918"
+      },
+      {
+        "field_path": "systems[21].atom_inference_debug.pdb_code_candidates",
+        "system_id": "sys_control_1F1_BM_1_18",
+        "page": 3,
+        "section": "Table 1 List of control systems",
+        "snippet": "Table 1 ... No 2 PDB ID 4GXU Selected chains Fab/Ab M ... A/Brevig Mission/1/1918"
+      },
+      {
+        "field_path": "systems[22].atom_inference_debug.pdb_code_candidates",
+        "system_id": "sys_control_CH67_SI_3_06",
+        "page": 3,
+        "section": "Table 1 List of control systems",
+        "snippet": "Table 1 ... No 3 PDB ID 4HKX Selected chains Fab/Ab B/C ... A/Solomon Islands/3/2006"
+      },
+      {
+        "field_path": "systems[23].atom_inference_debug.pdb_code_candidates",
+        "system_id": "sys_control_5J8_Nag_09N83_09",
+        "page": 3,
+        "section": "Table 1 List of control systems",
+        "snippet": "Table 1 ... No 4 PDB ID 4M5Z Selected chains Fab/Ab B/C ... A/Nagasaki/09N083/2009"
+      },
+      {
+        "field_path": "systems[24].atom_inference_debug.pdb_code_candidates",
+        "system_id": "sys_control_H2897_SI_3_06",
+        "page": 3,
+        "section": "Table 1 List of control systems",
+        "snippet": "Table 1 ... No 6 PDB ID 5UG0 Selected chains Fab/Ab B/C ... A/Solomon Islands/3/2006"
+      },
+      {
+        "field_path": "systems[25].atom_inference_debug.pdb_code_candidates",
+        "system_id": "sys_control_CH65_SI_3_06",
+        "page": 3,
+        "section": "Table 1 List of control systems",
+        "snippet": "Table 1 ... No 7 PDB ID 5UGY Selected chains Fab/Ab C/D ... A/Solomon Islands/3/2006"
+      },
+      {
+        "field_path": "systems[26].atom_inference_debug.pdb_code_candidates",
+        "system_id": "sys_control_6639_reX181",
+        "page": 3,
+        "section": "Table 1 List of control systems",
+        "snippet": "Table 1 ... No 8 PDB ID 5IBL Selected chains Fab/Ab B/C ... A/reassortant/NYMC X-181"
+      },
+      {
+        "field_path": "systems[27].atom_inference_debug.pdb_code_candidates",
+        "system_id": "sys_control_H2227_SI_3_06",
+        "page": 3,
+        "section": "Table 1 List of control systems",
+        "snippet": "Table 1 ... No 9 PDB ID 6Q0O Selected chains Fab/Ab B/Z ... A/Solomon Islands/3/2006"
+      },
+      {
+        "field_path": "systems[28].atom_inference_debug.pdb_code_candidates",
+        "system_id": "sys_control_H1244_Bei_262_95",
+        "page": 3,
+        "section": "Table 1 List of control systems",
+        "snippet": "Table 1 ... No 10 PDB ID 6Q18 Selected chains Fab/Ab H/L ... A/Beijing/262/1995"
+      }
+    ]
+  }
+}

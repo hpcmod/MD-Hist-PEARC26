@@ -1,0 +1,820 @@
+{
+  "paper": {
+    "title": "Algorithm to design inhibitors using stereochemically mixed l,d polypeptides: Validation against HIV protease",
+    "year": 2015,
+    "doi": "10.1016/j.ijbiomac.2015.08.029"
+  },
+  "screening": {
+    "article_type": [
+      "Original Research"
+    ],
+    "md_simulation_types": [
+      "United-Atom"
+    ],
+    "is_original_research": true,
+    "has_relevant_atomistic_md": true,
+    "eligible_for_full_extraction": true,
+    "extraction_status": "eligible_for_full_extraction",
+    "screening_reason": "Original research employing simulated annealing molecular dynamics and explicit-solvent molecular dynamics using the GROMOS96 force field family (GROMACS), enabling atomistic (united-atom) MD extraction."
+  },
+  "summary_metrics": {
+    "md_focus": "Methods",
+    "simulation_or_experiment": "Simulation",
+    "area": "Biomolecules",
+    "us_federal_funding_agencies": [
+      "No"
+    ],
+    "funding_award_ids": [],
+    "hpc_center": [],
+    "access_teragrid_xsede_award_ids": [],
+    "access_teragrid_xsede_resources": [],
+    "md_software": [
+      "GROMACS"
+    ],
+    "md_software_version": [],
+    "force_field": [
+      "modified gromos-96",
+      "gromos-96 43A1"
+    ],
+    "time_step_fs": [
+      2
+    ],
+    "trajectory_recording_frequency_ps": [],
+    "production_ensemble": [
+      "NVT"
+    ],
+    "barostat": null,
+    "thermostat": "Temperature coupled to external bath (relaxation time constant 0.1 ps)",
+    "long_range_electrostatics": "PME (particle mesh Ewald) with Coulomb cut-off 1.4 nm; Fourier spacing 0.12 nm; interpolation order 4",
+    "number_of_simulated_systems": 4,
+    "total_independent_runs": 582,
+    "typical_number_of_repetitions": 41,
+    "max_number_of_repetitions": 41,
+    "typical_run_simulation_length_ns": 53.3,
+    "max_simulation_length_ns": 53.3,
+    "total_simulation_length_ns": 28814.6,
+    "typical_atoms_count": 10221,
+    "max_atoms_count": 11256,
+    "atoms_identification_method": "Gyration Radius - From Volume",
+    "protocol_method": [
+      "SAMD under vacuum for mixed l,d Ac-Leu8-NHMe (dielectric ε=4 and ε=10; heated to 800 K for 300 ps; cooled to 300 K at 1 K/2 ps; repeated 41 cycles)",
+      "Explicit-solvent NVT MD relaxation/validation in SPC water (gromos-96 43A1 in GROMACS; integration step 2 fs; SHAKE constraints)"
+    ],
+    "can_atoms_be_inferred": true,
+    "can_simulation_length_be_inferred": true,
+    "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted gyration radius using the Rg-to-volume model.",
+    "simulation_length_identification_method": "Inferenced from text",
+    "simulation_length_reasoning_summary": "SAMD run length per isomer was computed from the stated heating (300 ps) plus cooling schedule (800 K→300 K at 1 K per 2 ps = 1000 ps; total 1.3 ns per cycle) and multiplied by 41 cycles. Solvent relaxation was taken as 25 ns per selected fold, and sequence-validation MD as 10 ns per selected sequence; totals were computed by multiplying by the number of independent trajectories implied by the stated selection counts.",
+    "summary_derivation_note": "Typical values were taken from the primary eligible system (ε4 vacuum SAMD): 41 cycles giving 53.3 ns per isomer trajectory. Total simulation length sums SAMD across 256 isomers for both ε4 and ε10 series, plus 25 ns solvent relaxation for the selected folds and 10 ns water MD for the 15 optimized sequences."
+  },
+  "systems": [
+    {
+      "system_id": "S1_eps4_SAMD_vacuum",
+      "system_name": "Ac-Leu8-NHMe mixed l,d polyleucine SAMD in vacuum (dielectric ε4)",
+      "system_role": "primary",
+      "system_description": "Simulated annealing molecular dynamics (SAMD) in vacuum for all 256 configurational isomers of Ac-Leu8-NHMe under dielectric constant 4; heated to 800 K for 300 ps then cooled to 300 K at 1 K/2 ps; repeated for 41 annealing cycles (fold library generation).",
+      "md_simulation_type": "United-Atom",
+      "is_relevant_atomistic_md": true,
+      "md_software": [],
+      "md_software_version": [],
+      "force_field": [
+        "modified gromos-96"
+      ],
+      "time_step_fs": null,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": null,
+      "barostat": null,
+      "thermostat": null,
+      "long_range_electrostatics": null,
+      "independent_runs": 256,
+      "protocol_method": [
+        "Simulated annealing molecular dynamics (SAMD) under vacuum",
+        "Initial and per-cycle energy minimization (2000 steps steepest descent)",
+        "Heating to 800 K for 300 ps and stepwise cooling to 300 K at 1 K/2 ps (dielectric ε=4)",
+        "Repeat annealing cycles (final structure used as initial for next cycle)"
+      ],
+      "run_simulation_length_ns": 53.3,
+      "max_run_simulation_length_ns": 53.3,
+      "total_simulation_length_ns": 13644.8,
+      "simulation_length_identification_method": "From repetitions and per-run length",
+      "simulation_length_reasoning_summary": "Per annealing cycle: 300 ps heating plus (800 K→300 K = 500 K) cooling at 1 K per 2 ps (=1000 ps) gives 1.3 ns per cycle. Each isomer trajectory was repeated for 41 cycles, yielding 41×1.3 ns = 53.3 ns per run.",
+      "atom_count": 10221,
+      "atoms_identification_method": "Gyration Radius - From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted gyration radius using the Rg-to-volume model.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [
+          0.43
+        ],
+        "residue_count_from_text": 8,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count for the vacuum SAMD trajectories is reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "The article does not provide chemical formula components for the simulated peptide systems."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit simulation box edge lengths/volume are given for the vacuum SAMD setup."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "rejected",
+            "reason": "The system is described as being performed under vacuum; density-based atom-count estimation is not usable without solvent/atom-density assumptions."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "Globular-model density assumptions are not usable for the vacuum SAMD system because solvent-free atom density information is not provided."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "No PDB code is associated with the peptide systems for atom-count inference (PDB identifiers are used for HIV protease targets)."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "Only peptide residue count is available; without box/solvent information, a defensible total atom count cannot be inferred."
+          }
+        ],
+        "chosen_method": "Gyration Radius - From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": 0.43,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "Gyration Radius - From Volume",
+            "estimate": 10221
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "S2_eps10_SAMD_vacuum",
+      "system_name": "Ac-Leu8-NHMe mixed l,d polyleucine SAMD in vacuum (dielectric ε10)",
+      "system_role": "comparison",
+      "system_description": "Simulated annealing molecular dynamics (SAMD) in vacuum for all 256 configurational isomers of Ac-Leu8-NHMe under dielectric constant 10; heated to 800 K for 300 ps and cooled to 300 K at 1 K/2 ps; repeated for 41 cycles (fold library generation).",
+      "md_simulation_type": "United-Atom",
+      "is_relevant_atomistic_md": true,
+      "md_software": [],
+      "md_software_version": [],
+      "force_field": [
+        "modified gromos-96"
+      ],
+      "time_step_fs": null,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": null,
+      "barostat": null,
+      "thermostat": null,
+      "long_range_electrostatics": null,
+      "independent_runs": 256,
+      "protocol_method": [
+        "Simulated annealing molecular dynamics (SAMD) under vacuum",
+        "Initial and per-cycle energy minimization (2000 steps steepest descent)",
+        "Heating to 800 K for 300 ps and stepwise cooling to 300 K at 1 K/2 ps (dielectric ε=10)",
+        "Repeat annealing cycles (final structure used as initial for next cycle)"
+      ],
+      "run_simulation_length_ns": 53.3,
+      "max_run_simulation_length_ns": 53.3,
+      "total_simulation_length_ns": 13644.8,
+      "simulation_length_identification_method": "From repetitions and per-run length",
+      "simulation_length_reasoning_summary": "Per annealing cycle: 300 ps heating plus (800 K→300 K cooling at 1 K per 2 ps = 1000 ps) gives 1.3 ns per cycle. Repeated for 41 cycles per isomer yields 53.3 ns per run.",
+      "atom_count": 10221,
+      "atoms_identification_method": "Gyration Radius - From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted gyration radius using the Rg-to-volume model.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [
+          0.43
+        ],
+        "residue_count_from_text": 8,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count for the vacuum SAMD trajectories is reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "The article does not provide chemical formula components for the simulated peptide systems."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit simulation box edge lengths/volume are given for the vacuum SAMD setup."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "rejected",
+            "reason": "The system is described as being performed under vacuum; density-based atom-count estimation is not usable without solvent/atom-density assumptions."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "Globular-model density assumptions are not usable for the vacuum SAMD system because solvent-free atom density information is not provided."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "No PDB code is associated with the peptide systems for atom-count inference (PDB identifiers are used for HIV protease targets)."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "Only peptide residue count is available; without box/solvent information, a defensible total atom count cannot be inferred."
+          }
+        ],
+        "chosen_method": "Gyration Radius - From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": 0.43,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "Gyration Radius - From Volume",
+            "estimate": 10221
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "S3_solvent_relaxation_SR_25ns",
+      "system_name": "Fold relaxation (solvent relaxed SR) of Ac-Leu8-NHMe in SPC water (NVT, 25 ns)",
+      "system_role": "secondary",
+      "system_description": "NVT molecular dynamics relaxation of vacuum-annealed polyleucine folds in explicit SPC water using gromos-96 43A1 in GROMACS. Selected folds were relaxed for 25 ns to obtain solvent-relaxed representative folds (SR).",
+      "md_simulation_type": "United-Atom",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [],
+      "force_field": [
+        "gromos-96 43A1"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NVT",
+      "barostat": null,
+      "thermostat": "Temperature coupled to external bath (relaxation time constant 0.1 ps)",
+      "long_range_electrostatics": "PME (particle mesh Ewald) with Coulomb cut-off 1.4 nm; Fourier spacing 0.12 nm; interpolation order 4",
+      "independent_runs": 55,
+      "protocol_method": [
+        "NVT MD in periodic cubic box with explicit SPC water and periodic boundary conditions",
+        "Non-bonded list cutoff 1.4 nm with shift at 0.8 nm",
+        "Integration step 2 fs; initial velocities from Maxwellian distribution",
+        "Temperature coupled to external bath (relaxation time constant 0.1 ps)",
+        "Bondlengths constrained with SHAKE",
+        "Energy minimization then trajectory sampled up to 25 ns",
+        "PME electrostatics for charged systems"
+      ],
+      "run_simulation_length_ns": 25,
+      "max_run_simulation_length_ns": 25,
+      "total_simulation_length_ns": 1375,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "The article states solvent-relaxation folds were relaxed for 25 ns. Independent runs were counted as top ten scoring folds per target (10×3) plus top 25 most stable folds, i.e., 55 runs; total duration = 55×25 ns = 1375 ns.",
+      "atom_count": 10221,
+      "atoms_identification_method": "Gyration Radius - From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted gyration radius using the Rg-to-volume model.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [
+          0.43
+        ],
+        "residue_count_from_text": 8,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count is reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "Chemical formula components are not provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit box volume or box edge length values are given."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "usable",
+            "reason": "Rg=0.43 nm is explicitly reported for the solvent-relaxed fold (Table 2)."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "usable",
+            "reason": "The peptide template residue count is 8 (Ac-Leu8-NHMe)."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "No PDB code is provided for the peptide systems used in MD."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "A numerical estimate is performed using the Rg-based formula; generic text inference is not required."
+          }
+        ],
+        "chosen_method": "Gyration Radius - From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": 0.43,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "Gyration Radius - From Volume",
+            "estimate": 10221
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "S4_sequence_validation_10ns",
+      "system_name": "Molecular dynamics validation of inverse-optimized inhibitor sequences in water (10 ns)",
+      "system_role": "secondary",
+      "system_description": "Inverse-optimized stereospecific inhibitor sequences (derived from the Ac-Leu8-NHMe template; 5 sequences per each of 3 HIV protease targets) were validated by molecular dynamics in explicit water for 10 ns to test intrinsic conformational stability.",
+      "md_simulation_type": "United-Atom",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [],
+      "force_field": [
+        "gromos-96 43A1"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NVT",
+      "barostat": null,
+      "thermostat": "Temperature coupled to external bath (relaxation time constant 0.1 ps)",
+      "long_range_electrostatics": "PME (particle mesh Ewald) with Coulomb cut-off 1.4 nm; Fourier spacing 0.12 nm; interpolation order 4",
+      "independent_runs": 15,
+      "protocol_method": [
+        "Molecular dynamics in explicit water to validate inverse-optimized inhibitor conformations",
+        "NVT MD protocol using gromos-96 43A1 in GROMACS (as described for peptide relaxation)",
+        "Evaluation run length: 10 ns"
+      ],
+      "run_simulation_length_ns": 10,
+      "max_run_simulation_length_ns": 10,
+      "total_simulation_length_ns": 150,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "The article states the optimized sequences were evaluated with molecular dynamics in water for 10 ns. Independent runs were counted as 5 optimized SR folds per target over 3 target conformations (5×3=15); total duration = 15×10 ns = 150 ns.",
+      "atom_count": 11256,
+      "atoms_identification_method": "Globular Model - From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted residue count using the globular-model volume estimate.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": 8,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count is reported for the designed sequences."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "Chemical formula components are not provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit box volume or box edge length values are given."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No Rg values are explicitly reported for the optimized sequences."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "usable",
+            "reason": "Residue count is available from the Ac-Leu8-NHMe template (8 residues)."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "No PDB code is provided for the peptide systems used in MD."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "A direct numerical estimate is performed using the globular-model formula from residue count."
+          }
+        ],
+        "chosen_method": "Globular Model - From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": 8,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "Globular Model - From Volume",
+            "estimate": 11256
+          }
+        ],
+        "failure_reason": null
+      }
+    }
+  ],
+  "evidence": {
+    "field_evidence": [
+      {
+        "field_path": "paper.title",
+        "system_id": null,
+        "page": 1,
+        "section": "Title",
+        "snippet": "Algorithm to design inhibitors using stereochemically mixed l,d polypeptides: Validation against HIV protease"
+      },
+      {
+        "field_path": "paper.year",
+        "system_id": null,
+        "page": 1,
+        "section": "Copyright",
+        "snippet": "© 2015 Elsevier B.V. All rights reserved."
+      },
+      {
+        "field_path": "paper.doi",
+        "system_id": null,
+        "page": 1,
+        "section": "DOI",
+        "snippet": "10.1016/j.ijbiomac.2015.08.029"
+      },
+      {
+        "field_path": "screening.article_type",
+        "system_id": null,
+        "page": 1,
+        "section": "Abstract",
+        "snippet": "In this study, a three step algorithm is proposed to design the polypeptides ... and the resultant sequences as inhibitors were validated for conformational integrity using molecular dynamics."
+      },
+      {
+        "field_path": "screening.md_simulation_types",
+        "system_id": null,
+        "page": 2,
+        "section": "Methods 2.2",
+        "snippet": "Molecular dynamics was performed ... under NVT using gromos-96 43A1 force field [44] of GROMACS package [46]."
+      },
+      {
+        "field_path": "summary_metrics.total_simulation_length_ns",
+        "system_id": null,
+        "page": 2,
+        "section": "Methods 2.1 Simulated-annealing molecular dynamics",
+        "snippet": "each structure was heated upto 800K for 300 ps followed by stepwise cooling to 300K ... at the rate of 1K/ps and 1K/2 ps under dielectric constant 4 and 10."
+      },
+      {
+        "field_path": "summary_metrics.total_simulation_length_ns",
+        "system_id": null,
+        "page": 3,
+        "section": "Results 3.1 Generation of fold library",
+        "snippet": "mixed l,d octa-polyleucine (Ac-Leu8-NHMe) folds were modeled into all possible configurational isomers (256)"
+      },
+      {
+        "field_path": "summary_metrics.total_simulation_length_ns",
+        "system_id": null,
+        "page": 4,
+        "section": "Results 3.2 Optimization of dielectric constant and cooling rates",
+        "snippet": "the asymptote in each library was seems to be reached in 41 cycles (10,496 folds in each series)"
+      },
+      {
+        "field_path": "summary_metrics.total_simulation_length_ns",
+        "system_id": null,
+        "page": 4,
+        "section": "Results 3.2 Optimization of dielectric constant and cooling rates",
+        "snippet": "molecular simulation at dielectric values of 4 and 10 with cooling rate of 1K/2 ps were carried out for fold library generation."
+      },
+      {
+        "field_path": "summary_metrics.total_simulation_length_ns",
+        "system_id": null,
+        "page": 5,
+        "section": "Results 3.4 Design of inhibitors",
+        "snippet": "top ten scoring folds against each target and top 25 most stable folds of master library were selected for solvent relaxation. The folds were relaxed for 25 ns"
+      },
+      {
+        "field_path": "summary_metrics.total_simulation_length_ns",
+        "system_id": null,
+        "page": 6,
+        "section": "Results 3.4 Design of inhibitors",
+        "snippet": "The sequences were evaluated with molecular dynamics in presence of water (solvent) for 10 ns to test the intrinsic stability of conformation."
+      },
+      {
+        "field_path": "summary_metrics.max_atoms_count",
+        "system_id": null,
+        "page": 2,
+        "section": "Methods 2.1 Simulated-annealing molecular dynamics",
+        "snippet": "Ac-Leu8-NHMe (polyleucine)"
+      },
+      {
+        "field_path": "summary_metrics.max_atoms_count",
+        "system_id": null,
+        "page": 3,
+        "section": "Table 2",
+        "snippet": "SRa ... Rg (nm) 0.43"
+      },
+      {
+        "field_path": "systems[0].md_simulation_type",
+        "system_id": "S1_eps4_SAMD_vacuum",
+        "page": 2,
+        "section": "Methods 2.1 Simulated-annealing molecular dynamics",
+        "snippet": "modified gromos-96 force field"
+      },
+      {
+        "field_path": "systems[0].force_field",
+        "system_id": "S1_eps4_SAMD_vacuum",
+        "page": 2,
+        "section": "Methods 2.1 Simulated-annealing molecular dynamics",
+        "snippet": "The modified gromos-96 force field was used"
+      },
+      {
+        "field_path": "systems[0].total_simulation_length_ns",
+        "system_id": "S1_eps4_SAMD_vacuum",
+        "page": 4,
+        "section": "Results 3.2 Optimization of dielectric constant and cooling rates",
+        "snippet": "asymptote in each library ... reached in 41 cycles"
+      },
+      {
+        "field_path": "systems[0].atom_inference_debug.rg_candidates_nm",
+        "system_id": "S1_eps4_SAMD_vacuum",
+        "page": 3,
+        "section": "Table 1",
+        "snippet": "ε4 ... Rg (nm) 0.43"
+      },
+      {
+        "field_path": "systems[0].atom_inference_debug.residue_count_from_text",
+        "system_id": "S1_eps4_SAMD_vacuum",
+        "page": 2,
+        "section": "Methods 2.1 Simulated-annealing molecular dynamics",
+        "snippet": "Ac-Leu8-NHMe (polyleucine)"
+      },
+      {
+        "field_path": "systems[0].atom_inference_debug.box_volume_nm3",
+        "system_id": "S1_eps4_SAMD_vacuum",
+        "page": 4,
+        "section": "Results 3.2 Optimization of dielectric constant and cooling rates",
+        "snippet": "Molecular folding is performed with simulated annealing under vacuum"
+      },
+      {
+        "field_path": "systems[0].atom_inference_debug.pdb_code_candidates",
+        "system_id": "S1_eps4_SAMD_vacuum",
+        "page": 3,
+        "section": "Methods 2.4 Design",
+        "snippet": "three different crystallographic conformations of HIV-1 protease ... (1HSI), (1BV9), and (1G6L)"
+      },
+      {
+        "field_path": "systems[1].md_simulation_type",
+        "system_id": "S2_eps10_SAMD_vacuum",
+        "page": 2,
+        "section": "Methods 2.1 Simulated-annealing molecular dynamics",
+        "snippet": "modified gromos-96 force field"
+      },
+      {
+        "field_path": "systems[1].force_field",
+        "system_id": "S2_eps10_SAMD_vacuum",
+        "page": 2,
+        "section": "Methods 2.1 Simulated-annealing molecular dynamics",
+        "snippet": "modified gromos-96 force field"
+      },
+      {
+        "field_path": "systems[1].total_simulation_length_ns",
+        "system_id": "S2_eps10_SAMD_vacuum",
+        "page": 4,
+        "section": "Results 3.2 Optimization of dielectric constant and cooling rates",
+        "snippet": "molecular simulation at dielectric values of 4 and 10 with cooling rate of 1K/2 ps"
+      },
+      {
+        "field_path": "systems[1].atom_inference_debug.rg_candidates_nm",
+        "system_id": "S2_eps10_SAMD_vacuum",
+        "page": 3,
+        "section": "Table 1",
+        "snippet": "ε10 ... Rg (nm) 0.43"
+      },
+      {
+        "field_path": "systems[1].atom_inference_debug.residue_count_from_text",
+        "system_id": "S2_eps10_SAMD_vacuum",
+        "page": 2,
+        "section": "Methods 2.1 Simulated-annealing molecular dynamics",
+        "snippet": "Ac-Leu8-NHMe (polyleucine)"
+      },
+      {
+        "field_path": "systems[1].atom_inference_debug.box_volume_nm3",
+        "system_id": "S2_eps10_SAMD_vacuum",
+        "page": 4,
+        "section": "Results 3.2 Optimization of dielectric constant and cooling rates",
+        "snippet": "Molecular folding is performed with simulated annealing under vacuum"
+      },
+      {
+        "field_path": "systems[2].md_software",
+        "system_id": "S3_solvent_relaxation_SR_25ns",
+        "page": 2,
+        "section": "Methods 2.2 Fold relaxation with molecular dynamics",
+        "snippet": "of GROMACS package [46]"
+      },
+      {
+        "field_path": "systems[2].force_field",
+        "system_id": "S3_solvent_relaxation_SR_25ns",
+        "page": 2,
+        "section": "Methods 2.2 Fold relaxation with molecular dynamics",
+        "snippet": "gromos-96 43A1 force field"
+      },
+      {
+        "field_path": "systems[2].time_step_fs",
+        "system_id": "S3_solvent_relaxation_SR_25ns",
+        "page": 2,
+        "section": "Methods 2.2 Fold relaxation with molecular dynamics",
+        "snippet": "integration step was 2 fs"
+      },
+      {
+        "field_path": "systems[2].production_ensemble",
+        "system_id": "S3_solvent_relaxation_SR_25ns",
+        "page": 2,
+        "section": "Methods 2.2 Fold relaxation with molecular dynamics",
+        "snippet": "periodic boundary condition under NVT"
+      },
+      {
+        "field_path": "systems[2].long_range_electrostatics",
+        "system_id": "S3_solvent_relaxation_SR_25ns",
+        "page": 2,
+        "section": "Methods 2.2 Fold relaxation with molecular dynamics",
+        "snippet": "treated by particle mesh Ewald (PME) method"
+      },
+      {
+        "field_path": "systems[2].run_simulation_length_ns",
+        "system_id": "S3_solvent_relaxation_SR_25ns",
+        "page": 2,
+        "section": "Methods 2.2 Fold relaxation with molecular dynamics",
+        "snippet": "trajectory was sampled up to 25 ns for equilibration"
+      },
+      {
+        "field_path": "systems[2].total_simulation_length_ns",
+        "system_id": "S3_solvent_relaxation_SR_25ns",
+        "page": 5,
+        "section": "Results 3.4 Design of inhibitors",
+        "snippet": "top ten scoring folds against each target and top 25 most stable folds of master library were selected for solvent relaxation ... The folds were relaxed for 25 ns"
+      },
+      {
+        "field_path": "systems[2].atom_count",
+        "system_id": "S3_solvent_relaxation_SR_25ns",
+        "page": 3,
+        "section": "Table 2",
+        "snippet": "SRa ... Rg (nm) 0.43"
+      },
+      {
+        "field_path": "systems[2].atom_inference_debug.rg_candidates_nm",
+        "system_id": "S3_solvent_relaxation_SR_25ns",
+        "page": 3,
+        "section": "Table 2",
+        "snippet": "SRa ... Rg (nm) 0.43"
+      },
+      {
+        "field_path": "systems[2].atom_inference_debug.residue_count_from_text",
+        "system_id": "S3_solvent_relaxation_SR_25ns",
+        "page": 2,
+        "section": "Methods 2.1 Simulated-annealing molecular dynamics",
+        "snippet": "Ac-Leu8-NHMe (polyleucine)"
+      },
+      {
+        "field_path": "systems[2].atom_inference_debug.box_volume_nm3",
+        "system_id": "S3_solvent_relaxation_SR_25ns",
+        "page": 2,
+        "section": "Methods 2.2 Fold relaxation with molecular dynamics",
+        "snippet": "placed in a periodic cubic box of appropriate edge length"
+      },
+      {
+        "field_path": "systems[2].atoms_identification_method",
+        "system_id": "S3_solvent_relaxation_SR_25ns",
+        "page": 3,
+        "section": "Table 2",
+        "snippet": "SRa ... Rg (nm) 0.43"
+      },
+      {
+        "field_path": "systems[3].run_simulation_length_ns",
+        "system_id": "S4_sequence_validation_10ns",
+        "page": 6,
+        "section": "Results 3.4 Design of inhibitors",
+        "snippet": "The sequences were evaluated with molecular dynamics in presence of water (solvent) for 10 ns"
+      },
+      {
+        "field_path": "systems[3].total_simulation_length_ns",
+        "system_id": "S4_sequence_validation_10ns",
+        "page": 6,
+        "section": "Results 3.4 Design of inhibitors",
+        "snippet": "Five highest scored SR folds against the targets were taken up for sequence optimization ... evaluated ... for 10 ns"
+      },
+      {
+        "field_path": "systems[3].md_software",
+        "system_id": "S4_sequence_validation_10ns",
+        "page": 2,
+        "section": "Methods 2.2 Fold relaxation with molecular dynamics",
+        "snippet": "of GROMACS package [46]"
+      },
+      {
+        "field_path": "systems[3].force_field",
+        "system_id": "S4_sequence_validation_10ns",
+        "page": 2,
+        "section": "Methods 2.2 Fold relaxation with molecular dynamics",
+        "snippet": "gromos-96 43A1 force field"
+      },
+      {
+        "field_path": "systems[3].time_step_fs",
+        "system_id": "S4_sequence_validation_10ns",
+        "page": 2,
+        "section": "Methods 2.2 Fold relaxation with molecular dynamics",
+        "snippet": "integration step was 2 fs"
+      },
+      {
+        "field_path": "systems[3].independent_runs",
+        "system_id": "S4_sequence_validation_10ns",
+        "page": 3,
+        "section": "Methods 2.4 Design",
+        "snippet": "three different crystallographic conformations of HIV-1 protease were used"
+      },
+      {
+        "field_path": "systems[3].independent_runs",
+        "system_id": "S4_sequence_validation_10ns",
+        "page": 6,
+        "section": "Results 3.4 Design of inhibitors",
+        "snippet": "Five highest scored SR folds against the targets were taken up for sequence optimization"
+      },
+      {
+        "field_path": "systems[3].atom_count",
+        "system_id": "S4_sequence_validation_10ns",
+        "page": 2,
+        "section": "Methods 2.1 Simulated-annealing molecular dynamics",
+        "snippet": "Ac-Leu8-NHMe (polyleucine)"
+      },
+      {
+        "field_path": "systems[3].atom_inference_debug.residue_count_from_text",
+        "system_id": "S4_sequence_validation_10ns",
+        "page": 2,
+        "section": "Methods 2.1 Simulated-annealing molecular dynamics",
+        "snippet": "Ac-Leu8-NHMe (polyleucine)"
+      },
+      {
+        "field_path": "systems[3].atom_inference_debug.box_volume_nm3",
+        "system_id": "S4_sequence_validation_10ns",
+        "page": 2,
+        "section": "Methods 2.2 Fold relaxation with molecular dynamics",
+        "snippet": "periodic cubic box of appropriate edge length"
+      }
+    ]
+  }
+}

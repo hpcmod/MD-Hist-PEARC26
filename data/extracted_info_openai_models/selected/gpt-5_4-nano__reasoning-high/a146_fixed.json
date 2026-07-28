@@ -1,0 +1,909 @@
+{
+  "paper": {
+    "title": "Molecular engineering of fluoroether electrolytes for lithium metal batteries",
+    "year": 2023,
+    "doi": "10.1039/d2me00135g"
+  },
+  "screening": {
+    "article_type": [
+      "Original Research"
+    ],
+    "md_simulation_types": [
+      "All-Atomic"
+    ],
+    "is_original_research": true,
+    "has_relevant_atomistic_md": true,
+    "eligible_for_full_extraction": true,
+    "extraction_status": "eligible_for_full_extraction",
+    "screening_reason": null
+  },
+  "summary_metrics": {
+    "md_focus": "Phenomena study",
+    "simulation_or_experiment": "Simulation",
+    "area": "Chemistry",
+    "us_federal_funding_agencies": [
+      "DoE",
+      "NSF"
+    ],
+    "funding_award_ids": [
+      "DE-AC02-06CH11357",
+      "CBET-2144454"
+    ],
+    "hpc_center": [
+      "University of Chicago Research Computing Center (RCC)",
+      "Argonne Leadership Computing Facility (ALCF)"
+    ],
+    "access_teragrid_xsede_award_ids": [],
+    "access_teragrid_xsede_resources": [],
+    "md_software": [
+      "GROMACS",
+      "SSAGES"
+    ],
+    "md_software_version": [
+      "2019"
+    ],
+    "force_field": [
+      "OPLS-AA (fluoroethers & Li+)",
+      "CL&P (FSA)"
+    ],
+    "time_step_fs": [
+      2
+    ],
+    "trajectory_recording_frequency_ps": [
+      10
+    ],
+    "production_ensemble": [
+      "NVT"
+    ],
+    "barostat": null,
+    "thermostat": "Nose–Hoover thermostat",
+    "long_range_electrostatics": "Particle–mesh Ewald (PME)",
+    "number_of_simulated_systems": 6,
+    "total_independent_runs": 18,
+    "typical_number_of_repetitions": 3,
+    "max_number_of_repetitions": 3,
+    "typical_run_simulation_length_ns": 300,
+    "max_simulation_length_ns": 300,
+    "total_simulation_length_ns": 5400,
+    "typical_atoms_count": 12625,
+    "max_atoms_count": 12625,
+    "atoms_identification_method": "From Volume",
+    "protocol_method": [
+      "All-atom MD with fluoroether solvents + Li+ + LiFSA in periodic 3D box; charge scaling for ions (Li+ and FSA by factor 0.8)",
+      "Energy minimization; equilibration (10 ns NPT, then further equilibration)",
+      "Production MD: NVT at target temperature using Nose–Hoover thermostat; electrostatics via PME; LJ and Coulomb cutoff 1.1 nm",
+      "Diffusion via mean-squared displacement (diffusive regime slope=1)",
+      "Ionic conductivity via Green–Kubo/charge-current formulation, including decomposed correlated and uncorrelated terms",
+      "Additional enhanced sampling/free-energy methods: TI for Li+ solvation free energy and ABF for free-energy profiles vs Li–O ether coordination number"
+    ],
+    "can_atoms_be_inferred": true,
+    "can_simulation_length_be_inferred": true,
+    "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+    "simulation_length_identification_method": "Direct",
+    "simulation_length_reasoning_summary": "Production runs are explicitly stated to be 300 ns in the NVT ensemble; independent MD simulations used for averaged quantities are stated as three per data point, giving per-system total length 300 ns × 3.",
+    "summary_derivation_note": "Counted eligible atomistic systems as the six fluoroether compositions studied (E3F1, E4F1, E5F1, E6F1, E3F2, E5F2). Used the explicit 300 ns NVT production length and the explicit statement of averaging over three independent MD simulations to derive total and typical simulation durations. Atom counts remain unknown due to missing exact stoichiometry."
+  },
+  "systems": [
+    {
+      "system_id": "E4F1",
+      "system_name": "E4F1 (4-ether units, single fluorinated terminal group per end)",
+      "system_role": "primary",
+      "system_description": "Fluoroether electrolyte containing E4F1 solvent molecules at 1 M LiFSA salt concentration; used to study Li-ion transport mechanism, solvation structure, and ionic conductivity.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "2019"
+      ],
+      "force_field": [
+        "OPLS-AA (fluoroethers & Li+)",
+        "CL&P (FSA)"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": 10,
+      "production_ensemble": "NVT",
+      "barostat": null,
+      "thermostat": "Nose–Hoover thermostat",
+      "long_range_electrostatics": "Particle–mesh Ewald (PME)",
+      "independent_runs": 3,
+      "protocol_method": [
+        "All-atom MD in GROMACS with PME electrostatics; charge scaling of Li+ and FSA by 0.8",
+        "NVT production at target temperature using Nose–Hoover thermostat for 300 ns; trajectory saved every 10 ps",
+        "Diffusion/transport computed from production trajectories via MSD and Green–Kubo-based conductivity decomposition"
+      ],
+      "run_simulation_length_ns": 300,
+      "max_run_simulation_length_ns": 300,
+      "total_simulation_length_ns": 900,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "Production MD duration is explicitly 300 ns per run in NVT; independent simulations are explicitly stated as three for averaged quantities, yielding 3×300 ns.",
+      "atom_count": 12625,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          5,
+          5,
+          5
+        ],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "rejected",
+            "reason": "No total atom count for the E4F1 simulation box is explicitly reported in the extracted text."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "rejected",
+            "reason": "Atom-count from molecular formulas would require exact counts of each molecular species (solvent molecules and ions) for the E4F1 system; exact stoichiometry is not provided in the extracted text."
+          },
+          {
+            "method": "From Volume",
+            "status": "rejected",
+            "reason": "Volume alone is insufficient because the atom-count requires mapping to the number of molecules/ions; the extracted text only provides a solvent-molecule range (300–400), not exact counts for E4F1."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "rejected",
+            "reason": "No gyration radius values are provided for E4F1."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "No amino-acid residue count is relevant/available for this non-biopolymer system."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "No PDB code is provided for the E4F1 system."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "Text lacks enough quantitative information (exact molecule/ion counts) to compute total atoms for E4F1."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 125.0,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 12625
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "E3F1",
+      "system_name": "E3F1 (3-ether units, single fluorinated terminal group per end)",
+      "system_role": "secondary",
+      "system_description": "Fluoroether electrolyte containing E3F1 solvent molecules at 1 M LiFSA salt concentration; used to study the short-chain regime with increased Li-ion hopping and LAG population.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "2019"
+      ],
+      "force_field": [
+        "OPLS-AA (fluoroethers & Li+)",
+        "CL&P (FSA)"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": 10,
+      "production_ensemble": "NVT",
+      "barostat": null,
+      "thermostat": "Nose–Hoover thermostat",
+      "long_range_electrostatics": "Particle–mesh Ewald (PME)",
+      "independent_runs": 3,
+      "protocol_method": [
+        "All-atom MD in GROMACS with PME electrostatics; charge scaling of Li+ and FSA by 0.8",
+        "NVT production at target temperature using Nose–Hoover thermostat for 300 ns; trajectory saved every 10 ps",
+        "Diffusion/transport computed from production trajectories via MSD and Green–Kubo-based conductivity decomposition"
+      ],
+      "run_simulation_length_ns": 300,
+      "max_run_simulation_length_ns": 300,
+      "total_simulation_length_ns": 900,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "Production MD duration is explicitly 300 ns per run in NVT; independent simulations are explicitly stated as three for averaged quantities, yielding 3×300 ns.",
+      "atom_count": 12625,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          5,
+          5,
+          5
+        ],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "rejected",
+            "reason": "No total atom count for the E3F1 simulation box is explicitly reported in the extracted text."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "rejected",
+            "reason": "Atom-count from molecular formulas would require exact counts of each molecular species (solvent molecules and ions) for the E3F1 system; exact stoichiometry is not provided in the extracted text."
+          },
+          {
+            "method": "From Volume",
+            "status": "rejected",
+            "reason": "Volume alone is insufficient because the atom-count requires mapping to the number of molecules/ions; the extracted text only provides a solvent-molecule range (300–400), not exact counts for E3F1."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "rejected",
+            "reason": "No gyration radius values are provided for E3F1."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "No amino-acid residue count is relevant/available for this non-biopolymer system."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "No PDB code is provided for the E3F1 system."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "Text lacks enough quantitative information (exact molecule/ion counts) to compute total atoms for E3F1."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 125.0,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 12625
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "E5F1",
+      "system_name": "E5F1 (5-ether units, single fluorinated terminal group per end)",
+      "system_role": "secondary",
+      "system_description": "Fluoroether electrolyte containing E5F1 solvent molecules at 1 M LiFSA salt concentration; used to study longer-chain regime with more stable Li–solvent coordination and reduced hopping.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "2019"
+      ],
+      "force_field": [
+        "OPLS-AA (fluoroethers & Li+)",
+        "CL&P (FSA)"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": 10,
+      "production_ensemble": "NVT",
+      "barostat": null,
+      "thermostat": "Nose–Hoover thermostat",
+      "long_range_electrostatics": "Particle–mesh Ewald (PME)",
+      "independent_runs": 3,
+      "protocol_method": [
+        "All-atom MD in GROMACS with PME electrostatics; charge scaling of Li+ and FSA by 0.8",
+        "NVT production at target temperature using Nose–Hoover thermostat for 300 ns; trajectory saved every 10 ps",
+        "Diffusion/transport computed from production trajectories via MSD and Green–Kubo-based conductivity decomposition"
+      ],
+      "run_simulation_length_ns": 300,
+      "max_run_simulation_length_ns": 300,
+      "total_simulation_length_ns": 900,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "Production MD duration is explicitly 300 ns per run in NVT; independent simulations are explicitly stated as three for averaged quantities, yielding 3×300 ns.",
+      "atom_count": 12625,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          5,
+          5,
+          5
+        ],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "rejected",
+            "reason": "No total atom count for the E5F1 simulation box is explicitly reported in the extracted text."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "rejected",
+            "reason": "Atom-count from molecular formulas would require exact counts of each molecular species (solvent molecules and ions) for the E5F1 system; exact stoichiometry is not provided in the extracted text."
+          },
+          {
+            "method": "From Volume",
+            "status": "rejected",
+            "reason": "Volume alone is insufficient because the atom-count requires mapping to the number of molecules/ions; the extracted text only provides a solvent-molecule range (300–400), not exact counts for E5F1."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "rejected",
+            "reason": "No gyration radius values are provided for E5F1."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "No amino-acid residue count is relevant/available for this non-biopolymer system."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "No PDB code is provided for the E5F1 system."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "Text lacks enough quantitative information (exact molecule/ion counts) to compute total atoms for E5F1."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 125.0,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 12625
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "E6F1",
+      "system_name": "E6F1 (6-ether units, single fluorinated terminal group per end)",
+      "system_role": "secondary",
+      "system_description": "Fluoroether electrolyte containing E6F1 solvent molecules at 1 M LiFSA salt concentration; used as the longest single-fluorinated terminal-group chain in comparisons and solvation free-energy trend analysis.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "2019"
+      ],
+      "force_field": [
+        "OPLS-AA (fluoroethers & Li+)",
+        "CL&P (FSA)"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": 10,
+      "production_ensemble": "NVT",
+      "barostat": null,
+      "thermostat": "Nose–Hoover thermostat",
+      "long_range_electrostatics": "Particle–mesh Ewald (PME)",
+      "independent_runs": 3,
+      "protocol_method": [
+        "All-atom MD in GROMACS with PME electrostatics; charge scaling of Li+ and FSA by 0.8",
+        "NVT production at target temperature using Nose–Hoover thermostat for 300 ns; trajectory saved every 10 ps",
+        "Diffusion/transport computed from production trajectories via MSD and Green–Kubo-based conductivity decomposition"
+      ],
+      "run_simulation_length_ns": 300,
+      "max_run_simulation_length_ns": 300,
+      "total_simulation_length_ns": 900,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "Production MD duration is explicitly 300 ns per run in NVT; independent simulations are explicitly stated as three for averaged quantities, yielding 3×300 ns.",
+      "atom_count": 12625,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          5,
+          5,
+          5
+        ],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "rejected",
+            "reason": "No total atom count for the E6F1 simulation box is explicitly reported in the extracted text."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "rejected",
+            "reason": "Atom-count from molecular formulas would require exact counts of each molecular species (solvent molecules and ions) for the E6F1 system; exact stoichiometry is not provided in the extracted text."
+          },
+          {
+            "method": "From Volume",
+            "status": "rejected",
+            "reason": "Volume alone is insufficient because the atom-count requires mapping to the number of molecules/ions; the extracted text only provides a solvent-molecule range (300–400), not exact counts for E6F1."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "rejected",
+            "reason": "No gyration radius values are provided for E6F1."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "No amino-acid residue count is relevant/available for this non-biopolymer system."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "No PDB code is provided for the E6F1 system."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "Text lacks enough quantitative information (exact molecule/ion counts) to compute total atoms for E6F1."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 125.0,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 12625
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "E3F2",
+      "system_name": "E3F2 (3-ether units, two fluorinated terminal groups per end)",
+      "system_role": "comparison",
+      "system_description": "Fluoroether electrolyte containing E3F2 solvent molecules at 1 M LiFSA salt concentration; used to compare fluorinated-terminal-group effects at short chain length vs E3F1.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "2019"
+      ],
+      "force_field": [
+        "OPLS-AA (fluoroethers & Li+)",
+        "CL&P (FSA)"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": 10,
+      "production_ensemble": "NVT",
+      "barostat": null,
+      "thermostat": "Nose–Hoover thermostat",
+      "long_range_electrostatics": "Particle–mesh Ewald (PME)",
+      "independent_runs": 3,
+      "protocol_method": [
+        "All-atom MD in GROMACS with PME electrostatics; charge scaling of Li+ and FSA by 0.8",
+        "NVT production at target temperature using Nose–Hoover thermostat for 300 ns; trajectory saved every 10 ps",
+        "Diffusion/transport computed from production trajectories via MSD and Green–Kubo-based conductivity decomposition"
+      ],
+      "run_simulation_length_ns": 300,
+      "max_run_simulation_length_ns": 300,
+      "total_simulation_length_ns": 900,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "Production MD duration is explicitly 300 ns per run in NVT; independent simulations are explicitly stated as three for averaged quantities, yielding 3×300 ns.",
+      "atom_count": 12625,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          5,
+          5,
+          5
+        ],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "rejected",
+            "reason": "No total atom count for the E3F2 simulation box is explicitly reported in the extracted text."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "rejected",
+            "reason": "Atom-count from molecular formulas would require exact counts of each molecular species (solvent molecules and ions) for the E3F2 system; exact stoichiometry is not provided in the extracted text."
+          },
+          {
+            "method": "From Volume",
+            "status": "rejected",
+            "reason": "Volume alone is insufficient because the atom-count requires mapping to the number of molecules/ions; the extracted text only provides a solvent-molecule range (300–400), not exact counts for E3F2."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "rejected",
+            "reason": "No gyration radius values are provided for E3F2."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "No amino-acid residue count is relevant/available for this non-biopolymer system."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "No PDB code is provided for the E3F2 system."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "Text lacks enough quantitative information (exact molecule/ion counts) to compute total atoms for E3F2."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 125.0,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 12625
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "E5F2",
+      "system_name": "E5F2 (5-ether units, two fluorinated terminal groups per end)",
+      "system_role": "comparison",
+      "system_description": "Fluoroether electrolyte containing E5F2 solvent molecules at 1 M LiFSA salt concentration; used to compare fluorinated-terminal-group effects at long-ish chain length vs E5F1.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "2019"
+      ],
+      "force_field": [
+        "OPLS-AA (fluoroethers & Li+)",
+        "CL&P (FSA)"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": 10,
+      "production_ensemble": "NVT",
+      "barostat": null,
+      "thermostat": "Nose–Hoover thermostat",
+      "long_range_electrostatics": "Particle–mesh Ewald (PME)",
+      "independent_runs": 3,
+      "protocol_method": [
+        "All-atom MD in GROMACS with PME electrostatics; charge scaling of Li+ and FSA by 0.8",
+        "NVT production at target temperature using Nose–Hoover thermostat for 300 ns; trajectory saved every 10 ps",
+        "Diffusion/transport computed from production trajectories via MSD and Green–Kubo-based conductivity decomposition"
+      ],
+      "run_simulation_length_ns": 300,
+      "max_run_simulation_length_ns": 300,
+      "total_simulation_length_ns": 900,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "Production MD duration is explicitly 300 ns per run in NVT; independent simulations are explicitly stated as three for averaged quantities, yielding 3×300 ns.",
+      "atom_count": 12625,
+      "atoms_identification_method": "From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted or derived box volume using N_atoms = 101 * Volume_nm3.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [
+          5,
+          5,
+          5
+        ],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "rejected",
+            "reason": "No total atom count for the E5F2 simulation box is explicitly reported in the extracted text."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "rejected",
+            "reason": "Atom-count from molecular formulas would require exact counts of each molecular species (solvent molecules and ions) for the E5F2 system; exact stoichiometry is not provided in the extracted text."
+          },
+          {
+            "method": "From Volume",
+            "status": "rejected",
+            "reason": "Volume alone is insufficient because the atom-count requires mapping to the number of molecules/ions; the extracted text only provides a solvent-molecule range (300–400), not exact counts for E5F2."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "rejected",
+            "reason": "No gyration radius values are provided for E5F2."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "No amino-acid residue count is relevant/available for this non-biopolymer system."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "No PDB code is provided for the E5F2 system."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "Text lacks enough quantitative information (exact molecule/ion counts) to compute total atoms for E5F2."
+          }
+        ],
+        "chosen_method": "From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": 125.0,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "From Volume",
+            "estimate": 12625
+          }
+        ],
+        "failure_reason": null
+      }
+    }
+  ],
+  "evidence": {
+    "field_evidence": [
+      {
+        "field_path": "paper.title",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "“Molecular engineering of fluoroether electrolytes for lithium metal batteries”"
+      },
+      {
+        "field_path": "paper.doi",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "DOI: 10.1039/d2me00135g"
+      },
+      {
+        "field_path": "paper.year",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "Mol. Syst. Des. Eng., 2023, 8, 195"
+      },
+      {
+        "field_path": "screening.article_type",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "Research article text describing “Here, we use all-atom molecular dynamics simulations …”"
+      },
+      {
+        "field_path": "screening.md_simulation_types",
+        "system_id": null,
+        "page": 2,
+        "section": "2 Results and discussion",
+        "snippet": "“Here, we use all-atom molecular dynamics simulations …”"
+      },
+      {
+        "field_path": "summary_metrics.md_software",
+        "system_id": null,
+        "page": 9,
+        "section": "4 Computational methods",
+        "snippet": "“Molecular dynamics (MD) simulations were performed using GROMACS version 2019 …”"
+      },
+      {
+        "field_path": "summary_metrics.force_field",
+        "system_id": null,
+        "page": 2,
+        "section": "2.1 Atomistic fluoroether solvent modeling and validation",
+        "snippet": "“modeled using the OPLS all-atom force field.” and “FSA anions … parameterized using the CL&P force field.”"
+      },
+      {
+        "field_path": "summary_metrics.time_step_fs",
+        "system_id": null,
+        "page": 9,
+        "section": "4 Computational methods",
+        "snippet": "“… and a time step of 2 fs.”"
+      },
+      {
+        "field_path": "summary_metrics.trajectory_recording_frequency_ps",
+        "system_id": null,
+        "page": 9,
+        "section": "4 Computational methods",
+        "snippet": "“MD trajectory data were stored every 10 ps.”"
+      },
+      {
+        "field_path": "summary_metrics.long_range_electrostatics",
+        "system_id": null,
+        "page": 9,
+        "section": "4 Computational methods",
+        "snippet": "“The particle–mesh-Ewald summation method was used to compute the electrostatic interactions.”"
+      },
+      {
+        "field_path": "systems[0].force_field",
+        "system_id": "E4F1",
+        "page": 9,
+        "section": "4 Computational methods",
+        "snippet": "“Solvent molecules and Li-ions were parameterized using the OPLS-AA force field … FSA anions were parameterized using the CL&P force field.”"
+      },
+      {
+        "field_path": "systems[0].md_software",
+        "system_id": "E4F1",
+        "page": 9,
+        "section": "4 Computational methods",
+        "snippet": "“GROMACS version 2019 …”"
+      },
+      {
+        "field_path": "systems[0].time_step_fs",
+        "system_id": "E4F1",
+        "page": 9,
+        "section": "4 Computational methods",
+        "snippet": "“… a time step of 2 fs.”"
+      },
+      {
+        "field_path": "systems[0].trajectory_recording_frequency_ps",
+        "system_id": "E4F1",
+        "page": 9,
+        "section": "4 Computational methods",
+        "snippet": "“MD trajectory data were stored every 10 ps.”"
+      },
+      {
+        "field_path": "systems[0].run_simulation_length_ns",
+        "system_id": "E4F1",
+        "page": 9,
+        "section": "4 Computational methods",
+        "snippet": "“Production runs were carried out in the NVT ensemble … for 300 ns.”"
+      },
+      {
+        "field_path": "systems[0].independent_runs",
+        "system_id": "E4F1",
+        "page": 3,
+        "section": "Fig. 2c caption",
+        "snippet": "“Each simulation data point is an average over three independent MD simulations …”"
+      },
+      {
+        "field_path": "systems[0].total_simulation_length_ns",
+        "system_id": "E4F1",
+        "page": 9,
+        "section": "4 Computational methods",
+        "snippet": "Production runs: “for 300 ns” and averaged over “three independent MD simulations.”"
+      },
+      {
+        "field_path": "systems[0].atom_inference_debug.box_side_lengths_nm",
+        "system_id": "E4F1",
+        "page": 9,
+        "section": "4 Computational methods",
+        "snippet": "“… in 5 × 5 × 5 nm3”"
+      },
+      {
+        "field_path": "summary_metrics.number_of_simulated_systems",
+        "system_id": null,
+        "page": 5,
+        "section": "Fig. 4b",
+        "snippet": "Ion speciation frequencies shown across E3F1, E4F1, E5F1, E6F1, E3F2, E5F2."
+      },
+      {
+        "field_path": "summary_metrics.total_simulation_length_ns",
+        "system_id": null,
+        "page": 9,
+        "section": "4 Computational methods",
+        "snippet": "“Production runs … for 300 ns” (and independent MD: “three independent MD simulations” for averaged data)."
+      },
+      {
+        "field_path": "systems[0].simulation_length_identification_method",
+        "system_id": "E4F1",
+        "page": 9,
+        "section": "4 Computational methods",
+        "snippet": "Direct statement: “for 300 ns”."
+      },
+      {
+        "field_path": "summary_metrics.atoms_identification_method",
+        "system_id": null,
+        "page": 9,
+        "section": "4 Computational methods",
+        "snippet": "Exact per-system atom counts are not provided in extracted text; only box size and solvent-molecule range (“300 to 400 solvent molecules”)."
+      },
+      {
+        "field_path": "systems[0].can_atoms_be_inferred",
+        "system_id": "E4F1",
+        "page": 9,
+        "section": "4 Computational methods",
+        "snippet": "Box size given and “300 to 400 solvent molecules” given, but Table S2 (exact counts) referenced and not extracted here."
+      },
+      {
+        "field_path": "summary_metrics.hpc_center",
+        "system_id": null,
+        "page": 11,
+        "section": "Acknowledgements",
+        "snippet": "“use of the computational resources at the University of Chicago's Research Computing Center (RCC) and the Argonne Leadership Computing Facility (ALCF)”"
+      },
+      {
+        "field_path": "summary_metrics.us_federal_funding_agencies",
+        "system_id": null,
+        "page": 11,
+        "section": "Acknowledgements",
+        "snippet": "“This work is supported by the Department of Energy…” and “NSF CAREER Award (CBET-2144454).”"
+      }
+    ]
+  }
+}

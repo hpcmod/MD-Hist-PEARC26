@@ -1,0 +1,1441 @@
+{
+  "paper": {
+    "title": "Effects of cryo-EM cooling on structural ensembles",
+    "year": 2022,
+    "doi": "10.1038/s41467-022-29332-2"
+  },
+  "screening": {
+    "article_type": [
+      "Original Research"
+    ],
+    "md_simulation_types": [
+      "All-Atomic"
+    ],
+    "is_original_research": true,
+    "has_relevant_atomistic_md": true,
+    "eligible_for_full_extraction": true,
+    "extraction_status": "eligible_for_full_extraction",
+    "screening_reason": null
+  },
+  "summary_metrics": {
+    "md_focus": "Phenomena study",
+    "simulation_or_experiment": "Simulation",
+    "area": "Biomolecules",
+    "us_federal_funding_agencies": [
+      "No"
+    ],
+    "funding_award_ids": [
+      "EXC 2067/1-390729940"
+    ],
+    "hpc_center": [],
+    "access_teragrid_xsede_award_ids": [],
+    "access_teragrid_xsede_resources": [],
+    "md_software": [
+      "GROMACS"
+    ],
+    "md_software_version": [
+      "5.181"
+    ],
+    "force_field": [
+      "amber99sb",
+      "SPC/E",
+      "Joung et al. K+Cl- ions"
+    ],
+    "time_step_fs": [
+      4
+    ],
+    "trajectory_recording_frequency_ps": [],
+    "production_ensemble": [
+      "NPT"
+    ],
+    "barostat": "Parrinello-Rahman (τp = 1 ps)",
+    "thermostat": "velocity rescaling (τT = 0.1 ps)",
+    "long_range_electrostatics": null,
+    "number_of_simulated_systems": 12,
+    "total_independent_runs": 452,
+    "typical_number_of_repetitions": 41,
+    "max_number_of_repetitions": 41,
+    "typical_run_simulation_length_ns": 4,
+    "max_simulation_length_ns": 3500,
+    "total_simulation_length_ns": 13989.85,
+    "typical_atoms_count": 945306,
+    "max_atoms_count": 945306,
+    "atoms_identification_method": "Globular Model - From Volume",
+    "protocol_method": [],
+    "can_atoms_be_inferred": true,
+    "can_simulation_length_be_inferred": true,
+    "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted residue count using the globular-model volume estimate.",
+    "simulation_length_identification_method": "Direct",
+    "simulation_length_reasoning_summary": "For each T-quench system, the cooling time span τc directly specifies the per-replica simulation length, and each τc uses 41 independent replicas. A separate pre-cooling control production simulation is reported as extended to 3.5 μs at 277.15 K. Total durations are summed as per-run length × number of replicas plus the control duration.",
+    "summary_derivation_note": "Typical run length and repetition count are taken from the primary T-quench system (τc = 4 ns, 41 replicas). Total simulation length is computed by summing all eligible T-quench replica durations (41 × Στc for τc ∈ {0.1,0.25,0.5,1,2,4,8,16,32,64,128} ns) and adding the control pre-cooling production duration (3.5 μs)."
+  },
+  "systems": [
+    {
+      "system_id": "pre_cooling_277K",
+      "system_name": "Ribosome ⋅ EF-Tu ⋅ kirromycin ensemble at 277.15 K (production 3.5 μs)",
+      "system_role": "control",
+      "system_description": "All-atom explicit-solvent MD production used to generate the 277.15 K structural ensemble from which 41 snapshots are extracted for the T-quench simulations.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "5.181"
+      ],
+      "force_field": [
+        "amber99sb",
+        "SPC/E",
+        "Joung et al. K+Cl- ions"
+      ],
+      "time_step_fs": 4,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": null,
+      "barostat": null,
+      "thermostat": null,
+      "long_range_electrostatics": null,
+      "independent_runs": 1,
+      "protocol_method": [
+        "All-atom explicit-solvent MD starting from a high-resolution cryo-EM structure",
+        "Temperature set to 277.15 K; production simulation extended to 3.5 μs",
+        "LINCS constraints for bond lengths",
+        "Virtual site constraints for hydrogens enabling a 4-fs integration step"
+      ],
+      "run_simulation_length_ns": 3500,
+      "max_run_simulation_length_ns": 3500,
+      "total_simulation_length_ns": 3500,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "The Methods state the production simulation at 277.15 K was extended to 3.5 μs; total duration equals run length × 1 independent production run.",
+      "atom_count": 945306,
+      "atoms_identification_method": "Globular Model - From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted residue count using the globular-model volume estimate.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": 11123,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "Total atom count for the simulated system is not explicitly reported in the provided text."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "Chemical composition (molecular formula counts for all components) is not provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Simulation box volume is not given."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No Rg candidates are provided."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "usable",
+            "reason": "Ribosome residue count is available from figure labels, enabling the globular-model atom estimate."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "No explicit PDB code and no PDB-derived residue count are provided in the extracted text."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "missing_inputs",
+            "reason": "No direct atom count or sufficient intermediate quantities are stated to infer atom count reliably."
+          }
+        ],
+        "chosen_method": "Globular Model - From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": 11123,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "Globular Model - From Volume",
+            "estimate": 945306
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "tquench_0p1ns",
+      "system_name": "T-quench cooling τc = 0.1 ns",
+      "system_role": "secondary",
+      "system_description": "41 independent T-quench MD replicas started from 41 snapshots of the ribosome ⋅ EF-Tu ⋅ kirromycin ensemble at 277.15 K; temperature is linearly decreased from 277.15 K to 77 K over τc.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "5.181"
+      ],
+      "force_field": [
+        "amber99sb",
+        "SPC/E",
+        "Joung et al. K+Cl- ions"
+      ],
+      "time_step_fs": 4,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello-Rahman (τp = 1 ps)",
+      "thermostat": "velocity rescaling (τT = 0.1 ps)",
+      "long_range_electrostatics": null,
+      "independent_runs": 41,
+      "protocol_method": [
+        "Start from 41 snapshots extracted from the 277.15 K trajectory (1000–3000 ns, every 50 ns)",
+        "For τc, run 41 simulations of length τc",
+        "Temperature is linearly decreased from 277.15 K to 77 K over the duration τc",
+        "Temperature controlled independently using velocity rescaling (τT = 0.1 ps)",
+        "Pressure coupled to a Parrinello-Rahman barostat (τp = 1 ps)",
+        "LINCS constraints for bond lengths; virtual site constraints for hydrogens (4-fs integration step)"
+      ],
+      "run_simulation_length_ns": 0.1,
+      "max_run_simulation_length_ns": 0.1,
+      "total_simulation_length_ns": 4.1,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "Methods state that for each τc, 41 simulations of length τc were run; here τc = 0.1 ns.",
+      "atom_count": 945306,
+      "atoms_identification_method": "Globular Model - From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted residue count using the globular-model volume estimate.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": 11123,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "Total atom count is not explicitly reported for the system."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No full chemical composition and counts are provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No box volume is provided."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No Rg candidates are given."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "usable",
+            "reason": "Residue count from figure labels allows the globular-model estimate."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "No explicit PDB code/residue count is provided in the extracted text."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "missing_inputs",
+            "reason": "Insufficient explicit quantities are available to infer a reliable atom count."
+          }
+        ],
+        "chosen_method": "Globular Model - From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": 11123,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "Globular Model - From Volume",
+            "estimate": 945306
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "tquench_0p25ns",
+      "system_name": "T-quench cooling τc = 0.25 ns",
+      "system_role": "secondary",
+      "system_description": "41 independent T-quench MD replicas with τc = 0.25 ns; temperature is linearly decreased from 277.15 K to 77 K.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "5.181"
+      ],
+      "force_field": [
+        "amber99sb",
+        "SPC/E",
+        "Joung et al. K+Cl- ions"
+      ],
+      "time_step_fs": 4,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello-Rahman (τp = 1 ps)",
+      "thermostat": "velocity rescaling (τT = 0.1 ps)",
+      "long_range_electrostatics": null,
+      "independent_runs": 41,
+      "protocol_method": [
+        "Start from 41 snapshots extracted from the 277.15 K trajectory (1000–3000 ns, every 50 ns)",
+        "Run 41 simulations of length τc",
+        "Temperature linearly decreased from 277.15 K to 77 K over τc",
+        "Velocity rescaling thermostat (τT = 0.1 ps)",
+        "Parrinello-Rahman barostat (τp = 1 ps)"
+      ],
+      "run_simulation_length_ns": 0.25,
+      "max_run_simulation_length_ns": 0.25,
+      "total_simulation_length_ns": 10.25,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "Methods specify 41 replicas each running for τc; here τc = 0.25 ns.",
+      "atom_count": 945306,
+      "atoms_identification_method": "Globular Model - From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted residue count using the globular-model volume estimate.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": 11123,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count is provided."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "Chemical formula counts are not given."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Box volume is not provided."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No Rg candidates are provided."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "usable",
+            "reason": "Residue count is available from figure labels."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "No PDB code/residue count supplied in extracted text."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "missing_inputs",
+            "reason": "Insufficient explicit quantities for atom-count inference."
+          }
+        ],
+        "chosen_method": "Globular Model - From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": 11123,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "Globular Model - From Volume",
+            "estimate": 945306
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "tquench_0p5ns",
+      "system_name": "T-quench cooling τc = 0.5 ns",
+      "system_role": "secondary",
+      "system_description": "41 independent T-quench MD replicas with τc = 0.5 ns; temperature is linearly decreased from 277.15 K to 77 K.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "5.181"
+      ],
+      "force_field": [
+        "amber99sb",
+        "SPC/E",
+        "Joung et al. K+Cl- ions"
+      ],
+      "time_step_fs": 4,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello-Rahman (τp = 1 ps)",
+      "thermostat": "velocity rescaling (τT = 0.1 ps)",
+      "long_range_electrostatics": null,
+      "independent_runs": 41,
+      "protocol_method": [
+        "Start from 41 snapshots extracted from the 277.15 K trajectory (1000–3000 ns, every 50 ns)",
+        "Run 41 simulations of length τc",
+        "Temperature linearly decreased from 277.15 K to 77 K over τc",
+        "Velocity rescaling thermostat (τT = 0.1 ps)",
+        "Parrinello-Rahman barostat (τp = 1 ps)"
+      ],
+      "run_simulation_length_ns": 0.5,
+      "max_run_simulation_length_ns": 0.5,
+      "total_simulation_length_ns": 20.5,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "Per-replica run length equals τc (0.5 ns) and there are 41 independent replicas.",
+      "atom_count": 945306,
+      "atoms_identification_method": "Globular Model - From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted residue count using the globular-model volume estimate.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": 11123,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No direct atom count is given."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No chemical formula components and counts are provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No box volume is given."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius candidates are provided."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "usable",
+            "reason": "Residue count from a figure allows use of the globular-model estimate."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "No explicit PDB code/residue count is available in extracted text."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "missing_inputs",
+            "reason": "Text does not include enough information for atom inference."
+          }
+        ],
+        "chosen_method": "Globular Model - From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": 11123,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "Globular Model - From Volume",
+            "estimate": 945306
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "tquench_1ns",
+      "system_name": "T-quench cooling τc = 1 ns",
+      "system_role": "secondary",
+      "system_description": "41 independent T-quench MD replicas with τc = 1 ns; temperature is linearly decreased from 277.15 K to 77 K.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "5.181"
+      ],
+      "force_field": [
+        "amber99sb",
+        "SPC/E",
+        "Joung et al. K+Cl- ions"
+      ],
+      "time_step_fs": 4,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello-Rahman (τp = 1 ps)",
+      "thermostat": "velocity rescaling (τT = 0.1 ps)",
+      "long_range_electrostatics": null,
+      "independent_runs": 41,
+      "protocol_method": [
+        "Start from 41 snapshots extracted from the 277.15 K trajectory (1000–3000 ns, every 50 ns)",
+        "Run 41 simulations of length τc",
+        "Temperature linearly decreased from 277.15 K to 77 K over τc",
+        "Velocity rescaling thermostat (τT = 0.1 ps)",
+        "Parrinello-Rahman barostat (τp = 1 ps)"
+      ],
+      "run_simulation_length_ns": 1,
+      "max_run_simulation_length_ns": 1,
+      "total_simulation_length_ns": 41,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "Methods define 41 independent simulations each running for τc; here τc = 1 ns.",
+      "atom_count": 945306,
+      "atoms_identification_method": "Globular Model - From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted residue count using the globular-model volume estimate.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": 11123,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count is reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "Chemical composition counts are not provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Simulation volume or box dimensions are not provided."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius values are provided."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "usable",
+            "reason": "Residue count is available."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "No PDB code/residue count given in extracted text."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "missing_inputs",
+            "reason": "Insufficient information to infer atom count directly."
+          }
+        ],
+        "chosen_method": "Globular Model - From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": 11123,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "Globular Model - From Volume",
+            "estimate": 945306
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "tquench_2ns",
+      "system_name": "T-quench cooling τc = 2 ns",
+      "system_role": "secondary",
+      "system_description": "41 independent T-quench MD replicas with τc = 2 ns; temperature is linearly decreased from 277.15 K to 77 K.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "5.181"
+      ],
+      "force_field": [
+        "amber99sb",
+        "SPC/E",
+        "Joung et al. K+Cl- ions"
+      ],
+      "time_step_fs": 4,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello-Rahman (τp = 1 ps)",
+      "thermostat": "velocity rescaling (τT = 0.1 ps)",
+      "long_range_electrostatics": null,
+      "independent_runs": 41,
+      "protocol_method": [
+        "Start from 41 snapshots extracted from the 277.15 K trajectory (1000–3000 ns, every 50 ns)",
+        "Run 41 simulations of length τc",
+        "Temperature linearly decreased from 277.15 K to 77 K over τc",
+        "Velocity rescaling thermostat (τT = 0.1 ps)",
+        "Parrinello-Rahman barostat (τp = 1 ps)"
+      ],
+      "run_simulation_length_ns": 2,
+      "max_run_simulation_length_ns": 2,
+      "total_simulation_length_ns": 82,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "Total duration equals 41 replicas × 2 ns each, as specified by τc.",
+      "atom_count": 945306,
+      "atoms_identification_method": "Globular Model - From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted residue count using the globular-model volume estimate.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": 11123,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "Total atom count is not explicitly reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No chemical composition counts are given."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No box volume or box dimensions are provided."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No Rg candidates are present."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "usable",
+            "reason": "Residue count is available for globular-model estimation."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "No explicit PDB code/residue count in extracted text."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "missing_inputs",
+            "reason": "Not enough information to infer atom count."
+          }
+        ],
+        "chosen_method": "Globular Model - From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": 11123,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "Globular Model - From Volume",
+            "estimate": 945306
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "tquench_4ns",
+      "system_name": "T-quench cooling τc = 4 ns",
+      "system_role": "primary",
+      "system_description": "41 independent T-quench MD replicas with τc = 4 ns; temperature is linearly decreased from 277.15 K to 77 K.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "5.181"
+      ],
+      "force_field": [
+        "amber99sb",
+        "SPC/E",
+        "Joung et al. K+Cl- ions"
+      ],
+      "time_step_fs": 4,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello-Rahman (τp = 1 ps)",
+      "thermostat": "velocity rescaling (τT = 0.1 ps)",
+      "long_range_electrostatics": null,
+      "independent_runs": 41,
+      "protocol_method": [
+        "Start from 41 snapshots extracted from the 277.15 K trajectory (1000–3000 ns, every 50 ns)",
+        "Run 41 simulations of length τc",
+        "Temperature linearly decreased from 277.15 K to 77 K over τc",
+        "Velocity rescaling thermostat (τT = 0.1 ps)",
+        "Parrinello-Rahman barostat (τp = 1 ps)"
+      ],
+      "run_simulation_length_ns": 4,
+      "max_run_simulation_length_ns": 4,
+      "total_simulation_length_ns": 164,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "Per the Methods, each τc uses 41 simulations of duration τc; here τc = 4 ns.",
+      "atom_count": 945306,
+      "atoms_identification_method": "Globular Model - From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted residue count using the globular-model volume estimate.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": 11123,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit atom count is reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No component molecular formulas and counts are given."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No simulation box volume/dimensions are provided."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration-radius values are extracted."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "usable",
+            "reason": "Residue count is available from figure labels."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "No PDB code/residue count is provided in extracted text."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "missing_inputs",
+            "reason": "Insufficient direct information in extracted text."
+          }
+        ],
+        "chosen_method": "Globular Model - From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": 11123,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "Globular Model - From Volume",
+            "estimate": 945306
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "tquench_8ns",
+      "system_name": "T-quench cooling τc = 8 ns",
+      "system_role": "secondary",
+      "system_description": "41 independent T-quench MD replicas with τc = 8 ns; temperature is linearly decreased from 277.15 K to 77 K.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "5.181"
+      ],
+      "force_field": [
+        "amber99sb",
+        "SPC/E",
+        "Joung et al. K+Cl- ions"
+      ],
+      "time_step_fs": 4,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello-Rahman (τp = 1 ps)",
+      "thermostat": "velocity rescaling (τT = 0.1 ps)",
+      "long_range_electrostatics": null,
+      "independent_runs": 41,
+      "protocol_method": [
+        "Start from 41 snapshots extracted from the 277.15 K trajectory (1000–3000 ns, every 50 ns)",
+        "Run 41 simulations of length τc",
+        "Temperature linearly decreased from 277.15 K to 77 K over τc",
+        "Velocity rescaling thermostat (τT = 0.1 ps)",
+        "Parrinello-Rahman barostat (τp = 1 ps)"
+      ],
+      "run_simulation_length_ns": 8,
+      "max_run_simulation_length_ns": 8,
+      "total_simulation_length_ns": 328,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "Total duration equals 41 independent replicas × τc (8 ns).",
+      "atom_count": 945306,
+      "atoms_identification_method": "Globular Model - From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted residue count using the globular-model volume estimate.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": 11123,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count is reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No chemical formula component counts are provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No box volume is provided."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No Rg candidates are provided."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "usable",
+            "reason": "Residue count from figures is available for globular-model estimation."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "No PDB code/residue count given in extracted text."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "missing_inputs",
+            "reason": "Insufficient information to infer atom count."
+          }
+        ],
+        "chosen_method": "Globular Model - From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": 11123,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "Globular Model - From Volume",
+            "estimate": 945306
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "tquench_16ns",
+      "system_name": "T-quench cooling τc = 16 ns",
+      "system_role": "secondary",
+      "system_description": "41 independent T-quench MD replicas with τc = 16 ns; temperature is linearly decreased from 277.15 K to 77 K.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "5.181"
+      ],
+      "force_field": [
+        "amber99sb",
+        "SPC/E",
+        "Joung et al. K+Cl- ions"
+      ],
+      "time_step_fs": 4,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello-Rahman (τp = 1 ps)",
+      "thermostat": "velocity rescaling (τT = 0.1 ps)",
+      "long_range_electrostatics": null,
+      "independent_runs": 41,
+      "protocol_method": [
+        "Start from 41 snapshots extracted from the 277.15 K trajectory (1000–3000 ns, every 50 ns)",
+        "Run 41 simulations of length τc",
+        "Temperature linearly decreased from 277.15 K to 77 K over τc",
+        "Velocity rescaling thermostat (τT = 0.1 ps)",
+        "Parrinello-Rahman barostat (τp = 1 ps)"
+      ],
+      "run_simulation_length_ns": 16,
+      "max_run_simulation_length_ns": 16,
+      "total_simulation_length_ns": 656,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "Methods specify per-τc replicas × τc run length; here 41 × 16 ns.",
+      "atom_count": 945306,
+      "atoms_identification_method": "Globular Model - From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted residue count using the globular-model volume estimate.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": 11123,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "Total atom count not explicitly provided."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No chemical formulas/counts are provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Box volume/dimensions are not provided."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No Rg values are provided."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "usable",
+            "reason": "Residue count available from figure labels."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "No explicit PDB code/residue count in extracted text."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "missing_inputs",
+            "reason": "Insufficient information for direct atom inference."
+          }
+        ],
+        "chosen_method": "Globular Model - From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": 11123,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "Globular Model - From Volume",
+            "estimate": 945306
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "tquench_32ns",
+      "system_name": "T-quench cooling τc = 32 ns",
+      "system_role": "secondary",
+      "system_description": "41 independent T-quench MD replicas with τc = 32 ns; temperature is linearly decreased from 277.15 K to 77 K.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "5.181"
+      ],
+      "force_field": [
+        "amber99sb",
+        "SPC/E",
+        "Joung et al. K+Cl- ions"
+      ],
+      "time_step_fs": 4,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello-Rahman (τp = 1 ps)",
+      "thermostat": "velocity rescaling (τT = 0.1 ps)",
+      "long_range_electrostatics": null,
+      "independent_runs": 41,
+      "protocol_method": [
+        "Start from 41 snapshots extracted from the 277.15 K trajectory (1000–3000 ns, every 50 ns)",
+        "Run 41 simulations of length τc",
+        "Temperature linearly decreased from 277.15 K to 77 K over τc",
+        "Velocity rescaling thermostat (τT = 0.1 ps)",
+        "Parrinello-Rahman barostat (τp = 1 ps)"
+      ],
+      "run_simulation_length_ns": 32,
+      "max_run_simulation_length_ns": 32,
+      "total_simulation_length_ns": 1312,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "Per-τc run length is τc (32 ns) and there are 41 independent replicas.",
+      "atom_count": 945306,
+      "atoms_identification_method": "Globular Model - From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted residue count using the globular-model volume estimate.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": 11123,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "Total atom count not explicitly reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "Chemical formula/count data not provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No box volume/dimensions provided."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No Rg candidates provided."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "usable",
+            "reason": "Residue count from figures is available."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "No explicit PDB code/residue count given."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "missing_inputs",
+            "reason": "Not enough info in extracted text."
+          }
+        ],
+        "chosen_method": "Globular Model - From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": 11123,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "Globular Model - From Volume",
+            "estimate": 945306
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "tquench_64ns",
+      "system_name": "T-quench cooling τc = 64 ns",
+      "system_role": "secondary",
+      "system_description": "41 independent T-quench MD replicas with τc = 64 ns; temperature is linearly decreased from 277.15 K to 77 K.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "5.181"
+      ],
+      "force_field": [
+        "amber99sb",
+        "SPC/E",
+        "Joung et al. K+Cl- ions"
+      ],
+      "time_step_fs": 4,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello-Rahman (τp = 1 ps)",
+      "thermostat": "velocity rescaling (τT = 0.1 ps)",
+      "long_range_electrostatics": null,
+      "independent_runs": 41,
+      "protocol_method": [
+        "Start from 41 snapshots extracted from the 277.15 K trajectory (1000–3000 ns, every 50 ns)",
+        "Run 41 simulations of length τc",
+        "Temperature linearly decreased from 277.15 K to 77 K over τc",
+        "Velocity rescaling thermostat (τT = 0.1 ps)",
+        "Parrinello-Rahman barostat (τp = 1 ps)"
+      ],
+      "run_simulation_length_ns": 64,
+      "max_run_simulation_length_ns": 64,
+      "total_simulation_length_ns": 2624,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "Total is computed from Methods: 41 replicas each of length τc, here τc = 64 ns.",
+      "atom_count": 945306,
+      "atoms_identification_method": "Globular Model - From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted residue count using the globular-model volume estimate.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": 11123,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit atom count is stated."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No full chemical formula component counts are given."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No volume or box dimensions given."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No Rg values provided."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "usable",
+            "reason": "Residue count from figures enables the globular-model estimate."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "No explicit PDB code/residue count in extracted text."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "missing_inputs",
+            "reason": "Insufficient explicit information."
+          }
+        ],
+        "chosen_method": "Globular Model - From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": 11123,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "Globular Model - From Volume",
+            "estimate": 945306
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "tquench_128ns",
+      "system_name": "T-quench cooling τc = 128 ns",
+      "system_role": "secondary",
+      "system_description": "41 independent T-quench MD replicas with τc = 128 ns; temperature is linearly decreased from 277.15 K to 77 K.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [
+        "5.181"
+      ],
+      "force_field": [
+        "amber99sb",
+        "SPC/E",
+        "Joung et al. K+Cl- ions"
+      ],
+      "time_step_fs": 4,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": "NPT",
+      "barostat": "Parrinello-Rahman (τp = 1 ps)",
+      "thermostat": "velocity rescaling (τT = 0.1 ps)",
+      "long_range_electrostatics": null,
+      "independent_runs": 41,
+      "protocol_method": [
+        "Start from 41 snapshots extracted from the 277.15 K trajectory (1000–3000 ns, every 50 ns)",
+        "Run 41 simulations of length τc",
+        "Temperature linearly decreased from 277.15 K to 77 K over τc",
+        "Velocity rescaling thermostat (τT = 0.1 ps)",
+        "Parrinello-Rahman barostat (τp = 1 ps)"
+      ],
+      "run_simulation_length_ns": 128,
+      "max_run_simulation_length_ns": 128,
+      "total_simulation_length_ns": 5248,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "Total duration equals 41 replicas × τc, with τc = 128 ns.",
+      "atom_count": 945306,
+      "atoms_identification_method": "Globular Model - From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted residue count using the globular-model volume estimate.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": 11123,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "Total atom count is not explicitly stated."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular composition and counts are given."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No box volume/dimensions are provided."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No Rg candidate values provided."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "usable",
+            "reason": "Residue count is available in figure labels."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "No explicit PDB code/residue count in extracted text."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "missing_inputs",
+            "reason": "No sufficient explicit info to infer atom count."
+          }
+        ],
+        "chosen_method": "Globular Model - From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": 11123,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "Globular Model - From Volume",
+            "estimate": 945306
+          }
+        ],
+        "failure_reason": null
+      }
+    }
+  ],
+  "evidence": {
+    "field_evidence": [
+      {
+        "field_path": "paper.title",
+        "system_id": null,
+        "page": 1,
+        "section": "ARTICLE",
+        "snippet": "Effects of cryo-EM cooling on structural ensembles"
+      },
+      {
+        "field_path": "paper.year",
+        "system_id": null,
+        "page": 1,
+        "section": "ARTICLE header",
+        "snippet": "Nature Communications | (2022) 13:1709"
+      },
+      {
+        "field_path": "paper.doi",
+        "system_id": null,
+        "page": 1,
+        "section": "ARTICLE header",
+        "snippet": "https://doi.org/10.1038/s41467-022-29332-2"
+      },
+      {
+        "field_path": "screening.md_simulation_types",
+        "system_id": null,
+        "page": 2,
+        "section": "Effects of different cooling rates on the ensemble",
+        "snippet": "we used explicit-solvent all-atom MD simulations of a ribosome ⋅ EF-Tu complex"
+      },
+      {
+        "field_path": "systems[0].md_software",
+        "system_id": "pre_cooling_277K",
+        "page": 10,
+        "section": "Structural ensemble before cooling",
+        "snippet": "The simulations were carried out using GROMACS 5.181, with the amber99sb force field, the SPC/E water model"
+      },
+      {
+        "field_path": "systems[1].force_field",
+        "system_id": "tquench_0p1ns",
+        "page": 10,
+        "section": "Structural ensemble before cooling",
+        "snippet": "and K+Cl− ion parameters by Joung et al."
+      },
+      {
+        "field_path": "systems[1].time_step_fs",
+        "system_id": "tquench_0p1ns",
+        "page": 10,
+        "section": "Structural ensemble before cooling",
+        "snippet": "Virtual site constraints for hydrogens allowed a 4-fs integration step."
+      },
+      {
+        "field_path": "systems[1].barostat",
+        "system_id": "tquench_0p1ns",
+        "page": 10,
+        "section": "T-quench simulations",
+        "snippet": "The pressure was coupled to a Parrinello-Rahman barostat (τp = 1 ps)."
+      },
+      {
+        "field_path": "systems[1].thermostat",
+        "system_id": "tquench_0p1ns",
+        "page": 10,
+        "section": "T-quench simulations",
+        "snippet": "temperatures of solute and solvent were controlled independently using velocity rescaling with a coupling constant of τT = 0.1 ps."
+      },
+      {
+        "field_path": "systems[0].run_simulation_length_ns",
+        "system_id": "pre_cooling_277K",
+        "page": 10,
+        "section": "Structural ensemble before cooling",
+        "snippet": "the production simulation was extended to 3.5μs."
+      },
+      {
+        "field_path": "systems[1].run_simulation_length_ns",
+        "system_id": "tquench_0p1ns",
+        "page": 10,
+        "section": "T-quench simulations",
+        "snippet": "T-quench simulations ... τc ∈ [0.1ns, 0.25ns, 0.5ns, 1ns, 2ns, 4ns, 8ns, 16ns, 32ns, 64ns, 128ns] ... For each cooling time span τc, 41 simulations of length τc were carried out"
+      },
+      {
+        "field_path": "systems[1].protocol_method",
+        "system_id": "tquench_0p1ns",
+        "page": 10,
+        "section": "T-quench simulations",
+        "snippet": "with the temperature linearly decreasing from 277.15 K to 77 K."
+      },
+      {
+        "field_path": "systems[6].atom_inference_debug.residue_count_from_figures",
+        "system_id": "tquench_4ns",
+        "page": 7,
+        "section": "Fig. 4",
+        "snippet": "ribosome (11123 residues)"
+      }
+    ]
+  }
+}

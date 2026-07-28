@@ -1,0 +1,1849 @@
+{
+  "paper": {
+    "title": "An Expanded Conformation of an Antibody Fab Region by X-Ray Scattering, Molecular Dynamics, and smFRET Identifies an Aggregation Mechanism",
+    "year": 2019,
+    "doi": "10.1016/j.jmb.2019.02.009"
+  },
+  "screening": {
+    "article_type": [
+      "Original Research"
+    ],
+    "md_simulation_types": [
+      "All-Atomic"
+    ],
+    "is_original_research": true,
+    "has_relevant_atomistic_md": true,
+    "eligible_for_full_extraction": true,
+    "extraction_status": "eligible_for_full_extraction",
+    "screening_reason": null
+  },
+  "summary_metrics": {
+    "md_focus": "Phenomena study",
+    "simulation_or_experiment": "Both",
+    "area": "Biomolecules",
+    "us_federal_funding_agencies": [
+      "NSF"
+    ],
+    "funding_award_ids": [
+      "CHE-1265821"
+    ],
+    "hpc_center": [
+      "UCL Legion High Performance Computing Facility"
+    ],
+    "access_teragrid_xsede_award_ids": [],
+    "access_teragrid_xsede_resources": [],
+    "md_software": [
+      "Gromacs"
+    ],
+    "md_software_version": [
+      "5.0"
+    ],
+    "force_field": [
+      "OPLS-AA/L all-atom force field"
+    ],
+    "time_step_fs": [
+      2
+    ],
+    "trajectory_recording_frequency_ps": [
+      10
+    ],
+    "production_ensemble": [],
+    "barostat": null,
+    "thermostat": null,
+    "long_range_electrostatics": null,
+    "number_of_simulated_systems": 15,
+    "total_independent_runs": 45,
+    "typical_number_of_repetitions": 3,
+    "max_number_of_repetitions": 3,
+    "typical_run_simulation_length_ns": 50,
+    "max_simulation_length_ns": 50,
+    "total_simulation_length_ns": 2250,
+    "typical_atoms_count": 78647,
+    "max_atoms_count": 80196,
+    "atoms_identification_method": "Gyration Radius - From Volume",
+    "protocol_method": [
+      "Generate Fab A33 homology model using Rosetta (template PDB ID 4KMT); compute residue protonation manually using PDB2PQR/PropKa for each pH.",
+      "Place in a cubic box with at least 10 Å water layer; solvate with SPC/E; add Cl− to neutralize and NaCl to 50 mM.",
+      "Energy minimize (steepest descent 2000 steps + conjugate gradient 5000 steps).",
+      "Equilibrate solvent/ions: 100 ps NVT at 300 K, then 100 ps NPT at atmospheric pressure (position-restricted).",
+      "Run production MD for 50 ns in Gromacs using OPLS-AA/L."
+    ],
+    "can_atoms_be_inferred": true,
+    "can_simulation_length_be_inferred": true,
+    "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted gyration radius using the Rg-to-volume model.",
+    "simulation_length_identification_method": "Direct",
+    "simulation_length_reasoning_summary": "Each pH/temperature condition was simulated for 50 ns and repeated with three independent simulations; 5 pH values × 3 temperatures × 3 repeats = 45 runs total.",
+    "summary_derivation_note": "Typical/maximum atoms count were taken from the primary (pH 3.5, 300 K) and the largest inferred pH (pH 4.5) across eligible AA systems. Total simulation length is summed over all eligible conditions: 15 systems × 3 repeats × 50 ns."
+  },
+  "systems": [
+    {
+      "system_id": "FabA33_pH3.5_T300",
+      "system_name": "Fab A33 homology model (all-atom), pH 3.5, T=300 K, IS=50 mM",
+      "system_role": "primary",
+      "system_description": null,
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "Gromacs"
+      ],
+      "md_software_version": [
+        "5.0"
+      ],
+      "force_field": [
+        "OPLS-AA/L all-atom force field"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": 10,
+      "production_ensemble": null,
+      "barostat": null,
+      "thermostat": null,
+      "long_range_electrostatics": null,
+      "independent_runs": 3,
+      "protocol_method": [
+        "Set protonation states manually for each pH using PDB2PQR/PropKa.",
+        "Solvate Fab A33 in SPC/E water in a cubic box with ≥10.0 Å water layer from the protein surface; add Cl− to neutralize and NaCl to 50 mM.",
+        "Energy minimize (steepest descent 2000 steps + conjugate gradient 5000 steps).",
+        "Equilibrate: 100 ps NVT at 300 K, then 100 ps NPT at atmospheric pressure (position-restricted).",
+        "Run MD for 50 ns at the specified temperature; save trajectories every 10 ps."
+      ],
+      "run_simulation_length_ns": 50,
+      "max_run_simulation_length_ns": 50,
+      "total_simulation_length_ns": 150,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "The paper states production MD was carried out for 50 ns at each pH/temperature condition, and that three independent simulations were performed for each of the 15 conditions; 50 ns × 3 runs = 150 ns total.",
+      "atom_count": 78647,
+      "atoms_identification_method": "Gyration Radius - From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted gyration radius using the Rg-to-volume model.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [
+          2.7,
+          2.58
+        ],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "4KMT"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count for the all-atom simulated system was reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No chemical composition/formula of the simulated construct (including ions/water count) was provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit cubic box side length/box volume (in nm^3) was reported."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "usable",
+            "reason": "SAXS reported Rg at pH 3.5 is provided (Rg=2.70 nm), enabling use of the provided empirical conversion."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No residue count for the full Fab A33 construct was explicitly reported."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "A PDB template ID was used for homology modeling, but the required residue count from PDB is not provided."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "Insufficient explicit geometric/compositional details were available to infer an accurate atom count."
+          }
+        ],
+        "chosen_method": "Gyration Radius - From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": 2.7,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "Gyration Radius - From Volume",
+            "estimate": 78647
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "FabA33_pH3.5_T340",
+      "system_name": "Fab A33 homology model (all-atom), pH 3.5, T=340 K, IS=50 mM",
+      "system_role": null,
+      "system_description": null,
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "Gromacs"
+      ],
+      "md_software_version": [
+        "5.0"
+      ],
+      "force_field": [
+        "OPLS-AA/L all-atom force field"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": 10,
+      "production_ensemble": null,
+      "barostat": null,
+      "thermostat": null,
+      "long_range_electrostatics": null,
+      "independent_runs": 3,
+      "protocol_method": [
+        "Set protonation states manually for each pH using PDB2PQR/PropKa.",
+        "Solvate Fab A33 in SPC/E water in a cubic box with ≥10.0 Å water layer from the protein surface; add Cl− to neutralize and NaCl to 50 mM.",
+        "Energy minimize (steepest descent 2000 steps + conjugate gradient 5000 steps).",
+        "Equilibrate: 100 ps NVT at 300 K, then 100 ps NPT at atmospheric pressure (position-restricted).",
+        "Run MD for 50 ns at the specified temperature; save trajectories every 10 ps."
+      ],
+      "run_simulation_length_ns": 50,
+      "max_run_simulation_length_ns": 50,
+      "total_simulation_length_ns": 150,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "The paper states production MD was carried out for 50 ns at each pH/temperature condition, and that three independent simulations were performed for each of the 15 conditions; 50 ns × 3 runs = 150 ns total.",
+      "atom_count": 78647,
+      "atoms_identification_method": "Gyration Radius - From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted gyration radius using the Rg-to-volume model.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [
+          2.7
+        ],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "4KMT"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count for the all-atom simulated system was reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No chemical composition/formula of the simulated construct (including ions/water count) was provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit cubic box side length/box volume (in nm^3) was reported."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "usable",
+            "reason": "SAXS reported Rg at pH 3.5 is provided (Rg=2.70 nm), enabling use of the provided empirical conversion."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No residue count for the full Fab A33 construct was explicitly reported."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "A PDB template ID was used for homology modeling, but the required residue count from PDB is not provided."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "Insufficient explicit geometric/compositional details were available to infer an accurate atom count."
+          }
+        ],
+        "chosen_method": "Gyration Radius - From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": 2.7,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "Gyration Radius - From Volume",
+            "estimate": 78647
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "FabA33_pH3.5_T380",
+      "system_name": "Fab A33 homology model (all-atom), pH 3.5, T=380 K, IS=50 mM",
+      "system_role": null,
+      "system_description": null,
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "Gromacs"
+      ],
+      "md_software_version": [
+        "5.0"
+      ],
+      "force_field": [
+        "OPLS-AA/L all-atom force field"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": 10,
+      "production_ensemble": null,
+      "barostat": null,
+      "thermostat": null,
+      "long_range_electrostatics": null,
+      "independent_runs": 3,
+      "protocol_method": [
+        "Set protonation states manually for each pH using PDB2PQR/PropKa.",
+        "Solvate Fab A33 in SPC/E water in a cubic box with ≥10.0 Å water layer from the protein surface; add Cl− to neutralize and NaCl to 50 mM.",
+        "Energy minimize (steepest descent 2000 steps + conjugate gradient 5000 steps).",
+        "Equilibrate: 100 ps NVT at 300 K, then 100 ps NPT at atmospheric pressure (position-restricted).",
+        "Run MD for 50 ns at the specified temperature; save trajectories every 10 ps."
+      ],
+      "run_simulation_length_ns": 50,
+      "max_run_simulation_length_ns": 50,
+      "total_simulation_length_ns": 150,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "The paper states production MD was carried out for 50 ns at each pH/temperature condition, and that three independent simulations were performed for each of the 15 conditions; 50 ns × 3 runs = 150 ns total.",
+      "atom_count": 78647,
+      "atoms_identification_method": "Gyration Radius - From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted gyration radius using the Rg-to-volume model.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [
+          2.7
+        ],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "4KMT"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count for the all-atom simulated system was reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No chemical composition/formula of the simulated construct (including ions/water count) was provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit cubic box side length/box volume (in nm^3) was reported."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "usable",
+            "reason": "SAXS reported Rg at pH 3.5 is provided (Rg=2.70 nm), enabling use of the provided empirical conversion."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No residue count for the full Fab A33 construct was explicitly reported."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "A PDB template ID was used for homology modeling, but the required residue count from PDB is not provided."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "Insufficient explicit geometric/compositional details were available to infer an accurate atom count."
+          }
+        ],
+        "chosen_method": "Gyration Radius - From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": 2.7,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "Gyration Radius - From Volume",
+            "estimate": 78647
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "FabA33_pH4.5_T300",
+      "system_name": "Fab A33 homology model (all-atom), pH 4.5, T=300 K, IS=50 mM",
+      "system_role": null,
+      "system_description": null,
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "Gromacs"
+      ],
+      "md_software_version": [
+        "5.0"
+      ],
+      "force_field": [
+        "OPLS-AA/L all-atom force field"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": 10,
+      "production_ensemble": null,
+      "barostat": null,
+      "thermostat": null,
+      "long_range_electrostatics": null,
+      "independent_runs": 3,
+      "protocol_method": [
+        "Set protonation states manually for each pH using PDB2PQR/PropKa.",
+        "Solvate Fab A33 in SPC/E water in a cubic box with ≥10.0 Å water layer from the protein surface; add Cl− to neutralize and NaCl to 50 mM.",
+        "Energy minimize (steepest descent 2000 steps + conjugate gradient 5000 steps).",
+        "Equilibrate: 100 ps NVT at 300 K, then 100 ps NPT at atmospheric pressure (position-restricted).",
+        "Run MD for 50 ns at the specified temperature; save trajectories every 10 ps."
+      ],
+      "run_simulation_length_ns": 50,
+      "max_run_simulation_length_ns": 50,
+      "total_simulation_length_ns": 150,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "The paper states production MD was carried out for 50 ns at each pH/temperature condition, and that three independent simulations were performed for each of the 15 conditions; 50 ns × 3 runs = 150 ns total.",
+      "atom_count": 80196,
+      "atoms_identification_method": "Gyration Radius - From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted gyration radius using the Rg-to-volume model.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [
+          2.73
+        ],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "4KMT"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count for the all-atom simulated system was reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No chemical composition/formula of the simulated construct (including ions/water count) was provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit cubic box side length/box volume (in nm^3) was reported."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "usable",
+            "reason": "SAXS reported Rg at pH 4.5 is provided (Rg=2.73 nm), enabling use of the provided empirical conversion."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No residue count for the full Fab A33 construct was explicitly reported."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "A PDB template ID was used for homology modeling, but the required residue count from PDB is not provided."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "Insufficient explicit geometric/compositional details were available to infer an accurate atom count."
+          }
+        ],
+        "chosen_method": "Gyration Radius - From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": 2.73,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "Gyration Radius - From Volume",
+            "estimate": 80196
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "FabA33_pH4.5_T340",
+      "system_name": "Fab A33 homology model (all-atom), pH 4.5, T=340 K, IS=50 mM",
+      "system_role": null,
+      "system_description": null,
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "Gromacs"
+      ],
+      "md_software_version": [
+        "5.0"
+      ],
+      "force_field": [
+        "OPLS-AA/L all-atom force field"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": 10,
+      "production_ensemble": null,
+      "barostat": null,
+      "thermostat": null,
+      "long_range_electrostatics": null,
+      "independent_runs": 3,
+      "protocol_method": [
+        "Set protonation states manually for each pH using PDB2PQR/PropKa.",
+        "Solvate Fab A33 in SPC/E water in a cubic box with ≥10.0 Å water layer from the protein surface; add Cl− to neutralize and NaCl to 50 mM.",
+        "Energy minimize (steepest descent 2000 steps + conjugate gradient 5000 steps).",
+        "Equilibrate: 100 ps NVT at 300 K, then 100 ps NPT at atmospheric pressure (position-restricted).",
+        "Run MD for 50 ns at the specified temperature; save trajectories every 10 ps."
+      ],
+      "run_simulation_length_ns": 50,
+      "max_run_simulation_length_ns": 50,
+      "total_simulation_length_ns": 150,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "The paper states production MD was carried out for 50 ns at each pH/temperature condition, and that three independent simulations were performed for each of the 15 conditions; 50 ns × 3 runs = 150 ns total.",
+      "atom_count": 80196,
+      "atoms_identification_method": "Gyration Radius - From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted gyration radius using the Rg-to-volume model.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [
+          2.73
+        ],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "4KMT"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count for the all-atom simulated system was reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No chemical composition/formula of the simulated construct (including ions/water count) was provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit cubic box side length/box volume (in nm^3) was reported."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "usable",
+            "reason": "SAXS reported Rg at pH 4.5 is provided (Rg=2.73 nm), enabling use of the provided empirical conversion."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No residue count for the full Fab A33 construct was explicitly reported."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "A PDB template ID was used for homology modeling, but the required residue count from PDB is not provided."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "Insufficient explicit geometric/compositional details were available to infer an accurate atom count."
+          }
+        ],
+        "chosen_method": "Gyration Radius - From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": 2.73,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "Gyration Radius - From Volume",
+            "estimate": 80196
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "FabA33_pH4.5_T380",
+      "system_name": "Fab A33 homology model (all-atom), pH 4.5, T=380 K, IS=50 mM",
+      "system_role": null,
+      "system_description": null,
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "Gromacs"
+      ],
+      "md_software_version": [
+        "5.0"
+      ],
+      "force_field": [
+        "OPLS-AA/L all-atom force field"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": 10,
+      "production_ensemble": null,
+      "barostat": null,
+      "thermostat": null,
+      "long_range_electrostatics": null,
+      "independent_runs": 3,
+      "protocol_method": [
+        "Set protonation states manually for each pH using PDB2PQR/PropKa.",
+        "Solvate Fab A33 in SPC/E water in a cubic box with ≥10.0 Å water layer from the protein surface; add Cl− to neutralize and NaCl to 50 mM.",
+        "Energy minimize (steepest descent 2000 steps + conjugate gradient 5000 steps).",
+        "Equilibrate: 100 ps NVT at 300 K, then 100 ps NPT at atmospheric pressure (position-restricted).",
+        "Run MD for 50 ns at the specified temperature; save trajectories every 10 ps."
+      ],
+      "run_simulation_length_ns": 50,
+      "max_run_simulation_length_ns": 50,
+      "total_simulation_length_ns": 150,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "The paper states production MD was carried out for 50 ns at each pH/temperature condition, and that three independent simulations were performed for each of the 15 conditions; 50 ns × 3 runs = 150 ns total.",
+      "atom_count": 80196,
+      "atoms_identification_method": "Gyration Radius - From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted gyration radius using the Rg-to-volume model.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [
+          2.73
+        ],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "4KMT"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count for the all-atom simulated system was reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No chemical composition/formula of the simulated construct (including ions/water count) was provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit cubic box side length/box volume (in nm^3) was reported."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "usable",
+            "reason": "SAXS reported Rg at pH 4.5 is provided (Rg=2.73 nm), enabling use of the provided empirical conversion."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No residue count for the full Fab A33 construct was explicitly reported."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "A PDB template ID was used for homology modeling, but the required residue count from PDB is not provided."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "Insufficient explicit geometric/compositional details were available to infer an accurate atom count."
+          }
+        ],
+        "chosen_method": "Gyration Radius - From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": 2.73,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "Gyration Radius - From Volume",
+            "estimate": 80196
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "FabA33_pH5.5_T300",
+      "system_name": "Fab A33 homology model (all-atom), pH 5.5, T=300 K, IS=50 mM",
+      "system_role": null,
+      "system_description": null,
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "Gromacs"
+      ],
+      "md_software_version": [
+        "5.0"
+      ],
+      "force_field": [
+        "OPLS-AA/L all-atom force field"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": 10,
+      "production_ensemble": null,
+      "barostat": null,
+      "thermostat": null,
+      "long_range_electrostatics": null,
+      "independent_runs": 3,
+      "protocol_method": [
+        "Set protonation states manually for each pH using PDB2PQR/PropKa.",
+        "Solvate Fab A33 in SPC/E water in a cubic box with ≥10.0 Å water layer from the protein surface; add Cl− to neutralize and NaCl to 50 mM.",
+        "Energy minimize (steepest descent 2000 steps + conjugate gradient 5000 steps).",
+        "Equilibrate: 100 ps NVT at 300 K, then 100 ps NPT at atmospheric pressure (position-restricted).",
+        "Run MD for 50 ns at the specified temperature; save trajectories every 10 ps."
+      ],
+      "run_simulation_length_ns": 50,
+      "max_run_simulation_length_ns": 50,
+      "total_simulation_length_ns": 150,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "The paper states production MD was carried out for 50 ns at each pH/temperature condition, and that three independent simulations were performed for each of the 15 conditions; 50 ns × 3 runs = 150 ns total.",
+      "atom_count": 79162,
+      "atoms_identification_method": "Gyration Radius - From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted gyration radius using the Rg-to-volume model.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [
+          2.71
+        ],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "4KMT"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count for the all-atom simulated system was reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No chemical composition/formula of the simulated construct (including ions/water count) was provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit cubic box side length/box volume (in nm^3) was reported."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "usable",
+            "reason": "SAXS reported Rg at pH 5.5 is provided (Rg=2.71 nm), enabling use of the provided empirical conversion."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No residue count for the full Fab A33 construct was explicitly reported."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "A PDB template ID was used for homology modeling, but the required residue count from PDB is not provided."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "Insufficient explicit geometric/compositional details were available to infer an accurate atom count."
+          }
+        ],
+        "chosen_method": "Gyration Radius - From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": 2.71,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "Gyration Radius - From Volume",
+            "estimate": 79162
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "FabA33_pH5.5_T340",
+      "system_name": "Fab A33 homology model (all-atom), pH 5.5, T=340 K, IS=50 mM",
+      "system_role": null,
+      "system_description": null,
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "Gromacs"
+      ],
+      "md_software_version": [
+        "5.0"
+      ],
+      "force_field": [
+        "OPLS-AA/L all-atom force field"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": 10,
+      "production_ensemble": null,
+      "barostat": null,
+      "thermostat": null,
+      "long_range_electrostatics": null,
+      "independent_runs": 3,
+      "protocol_method": [
+        "Set protonation states manually for each pH using PDB2PQR/PropKa.",
+        "Solvate Fab A33 in SPC/E water in a cubic box with ≥10.0 Å water layer from the protein surface; add Cl− to neutralize and NaCl to 50 mM.",
+        "Energy minimize (steepest descent 2000 steps + conjugate gradient 5000 steps).",
+        "Equilibrate: 100 ps NVT at 300 K, then 100 ps NPT at atmospheric pressure (position-restricted).",
+        "Run MD for 50 ns at the specified temperature; save trajectories every 10 ps."
+      ],
+      "run_simulation_length_ns": 50,
+      "max_run_simulation_length_ns": 50,
+      "total_simulation_length_ns": 150,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "The paper states production MD was carried out for 50 ns at each pH/temperature condition, and that three independent simulations were performed for each of the 15 conditions; 50 ns × 3 runs = 150 ns total.",
+      "atom_count": 79162,
+      "atoms_identification_method": "Gyration Radius - From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted gyration radius using the Rg-to-volume model.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [
+          2.71
+        ],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "4KMT"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count for the all-atom simulated system was reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No chemical composition/formula of the simulated construct (including ions/water count) was provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit cubic box side length/box volume (in nm^3) was reported."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "usable",
+            "reason": "SAXS reported Rg at pH 5.5 is provided (Rg=2.71 nm), enabling use of the provided empirical conversion."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No residue count for the full Fab A33 construct was explicitly reported."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "A PDB template ID was used for homology modeling, but the required residue count from PDB is not provided."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "Insufficient explicit geometric/compositional details were available to infer an accurate atom count."
+          }
+        ],
+        "chosen_method": "Gyration Radius - From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": 2.71,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "Gyration Radius - From Volume",
+            "estimate": 79162
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "FabA33_pH5.5_T380",
+      "system_name": "Fab A33 homology model (all-atom), pH 5.5, T=380 K, IS=50 mM",
+      "system_role": null,
+      "system_description": null,
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "Gromacs"
+      ],
+      "md_software_version": [
+        "5.0"
+      ],
+      "force_field": [
+        "OPLS-AA/L all-atom force field"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": 10,
+      "production_ensemble": null,
+      "barostat": null,
+      "thermostat": null,
+      "long_range_electrostatics": null,
+      "independent_runs": 3,
+      "protocol_method": [
+        "Set protonation states manually for each pH using PDB2PQR/PropKa.",
+        "Solvate Fab A33 in SPC/E water in a cubic box with ≥10.0 Å water layer from the protein surface; add Cl− to neutralize and NaCl to 50 mM.",
+        "Energy minimize (steepest descent 2000 steps + conjugate gradient 5000 steps).",
+        "Equilibrate: 100 ps NVT at 300 K, then 100 ps NPT at atmospheric pressure (position-restricted).",
+        "Run MD for 50 ns at the specified temperature; save trajectories every 10 ps."
+      ],
+      "run_simulation_length_ns": 50,
+      "max_run_simulation_length_ns": 50,
+      "total_simulation_length_ns": 150,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "The paper states production MD was carried out for 50 ns at each pH/temperature condition, and that three independent simulations were performed for each of the 15 conditions; 50 ns × 3 runs = 150 ns total.",
+      "atom_count": 79162,
+      "atoms_identification_method": "Gyration Radius - From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted gyration radius using the Rg-to-volume model.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [
+          2.71
+        ],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "4KMT"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count for the all-atom simulated system was reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No chemical composition/formula of the simulated construct (including ions/water count) was provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit cubic box side length/box volume (in nm^3) was reported."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "usable",
+            "reason": "SAXS reported Rg at pH 5.5 is provided (Rg=2.71 nm), enabling use of the provided empirical conversion."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No residue count for the full Fab A33 construct was explicitly reported."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "A PDB template ID was used for homology modeling, but the required residue count from PDB is not provided."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "Insufficient explicit geometric/compositional details were available to infer an accurate atom count."
+          }
+        ],
+        "chosen_method": "Gyration Radius - From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": 2.71,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "Gyration Radius - From Volume",
+            "estimate": 79162
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "FabA33_pH7.0_T300",
+      "system_name": "Fab A33 homology model (all-atom), pH 7.0, T=300 K, IS=50 mM",
+      "system_role": "comparison",
+      "system_description": null,
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "Gromacs"
+      ],
+      "md_software_version": [
+        "5.0"
+      ],
+      "force_field": [
+        "OPLS-AA/L all-atom force field"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": 10,
+      "production_ensemble": null,
+      "barostat": null,
+      "thermostat": null,
+      "long_range_electrostatics": null,
+      "independent_runs": 3,
+      "protocol_method": [
+        "Set protonation states manually for each pH using PDB2PQR/PropKa.",
+        "Solvate Fab A33 in SPC/E water in a cubic box with ≥10.0 Å water layer from the protein surface; add Cl− to neutralize and NaCl to 50 mM.",
+        "Energy minimize (steepest descent 2000 steps + conjugate gradient 5000 steps).",
+        "Equilibrate: 100 ps NVT at 300 K, then 100 ps NPT at atmospheric pressure (position-restricted).",
+        "Run MD for 50 ns at the specified temperature; save trajectories every 10 ps."
+      ],
+      "run_simulation_length_ns": 50,
+      "max_run_simulation_length_ns": 50,
+      "total_simulation_length_ns": 150,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "The paper states production MD was carried out for 50 ns at each pH/temperature condition, and that three independent simulations were performed for each of the 15 conditions; 50 ns × 3 runs = 150 ns total.",
+      "atom_count": 74615,
+      "atoms_identification_method": "Gyration Radius - From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted gyration radius using the Rg-to-volume model.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [
+          2.62,
+          2.52
+        ],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "4KMT"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count for the all-atom simulated system was reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No chemical composition/formula of the simulated construct (including ions/water count) was provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit cubic box side length/box volume (in nm^3) was reported."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "usable",
+            "reason": "SAXS reported Rg at pH 7.0 is provided (Rg=2.62 nm), enabling use of the provided empirical conversion."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No residue count for the full Fab A33 construct was explicitly reported."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "A PDB template ID was used for homology modeling, but the required residue count from PDB is not provided."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "Insufficient explicit geometric/compositional details were available to infer an accurate atom count."
+          }
+        ],
+        "chosen_method": "Gyration Radius - From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": 2.62,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "Gyration Radius - From Volume",
+            "estimate": 74615
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "FabA33_pH7.0_T340",
+      "system_name": "Fab A33 homology model (all-atom), pH 7.0, T=340 K, IS=50 mM",
+      "system_role": null,
+      "system_description": null,
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "Gromacs"
+      ],
+      "md_software_version": [
+        "5.0"
+      ],
+      "force_field": [
+        "OPLS-AA/L all-atom force field"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": 10,
+      "production_ensemble": null,
+      "barostat": null,
+      "thermostat": null,
+      "long_range_electrostatics": null,
+      "independent_runs": 3,
+      "protocol_method": [
+        "Set protonation states manually for each pH using PDB2PQR/PropKa.",
+        "Solvate Fab A33 in SPC/E water in a cubic box with ≥10.0 Å water layer from the protein surface; add Cl− to neutralize and NaCl to 50 mM.",
+        "Energy minimize (steepest descent 2000 steps + conjugate gradient 5000 steps).",
+        "Equilibrate: 100 ps NVT at 300 K, then 100 ps NPT at atmospheric pressure (position-restricted).",
+        "Run MD for 50 ns at the specified temperature; save trajectories every 10 ps."
+      ],
+      "run_simulation_length_ns": 50,
+      "max_run_simulation_length_ns": 50,
+      "total_simulation_length_ns": 150,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "The paper states production MD was carried out for 50 ns at each pH/temperature condition, and that three independent simulations were performed for each of the 15 conditions; 50 ns × 3 runs = 150 ns total.",
+      "atom_count": 74615,
+      "atoms_identification_method": "Gyration Radius - From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted gyration radius using the Rg-to-volume model.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [
+          2.62
+        ],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "4KMT"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count for the all-atom simulated system was reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No chemical composition/formula of the simulated construct (including ions/water count) was provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit cubic box side length/box volume (in nm^3) was reported."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "usable",
+            "reason": "SAXS reported Rg at pH 7.0 is provided (Rg=2.62 nm), enabling use of the provided empirical conversion."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No residue count for the full Fab A33 construct was explicitly reported."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "A PDB template ID was used for homology modeling, but the required residue count from PDB is not provided."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "Insufficient explicit geometric/compositional details were available to infer an accurate atom count."
+          }
+        ],
+        "chosen_method": "Gyration Radius - From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": 2.62,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "Gyration Radius - From Volume",
+            "estimate": 74615
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "FabA33_pH7.0_T380",
+      "system_name": "Fab A33 homology model (all-atom), pH 7.0, T=380 K, IS=50 mM",
+      "system_role": null,
+      "system_description": null,
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "Gromacs"
+      ],
+      "md_software_version": [
+        "5.0"
+      ],
+      "force_field": [
+        "OPLS-AA/L all-atom force field"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": 10,
+      "production_ensemble": null,
+      "barostat": null,
+      "thermostat": null,
+      "long_range_electrostatics": null,
+      "independent_runs": 3,
+      "protocol_method": [
+        "Set protonation states manually for each pH using PDB2PQR/PropKa.",
+        "Solvate Fab A33 in SPC/E water in a cubic box with ≥10.0 Å water layer from the protein surface; add Cl− to neutralize and NaCl to 50 mM.",
+        "Energy minimize (steepest descent 2000 steps + conjugate gradient 5000 steps).",
+        "Equilibrate: 100 ps NVT at 300 K, then 100 ps NPT at atmospheric pressure (position-restricted).",
+        "Run MD for 50 ns at the specified temperature; save trajectories every 10 ps."
+      ],
+      "run_simulation_length_ns": 50,
+      "max_run_simulation_length_ns": 50,
+      "total_simulation_length_ns": 150,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "The paper states production MD was carried out for 50 ns at each pH/temperature condition, and that three independent simulations were performed for each of the 15 conditions; 50 ns × 3 runs = 150 ns total.",
+      "atom_count": 74615,
+      "atoms_identification_method": "Gyration Radius - From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted gyration radius using the Rg-to-volume model.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [
+          2.62
+        ],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "4KMT"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count for the all-atom simulated system was reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No chemical composition/formula of the simulated construct (including ions/water count) was provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit cubic box side length/box volume (in nm^3) was reported."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "usable",
+            "reason": "SAXS reported Rg at pH 7.0 is provided (Rg=2.62 nm), enabling use of the provided empirical conversion."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No residue count for the full Fab A33 construct was explicitly reported."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "A PDB template ID was used for homology modeling, but the required residue count from PDB is not provided."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "Insufficient explicit geometric/compositional details were available to infer an accurate atom count."
+          }
+        ],
+        "chosen_method": "Gyration Radius - From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": 2.62,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "Gyration Radius - From Volume",
+            "estimate": 74615
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "FabA33_pH9.0_T300",
+      "system_name": "Fab A33 homology model (all-atom), pH 9.0, T=300 K, IS=50 mM",
+      "system_role": null,
+      "system_description": null,
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "Gromacs"
+      ],
+      "md_software_version": [
+        "5.0"
+      ],
+      "force_field": [
+        "OPLS-AA/L all-atom force field"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": 10,
+      "production_ensemble": null,
+      "barostat": null,
+      "thermostat": null,
+      "long_range_electrostatics": null,
+      "independent_runs": 3,
+      "protocol_method": [
+        "Set protonation states manually for each pH using PDB2PQR/PropKa.",
+        "Solvate Fab A33 in SPC/E water in a cubic box with ≥10.0 Å water layer from the protein surface; add Cl− to neutralize and NaCl to 50 mM.",
+        "Energy minimize (steepest descent 2000 steps + conjugate gradient 5000 steps).",
+        "Equilibrate: 100 ps NVT at 300 K, then 100 ps NPT at atmospheric pressure (position-restricted).",
+        "Run MD for 50 ns at the specified temperature; save trajectories every 10 ps."
+      ],
+      "run_simulation_length_ns": 50,
+      "max_run_simulation_length_ns": 50,
+      "total_simulation_length_ns": 150,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "The paper states production MD was carried out for 50 ns at each pH/temperature condition, and that three independent simulations were performed for each of the 15 conditions; 50 ns × 3 runs = 150 ns total.",
+      "atom_count": 75610,
+      "atoms_identification_method": "Gyration Radius - From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted gyration radius using the Rg-to-volume model.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [
+          2.64,
+          2.51
+        ],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "4KMT"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count for the all-atom simulated system was reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No chemical composition/formula of the simulated construct (including ions/water count) was provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit cubic box side length/box volume (in nm^3) was reported."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "usable",
+            "reason": "SAXS reported Rg at pH 9.0 is provided (Rg=2.64 nm), enabling use of the provided empirical conversion."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No residue count for the full Fab A33 construct was explicitly reported."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "A PDB template ID was used for homology modeling, but the required residue count from PDB is not provided."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "Insufficient explicit geometric/compositional details were available to infer an accurate atom count."
+          }
+        ],
+        "chosen_method": "Gyration Radius - From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": 2.64,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "Gyration Radius - From Volume",
+            "estimate": 75610
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "FabA33_pH9.0_T340",
+      "system_name": "Fab A33 homology model (all-atom), pH 9.0, T=340 K, IS=50 mM",
+      "system_role": null,
+      "system_description": null,
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "Gromacs"
+      ],
+      "md_software_version": [
+        "5.0"
+      ],
+      "force_field": [
+        "OPLS-AA/L all-atom force field"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": 10,
+      "production_ensemble": null,
+      "barostat": null,
+      "thermostat": null,
+      "long_range_electrostatics": null,
+      "independent_runs": 3,
+      "protocol_method": [
+        "Set protonation states manually for each pH using PDB2PQR/PropKa.",
+        "Solvate Fab A33 in SPC/E water in a cubic box with ≥10.0 Å water layer from the protein surface; add Cl− to neutralize and NaCl to 50 mM.",
+        "Energy minimize (steepest descent 2000 steps + conjugate gradient 5000 steps).",
+        "Equilibrate: 100 ps NVT at 300 K, then 100 ps NPT at atmospheric pressure (position-restricted).",
+        "Run MD for 50 ns at the specified temperature; save trajectories every 10 ps."
+      ],
+      "run_simulation_length_ns": 50,
+      "max_run_simulation_length_ns": 50,
+      "total_simulation_length_ns": 150,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "The paper states production MD was carried out for 50 ns at each pH/temperature condition, and that three independent simulations were performed for each of the 15 conditions; 50 ns × 3 runs = 150 ns total.",
+      "atom_count": 75610,
+      "atoms_identification_method": "Gyration Radius - From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted gyration radius using the Rg-to-volume model.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [
+          2.64
+        ],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "4KMT"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count for the all-atom simulated system was reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No chemical composition/formula of the simulated construct (including ions/water count) was provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit cubic box side length/box volume (in nm^3) was reported."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "usable",
+            "reason": "SAXS reported Rg at pH 9.0 is provided (Rg=2.64 nm), enabling use of the provided empirical conversion."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No residue count for the full Fab A33 construct was explicitly reported."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "A PDB template ID was used for homology modeling, but the required residue count from PDB is not provided."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "Insufficient explicit geometric/compositional details were available to infer an accurate atom count."
+          }
+        ],
+        "chosen_method": "Gyration Radius - From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": 2.64,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "Gyration Radius - From Volume",
+            "estimate": 75610
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "FabA33_pH9.0_T380",
+      "system_name": "Fab A33 homology model (all-atom), pH 9.0, T=380 K, IS=50 mM",
+      "system_role": null,
+      "system_description": null,
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "Gromacs"
+      ],
+      "md_software_version": [
+        "5.0"
+      ],
+      "force_field": [
+        "OPLS-AA/L all-atom force field"
+      ],
+      "time_step_fs": 2,
+      "trajectory_recording_frequency_ps": 10,
+      "production_ensemble": null,
+      "barostat": null,
+      "thermostat": null,
+      "long_range_electrostatics": null,
+      "independent_runs": 3,
+      "protocol_method": [
+        "Set protonation states manually for each pH using PDB2PQR/PropKa.",
+        "Solvate Fab A33 in SPC/E water in a cubic box with ≥10.0 Å water layer from the protein surface; add Cl− to neutralize and NaCl to 50 mM.",
+        "Energy minimize (steepest descent 2000 steps + conjugate gradient 5000 steps).",
+        "Equilibrate: 100 ps NVT at 300 K, then 100 ps NPT at atmospheric pressure (position-restricted).",
+        "Run MD for 50 ns at the specified temperature; save trajectories every 10 ps."
+      ],
+      "run_simulation_length_ns": 50,
+      "max_run_simulation_length_ns": 50,
+      "total_simulation_length_ns": 150,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "The paper states production MD was carried out for 50 ns at each pH/temperature condition, and that three independent simulations were performed for each of the 15 conditions; 50 ns × 3 runs = 150 ns total.",
+      "atom_count": 75610,
+      "atoms_identification_method": "Gyration Radius - From Volume",
+      "atoms_reasoning_summary": "Atom count recomputed deterministically from extracted gyration radius using the Rg-to-volume model.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [
+          2.64
+        ],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [
+          "4KMT"
+        ],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "missing_inputs",
+            "reason": "No explicit total atom count for the all-atom simulated system was reported."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No chemical composition/formula of the simulated construct (including ions/water count) was provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "No explicit cubic box side length/box volume (in nm^3) was reported."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "usable",
+            "reason": "SAXS reported Rg at pH 9.0 is provided (Rg=2.64 nm), enabling use of the provided empirical conversion."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No residue count for the full Fab A33 construct was explicitly reported."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "rejected",
+            "reason": "A PDB template ID was used for homology modeling, but the required residue count from PDB is not provided."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "rejected",
+            "reason": "Insufficient explicit geometric/compositional details were available to infer an accurate atom count."
+          }
+        ],
+        "chosen_method": "Gyration Radius - From Volume",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": 2.64,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "Gyration Radius - From Volume",
+            "estimate": 75610
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "FabA33_pH3.5_T300_IS50mM_duplicate_check",
+      "system_name": null,
+      "system_role": null,
+      "system_description": null,
+      "md_simulation_type": null,
+      "is_relevant_atomistic_md": null,
+      "md_software": [],
+      "md_software_version": [],
+      "force_field": [],
+      "time_step_fs": null,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": null,
+      "barostat": null,
+      "thermostat": null,
+      "long_range_electrostatics": null,
+      "independent_runs": null,
+      "protocol_method": [],
+      "run_simulation_length_ns": null,
+      "max_run_simulation_length_ns": null,
+      "total_simulation_length_ns": null,
+      "simulation_length_identification_method": null,
+      "simulation_length_reasoning_summary": null,
+      "atom_count": null,
+      "atoms_identification_method": "Unknown",
+      "atoms_reasoning_summary": null,
+      "can_atoms_be_inferred": false,
+      "can_simulation_length_be_inferred": null,
+      "atom_inference_debug": {
+        "direct_atom_count": null,
+        "box_side_lengths_nm": [],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [],
+        "chosen_method": "Unknown",
+        "chosen_inputs": {
+          "direct_atom_count": null,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [],
+        "failure_reason": "No usable extracted inputs for deterministic atom estimation."
+      }
+    }
+  ],
+  "evidence": {
+    "field_evidence": [
+      {
+        "field_path": "paper.title",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "An Expanded Conformation of an Antibody Fab Region by X-Ray Scattering, Molecular Dynamics, and smFRET Identifies an Aggregation Mechanism"
+      },
+      {
+        "field_path": "paper.doi",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "https://doi.org/10.1016/j.jmb.2019.02.009"
+      },
+      {
+        "field_path": "screening.article_type",
+        "system_id": null,
+        "page": null,
+        "section": null,
+        "snippet": "Journal of Molecular Biology (2019) 431, 1409–1425 (Original research article content shown in PDF)"
+      },
+      {
+        "field_path": "screening.md_simulation_types",
+        "system_id": null,
+        "page": 13,
+        "section": "MD simulations",
+        "snippet": "MD simulations on the Fab A33 homology model were carried out using Gromacs v5.0 ... using the OPLS-AA/L all-atom force field"
+      },
+      {
+        "field_path": "summary_metrics.total_simulation_length_ns",
+        "system_id": null,
+        "page": 5,
+        "section": null,
+        "snippet": "These were carried out for 50 ns at pH 3.5, 4.5, 5.5, 7.0, and 9.0 ... Simulations were performed at three different temperatures ... For each of the 15 conditions, three independent simulations were performed."
+      },
+      {
+        "field_path": "systems[0].md_software",
+        "system_id": "FabA33_pH3.5_T300",
+        "page": 13,
+        "section": "MD simulations",
+        "snippet": "MD simulations on the Fab A33 homology model were carried out using Gromacs v5.0"
+      },
+      {
+        "field_path": "systems[0].md_software_version",
+        "system_id": "FabA33_pH3.5_T300",
+        "page": 13,
+        "section": "MD simulations",
+        "snippet": "Gromacs v5.0"
+      },
+      {
+        "field_path": "systems[0].force_field",
+        "system_id": "FabA33_pH3.5_T300",
+        "page": 13,
+        "section": "MD simulations",
+        "snippet": "using the OPLS-AA/L all-atom force field"
+      },
+      {
+        "field_path": "systems[0].time_step_fs",
+        "system_id": "FabA33_pH3.5_T300",
+        "page": 13,
+        "section": "MD simulations",
+        "snippet": "The time step of the simulations was set to 2 fs, trajectories were saved every 10 ps"
+      },
+      {
+        "field_path": "systems[0].trajectory_recording_frequency_ps",
+        "system_id": "FabA33_pH3.5_T300",
+        "page": 13,
+        "section": "MD simulations",
+        "snippet": "trajectories were saved every 10 ps"
+      },
+      {
+        "field_path": "summary_metrics.hpc_center",
+        "system_id": null,
+        "page": 13,
+        "section": "MD simulations",
+        "snippet": "MD simulations were carried out on the UCL Legion High Performance Computing Facility."
+      },
+      {
+        "field_path": "systems[0].atom_inference_debug.rg_candidates_nm",
+        "system_id": "FabA33_pH3.5_T300",
+        "page": 3,
+        "section": null,
+        "snippet": "The Rg values increased from 2.62 nm at pH 7.0 and 2.64 nm at pH 9.0 to 2.70 nm at pH 3.5, 2.73 nm at pH 4.5, and 2.71 nm at pH 5.5"
+      },
+      {
+        "field_path": "systems[0].atom_inference_debug.pdb_code_candidates",
+        "system_id": "FabA33_pH3.5_T300",
+        "page": 13,
+        "section": "Fab A33 homology model using Rosetta",
+        "snippet": "using the crystal structure of human germline antibody 5-51/O12 (PDB ID 4KMT) as the template"
+      }
+    ]
+  }
+}

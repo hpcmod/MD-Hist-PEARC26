@@ -1,0 +1,636 @@
+{
+  "paper": {
+    "title": "How to Convert SPME to P3M: Influence Functions and Error Estimates",
+    "year": 2012,
+    "doi": "10.1021/ct2001792"
+  },
+  "screening": {
+    "article_type": [
+      "Original Research"
+    ],
+    "md_simulation_types": [
+      "All-Atomic"
+    ],
+    "is_original_research": true,
+    "has_relevant_atomistic_md": true,
+    "eligible_for_full_extraction": true,
+    "extraction_status": "eligible_for_full_extraction",
+    "screening_reason": "Original research article presenting numerical accuracy tests for SPME/P3M and including an atomistic SPC/E water simulation box (explicit O/H sites) and MD-generated ionic melt/crystal configurations."
+  },
+  "summary_metrics": {
+    "md_focus": "Methods",
+    "simulation_or_experiment": "Both",
+    "area": "Chemistry",
+    "us_federal_funding_agencies": [],
+    "funding_award_ids": [],
+    "hpc_center": [],
+    "access_teragrid_xsede_award_ids": [],
+    "access_teragrid_xsede_resources": [],
+    "md_software": [
+      "GROMACS"
+    ],
+    "md_software_version": [],
+    "force_field": [
+      "Coulomb point charges (unit charges)",
+      "Fumi-Tosi NaCl potential (with truncated short-range part)",
+      "SPC/E water model (rigid, explicit O/H sites)"
+    ],
+    "time_step_fs": [],
+    "trajectory_recording_frequency_ps": [],
+    "production_ensemble": [],
+    "barostat": null,
+    "thermostat": null,
+    "long_range_electrostatics": "SPME (analytic differentiation; self-forces subtracted)",
+    "number_of_simulated_systems": 4,
+    "total_independent_runs": 4,
+    "typical_number_of_repetitions": 10,
+    "max_number_of_repetitions": 10,
+    "typical_run_simulation_length_ns": null,
+    "max_simulation_length_ns": 0.1,
+    "total_simulation_length_ns": 0.2,
+    "typical_atoms_count": 800,
+    "max_atoms_count": 800,
+    "atoms_identification_method": "Direct",
+    "protocol_method": [
+      "SPME/P3M influence-function conversion; reciprocal-space Poisson solver via FFT",
+      "Analytical differentiation scheme (energy-conserving) with self-force subtraction within the particle-mesh calculation",
+      "RMS force error computed by comparing SPME forces against well-converged Ewald-sum reference forces"
+    ],
+    "can_atoms_be_inferred": true,
+    "can_simulation_length_be_inferred": true,
+    "atoms_reasoning_summary": "Directly reported atom count: 800.",
+    "simulation_length_identification_method": "Direct",
+    "simulation_length_reasoning_summary": "Only the ionic melt and NaCl crystal explicitly report an MD simulation duration of 100 ps; 100 ps = 0.1 ns for each of two systems, giving a total of 0.2 ns across eligible systems.",
+    "summary_derivation_note": "typical_atoms_count and typical_number_of_repetitions were taken from the primary uncorrelated test system (N=800 with averaging over 10 random configurations). total_simulation_length_ns sums explicitly reported MD durations (100 ps each) for the ionic melt and crystal; other systems report no duration."
+  },
+  "systems": [
+    {
+      "system_id": "sys1_uncorrelated_charges_test",
+      "system_name": "Uncorrelated charged-particle test system (SPME accuracy curves)",
+      "system_role": "primary",
+      "system_description": "Overall neutral system of randomly distributed unit charges used to compare predicted vs measured RMS force errors for SPME across parameters (mesh size, real-space cutoff, spline order, Ewald splitting parameter).",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [],
+      "md_software_version": [],
+      "force_field": [
+        "Coulomb point charges (unit charges)"
+      ],
+      "time_step_fs": null,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": null,
+      "barostat": null,
+      "thermostat": null,
+      "long_range_electrostatics": "SPME",
+      "independent_runs": 1,
+      "protocol_method": [
+        "SPME forces computed with self-forces subtracted within the particle mesh calculation",
+        "RMS force errors measured against a well-converged Ewald-sum reference",
+        "Averaging over 10 different random charge configurations"
+      ],
+      "run_simulation_length_ns": null,
+      "max_run_simulation_length_ns": null,
+      "total_simulation_length_ns": null,
+      "simulation_length_identification_method": "Unknown",
+      "simulation_length_reasoning_summary": "No MD duration (steps, timestep, or total simulated time) is stated for the uncorrelated random charge configurations used for the force-error averaging.",
+      "atom_count": 800,
+      "atoms_identification_method": "Direct",
+      "atoms_reasoning_summary": "Directly reported atom count: 800.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": false,
+      "atom_inference_debug": {
+        "direct_atom_count": 800,
+        "box_side_lengths_nm": [
+          2
+        ],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "usable",
+            "reason": "The caption states the system has 800 particles in a box of length L=20 Å."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No chemical composition/molecular formula for particles is provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Box volume in nm^3 is not explicitly provided (only cubic side length L in Å)."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius (Rg) candidates are reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No amino-acid residue count is relevant/provided for this charged-particle test system."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code is provided."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "usable",
+            "reason": "The explicit particle count (800) is reported in the text/caption."
+          }
+        ],
+        "chosen_method": "Direct",
+        "chosen_inputs": {
+          "direct_atom_count": 800,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "Direct",
+            "estimate": 800
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "sys2_naCl_melt",
+      "system_name": "NaCl ionic melt (Fumi-Tosi short-range + Coulomb; configs for SPME error)",
+      "system_role": "secondary",
+      "system_description": "Cubic NaCl melt with 256 Na+ and 256 Cl− ions; short-range forces truncated and long-range Coulomb computed using particle-mesh Ewald (P3M) during the MD run used to sample configurations for SPME force-error measurements.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [],
+      "md_software_version": [],
+      "force_field": [
+        "Fumi-Tosi potential (NaCl) with short-range truncation (rc=9 Å)",
+        "Coulomb interactions (long-range via particle-mesh method)"
+      ],
+      "time_step_fs": null,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": null,
+      "barostat": null,
+      "thermostat": "Langevin thermostat",
+      "long_range_electrostatics": "SPME (evaluated Coulombic force errors); P3M used to compute long-range Coulomb during configuration sampling",
+      "independent_runs": 1,
+      "protocol_method": [
+        "Run MD for 100 ps at T=1078 K using Langevin thermostat to obtain 10 independent representative configurations",
+        "Short-range part via Fumi-Tosi potential truncated at rc=9 Å",
+        "Long-range Coulomb computed with P3M during the MD run",
+        "Compute RMS force errors of Coulombic forces using SPME for the 10 configurations (vs well-converged Ewald reference)"
+      ],
+      "run_simulation_length_ns": 0.1,
+      "max_run_simulation_length_ns": 0.1,
+      "total_simulation_length_ns": 0.1,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "The text states 'A short simulation of duration 100 ps was run', which corresponds to 0.1 ns.",
+      "atom_count": 512,
+      "atoms_identification_method": "Direct",
+      "atoms_reasoning_summary": "Directly reported atom count: 512.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": 512,
+        "box_side_lengths_nm": [
+          2.5557
+        ],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "usable",
+            "reason": "The text states 512 particles in a cubic box of size L=25.557 Å."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular/chemical formula for the ions is provided."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Volume in nm^3 is not explicitly provided; only the cubic side length in Å is given."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radii are provided."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No amino-acid residue count is provided."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code is provided."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "usable",
+            "reason": "The explicit particle count (256 Na+ and 256 Cl−) allows direct inference of total particles."
+          }
+        ],
+        "chosen_method": "Direct",
+        "chosen_inputs": {
+          "direct_atom_count": 512,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "Direct",
+            "estimate": 512
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "sys3_naCl_crystal",
+      "system_name": "NaCl crystal (Fumi-Tosi parameters; configs for SPME error)",
+      "system_role": "secondary",
+      "system_description": "NaCl crystal made of 512 charged particles in a cubic box; configurations sampled from a 100 ps MD run at 300 K are used to evaluate RMS SPME force errors vs a well-converged Ewald reference.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [],
+      "md_software_version": [],
+      "force_field": [
+        "Fumi-Tosi NaCl interactions (short-range + Coulomb); same parameterization as referenced earlier"
+      ],
+      "time_step_fs": null,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": null,
+      "barostat": null,
+      "thermostat": null,
+      "long_range_electrostatics": "SPME (evaluated Coulombic force errors)",
+      "independent_runs": 1,
+      "protocol_method": [
+        "Run MD for 100 ps at 300 K to extract 10 independent configurations",
+        "Compute SPME forces on the configurations and compare RMS errors against well-converged Ewald reference forces"
+      ],
+      "run_simulation_length_ns": 0.1,
+      "max_run_simulation_length_ns": 0.1,
+      "total_simulation_length_ns": 0.1,
+      "simulation_length_identification_method": "Direct",
+      "simulation_length_reasoning_summary": "The text states the crystal configurations are extracted from a '100 ps long simulation', i.e., 0.1 ns.",
+      "atom_count": 512,
+      "atoms_identification_method": "Direct",
+      "atoms_reasoning_summary": "Directly reported atom count: 512.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": true,
+      "atom_inference_debug": {
+        "direct_atom_count": 512,
+        "box_side_lengths_nm": [
+          2.2728
+        ],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "usable",
+            "reason": "The text states the crystal consists of 512 particles in a box of size 22.728 Å."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "missing_inputs",
+            "reason": "No molecular/chemical formula is given."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Box volume in nm^3 is not explicitly provided (only side length in Å)."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radii are provided."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No amino-acid residue count is provided."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code is provided."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "usable",
+            "reason": "Total particle number (512) is explicitly stated."
+          }
+        ],
+        "chosen_method": "Direct",
+        "chosen_inputs": {
+          "direct_atom_count": 512,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "Direct",
+            "estimate": 512
+          }
+        ],
+        "failure_reason": null
+      }
+    },
+    {
+      "system_id": "sys4_spce_water",
+      "system_name": "SPC/E water box (GROMACS provided configuration; SPME parameters specified)",
+      "system_role": "secondary",
+      "system_description": "Water simulation box from the GROMACS package containing 216 SPC/E water molecules (explicit O and H sites), used to assess SPME force-error predictions.",
+      "md_simulation_type": "All-Atomic",
+      "is_relevant_atomistic_md": true,
+      "md_software": [
+        "GROMACS"
+      ],
+      "md_software_version": [],
+      "force_field": [
+        "SPC/E water model (rigid)"
+      ],
+      "time_step_fs": null,
+      "trajectory_recording_frequency_ps": null,
+      "production_ensemble": null,
+      "barostat": null,
+      "thermostat": null,
+      "long_range_electrostatics": "SPME",
+      "independent_runs": 1,
+      "protocol_method": [
+        "Use water box provided with GROMACS",
+        "SPME parameters from the GROMACS parameter file: rc=9 Å, mesh size M=16^3, interpolation order P=4, Ewald parameter α=0.347 Å",
+        "RMS force-error comparison uses SPME with self-forces subtracted"
+      ],
+      "run_simulation_length_ns": null,
+      "max_run_simulation_length_ns": null,
+      "total_simulation_length_ns": null,
+      "simulation_length_identification_method": "Unknown",
+      "simulation_length_reasoning_summary": "The paper provides the size/composition of the water box and SPME parameter-file settings, but does not state the MD trajectory duration used to generate the box/configurations.",
+      "atom_count": 648,
+      "atoms_identification_method": "Direct",
+      "atoms_reasoning_summary": "Directly reported atom count: 648.",
+      "can_atoms_be_inferred": true,
+      "can_simulation_length_be_inferred": false,
+      "atom_inference_debug": {
+        "direct_atom_count": 648,
+        "box_side_lengths_nm": [
+          1.86206
+        ],
+        "box_volume_nm3": null,
+        "rg_candidates_nm": [],
+        "residue_count_from_text": null,
+        "residue_count_from_figures": null,
+        "pdb_code_candidates": [],
+        "residue_count_from_pdb": null,
+        "chemical_formula_components": [],
+        "method_attempts": [
+          {
+            "method": "Direct",
+            "status": "usable",
+            "reason": "The text states 216 water molecules and 'there are therefore in total 648 charged sites in the box'."
+          },
+          {
+            "method": "From Chemical Formula",
+            "status": "usable",
+            "reason": "For SPC/E water, each molecule has 3 sites (O, H, H), so 216*3=648 atoms/sites."
+          },
+          {
+            "method": "From Volume",
+            "status": "missing_inputs",
+            "reason": "Box volume in nm^3 is not explicitly provided (only side length in Å)."
+          },
+          {
+            "method": "Gyration Radius - From Volume",
+            "status": "missing_inputs",
+            "reason": "No gyration radius values are reported."
+          },
+          {
+            "method": "Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No amino-acid residue count is provided."
+          },
+          {
+            "method": "From PDB-Bank - Globular Model - From Volume",
+            "status": "missing_inputs",
+            "reason": "No PDB code is provided."
+          },
+          {
+            "method": "Inferenced from text",
+            "status": "usable",
+            "reason": "The explicit counts (216 water molecules; 432 H and 216 O sites) directly imply 648 atoms/sites."
+          }
+        ],
+        "chosen_method": "Direct",
+        "chosen_inputs": {
+          "direct_atom_count": 648,
+          "box_volume_nm3": null,
+          "rg_nm": null,
+          "residues": null,
+          "chemical_formula_components_used": []
+        },
+        "candidate_atom_estimates": [
+          {
+            "method": "Direct",
+            "estimate": 648
+          }
+        ],
+        "failure_reason": null
+      }
+    }
+  ],
+  "evidence": {
+    "field_evidence": [
+      {
+        "field_path": "paper.title",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "How to Convert SPME to P3M: Influence Functions and Error Estimates"
+      },
+      {
+        "field_path": "paper.year",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "Published: January 24, 2012"
+      },
+      {
+        "field_path": "paper.doi",
+        "system_id": null,
+        "page": 1,
+        "section": null,
+        "snippet": "doi.org/10.1021/ct2001792"
+      },
+      {
+        "field_path": "screening.article_type",
+        "system_id": null,
+        "page": 1,
+        "section": "Abstract",
+        "snippet": "We demonstrate explicitly how the two seemingly different particle mesh Ewald methods, the smooth particle mesh Ewald (SPME) and the particle−particle particle mesh (P3M), can be mathematically transformed into each other."
+      },
+      {
+        "field_path": "screening.md_simulation_types",
+        "system_id": null,
+        "page": 11,
+        "section": "5.3.3. System 3: SPC/E Water",
+        "snippet": "216 water molecules defined by the SPC/E water model"
+      },
+      {
+        "field_path": "summary_metrics.total_simulation_length_ns",
+        "system_id": null,
+        "page": 10,
+        "section": "5.3.1. System 1: Ionic Melt",
+        "snippet": "A short simulation of duration 100 ps was run"
+      },
+      {
+        "field_path": "summary_metrics.total_simulation_length_ns",
+        "system_id": null,
+        "page": 10,
+        "section": "5.3.2. System 2: NaCl Crystal",
+        "snippet": "Exact reference forces were computed for 10 independent configurations extracted from a 100 ps long simulation"
+      },
+      {
+        "field_path": "summary_metrics.typical_atoms_count",
+        "system_id": null,
+        "page": 8,
+        "section": "Figure 1 caption",
+        "snippet": "800 particles in box L = 20"
+      },
+      {
+        "field_path": "systems[0].atom_count",
+        "system_id": "sys1_uncorrelated_charges_test",
+        "page": 8,
+        "section": "Figure 1 caption",
+        "snippet": "800 particles in box L = 20"
+      },
+      {
+        "field_path": "systems[0].atom_inference_debug.direct_atom_count",
+        "system_id": "sys1_uncorrelated_charges_test",
+        "page": 8,
+        "section": "Figure 1 caption",
+        "snippet": "800 particles in box L = 20"
+      },
+      {
+        "field_path": "systems[0].atom_inference_debug.box_side_lengths_nm",
+        "system_id": "sys1_uncorrelated_charges_test",
+        "page": 8,
+        "section": "Figure 1 caption",
+        "snippet": "box L = 20"
+      },
+      {
+        "field_path": "systems[0].total_simulation_length_ns",
+        "system_id": "sys1_uncorrelated_charges_test",
+        "page": 8,
+        "section": "5.1. Predicted versus Actual Errors",
+        "snippet": "the measured errors were calculated by averaging the rms error obtained for 10 different random configurations of the charges."
+      },
+      {
+        "field_path": "systems[1].atom_count",
+        "system_id": "sys2_naCl_melt",
+        "page": 10,
+        "section": "5.3.1. System 1: Ionic Melt",
+        "snippet": "cubic box of size L = 25.557 Å containing 512 particles (256 Na+ and 256 Cl− ions)"
+      },
+      {
+        "field_path": "systems[1].run_simulation_length_ns",
+        "system_id": "sys2_naCl_melt",
+        "page": 10,
+        "section": "5.3.1. System 1: Ionic Melt",
+        "snippet": "A short simulation of duration 100 ps was run"
+      },
+      {
+        "field_path": "systems[1].thermostat",
+        "system_id": "sys2_naCl_melt",
+        "page": 10,
+        "section": "5.3.1. System 1: Ionic Melt",
+        "snippet": "temperature fixed to 1078 K using a Langevin thermostat"
+      },
+      {
+        "field_path": "systems[1].force_field",
+        "system_id": "sys2_naCl_melt",
+        "page": 10,
+        "section": "5.3.1. System 1: Ionic Melt",
+        "snippet": "interact via the Fumi−Tosi potential"
+      },
+      {
+        "field_path": "systems[2].atom_count",
+        "system_id": "sys3_naCl_crystal",
+        "page": 10,
+        "section": "5.3.2. System 2: NaCl Crystal",
+        "snippet": "crystal is made up of 512 particles in a box of size 22.728 Å"
+      },
+      {
+        "field_path": "systems[2].run_simulation_length_ns",
+        "system_id": "sys3_naCl_crystal",
+        "page": 10,
+        "section": "5.3.2. System 2: NaCl Crystal",
+        "snippet": "extracted from a 100 ps long simulation of the crystal at 300 K"
+      },
+      {
+        "field_path": "systems[3].md_software",
+        "system_id": "sys4_spce_water",
+        "page": 11,
+        "section": "5.3.3. System 3: SPC/E Water",
+        "snippet": "We take the water box provided with the GROMACS molecular dynamics simulation package."
+      },
+      {
+        "field_path": "systems[3].atom_count",
+        "system_id": "sys4_spce_water",
+        "page": 11,
+        "section": "5.3.3. System 3: SPC/E Water",
+        "snippet": "216 water molecules... There are therefore in total 648 charged sites in the box"
+      },
+      {
+        "field_path": "systems[3].atom_inference_debug.box_side_lengths_nm",
+        "system_id": "sys4_spce_water",
+        "page": 11,
+        "section": "5.3.3. System 3: SPC/E Water",
+        "snippet": "in a box of size L = 18.6206 Å"
+      },
+      {
+        "field_path": "systems[3].force_field",
+        "system_id": "sys4_spce_water",
+        "page": 11,
+        "section": "5.3.3. System 3: SPC/E Water",
+        "snippet": "216 water molecules defined by the SPC/E water model"
+      },
+      {
+        "field_path": "systems[3].protocol_method",
+        "system_id": "sys4_spce_water",
+        "page": 11,
+        "section": "5.3.3. System 3: SPC/E Water",
+        "snippet": "parameter file... rc = 9 Å, mesh size M = 16^3, interpolation order P = 4, and Ewald parameter α = 0.347 Å"
+      }
+    ]
+  }
+}

@@ -1,9 +1,11 @@
-A.N. Simakov, N.A. Simakov. Moore’s Law for Molecular Dynamics Simulations: An Initial Study. Poster Paper. PEARC ’26, Minneapolis, MN, USA.
+# Moore’s Law for Molecular Dynamics Simulations: An Initial Study
+
+A.N. Simakov, N.A. Simakov. Poster Presentation at PEARC ’26, Minneapolis, MN, USA.
 
 * Poster paper: <https://doi.org/10.1145/3785462.3815824>.
 * Poster itself: <MD_PEARC26_Poster.pdf>
 
-Scripts and other material coming soon... 
+
 # MD Simulation Characteristics Extraction
 
 The overall goal of this project is to extract structured information about molecular dynamics (MD) simulations from the scientific literature, specifically from original research articles that report all-atomic (AA) or united-atom (UA) MD simulations. The extracted information includes metadata about the paper, details about the simulation setup, system characteristics, simulation duration, and atom counts.
